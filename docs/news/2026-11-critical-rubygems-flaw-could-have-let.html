@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RubyGems อุดช่องโหว่ร้ายแรง ผู้อัปโหลด gem อาจรันโค้ดบนเซิร์ฟเวอร์ได้ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="RubyGems.org คลังไลบรารีกลางของภาษา Ruby แก้ช่องโหว่ระดับวิกฤต (CVSS 9.0) ที่เปิดให้ใครก็ตามที่มี API key สำหรับอัปโหลด gem ส่งข้อมูลอันตรายเข้าไปจนอาจรันโค้ดบนเซิร์ฟเวอร์ได้ ทีมงานยังไม่พบหลักฐานว่าถูกโจมตีจริง และผู้ใช้ gem ทั่วไปไม่ต้องทำอะไร">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RubyGems อุดช่องโหว่ร้ายแรง ผู้อัปโหลด gem อาจรันโค้ดบนเซิร์ฟเวอร์ได้">
+<meta property="og:description" content="RubyGems.org คลังไลบรารีกลางของภาษา Ruby แก้ช่องโหว่ระดับวิกฤต (CVSS 9.0) ที่เปิดให้ใครก็ตามที่มี API key สำหรับอัปโหลด gem ส่งข้อมูลอันตรายเข้าไปจนอาจรันโค้ดบนเซิร์ฟเวอร์ได้ ทีมงานยังไม่พบหลักฐานว่าถูกโจมตีจริง และผู้ใช้ gem ทั่วไปไม่ต้องทำอะไร">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-11-critical-rubygems-flaw-could-have-let.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-11-critical-rubygems-flaw-could-have-let.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">30 พ.ย. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Ruby</span><span class="tag">Supply Chain</span>
+  </div>
+  <h1>RubyGems อุดช่องโหว่ร้ายแรง ผู้อัปโหลด gem อาจรันโค้ดบนเซิร์ฟเวอร์ได้</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>RubyGems.org คลังไลบรารีกลางของภาษา Ruby แก้ช่องโหว่ระดับวิกฤต (CVSS 9.0) ที่เปิดให้ใครก็ตามที่มี API key สำหรับอัปโหลด gem ส่งข้อมูลอันตรายเข้าไปจนอาจรันโค้ดบนเซิร์ฟเวอร์ได้ ทีมงานยังไม่พบหลักฐานว่าถูกโจมตีจริง และผู้ใช้ gem ทั่วไปไม่ต้องทำอะไร</p>
+  </section>
+
+  <img class="card" src="../images/2026-11-critical-rubygems-flaw-could-have-let.png" alt="RubyGems อุดช่องโหว่ร้ายแรง ผู้อัปโหลด gem อาจรันโค้ดบนเซิร์ฟเวอร์ได้" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>RubyGems.org คือคลังกลางที่นักพัฒนา Ruby ใช้ดาวน์โหลดไลบรารี (เรียกว่า gem) มีราว 199,000 gem และถูกดาวน์โหลดไปแล้วกว่า 278,000 ล้านครั้ง ทีมผู้ดูแลเพิ่งประกาศแก้ช่องโหว่ GHSA-7h7w-m82c-x2xg คะแนนความร้ายแรง 9.0 จาก 10 แต่ยังไม่มีเลข CVE</p><p>ปัญหาอยู่ที่การอ่านข้อมูลประกอบ (metadata) ที่แนบมากับ gem ในรูปแบบ YAML ตัวตรวจสอบมองข้ามแท็กพิเศษ !ruby/regexp ทำให้ข้อมูลนั้นผ่านการตรวจแบบข้อความธรรมดา แต่ไลบรารี Psych กลับแปลงเป็น regular expression จริงและคอมไพล์รูปแบบที่คนร้ายใส่มา ขั้นตอนนี้เกิดก่อนระบบจะเช็กว่าผู้อัปโหลดเป็นเจ้าของ gem หรือไม่ คนร้ายจึงต้องการแค่ API key ที่อัปโหลดได้เท่านั้น</p><p>ในการทดสอบภายใน ทีมงานใช้ช่องโหว่นี้ร่วมกับบั๊กหน่วยความจำในตัวคอมไพล์ regex ของ Ruby 4.0.9 จนรันโค้ดบนเครื่องที่รับอัปโหลดได้สำเร็จ ต่อให้ Ruby ไม่มีบั๊กนั้น คนร้ายก็ยังทำให้เครื่องรับอัปโหลดล่มหรือหน่วยความจำเต็มได้</p><p>ทีมงานตรวจข้อมูลระบบและ gem 29,100 ตัวที่เผยแพร่ระหว่าง 5 ต.ค. ถึง 4 พ.ย. 2026 และไม่พบหลักฐานการโจมตีโดยตรง แต่ยอมรับว่า log เก็บไว้ไม่นานพอ และไม่ได้บันทึกข้อมูลที่อัปโหลด จึงตัดความเป็นไปได้ในช่วงก่อนหน้านั้นไม่ได้</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>ประกาศของ RubyGems.org บน GitHub จัดช่องโหว่นี้เป็นประเภท CWE-502 คือการแปลงข้อมูลที่ไม่น่าไว้ใจกลับเป็นออบเจกต์ (unsafe deserialization) ประกาศเผยแพร่เมื่อ 26 พ.ย. 2026</p><p>วิธีแก้มีหลายชั้น ได้แก่ ปฏิเสธ gem ที่มีแท็ก regexp ด้วยรหัส HTTP 422 เปลี่ยนไปอ่าน metadata ด้วยตัวอ่านแบบจำกัดที่ไม่รับ YAML alias และรับเฉพาะคลาสที่ gemspec ปกติใช้ และจำกัดความยาวรูปแบบใน OIDC access policy ไว้ไม่เกิน 255 ตัวอักษรก่อนคอมไพล์</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>เซิร์ฟเวอร์ RubyGems.org (แก้แล้ว)</li><li>องค์กรที่ติดตั้งซอฟต์แวร์ RubyGems.org ใช้เองภายใน</li><li>แอป Ruby ทั่วไปได้รับผลจากบั๊ก regex/สตริง 7 ตัวของ Ruby ซึ่งเป็นปัญหาแยกต่างหาก</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ผู้ใช้ gem ทั่วไป: ไม่ต้องทำอะไร เพราะ RubyGems.org แก้ไขแล้ว</li><li>องค์กรที่โฮสต์ซอฟต์แวร์ RubyGems.org เอง: อัปเดตเป็น commit ที่มีการแก้ไขนี้</li><li>อัปเดต Ruby เป็น 4.0.10, 3.4.13 หรือ 3.3.14 เพื่อปิดบั๊ก 7 ตัวที่ Ruby แก้เมื่อ 18 พ.ย.</li><li>ดูแล API key สำหรับอัปโหลด gem ให้ปลอดภัย ใช้สิทธิ์เท่าที่จำเป็น และยกเลิกคีย์ที่ไม่ใช้แล้ว</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Gem</dt><dd>แพ็กเกจหรือไลบรารีสำเร็จรูปของภาษา Ruby ที่นักพัฒนาดาวน์โหลดมาใช้ในโปรแกรม</dd><dt>Regular expression (regex)</dt><dd>รูปแบบสำหรับค้นหาข้อความ ถ้าคนร้ายกำหนดรูปแบบเองได้ อาจทำให้ระบบช้าหรือล่ม</dd><dt>RCE</dt><dd>Remote Code Execution การที่คนร้ายสั่งรันโค้ดบนเครื่องของเหยื่อจากระยะไกลได้</dd><dt>YAML</dt><dd>รูปแบบไฟล์เก็บข้อมูลตั้งค่าที่อ่านง่าย ใช้เก็บข้อมูลประกอบของ gem</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/11/critical-rubygems-flaw-could-have-let.html" rel="noopener" target="_blank">Critical RubyGems Flaw Could Have Let Any Gem Publisher Run Code on the Registry</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://github.com/rubygems/rubygems.org/security/advisories/GHSA-7h7w-m82c-x2xg" rel="noopener" target="_blank">Authenticated remote code execution in RubyGems.org gem pushes via !ruby/regexp gemspec tags - GitHub Advisory</a> <span class="src">github.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
