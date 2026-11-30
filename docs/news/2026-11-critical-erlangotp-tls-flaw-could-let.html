@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ช่องโหว่ร้ายแรงใน Erlang/OTP ปลอมเป็นเซิร์ฟเวอร์และดักข้อมูลเข้ารหัสได้ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="พบช่องโหว่ CVE-2026-124286 (CVSS 9.1) ในส่วน TLS client ของ Erlang/OTP ที่ทำให้ผู้โจมตีปลอมตัวเป็นเซิร์ฟเวอร์ปลายทางได้โดยไม่ต้องมีใบรับรอง แล้วแอบอ่านหรือแก้ไขข้อมูลที่ควรจะปลอดภัยได้ ผู้ดูแลระบบควรอัปเดตเป็นเวอร์ชันที่แก้ไขแล้ว หรือบังคับใช้ TLS 1.3 เท่านั้น">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ช่องโหว่ร้ายแรงใน Erlang/OTP ปลอมเป็นเซิร์ฟเวอร์และดักข้อมูลเข้ารหัสได้">
+<meta property="og:description" content="พบช่องโหว่ CVE-2026-124286 (CVSS 9.1) ในส่วน TLS client ของ Erlang/OTP ที่ทำให้ผู้โจมตีปลอมตัวเป็นเซิร์ฟเวอร์ปลายทางได้โดยไม่ต้องมีใบรับรอง แล้วแอบอ่านหรือแก้ไขข้อมูลที่ควรจะปลอดภัยได้ ผู้ดูแลระบบควรอัปเดตเป็นเวอร์ชันที่แก้ไขแล้ว หรือบังคับใช้ TLS 1.3 เท่านั้น">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-11-critical-erlangotp-tls-flaw-could-let.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-11-critical-erlangotp-tls-flaw-could-let.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">30 พ.ย. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Erlang/OTP</span><span class="tag">TLS</span>
+  </div>
+  <h1>ช่องโหว่ร้ายแรงใน Erlang/OTP ปลอมเป็นเซิร์ฟเวอร์และดักข้อมูลเข้ารหัสได้</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>พบช่องโหว่ CVE-2026-124286 (CVSS 9.1) ในส่วน TLS client ของ Erlang/OTP ที่ทำให้ผู้โจมตีปลอมตัวเป็นเซิร์ฟเวอร์ปลายทางได้โดยไม่ต้องมีใบรับรอง แล้วแอบอ่านหรือแก้ไขข้อมูลที่ควรจะปลอดภัยได้ ผู้ดูแลระบบควรอัปเดตเป็นเวอร์ชันที่แก้ไขแล้ว หรือบังคับใช้ TLS 1.3 เท่านั้น</p>
+  </section>
+
+  <img class="card" src="../images/2026-11-critical-erlangotp-tls-flaw-could-let.png" alt="ช่องโหว่ร้ายแรงใน Erlang/OTP ปลอมเป็นเซิร์ฟเวอร์และดักข้อมูลเข้ารหัสได้" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>ทีมผู้ดูแล Erlang/OTP ซึ่งเป็นแพลตฟอร์มสำหรับสร้างซอฟต์แวร์ฝั่งเซิร์ฟเวอร์ ได้เปิดเผยช่องโหว่ร้ายแรง CVE-2026-124286 คะแนนความรุนแรง CVSS 9.1 จาก 10 ปัญหาอยู่ในส่วนที่ทำหน้าที่เป็น TLS client คือฝั่งที่ออกไปเชื่อมต่อกับเซิร์ฟเวอร์อื่นแบบเข้ารหัส</p><p>ปกติเมื่อเชื่อมต่อแบบ TLS เซิร์ฟเวอร์ต้องส่งใบรับรองดิจิทัล (Certificate) มาพิสูจน์ว่าเป็นตัวจริง แต่ช่องโหว่นี้ทำให้ client ที่ใช้ TLS 1.2 ยอมรับการเชื่อมต่อได้ แม้เซิร์ฟเวอร์ปลอมจะไม่ส่งใบรับรองมาเลย และส่งข้อมูลแลกเปลี่ยนกุญแจ (ServerKeyExchange) ที่ไม่มีลายเซ็น ทั้งที่ client ตั้งค่าให้ตรวจสอบเซิร์ฟเวอร์เต็มรูปแบบแล้วก็ตาม</p><p>ผลคือผู้โจมตีที่อยู่ตรงกลางเส้นทางการสื่อสาร (Adversary-in-the-Middle) สามารถปลอมเป็นเซิร์ฟเวอร์ตัวจริง แล้วอ่านและแก้ไขข้อมูลที่รับส่งทั้งหมดได้ ช่องโหว่นี้ค้นพบโดยนักวิจัย Philip Calvin</p><p>เวอร์ชันที่ได้รับผลกระทบคือ OTP ตั้งแต่ 17.0 ขึ้นไป (แก้แล้วใน 29.0.3, 28.5.0.9 และ 27.3.4.14) และแอป ssl ตั้งแต่ 5.3.4 ขึ้นไป (แก้แล้วใน 11.7.3, 11.6.0.8 และ 11.2.12.10) ส่วนการเชื่อมต่อแบบ TLS 1.3 ไม่ได้รับผลกระทบ</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>ข้อมูลจาก OpenCVE ระบุว่าช่องโหว่นี้จัดอยู่ในประเภท CWE-347 คือการตรวจสอบลายเซ็นดิจิทัลไม่ถูกต้อง เปิดเผยเมื่อวันที่ 24 พฤศจิกายน 2026 และกระทบทั้ง TLS 1.2 และ DTLS client ระหว่างการเชื่อมต่อที่มีปัญหา ขั้นตอนตรวจใบรับรองและตรวจชื่อโฮสต์จะไม่ถูกเรียกใช้เลย ณ ตอนนี้ยังไม่อยู่ในรายการช่องโหว่ที่ถูกโจมตีจริงของ CISA (KEV)</p><p>Cyber Security News ระบุว่าการตั้งค่าเริ่มต้นของ client ก็ได้รับผลกระทบ ส่วนฝั่งที่ทำหน้าที่เป็นเซิร์ฟเวอร์ไม่ได้รับผลกระทบ แต่แอปที่รับการเชื่อมต่อเข้ามาก็อาจเสี่ยงได้หากมีการออกไปเชื่อมต่อ API หรือระบบภายนอกด้วย ช่องโหว่นี้ไม่ได้ทำให้ถอดรหัสข้อมูลที่เคยดักเก็บไว้ก่อนหน้าได้ และหลังอัปเดตควรตรวจว่าบริการที่รันอยู่ใช้ runtime ตัวใหม่แล้วจริง</p><p>ในรอบปีที่ผ่านมา Erlang/OTP มีช่องโหว่ระดับวิกฤตหลายตัว เช่น CVE-2025-32433 (CVSS 10.0) ซึ่งเคยถูกนำไปใช้โจมตีจริงกับองค์กรด้านสาธารณสุข เกษตร สื่อ และเทคโนโลยีในหลายประเทศ</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ใช้ซอฟต์แวร์ที่สร้างด้วย Erlang/OTP และมีการออกไปเชื่อมต่อระบบอื่นผ่าน TLS 1.2</li><li>แอปที่เรียกใช้ API, บริการของพาร์ทเนอร์ หรือระบบภายในผ่าน HTTPS จากโค้ด Erlang</li><li>ผู้ใช้ทั่วไปไม่ได้รับผลกระทบโดยตรง แต่บริการออนไลน์ที่ใช้ระบบนี้อยู่เบื้องหลังอาจเสี่ยงถูกดักข้อมูล</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต Erlang/OTP เป็นเวอร์ชัน 29.0.3, 28.5.0.9 หรือ 27.3.4.14 ขึ้นไป แล้วรีสตาร์ตบริการให้ใช้เวอร์ชันใหม่จริง</li><li>ถ้ายังอัปเดตไม่ได้ ให้ตั้งค่า client ให้ใช้เฉพาะ TLS 1.3 (แต่จะเชื่อมต่อกับเซิร์ฟเวอร์ที่รองรับแค่ TLS 1.2 ไม่ได้)</li><li>ทางเลือกสุดท้ายคือใช้ cipher suite แบบ static RSA เท่านั้น แต่ไม่แนะนำ เพราะไม่มี forward secrecy และหลายเซิร์ฟเวอร์ไม่รองรับแล้ว</li><li>สำรวจว่าระบบใดในองค์กรใช้ Erlang/OTP (รวมถึงซอฟต์แวร์สำเร็จรูปที่ฝังอยู่) และจัดลำดับแพตช์ระบบที่ออกไปเชื่อมต่อภายนอกก่อน</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>TLS</dt><dd>มาตรฐานการเข้ารหัสข้อมูลระหว่างเครื่องสองเครื่อง เช่นที่ใช้ในเว็บ HTTPS</dd><dt>ใบรับรองดิจิทัล (Certificate)</dt><dd>เอกสารอิเล็กทรอนิกส์ที่ยืนยันว่าเซิร์ฟเวอร์เป็นตัวจริง ไม่ใช่ตัวปลอม</dd><dt>Adversary-in-the-Middle</dt><dd>การโจมตีที่คนร้ายแทรกตัวอยู่กลางทางระหว่างผู้ใช้กับเซิร์ฟเวอร์ เพื่อดักหรือแก้ไขข้อมูล</dd><dt>Forward secrecy</dt><dd>คุณสมบัติที่ทำให้ข้อมูลเก่าไม่ถูกถอดรหัส แม้กุญแจหลักของเซิร์ฟเวอร์จะรั่วในภายหลัง</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/11/critical-erlangotp-tls-flaw-could-let.html" rel="noopener" target="_blank">Critical Erlang/OTP TLS Flaw Could Let Attackers Impersonate Servers and Intercept Encrypted Traffic</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://cybersecuritynews.com/critical-erlang-otp-flaw/" rel="noopener" target="_blank">Critical Erlang/OTP Flaw Could Let Hackers Impersonate TLS Servers and Intercept Encrypted Traffic (Cyber Security News)</a> <span class="src">cybersecuritynews.com</span></li><li><a href="https://app.opencve.io/cve/CVE-2026-124286" rel="noopener" target="_blank">CVE-2026-124286 - Vulnerability Details (OpenCVE)</a> <span class="src">app.opencve.io</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
