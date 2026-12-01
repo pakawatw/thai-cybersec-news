@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI ของ Anthropic พบวิธีโจมตีคณิตศาสตร์ของ ML-KEM และ ML-DSA แต่ยังใช้จริงไม่ได้ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="โมเดล Claude รุ่นที่ยังไม่เปิดตัวของ Anthropic ค้นพบอัลกอริทึมควอนตัมแบบใหม่ที่เจาะโจทย์คณิตศาสตร์เบื้องหลังมาตรฐานการเข้ารหัสยุคหลังควอนตัม ML-KEM และ ML-DSA ได้ในทางทฤษฎี กลุ่มนักวิทยาการเข้ารหัส 21 คนประเมินแล้วว่าไม่มีภัยในทางปฏิบัติ และทุกฝ่ายแนะนำให้เดินหน้าย้ายไปใช้การเข้ารหัสหลังควอนตัมต่อ">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI ของ Anthropic พบวิธีโจมตีคณิตศาสตร์ของ ML-KEM และ ML-DSA แต่ยังใช้จริงไม่ได้">
+<meta property="og:description" content="โมเดล Claude รุ่นที่ยังไม่เปิดตัวของ Anthropic ค้นพบอัลกอริทึมควอนตัมแบบใหม่ที่เจาะโจทย์คณิตศาสตร์เบื้องหลังมาตรฐานการเข้ารหัสยุคหลังควอนตัม ML-KEM และ ML-DSA ได้ในทางทฤษฎี กลุ่มนักวิทยาการเข้ารหัส 21 คนประเมินแล้วว่าไม่มีภัยในทางปฏิบัติ และทุกฝ่ายแนะนำให้เดินหน้าย้ายไปใช้การเข้ารหัสหลังควอนตัมต่อ">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-anthropics-ai-discovers-new-attack-on.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-anthropics-ai-discovers-new-attack-on.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-low">ความรุนแรงต่ำ</span>
+    <span class="date">1 ธ.ค. 2569</span>
+    <span class="tag">การเข้ารหัส</span><span class="tag">Post-Quantum</span><span class="tag">AI</span>
+  </div>
+  <h1>AI ของ Anthropic พบวิธีโจมตีคณิตศาสตร์ของ ML-KEM และ ML-DSA แต่ยังใช้จริงไม่ได้</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>โมเดล Claude รุ่นที่ยังไม่เปิดตัวของ Anthropic ค้นพบอัลกอริทึมควอนตัมแบบใหม่ที่เจาะโจทย์คณิตศาสตร์เบื้องหลังมาตรฐานการเข้ารหัสยุคหลังควอนตัม ML-KEM และ ML-DSA ได้ในทางทฤษฎี กลุ่มนักวิทยาการเข้ารหัส 21 คนประเมินแล้วว่าไม่มีภัยในทางปฏิบัติ และทุกฝ่ายแนะนำให้เดินหน้าย้ายไปใช้การเข้ารหัสหลังควอนตัมต่อ</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-anthropics-ai-discovers-new-attack-on.png" alt="AI ของ Anthropic พบวิธีโจมตีคณิตศาสตร์ของ ML-KEM และ ML-DSA แต่ยังใช้จริงไม่ได้" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Anthropic เผยแพร่งานวิจัยเชิงทฤษฎี 4 ฉบับ ที่ได้มาจากโมเดล Claude รุ่นที่ยังไม่เปิดตัว ผลงานเด่นที่สุดคืออัลกอริทึมสำหรับคอมพิวเตอร์ควอนตัม ที่แก้โจทย์คณิตศาสตร์แบบ module lattice บางรูปแบบได้เร็วกว่าวิธีที่เคยรู้จัก เมื่อขนาดกุญแจใหญ่ขึ้นมาก ๆ</p><p>โจทย์ประเภทนี้คือรากฐานของ ML-KEM (ใช้ตกลงกุญแจเข้ารหัส) และ ML-DSA (ใช้ลงลายมือชื่อดิจิทัล) ซึ่ง NIST รับรองเป็นมาตรฐาน FIPS 203 และ FIPS 204 เมื่อ 13 ส.ค. 2024 เพื่อป้องกันข้อมูลจากคอมพิวเตอร์ควอนตัมในอนาคต</p><p>Anthropic ย้ำเองว่าผลนี้ไม่เปลี่ยนความปลอดภัยของระบบที่ใช้อยู่วันนี้ บริษัทลองต่อยอดเป็นการโจมตีจริงกับระบบที่ใช้งานแล้วแต่ทำไม่ได้ และยังเรียก ML-KEM กับ ML-DSA ว่าเป็นอัลกอริทึมกุญแจสาธารณะที่แข็งแรงที่สุดตัวหนึ่ง</p><p>สิ่งที่เปลี่ยนคือภาพระยะยาว Anthropic มั่นใจน้อยลงว่าโครงสร้าง lattice แบบมีโครงสร้าง (structured lattice) จะทนทานไปอีกนาน ส่วนงานอีก 3 ฉบับกลับเพิ่มความมั่นใจให้การเข้ารหัสที่ใช้ lattice แบบไม่มีโครงสร้าง</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Quantum Computing Report ระบุว่างานหลักยาว 283 หน้า และมีการพิสูจน์ด้วยเครื่องผ่านโปรแกรม Lean 4 รวม 132 ทฤษฎีบทหลัก ส่วนระบบอย่าง RSA, การเข้ารหัสแบบ code-based, ลายเซ็นแบบ hash-based และ LWE แบบไม่มีโครงสร้าง ไม่ได้รับผลกระทบจากงานนี้</p><p>กลุ่ม CIRG (Cryptography Incident Review Group) ประเมินว่าต้นทุนการโจมตี &#34;มหาศาลระดับกาแล็กซี&#34; แม้ใช้การคำนวณควอนตัม 2^1000 ครั้งก็ยังไม่พอเจาะ ML-KEM-512 และ ML-DSA-44 ซึ่งเป็นระดับเล็กที่สุด ขณะที่ BSI ของเยอรมนีระบุว่าข่าวลือว่า RSA-2048 ถูกเจาะแล้วไม่มีมูล</p><p>ก่อนหน้านี้ในเดือนกรกฎาคม Claude เคยช่วยกู้กุญแจลงนามของ HAWK-256 ซึ่งเป็นชุดพารามิเตอร์ท้าทายของ HAWK ผู้สมัครในกระบวนการคัดเลือกของ NIST ทำให้ทีม HAWK ถอนข้อเสนอในวันถัดมา</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรและทีมพัฒนาที่กำลังวางแผนย้ายไปใช้การเข้ารหัสหลังควอนตัม (PQC)</li><li>หน่วยงานกำหนดมาตรฐาน เช่น NIST ที่อาจต้องพิจารณามาตรฐานทางเลือกเพิ่ม</li><li>ผู้ใช้ทั่วไปไม่ได้รับผลกระทบในตอนนี้ ข้อมูลที่เข้ารหัสวันนี้ยังปลอดภัย</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>องค์กร: เดินหน้าย้ายไปใช้ ML-KEM และ ML-DSA ต่อ อย่าชะลอ เพราะระบบเดิมเสี่ยงต่อคอมพิวเตอร์ควอนตัมมากกว่า</li><li>เลือกระดับความปลอดภัยสูงสุดที่แต่ละระบบรองรับได้</li><li>ใช้แบบผสม (hybrid) ที่รวมการเข้ารหัสจากคณิตศาสตร์ต่างชนิดกัน และออกแบบระบบให้เปลี่ยนอัลกอริทึมได้เร็ว (crypto-agility)</li><li>ผู้ใช้ทั่วไป: ไม่ต้องทำอะไรเพิ่ม เพียงอัปเดตเบราว์เซอร์และแอปให้เป็นเวอร์ชันล่าสุดเสมอ</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Post-Quantum Cryptography (PQC)</dt><dd>การเข้ารหัสแบบใหม่ที่ออกแบบให้ทนต่อการเจาะด้วยคอมพิวเตอร์ควอนตัม</dd><dt>Lattice</dt><dd>โครงตาข่ายทางคณิตศาสตร์ที่ใช้สร้างโจทย์ยาก ๆ เป็นฐานของการเข้ารหัส</dd><dt>Hybrid</dt><dd>การใช้การเข้ารหัสสองแบบพร้อมกัน ถ้าแบบหนึ่งพัง อีกแบบยังป้องกันอยู่</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html" rel="noopener" target="_blank">Claude AI Finds Quantum Attack on ML-KEM and ML-DSA Math, but It Is Far From Practical</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://quantumcomputingreport.com/anthropic-publishes-ai-discovered-quasi-polynomial-quantum-algorithm-for-structured-lattices/" rel="noopener" target="_blank">Anthropic Publishes AI-Discovered Quasi-Polynomial Quantum Algorithm for Structured Lattices - Quantum Computing Report</a> <span class="src">quantumcomputingreport.com</span></li><li><a href="https://www.rdworldonline.com/anthropic-claude-quantum-attack-lattice-encryption/" rel="noopener" target="_blank">Anthropic&#39;s Claude finds attack on post-quantum cryptography - R&amp;D World</a> <span class="src">rdworldonline.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
