@@ -93,5 +93,20 @@
     "status": "awaiting_approval",
     "issue": 19,
     "at": "2026-12-01T00:50:48+00:00"
+  },
+  "2026-12-anthropics-ai-discovers-new-attack-on": {
+    "status": "awaiting_approval",
+    "issue": 20,
+    "at": "2026-12-01T06:50:13+00:00"
+  },
+  "2026-12-hackers-exploit-rejetto-hfs-to-target": {
+    "status": "awaiting_approval",
+    "issue": 21,
+    "at": "2026-12-01T06:50:14+00:00"
+  },
+  "2026-12-google-to-let-users-stop-ai-training-on": {
+    "status": "awaiting_approval",
+    "issue": 22,
+    "at": "2026-12-01T06:50:14+00:00"
   }
 }
