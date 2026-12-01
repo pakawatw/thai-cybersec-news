@@ -327,6 +327,26 @@
       "status": "done",
       "slug": "2026-12-3-winning-moves-to-grow-mssp-profits",
       "at": "2026-12-01T12:51:17+00:00"
+    },
+    "https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html": {
+      "status": "queued",
+      "slug": "2026-12-hackers-flood-hugging-face-and-github",
+      "at": "2026-12-01T18:47:18+00:00"
+    },
+    "https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html": {
+      "status": "queued",
+      "slug": "2026-12-docker-sandboxes-flaw-lets-malicious-ai",
+      "at": "2026-12-01T18:47:19+00:00"
+    },
+    "https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html": {
+      "status": "queued",
+      "slug": "2026-12-google-and-anthropic-ai-found-18-year",
+      "at": "2026-12-01T18:47:19+00:00"
+    },
+    "https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html": {
+      "status": "queued",
+      "slug": "2026-12-whatsapp-to-force-iphone-users-to",
+      "at": "2026-12-01T18:47:19+00:00"
     }
   }
 }
