@@ -282,6 +282,21 @@
       "status": "done",
       "slug": "2026-11-new-weight2shell-attack-hides-ai",
       "at": "2026-12-01T00:50:25+00:00"
+    },
+    "https://thehackernews.com/2026/12/anthropics-ai-discovers-new-attack-on.html": {
+      "status": "queued",
+      "slug": "2026-12-anthropics-ai-discovers-new-attack-on",
+      "at": "2026-12-01T06:47:27+00:00"
+    },
+    "https://thehackernews.com/2026/12/hackers-exploit-rejetto-hfs-to-target.html": {
+      "status": "queued",
+      "slug": "2026-12-hackers-exploit-rejetto-hfs-to-target",
+      "at": "2026-12-01T06:47:27+00:00"
+    },
+    "https://thehackernews.com/2026/12/google-to-let-users-stop-ai-training-on.html": {
+      "status": "queued",
+      "slug": "2026-12-google-to-let-users-stop-ai-training-on",
+      "at": "2026-12-01T06:47:28+00:00"
     }
   }
 }
