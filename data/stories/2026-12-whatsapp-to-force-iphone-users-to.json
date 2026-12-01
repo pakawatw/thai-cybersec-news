@@ -1,0 +1,77 @@
+{
+  "title_th": "WhatsApp บังคับผู้ใช้ iPhone อัปเดต iOS หลังมัลแวร์แค่เปิดเว็บก็ติด",
+  "summary_th": "WhatsApp ประกาศจะบังคับให้ผู้ใช้ iPhone ที่ใช้ iOS รุ่นเก่าอัปเดต หลังพบมัลแวร์ที่เจาะเครื่องได้แค่เปิดเว็บที่เป็นอันตราย คาดว่าเกี่ยวกับชุดโจมตี Coruna และ DarkSword ที่หลุดออกมาและถูกปล่อยผ่านโฆษณาออนไลน์",
+  "severity": "high",
+  "tags": [
+    "iPhone",
+    "มัลแวร์",
+    "WhatsApp",
+    "Spyware"
+  ],
+  "what_happened": [
+    "หัวหน้า WhatsApp เตือนว่าช่องโหว่ใน iOS รุ่นเก่าทำให้มัลแวร์เจาะ iPhone ได้เพียงแค่เปิดเว็บไซต์อันตราย โดยไม่ต้องกดหรือดาวน์โหลดอะไร ทุกแอปในเครื่องรวมถึง WhatsApp จึงเสี่ยง",
+    "WhatsApp จะออกจากระบบผู้ใช้ที่พบสัญญาณถูกเจาะ บังคับให้อัปเดต iOS ก่อนล็อกอินใหม่ และแสดงคำเตือนในแอป ภายในไม่กี่สัปดาห์ ผู้ใช้ iOS รุ่นที่มีช่องโหว่ทุกคนต้องอัปเดต แม้ไม่พบการโจมตี ส่วนการสมัครใหม่ก็ต้องใช้ iOS ที่ปลอดภัย ก่อนหน้านี้ Telegram ก็ออกคำเตือนคล้ายกัน",
+    "ทั้งสองแอปไม่ได้บอกรายละเอียด แต่มีแนวโน้มเกี่ยวกับชุดโจมตี Coruna (เล็ง iOS 13.0 ถึง 17.2.1) และ DarkSword (เล็ง iOS 18.4 ถึง 18.7) ที่ขโมยข้อมูลและกระเป๋าเงินคริปโต",
+    "ชุดโจมตีเหล่านี้ถูกปล่อยผ่านโฆษณาออนไลน์ เว็บที่ถูกเจาะ และสคริปต์ของบริการภายนอกที่เว็บดังๆ ใช้ เช่น กรณี Optimizely ที่อาจกระทบผู้เข้าชมเว็บขององค์กรอย่างน้อย 178 แห่ง"
+  ],
+  "extra_details": [
+    "iVerify รายงานว่าคนร้ายใช้โฆษณาที่ติดเชื้อและแท็กวิเคราะห์ข้อมูลของโดเมนที่หมดอายุแล้วมาส่ง Coruna และ DarkSword ให้ iPhone และ Help Net Security เล่าว่าพนักงานบริษัทรายหนึ่งโดนเจาะเพียงเพราะเลื่อนเจอโฆษณาบน Instagram",
+    "Confiant บริษัทด้านความปลอดภัยโฆษณา อธิบายเครือข่ายโฆษณาอันตรายชื่อ MoldyRoost ที่สร้างขึ้นเพื่อส่งโค้ดเจาะ iOS โดยเฉพาะ"
+  ],
+  "who_affected": [
+    "ผู้ใช้ iPhone และ iPad ที่ยังใช้ iOS รุ่นเก่า โดยเฉพาะ iOS 13.0 ถึง 17.2.1 และ 18.4 ถึง 18.7",
+    "ผู้ใช้ WhatsApp และ Telegram บน iOS รุ่นเก่า ซึ่งจะถูกบังคับให้อัปเดต",
+    "องค์กรที่พนักงานใช้ iPhone เข้าถึงอีเมลและระบบงาน"
+  ],
+  "what_to_do": [
+    "อัปเดต iPhone เป็น iOS เวอร์ชันล่าสุดทันทีที่ Settings > General > Software Update",
+    "ถ้าเครื่องอัปเดตต่อไม่ได้แล้ว ควรพิจารณาเปลี่ยนเครื่อง หรือเลี่ยงการใช้งานที่สำคัญ เช่น แอปธนาคารและกระเป๋าคริปโต",
+    "ถ้า WhatsApp บังคับออกจากระบบเพราะพบสัญญาณถูกเจาะ ให้อัปเดต iOS และเปลี่ยนรหัสผ่านบัญชีสำคัญ",
+    "องค์กร: กำหนดเวอร์ชัน iOS ขั้นต่ำสำหรับเครื่องที่เข้าระบบงาน และเปลี่ยนรหัสผ่านทันทีถ้าพบเครื่องถูกเจาะ"
+  ],
+  "glossary": [
+    {
+      "term": "Exploit Kit",
+      "meaning": "ชุดเครื่องมือสำเร็จรูปที่รวมโค้ดเจาะช่องโหว่ไว้ ใช้โจมตีเครื่องเหยื่อแบบอัตโนมัติ"
+    },
+    {
+      "term": "Malvertising",
+      "meaning": "การใช้โฆษณาออนไลน์เป็นช่องทางปล่อยมัลแวร์"
+    },
+    {
+      "term": "Spyware",
+      "meaning": "มัลแวร์สอดแนมที่แอบเก็บข้อมูล ข้อความ หรือเสียงจากเครื่อง"
+    }
+  ],
+  "card_lines": [
+    "WhatsApp บังคับ",
+    "อัปเดต iOS",
+    "หลังมัลแวร์ระบาด"
+  ],
+  "fb_caption": "📱 ใช้ iPhone รุ่นเก่า? WhatsApp จะบังคับให้อัปเดต iOS แล้ว!\n\n🌐 พบมัลแวร์เจาะ iPhone ได้แค่เปิดเว็บหรือเห็นโฆษณา ไม่ต้องกดอะไรเลย\n🧨 คาดเกี่ยวกับชุดโจมตี Coruna และ DarkSword ที่ขโมยข้อมูลและคริปโต\n✅ อัปเดต iOS เป็นเวอร์ชันล่าสุดตอนนี้เลย",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "iPhone",
+    "WhatsApp",
+    "iOS"
+  ],
+  "references": [
+    {
+      "title": "Dead Domains, Live Exploits: How Infected Ads and Expired Analytics Tags Deliver Coruna and DarkSword to iPhones (iVerify)",
+      "url": "https://www.iverify.com/blog/malvertising-coruna-darksword-iphone-exploits"
+    },
+    {
+      "title": "An Instagram ad was all it took: Leaked exploit kits are hitting employees' iPhones (Help Net Security)",
+      "url": "https://www.helpnetsecurity.com/2026/11/11/iverify-iphone-exploit-kit-attacks-report/"
+    },
+    {
+      "title": "MoldyRoost: A Malvertising Machine Built to Deliver iOS Exploits (Confiant)",
+      "url": "https://blog.confiant.com/p/moldyroost-a-malvertising-machine"
+    }
+  ],
+  "slug": "2026-12-whatsapp-to-force-iphone-users-to",
+  "source_url": "https://thehackernews.com/2026/12/whatsapp-to-force-iphone-users-to.html",
+  "source_title": "WhatsApp to Force iPhone Users to Update iOS as Website-Based Malware Attacks Spread",
+  "published": "2026-12-01T16:50:26+00:00",
+  "created": "2026-12-01T18:49:16+00:00"
+}

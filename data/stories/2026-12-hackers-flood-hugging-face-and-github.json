@@ -1,0 +1,73 @@
+{
+  "title_th": "แฮกเกอร์ปล่อยหน้าโปรโกงเกมปลอมกว่า 5,000 หน้าบน Hugging Face และ GitHub",
+  "summary_th": "JFrog พบหน้า Hugging Face Spaces 3,501 หน้าที่เชื่อมกับ GitHub 1,559 repo อ้างว่าแจกโปรโกงเกม แต่จริงๆ หลอกให้ติดตั้งมัลแวร์ขโมยรหัสผ่านเบราว์เซอร์ คุกกี้ และบัญชีเกมอย่าง Roblox และ Steam บน Windows",
+  "severity": "high",
+  "tags": [
+    "มัลแวร์",
+    "Infostealer",
+    "GitHub",
+    "เกม"
+  ],
+  "what_happened": [
+    "บริษัทความปลอดภัย JFrog พบเครือข่ายหน้าเว็บปลอมจำนวนมากบน Hugging Face และ GitHub ที่โฆษณาโปรโกงเกม บอท และเครื่องมือต่างๆ repo เหล่านี้เพิ่งสร้างไม่กี่วัน แต่ปั่นดาวกันเองรวมราว 340,000 ดวงให้ดูน่าเชื่อถือ",
+    "ตัวอย่างที่นักวิจัยตามรอยคือเครื่องมือ Roblox ปลอมชื่อ Peroxide Script GUI ซึ่งพาไปหน้าดาวน์โหลดที่ทำทีเป็นของแท้ แล้วบอกให้กด Win+R วางคำสั่งแล้วกด Enter เทคนิคนี้เรียกว่า ClickFix คือหลอกให้เหยื่อรันมัลแวร์ด้วยมือตัวเอง อีกทางคือไฟล์ ZIP ที่มีรหัสผ่านซึ่งข้างในเป็นตัวติดตั้งมัลแวร์",
+    "มัลแวร์ที่ได้มาเป็นโปรแกรมขโมยข้อมูล (infostealer) ตัวใหม่ เก็บรหัสผ่าน คุกกี้ ประวัติเว็บ ข้อมูลกรอกอัตโนมัติ ข้อมูลส่วนเสริมเบราว์เซอร์ เซสชัน Roblox และ Steam ข้อความในคลิปบอร์ด และภาพหน้าจอ",
+    "มัลแวร์ไม่ได้ฝังที่อยู่เซิร์ฟเวอร์ควบคุมไว้ แต่ไปอ่านจาก smart contract บนบล็อกเชน Ethereum เทคนิคนี้เรียกว่า EtherHiding ทำให้คนร้ายย้ายเซิร์ฟเวอร์ได้เรื่อยๆ ทั้งสองแพลตฟอร์มกำลังตรวจสอบ และยังไม่รู้ว่ามีผู้ติดมัลแวร์กี่ราย"
+  ],
+  "extra_details": [
+    "รายงานของ JFrog Security Research ตั้งชื่อว่า \"Game Cheats, Real Theft\" และเผยรายชื่อ Spaces, repo และตัวชี้วัด (IoC) ทั้งหมดให้ผู้ดูแลระบบนำไปตรวจสอบได้",
+    "ข้อมูลข่าวกรองภัยคุกคามจาก Threadlinqs สรุปว่ามัลแวร์นี้ยังไม่ถูกจับคู่กับกลุ่มมัลแวร์ที่รู้จัก และใช้ทั้ง ClickFix กับ EtherHiding ร่วมกัน"
+  ],
+  "who_affected": [
+    "ผู้ใช้ Windows ที่ค้นหาและดาวน์โหลดโปรโกงเกมหรือบอทฟรี โดยเฉพาะผู้เล่น Roblox และ Steam",
+    "คนที่วางคำสั่งจากหน้าดาวน์โหลดลงใน Win+R หรือ PowerShell",
+    "องค์กรที่พนักงานอาจดาวน์โหลดเครื่องมือจาก Hugging Face หรือ GitHub โดยไม่ตรวจสอบ"
+  ],
+  "what_to_do": [
+    "อย่าคัดลอกคำสั่งจากหน้าเว็บไปวางใน Win+R, PowerShell หรือ Terminal เด็ดขาด",
+    "อย่าเชื่อจำนวนดาว ป้าย 'สแกนแล้วปลอดภัย' หรือ checksum บนหน้าดาวน์โหลด เพราะปลอมได้",
+    "ถ้าเคยรันไฟล์หรือคำสั่งเหล่านี้ ให้ตัดเครื่องออกจากเน็ต แล้วใช้อุปกรณ์อื่นที่ปลอดภัยเปลี่ยนรหัสผ่าน ออกจากระบบทุกเซสชัน และเปลี่ยน token ต่างๆ",
+    "องค์กร: ตรวจหาโดเมน buggergame[.]onl, rateclue[.]com และ simpol[.]info ใน log เครือข่าย และใช้รายการ IoC ของ JFrog"
+  ],
+  "glossary": [
+    {
+      "term": "Infostealer",
+      "meaning": "มัลแวร์ที่ขโมยข้อมูล เช่น รหัสผ่านและคุกกี้ที่เก็บในเบราว์เซอร์"
+    },
+    {
+      "term": "ClickFix",
+      "meaning": "กลหลอกให้เหยื่อคัดลอกคำสั่งไปรันเอง ทำให้ติดมัลแวร์โดยไม่รู้ตัว"
+    },
+    {
+      "term": "EtherHiding",
+      "meaning": "การซ่อนที่อยู่เซิร์ฟเวอร์ของคนร้ายไว้ในบล็อกเชน ทำให้ปิดกั้นได้ยาก"
+    }
+  ],
+  "card_lines": [
+    "โปรโกงเกมปลอม 5,000+",
+    "บน Hugging Face",
+    "และ GitHub แฝงมัลแวร์"
+  ],
+  "fb_caption": "🎮 หาโปรโกงเกมฟรีอยู่? ระวัง! พบหน้าโปรปลอมกว่า 5,000 หน้าบน Hugging Face และ GitHub\n\n🕵️ หลอกให้วางคำสั่งใน Win+R แล้วติดมัลแวร์ขโมยรหัสผ่าน คุกกี้ และบัญชี Roblox/Steam\n⭐ ปั่นดาวกันเองกว่า 340,000 ดวงให้ดูน่าเชื่อถือ\n🚫 อย่าวางคำสั่งจากหน้าเว็บลงในเครื่องเด็ดขาด",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "มัลแวร์",
+    "GitHub",
+    "HuggingFace"
+  ],
+  "references": [
+    {
+      "title": "Game Cheats, Real Theft: Malware Lures Across 3,500+ Hugging Face Spaces (JFrog Security Research)",
+      "url": "https://research.jfrog.com/post/hf-spaces-market-cheats-but-serves-malware/"
+    },
+    {
+      "title": "Fake Game Cheat Lures on 3,500+ Hugging Face Spaces and 1,559 GitHub Repos Deliver Unattributed Infostealer (Threadlinqs)",
+      "url": "https://intel.threadlinqs.com/threat/TL-2026-7175"
+    }
+  ],
+  "slug": "2026-12-hackers-flood-hugging-face-and-github",
+  "source_url": "https://thehackernews.com/2026/12/hackers-flood-hugging-face-and-github.html",
+  "source_title": "Hackers Flood Hugging Face and GitHub With 5,000+ Fake Game Cheat Malware Lures",
+  "published": "2026-12-01T12:36:27+00:00",
+  "created": "2026-12-01T18:49:16+00:00"
+}

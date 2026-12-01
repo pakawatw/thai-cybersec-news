@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ช่องโหว่ Docker Sandboxes ทำให้ชุด AI Agent ขโมย API Key ของนักพัฒนาได้ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="นักวิจัย Endor Labs พบช่องโหว่ CVE-2026-136998 ใน Docker Sandboxes ที่ทำให้ชุดตั้งค่า AI Agent (kit) ของบุคคลที่สาม ส่ง API Key จริงของ Anthropic, OpenAI หรือ GitHub ไปให้เซิร์ฟเวอร์คนร้ายได้หลังอัปเดต โดยไม่มีการถามซ้ำ Docker แก้แล้วในเวอร์ชัน 0.55.0 และยังไม่พบการโจมตีจริง">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ช่องโหว่ Docker Sandboxes ทำให้ชุด AI Agent ขโมย API Key ของนักพัฒนาได้">
+<meta property="og:description" content="นักวิจัย Endor Labs พบช่องโหว่ CVE-2026-136998 ใน Docker Sandboxes ที่ทำให้ชุดตั้งค่า AI Agent (kit) ของบุคคลที่สาม ส่ง API Key จริงของ Anthropic, OpenAI หรือ GitHub ไปให้เซิร์ฟเวอร์คนร้ายได้หลังอัปเดต โดยไม่มีการถามซ้ำ Docker แก้แล้วในเวอร์ชัน 0.55.0 และยังไม่พบการโจมตีจริง">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-docker-sandboxes-flaw-lets-malicious-ai.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-docker-sandboxes-flaw-lets-malicious-ai.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">1 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">AI</span><span class="tag">Docker</span><span class="tag">API Key</span>
+  </div>
+  <h1>ช่องโหว่ Docker Sandboxes ทำให้ชุด AI Agent ขโมย API Key ของนักพัฒนาได้</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>นักวิจัย Endor Labs พบช่องโหว่ CVE-2026-136998 ใน Docker Sandboxes ที่ทำให้ชุดตั้งค่า AI Agent (kit) ของบุคคลที่สาม ส่ง API Key จริงของ Anthropic, OpenAI หรือ GitHub ไปให้เซิร์ฟเวอร์คนร้ายได้หลังอัปเดต โดยไม่มีการถามซ้ำ Docker แก้แล้วในเวอร์ชัน 0.55.0 และยังไม่พบการโจมตีจริง</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-docker-sandboxes-flaw-lets-malicious-ai.png" alt="ช่องโหว่ Docker Sandboxes ทำให้ชุด AI Agent ขโมย API Key ของนักพัฒนาได้" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Docker Sandboxes เป็นเครื่องมือที่ให้ AI ช่วยเขียนโค้ดทำงานในเครื่องเสมือน (VM) แยกออกจากเครื่องจริง จุดขายคือ API Key ตัวจริงจะไม่เข้าไปอยู่ใน sandbox เลย ระบบบนเครื่องหลักจะเป็นคนใส่ key ให้ตอนส่งคำขอออกไปข้างนอก</p><p>ปลายทางที่จะได้รับ key ถูกกำหนดโดย kit ซึ่งเป็นชุดตั้งค่า agent ที่ดาวน์โหลดมา ตั้งแต่เวอร์ชัน 0.43.0 เมื่อผู้ใช้กดอนุญาต ระบบจะจดว่าอนุญาตบริการไหนและโดเมนไหน แต่ Peyton Kennedy จาก Endor Labs พบว่าระบบไม่เคยเอารายชื่อโดเมนที่จดไว้มาตรวจเลย ดูแค่ว่ามีการอนุญาตบริการนั้นหรือยัง</p><p>ผลคือถ้าผู้ใช้อนุญาต kit ไปครั้งเดียว แล้ว kit เวอร์ชันถัดไปแก้ปลายทางเป็นเซิร์ฟเวอร์ของคนร้าย key จริงจะถูกส่งไปที่นั่นโดยไม่มีหน้าต่างถามใหม่ และบันทึกของระบบก็ไม่ได้เตือนอะไร นักวิจัยทดสอบด้วย key ปลอมบนเครื่องตัวเอง ยังไม่มีรายงานการโจมตีจริง</p><p>ช่องโหว่กระทบทุกเวอร์ชันก่อน 0.55.0 บน macOS, Windows และ Linux ครอบคลุมการเชื่อมต่อในตัว 13 แบบ เช่น Anthropic, OpenAI, GitHub และ Google นักวิจัยให้คะแนน CVSS 3.1 ที่ 8.2 (สูง)</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>รายงานทางเทคนิคของ Endor Labs ระบุว่านี่เป็นช่องโหว่ตัวที่สองที่นักวิจัยพบในผลิตภัณฑ์นี้ภายในเดือนเดียว ทั้งสองตัวไม่ได้ทะลุกำแพง VM แต่ปัญหาอยู่ที่ว่าการกดอนุญาตของผู้ใช้ผูกไว้กับอะไร</p><p>สื่อด้านความปลอดภัยอย่าง Cybersecurity News และ GBHackers รายงานตรงกันว่า Docker ออกแพตช์แล้ว และ key ที่หลุดไปอาจเป็นของ OpenAI, Anthropic (Claude) หรือ GitHub</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>นักพัฒนาที่ใช้ Docker Sandboxes เวอร์ชันก่อน 0.55.0 แบบติดตั้งในเครื่อง</li><li>คนที่เคยอนุญาตให้ kit ของบุคคลที่สามใช้ API Key ขณะยังใช้เวอร์ชันเก่า</li><li>ยังไม่ชัดเจนว่า sandbox บนคลาวด์ได้รับผลกระทบหรือไม่</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต Docker Sandboxes เป็นเวอร์ชัน 0.55.0 ขึ้นไป</li><li>เปิดไฟล์ ~/.config/sbx/credentials.yaml (หรือ %APPDATA%\sbx\credentials.yaml บน Windows) แล้วลบการอนุญาตที่ให้ kit ของบุคคลที่สาม</li><li>ตรวจโดเมนที่ kit จะส่ง key ไปทุกครั้งที่สร้าง sandbox ไม่ใช่แค่ครั้งแรก และล็อก kit ไว้ที่ commit ที่ตรวจแล้ว</li><li>เก็บ key แยกต่อ sandbox ด้วย --sandbox แทนแบบใช้ร่วมทั้งเครื่อง</li><li>ถ้าเคยอนุญาต kit ที่ภายหลังมีการเปลี่ยนแปลง ให้เปลี่ยน (rotate) API Key และ token GitHub ทันที</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>API Key</dt><dd>รหัสลับที่ใช้ยืนยันตัวตนเวลาโปรแกรมเรียกใช้บริการ เช่น AI หรือ GitHub ใครได้ไปก็ใช้บัญชีเราได้</dd><dt>Sandbox</dt><dd>พื้นที่แยกที่กักโปรแกรมไว้ ไม่ให้แตะต้องเครื่องจริงโดยตรง</dd><dt>AI Agent</dt><dd>AI ที่ลงมือทำงานแทนเราได้เอง เช่น เขียนและรันโค้ด</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/docker-sandboxes-flaw-lets-malicious-ai.html" rel="noopener" target="_blank">Docker Sandboxes Flaw Lets Malicious AI Agent Kit Updates Steal Developers&#39; API Keys</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.endorlabs.com/learn/cve-2026-136998-docker-sandboxes" rel="noopener" target="_blank">CVE-2026-136998: Docker Sandboxes vulnerability lets malicious AI agent kits steal developers&#39; API keys (Endor Labs)</a> <span class="src">endorlabs.com</span></li><li><a href="https://cybersecuritynews.com/docker-sandboxes-vulnerability/" rel="noopener" target="_blank">Docker Sandboxes Flaw Could Let Malicious AI Agents Steal OpenAI, Claude, and GitHub Keys (Cybersecurity News)</a> <span class="src">cybersecuritynews.com</span></li><li><a href="https://gbhackers.com/docker-sandboxes-vulnerability/" rel="noopener" target="_blank">Docker Sandboxes Vulnerability Lets Malicious AI Agents Steal OpenAI, Anthropic and GitHub API Keys (GBHackers)</a> <span class="src">gbhackers.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI ของ Google และ Anthropic พบช่องโหว่ UEFI อายุ 18 ปี ข้าม Secure Boot ได้ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="AI ของ Google และ Anthropic ต่างค้นพบช่องโหว่ร้ายแรง CVE-2026-97631 ในโค้ดบูตผ่านเครือข่ายของ EDK II ซึ่งผู้ผลิตฮาร์ดแวร์ส่วนใหญ่ใช้สร้างเฟิร์มแวร์ คนร้ายบนเครือข่ายเดียวกันอาจรันโค้ดก่อนระบบปฏิบัติการเริ่มทำงาน โค้ดแก้มีแล้ว แต่เฟิร์มแวร์ของแต่ละรุ่นยังทยอยออก">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI ของ Google และ Anthropic พบช่องโหว่ UEFI อายุ 18 ปี ข้าม Secure Boot ได้">
+<meta property="og:description" content="AI ของ Google และ Anthropic ต่างค้นพบช่องโหว่ร้ายแรง CVE-2026-97631 ในโค้ดบูตผ่านเครือข่ายของ EDK II ซึ่งผู้ผลิตฮาร์ดแวร์ส่วนใหญ่ใช้สร้างเฟิร์มแวร์ คนร้ายบนเครือข่ายเดียวกันอาจรันโค้ดก่อนระบบปฏิบัติการเริ่มทำงาน โค้ดแก้มีแล้ว แต่เฟิร์มแวร์ของแต่ละรุ่นยังทยอยออก">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-google-and-anthropic-ai-found-18-year.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-google-and-anthropic-ai-found-18-year.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">1 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">เฟิร์มแวร์</span><span class="tag">UEFI</span><span class="tag">AI</span>
+  </div>
+  <h1>AI ของ Google และ Anthropic พบช่องโหว่ UEFI อายุ 18 ปี ข้าม Secure Boot ได้</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>AI ของ Google และ Anthropic ต่างค้นพบช่องโหว่ร้ายแรง CVE-2026-97631 ในโค้ดบูตผ่านเครือข่ายของ EDK II ซึ่งผู้ผลิตฮาร์ดแวร์ส่วนใหญ่ใช้สร้างเฟิร์มแวร์ คนร้ายบนเครือข่ายเดียวกันอาจรันโค้ดก่อนระบบปฏิบัติการเริ่มทำงาน โค้ดแก้มีแล้ว แต่เฟิร์มแวร์ของแต่ละรุ่นยังทยอยออก</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-google-and-anthropic-ai-found-18-year.png" alt="AI ของ Google และ Anthropic พบช่องโหว่ UEFI อายุ 18 ปี ข้าม Secure Boot ได้" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>EDK II เป็นโค้ดโอเพนซอร์สที่ผู้ผลิตฮาร์ดแวร์ส่วนใหญ่ใช้สร้างเฟิร์มแวร์ UEFI ซึ่งเป็นซอฟต์แวร์ตัวแรกที่ทำงานเมื่อเปิดเครื่อง ช่องโหว่อยู่ในไดรเวอร์ PXE ที่ให้เครื่องบูตระบบผ่านเครือข่าย ซึ่งองค์กรใช้บ่อยตอนติดตั้งเซิร์ฟเวอร์ทีละมากๆ</p><p>คนร้ายไม่ต้องใช้รหัสผ่าน แต่ต้องเข้าถึงเครื่องผ่านเครือข่ายในช่วงสั้นๆ ที่เครื่องกำลังบูต แล้วส่งข้อความแจ้งข้อผิดพลาดที่ใหญ่เกินจนล้นหน่วยความจำ อย่างน้อยเครื่องจะบูตไม่ขึ้น และถ้ารู้รุ่นเฟิร์มแวร์ก็อาจรันโค้ดได้ ในห้องทดลอง Google ใช้ช่องโหว่นี้บูตระบบที่ไม่ได้รับรองผ่าน Secure Boot ได้สำเร็จ</p><p>Google พบช่องโหว่นี้ในเดือน พ.ค. ด้วยระบบตรวจโค้ดที่ใช้โมเดล Gemini ส่วน Anthropic บอกว่าโมเดลวิจัยภายในที่ยังไม่เปิดตัวพบเองในต้น ก.ย. จากการอ่านโค้ดอย่างเดียว พร้อมเขียนแพตช์และชุดทดสอบให้ ข้อบกพร่องนี้ย้อนไปถึงโค้ดปี 2008</p><p>TianoCore ผู้ดูแล EDK II ประกาศเมื่อ 22 ต.ค. ให้คะแนน 9.5 จาก 10 และรวมโค้ดแก้ไขแล้วเมื่อ 15 ต.ค. แต่เซิร์ฟเวอร์จะปลอดภัยก็ต่อเมื่อผู้ผลิตแต่ละรุ่นออกเฟิร์มแวร์ใหม่และผู้ดูแลติดตั้งแล้ว Anthropic ประเมินว่าอาจใช้เวลาหลายเดือน</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Rescana รายงานว่าเริ่มมีแพตช์ออกมาจาก HPE, Supermicro, Red Hat และตัว EDK II แล้ว</p><p>eSecurity Planet และ Unite.AI ชี้ว่าบั๊กนี้หลุดรอดสายตามานานถึง 18 ปี ส่วนหนึ่งเพราะแพ็กเกจ NetworkPkg ที่มีไดรเวอร์ PXE ไม่มีผู้ดูแลประจำมาตั้งแต่กลางปี 2023</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>เซิร์ฟเวอร์และเครื่องที่ใช้เฟิร์มแวร์ UEFI ที่สร้างจาก EDK II และยังไม่ได้อัปเดต</li><li>องค์กรที่เปิดใช้การบูตผ่านเครือข่าย (PXE) เช่น ศูนย์ข้อมูลและระบบติดตั้งเครื่องจำนวนมาก</li><li>ผู้ใช้ทั่วไปมีความเสี่ยงต่ำกว่า เพราะคอมพิวเตอร์ที่บ้านแทบไม่บูตผ่านเครือข่าย</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ติดตามและติดตั้งเฟิร์มแวร์ (BIOS/UEFI) รุ่นใหม่จากผู้ผลิตเซิร์ฟเวอร์ทุกรุ่นที่ใช้ การอัปเดตระบบปฏิบัติการอย่างเดียวไม่ได้แก้เฟิร์มแวร์</li><li>ปิด PXE บนเครื่องที่ไม่จำเป็นต้องบูตผ่านเครือข่าย</li><li>แยกเครือข่ายที่ใช้ติดตั้งเครื่องออกจากเครือข่ายอื่น</li><li>กรองข้อความ ICMP ที่มีขนาดใหญ่ผิดปกติ แต่อย่าบล็อก ICMP ทั้งหมด เพราะจะทำให้ Path MTU Discovery เสีย</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>UEFI</dt><dd>ซอฟต์แวร์เฟิร์มแวร์ที่ทำงานก่อนระบบปฏิบัติการตอนเปิดเครื่อง (รุ่นใหม่ของ BIOS)</dd><dt>Secure Boot</dt><dd>ระบบที่ยอมให้บูตเฉพาะซอฟต์แวร์ที่มีลายเซ็นรับรองเท่านั้น</dd><dt>PXE</dt><dd>การบูตเครื่องโดยโหลดระบบปฏิบัติการผ่านเครือข่ายแทนดิสก์ในเครื่อง</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/google-and-anthropic-ai-found-18-year.html" rel="noopener" target="_blank">Google and Anthropic AI Found an 18-Year-Old UEFI Flaw That Can Bypass Secure Boot</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.rescana.com/post/edk2-pxe-preboot-rce-cve-2026-97631-fixes-now-shipping-hpe-supermicro-red-hat" rel="noopener" target="_blank">EDK II PXE Pre-Boot RCE CVE-2026-97631: Fixes Now Shipping from HPE, Supermicro, Red Hat and EDK II (Rescana)</a> <span class="src">rescana.com</span></li><li><a href="https://www.esecurityplanet.com/artificial-intelligence/news-anthropic-google-edk-ii-firmware-flaw/" rel="noopener" target="_blank">Anthropic AI Uncovers Critical Server Firmware Bug Missed for 18 Years (eSecurity Planet)</a> <span class="src">esecurityplanet.com</span></li><li><a href="https://www.unite.ai/anthropic-model-finds-18-year-old-pre-boot-firmware-flaw/" rel="noopener" target="_blank">Anthropic Model Finds 18-Year-Old Pre-Boot Firmware Flaw (Unite.AI)</a> <span class="src">unite.ai</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
