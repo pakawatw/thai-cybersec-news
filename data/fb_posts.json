@@ -108,5 +108,35 @@
     "status": "awaiting_approval",
     "issue": 22,
     "at": "2026-12-01T06:50:14+00:00"
+  },
+  "2026-12-hackers-target-critical-wp-rocket-flaw": {
+    "status": "awaiting_approval",
+    "issue": 23,
+    "at": "2026-12-01T12:51:40+00:00"
+  },
+  "2026-12-hackers-breach-canadas-military-export": {
+    "status": "awaiting_approval",
+    "issue": 24,
+    "at": "2026-12-01T12:51:41+00:00"
+  },
+  "2026-12-usb2shell-linux-kernel-flaw-lets": {
+    "status": "awaiting_approval",
+    "issue": 25,
+    "at": "2026-12-01T12:51:41+00:00"
+  },
+  "2026-12-new-protopterus-windows-spyware-found": {
+    "status": "awaiting_approval",
+    "issue": 26,
+    "at": "2026-12-01T12:51:42+00:00"
+  },
+  "2026-12-artex-ai-hacking-tool-used-by": {
+    "status": "awaiting_approval",
+    "issue": 27,
+    "at": "2026-12-01T12:51:43+00:00"
+  },
+  "2026-12-3-winning-moves-to-grow-mssp-profits": {
+    "status": "awaiting_approval",
+    "issue": 28,
+    "at": "2026-12-01T12:51:43+00:00"
   }
 }
