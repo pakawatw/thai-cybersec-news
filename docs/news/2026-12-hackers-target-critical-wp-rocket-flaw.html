@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ช่องโหว่ร้ายแรงในปลั๊กอิน WP Rocket ถูกโจมตีจริง เว็บ WordPress เสี่ยงถูกยึด | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="คนร้ายกำลังโจมตีช่องโหว่ CVE-2026-125812 (คะแนน 9.8) ในปลั๊กอิน WP Rocket ซึ่งเปิดให้ฝังและรันโค้ด PHP บนเว็บไซต์ได้โดยไม่ต้องล็อกอิน เจ้าของเว็บควรอัปเดตเป็นเวอร์ชัน 3.24.2 ขึ้นไป และตรวจหาไฟล์แปลกปลอม เพราะการอัปเดตไม่ลบไฟล์ที่คนร้ายฝังไว้แล้ว">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ช่องโหว่ร้ายแรงในปลั๊กอิน WP Rocket ถูกโจมตีจริง เว็บ WordPress เสี่ยงถูกยึด">
+<meta property="og:description" content="คนร้ายกำลังโจมตีช่องโหว่ CVE-2026-125812 (คะแนน 9.8) ในปลั๊กอิน WP Rocket ซึ่งเปิดให้ฝังและรันโค้ด PHP บนเว็บไซต์ได้โดยไม่ต้องล็อกอิน เจ้าของเว็บควรอัปเดตเป็นเวอร์ชัน 3.24.2 ขึ้นไป และตรวจหาไฟล์แปลกปลอม เพราะการอัปเดตไม่ลบไฟล์ที่คนร้ายฝังไว้แล้ว">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-hackers-target-critical-wp-rocket-flaw.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-hackers-target-critical-wp-rocket-flaw.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">1 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">WordPress</span><span class="tag">WP Rocket</span><span class="tag">ถูกโจมตีจริง</span>
+  </div>
+  <h1>ช่องโหว่ร้ายแรงในปลั๊กอิน WP Rocket ถูกโจมตีจริง เว็บ WordPress เสี่ยงถูกยึด</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>คนร้ายกำลังโจมตีช่องโหว่ CVE-2026-125812 (คะแนน 9.8) ในปลั๊กอิน WP Rocket ซึ่งเปิดให้ฝังและรันโค้ด PHP บนเว็บไซต์ได้โดยไม่ต้องล็อกอิน เจ้าของเว็บควรอัปเดตเป็นเวอร์ชัน 3.24.2 ขึ้นไป และตรวจหาไฟล์แปลกปลอม เพราะการอัปเดตไม่ลบไฟล์ที่คนร้ายฝังไว้แล้ว</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-hackers-target-critical-wp-rocket-flaw.png" alt="ช่องโหว่ร้ายแรงในปลั๊กอิน WP Rocket ถูกโจมตีจริง เว็บ WordPress เสี่ยงถูกยึด" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>WP Rocket เป็นปลั๊กอินช่วยให้เว็บ WordPress โหลดเร็วขึ้น มีเว็บไซต์ใช้งานหลายล้านแห่ง ล่าสุดพบช่องโหว่ร้ายแรง CVE-2026-125812 คะแนนความรุนแรง 9.8 จาก 10</p><p>ปลั๊กอินมีสคริปต์เล็กๆ ที่วัดหน้าเว็บในเบราว์เซอร์ของผู้เข้าชม แล้วส่งผลกลับไปที่เซิร์ฟเวอร์ แต่ระบบไม่ตรวจลิงก์ที่ส่งกลับมาให้ดีพอ คนร้ายจึงส่งข้อมูลปลอมให้เว็บไปดาวน์โหลดไฟล์จากเซิร์ฟเวอร์ของคนร้าย แล้วบันทึกเป็นไฟล์ PHP ที่รันได้ทันที โดยไม่ต้องล็อกอินเลย</p><p>ช่องโหว่นี้ใช้ได้เฉพาะเว็บที่เปิดฟีเจอร์ LazyLoad for CSS background images หรือ Host Fonts Locally (เก็บฟอนต์ Google ไว้ในเครื่อง) ซึ่งปกติปิดไว้ แต่เว็บที่ปรับแต่งความเร็วมักเปิดใช้</p><p>WP Rocket ออกเวอร์ชัน 3.24.2 แก้ไขเมื่อ 19 พ.ย. 2026 แต่ Patchstack พบการโจมตีครั้งแรกเมื่อ 25 พ.ย. และขยายเป็นการโจมตีอัตโนมัติขนาดใหญ่ เฉพาะวันที่ 26 พ.ย. วันเดียวถูกบล็อกไปหลายหมื่นครั้ง</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>SecurityWeek ระบุว่าช่องโหว่กระทบ WP Rocket ตั้งแต่เวอร์ชัน 3.15 ถึง 3.24.1 และ IP ที่โจมตีมากที่สุด 10 อันดับคิดเป็นราวครึ่งหนึ่งของความพยายามทั้งหมด ส่วนเว็บที่ใบอนุญาตหมดอายุหรืออัปเดตไม่ได้ ควรปิดทั้งสองฟีเจอร์ไว้ก่อน</p><p>Imunify360 พบว่าคนร้ายฝังเว็บเชลล์ชื่อแบบ wp-media-ตามด้วยตัวอักษร 8 ตัว.php ไว้ได้ทุกที่ใต้โฟลเดอร์ wp-content รวมถึง mu-plugins ซึ่งมีตัวโหลดที่คอยสร้างไฟล์อื่นกลับมาใหม่ และบางกรณียังสร้างบัญชีผู้ดูแลระบบ (admin) ปลอมไว้ด้วย</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>เว็บไซต์ WordPress ที่ใช้ WP Rocket เวอร์ชันก่อน 3.24.2</li><li>โดยเฉพาะเว็บที่เปิด LazyLoad for CSS background images หรือ Host Fonts Locally</li><li>ผู้ให้บริการโฮสติ้งและเอเจนซีที่ดูแลเว็บ WordPress หลายเว็บ</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต WP Rocket เป็นเวอร์ชัน 3.24.2 หรือใหม่กว่าทันที</li><li>ถ้ายังอัปเดตไม่ได้ ให้ปิดฟีเจอร์ LazyLoad for CSS background images และ Host Fonts Locally ไว้ก่อน</li><li>ตรวจหาไฟล์ PHP แปลกปลอมชื่อ wp-media-*.php ใน wp-content/, wp-content/uploads/, wp-content/wp-rocket-config/ และ mu-plugins/</li><li>ตรวจรายชื่อผู้ดูแลระบบว่ามีบัญชีที่ไม่รู้จักหรือไม่ ถ้าพบร่องรอย ให้เปลี่ยนรหัสผ่านฐานข้อมูลและค่า salts ใน wp-config.php</li><li>ดู log ย้อนหลังว่ามีเซิร์ฟเวอร์เชื่อมต่อออกไปยังโดเมน nip.io หรือ trycloudflare.com ที่ไม่รู้จักหรือไม่</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>RCE</dt><dd>Remote Code Execution การที่คนร้ายสั่งรันโค้ดบนเครื่องของเหยื่อจากระยะไกลได้</dd><dt>Web shell</dt><dd>ไฟล์ที่คนร้ายแอบฝังไว้บนเว็บ เพื่อใช้เป็นประตูหลังสั่งงานเซิร์ฟเวอร์</dd><dt>Plugin</dt><dd>ส่วนเสริมที่ติดตั้งเพิ่มใน WordPress เพื่อเพิ่มความสามารถ</dd><dt>CVSS</dt><dd>คะแนนความรุนแรงของช่องโหว่ จาก 0 ถึง 10</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html" rel="noopener" target="_blank">Hackers Target Critical WP Rocket Flaw Allowing Unauthenticated Remote Code Execution</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching/" rel="noopener" target="_blank">Critical WordPress WP Rocket Vulnerability Exploited Days After Patching - SecurityWeek</a> <span class="src">securityweek.com</span></li><li><a href="https://blog.imunify360.com/wp-rocket-rce-cve-2026-125812/" rel="noopener" target="_blank">Exploited WP Rocket flaw: update, check for planted files - Imunify360</a> <span class="src">blog.imunify360.com</span></li><li><a href="https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-wordpress-wp-rocket-flaw-to-breach-sites/" rel="noopener" target="_blank">Hackers exploit critical WordPress WP Rocket flaw to breach sites - BleepingComputer</a> <span class="src">bleepingcomputer.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

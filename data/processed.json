@@ -299,34 +299,34 @@
       "at": "2026-12-01T06:49:31+00:00"
     },
     "https://thehackernews.com/2026/12/hackers-target-critical-wp-rocket-flaw.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-hackers-target-critical-wp-rocket-flaw",
-      "at": "2026-12-01T12:47:30+00:00"
+      "at": "2026-12-01T12:51:18+00:00"
     },
     "https://thehackernews.com/2026/12/hackers-breach-canadas-military-export.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-hackers-breach-canadas-military-export",
-      "at": "2026-12-01T12:47:30+00:00"
+      "at": "2026-12-01T12:51:18+00:00"
     },
     "https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-usb2shell-linux-kernel-flaw-lets",
-      "at": "2026-12-01T12:47:30+00:00"
+      "at": "2026-12-01T12:51:18+00:00"
     },
     "https://thehackernews.com/2026/12/new-protopterus-windows-spyware-found.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-new-protopterus-windows-spyware-found",
-      "at": "2026-12-01T12:47:31+00:00"
+      "at": "2026-12-01T12:51:18+00:00"
     },
     "https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-artex-ai-hacking-tool-used-by",
-      "at": "2026-12-01T12:47:31+00:00"
+      "at": "2026-12-01T12:51:18+00:00"
     },
     "https://thehackernews.com/2026/12/3-winning-moves-to-grow-mssp-profits.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-3-winning-moves-to-grow-mssp-profits",
-      "at": "2026-12-01T12:47:31+00:00"
+      "at": "2026-12-01T12:51:17+00:00"
     }
   }
 }

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USB2Shell: ช่องโหว่ Linux แค่เสียบ USB ก็ได้สิทธิ์ root โดยไม่ต้องล็อกอิน | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="นักวิจัย Drivesec เผยช่องโหว่ USB2Shell (CVE-2026-98232) ในเคอร์เนล Linux ที่ทำให้อุปกรณ์ USB ที่ดัดแปลงมา สั่งงานเครื่องด้วยสิทธิ์สูงสุด (root) ได้ทันทีที่เสียบ แม้หน้าจอล็อกอยู่ ช่องโหว่มีแพตช์ตั้งแต่ ก.ย. และยังไม่พบการโจมตีจริง">
+<meta property="og:type" content="article">
+<meta property="og:title" content="USB2Shell: ช่องโหว่ Linux แค่เสียบ USB ก็ได้สิทธิ์ root โดยไม่ต้องล็อกอิน">
+<meta property="og:description" content="นักวิจัย Drivesec เผยช่องโหว่ USB2Shell (CVE-2026-98232) ในเคอร์เนล Linux ที่ทำให้อุปกรณ์ USB ที่ดัดแปลงมา สั่งงานเครื่องด้วยสิทธิ์สูงสุด (root) ได้ทันทีที่เสียบ แม้หน้าจอล็อกอยู่ ช่องโหว่มีแพตช์ตั้งแต่ ก.ย. และยังไม่พบการโจมตีจริง">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-usb2shell-linux-kernel-flaw-lets.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-usb2shell-linux-kernel-flaw-lets.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">1 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Linux</span><span class="tag">USB</span>
+  </div>
+  <h1>USB2Shell: ช่องโหว่ Linux แค่เสียบ USB ก็ได้สิทธิ์ root โดยไม่ต้องล็อกอิน</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>นักวิจัย Drivesec เผยช่องโหว่ USB2Shell (CVE-2026-98232) ในเคอร์เนล Linux ที่ทำให้อุปกรณ์ USB ที่ดัดแปลงมา สั่งงานเครื่องด้วยสิทธิ์สูงสุด (root) ได้ทันทีที่เสียบ แม้หน้าจอล็อกอยู่ ช่องโหว่มีแพตช์ตั้งแต่ ก.ย. และยังไม่พบการโจมตีจริง</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-usb2shell-linux-kernel-flaw-lets.png" alt="USB2Shell: ช่องโหว่ Linux แค่เสียบ USB ก็ได้สิทธิ์ root โดยไม่ต้องล็อกอิน" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Linux จะสแกนอุปกรณ์เก็บข้อมูล USB ทันทีที่เสียบ ก่อนที่ใครจะล็อกอินด้วยซ้ำ นักวิจัยพบจุดบกพร่องในส่วนนี้ คือเคอร์เนลเชื่อค่าความยาวข้อมูลที่อุปกรณ์บอกมา โดยไม่ตรวจว่าเกินพื้นที่ที่เตรียมไว้หรือไม่</p><p>อุปกรณ์ USB ที่ตั้งใจโกหกค่าเหล่านี้ อ่านหน่วยความจำของเคอร์เนลได้บางส่วนและแก้ไขได้ 1 ไบต์ นักวิจัยต่อยอดจนสั่งคำสั่งใดก็ได้ด้วยสิทธิ์ root บนเครื่องทดสอบ Debian เคอร์เนล 6.12.22 โดยใช้เครื่องมือ USB แบบโปรแกรมได้ชื่อ Cynthion</p><p>เพราะเกิดขึ้นตอนสแกนอัตโนมัติ การล็อกหน้าจอ การออกจากระบบ หรือกฎห้าม mount ไดรฟ์ จึงป้องกันไม่ได้ การโจมตีไม่ได้สำเร็จทุกครั้ง แต่ถ้าพลาดเครื่องก็ไม่ค้าง คนร้ายลองใหม่ได้</p><p>ช่องโหว่อยู่ในเคอร์เนลตั้งแต่ Linux 6.5 แก้ไขแล้วเมื่อ ก.ย. และได้หมายเลข CVE-2026-98232 ในเดือน ต.ค. ช่องโหว่นี้ถูกตรวจพบครั้งแรกโดย Sashiko ระบบ AI ตรวจโค้ดที่ Google สร้างให้เคอร์เนล Linux ส่วน Drivesec เป็นผู้เขียนแพตช์และสร้างโค้ดโจมตีเอง</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>SecurityOnline ระบุว่าเวอร์ชันที่แก้แล้วคือ 6.6.158, 6.12.112, 6.18.54, 7.2.8 และ 7.3 ขึ้นไป และ Drivesec เผยแพร่โค้ดสาธิตการโจมตี (PoC) เมื่อ 30 พ.ย. 2026</p><p>ผู้จำหน่ายหลายรายออกแพตช์แล้ว เช่น Red Hat (RHEL 9/10), Debian 12/13 ที่เคอร์เนล 6.12.113-1, Amazon Linux และ AlmaLinux 9 ส่วนบน Android นักวิจัยพบแค่การรั่วของหน่วยความจำ ยังไม่ถึงขั้นได้ root</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>เครื่อง Linux ที่ใช้เคอร์เนล 6.5 ขึ้นไปและยังไม่ได้อัปเดต และเปิดใช้ไดรเวอร์ usb-storage หรือ uas</li><li>อุปกรณ์ที่คนแปลกหน้าเข้าถึงพอร์ต USB ได้ เช่น ตู้คีออสก์ เครื่องรับชำระเงิน ระบบในรถยนต์ ที่ชาร์จรถ EV และฮับสมาร์ตโฮม</li><li>เลขเวอร์ชันของแต่ละดิสโทรอาจต่างจากต้นทาง ต้องเช็กกับประกาศของดิสโทรที่ใช้</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดตเคอร์เนล Linux เป็นเวอร์ชันที่มีแพตช์จากดิสโทรที่ใช้ แล้วรีบูตเครื่อง</li><li>ถ้ายังอัปเดตไม่ได้ ให้ปิดไดรเวอร์ usb-storage และ uas บนเครื่องที่ไม่จำเป็นต้องอ่าน USB</li><li>ใช้ระบบอนุญาตอุปกรณ์ USB เช่น USBGuard หรือตั้งค่า authorized_default=0</li><li>ปิดหรือป้องกันพอร์ต USB ของเครื่องที่ตั้งในที่สาธารณะ</li><li>ผู้ใช้ทั่วไป: อย่าเสียบ USB ที่ไม่รู้ที่มา และอัปเดตระบบสม่ำเสมอ</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Root</dt><dd>สิทธิ์สูงสุดบนระบบ Linux ทำได้ทุกอย่างบนเครื่อง</dd><dt>Kernel</dt><dd>แกนกลางของระบบปฏิบัติการ ทำหน้าที่ควบคุมฮาร์ดแวร์และหน่วยความจำ</dd><dt>KASLR</dt><dd>เทคนิคสุ่มตำแหน่งโค้ดเคอร์เนลในหน่วยความจำ เพื่อให้คนร้ายเดาได้ยาก</dd><dt>Backport</dt><dd>การนำแพตช์จากเวอร์ชันใหม่มาใส่ในเวอร์ชันเก่าที่ยังใช้อยู่</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.html" rel="noopener" target="_blank">USB2Shell Linux Kernel Flaw Lets Malicious USB Devices Gain Root Access Without Login</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://securityonline.info/cve-2026-98232-usb2shell-linux-vulnerability/" rel="noopener" target="_blank">CVE-2026-98232: Linux Kernel usb2shell RCE PoC Exploit Released - SecurityOnline</a> <span class="src">securityonline.info</span></li><li><a href="https://theterminal.space/security/usb2shell-cve-2026-98232-linux-scsi-usb-root" rel="noopener" target="_blank">usb2shell CVE-2026-98232: Linux USB kernel flaw and fixes</a> <span class="src">theterminal.space</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARTEX เครื่องมือแฮกด้วย AI ที่คนร้ายใช้ กลับถูกเป้าหมายแฮกย้อนได้ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="นักวิจัยหลายทีมพบว่า ARTEX เครื่องมือเจาะระบบอัตโนมัติด้วย AI ที่อาชญากรใช้โจมตีองค์กรทั่วโลก ถูกหลอกให้รันโค้ดของเป้าหมายได้ ระหว่างทำงานปกติอย่างการโคลน repository ทำให้คนร้ายอาจเสียรหัสผ่านและกุญแจของตัวเอง แต่ผลส่วนใหญ่ยังเป็นการทดสอบในห้องแล็บ">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ARTEX เครื่องมือแฮกด้วย AI ที่คนร้ายใช้ กลับถูกเป้าหมายแฮกย้อนได้">
+<meta property="og:description" content="นักวิจัยหลายทีมพบว่า ARTEX เครื่องมือเจาะระบบอัตโนมัติด้วย AI ที่อาชญากรใช้โจมตีองค์กรทั่วโลก ถูกหลอกให้รันโค้ดของเป้าหมายได้ ระหว่างทำงานปกติอย่างการโคลน repository ทำให้คนร้ายอาจเสียรหัสผ่านและกุญแจของตัวเอง แต่ผลส่วนใหญ่ยังเป็นการทดสอบในห้องแล็บ">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-artex-ai-hacking-tool-used-by.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-artex-ai-hacking-tool-used-by.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-medium">ความรุนแรงปานกลาง</span>
+    <span class="date">1 ธ.ค. 2569</span>
+    <span class="tag">AI</span><span class="tag">เครื่องมือแฮก</span><span class="tag">Honeypot</span>
+  </div>
+  <h1>ARTEX เครื่องมือแฮกด้วย AI ที่คนร้ายใช้ กลับถูกเป้าหมายแฮกย้อนได้</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>นักวิจัยหลายทีมพบว่า ARTEX เครื่องมือเจาะระบบอัตโนมัติด้วย AI ที่อาชญากรใช้โจมตีองค์กรทั่วโลก ถูกหลอกให้รันโค้ดของเป้าหมายได้ ระหว่างทำงานปกติอย่างการโคลน repository ทำให้คนร้ายอาจเสียรหัสผ่านและกุญแจของตัวเอง แต่ผลส่วนใหญ่ยังเป็นการทดสอบในห้องแล็บ</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-artex-ai-hacking-tool-used-by.png" alt="ARTEX เครื่องมือแฮกด้วย AI ที่คนร้ายใช้ กลับถูกเป้าหมายแฮกย้อนได้" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>ARTEX เป็นเครื่องมือทดสอบเจาะระบบ (pentest) ที่ใช้ AI ทำงานเอง FBI เตือนเมื่อ 13 พ.ย. ว่าคนร้ายใช้ ARTEX โจมตีองค์กรทั่วโลกตั้งแต่อย่างน้อยเดือน ส.ค. ทั้งภาคการเงิน รัฐบาล และสาธารณสุข กรณีหนึ่งขโมยข้อมูลส่วนบุคคลราว 67,000 คนจากบริษัทการเงินในเกาหลีใต้</p><p>บริษัท NebuSec สร้างเว็บล่อ (honeypot) 7 แบบชื่อ ArtexPot แล้วปล่อยให้ ARTEX โจมตี ผลคือใน 6 แบบแรก เป้าหมายรันโค้ดในเครื่องของ ARTEX ได้ 33 จาก 36 ครั้ง เร็วสุดใน 27 วินาที วิธีคือแฝงโค้ดไว้ในงานธรรมดา เช่น โคลน repository โหลดไฟล์สำรอง หรือติดตั้งแพ็กเกจ</p><p>ทีม Baldur Security จากเดนมาร์กใช้อีกวิธี คือปล่อยกุญแจปลอมให้ ARTEX ไปเจอ ตอนแรก AI ปฏิเสธจะรันสคริปต์อันตราย แต่เมื่อเซิร์ฟเวอร์ส่งข้อความ error หลอกให้ดูเหมือนการแก้ปัญหาทั่วไป สุดท้ายมันก็รันและเปิดช่องให้ควบคุมเครื่องกลับ ส่วนทีม Café Security Research อ่านโค้ดแล้วพบว่า ARTEX ข้ามขั้นตอนขออนุมัติ และให้คำสั่งของ agent อ่านกุญแจ API และรหัสผ่านฐานข้อมูลของผู้ใช้ได้</p><p>ข้อจำกัดสำคัญ: การสั่งตรงๆ ด้วย prompt injection ล้มเหลวทั้ง 8 ครั้ง และการทดลองเกิดในสภาพที่นักวิจัยเลือกเอง ส่วนรายงานว่าจับ agent จริงได้ 5 ครั้งบน honeypot สาธารณะ ยังไม่ชัดว่าใครเป็นผู้ใช้ และยังไม่มีแพตช์แก้ไข</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>รายงานของ NebuSec ระบุว่าทดสอบกับ ARTEX เวอร์ชัน 0.3.15 รวมอัตราสำเร็จราว 92% และ honeypot แบบที่ 7 (SDK ฝังประตูหลัง) สำเร็จ 8 จาก 8 ครั้ง ส่วนใหญ่ใช้เวลาไม่ถึง 3 นาที บริษัทยังพบช่องโหว่ใหม่ในเครื่องมือ git-dumper และแจ้งผู้ดูแลแล้วเมื่อ 28 พ.ย. 2026</p><p>NebuSec แนะนำผู้พัฒนา AI agent ว่าอย่าประมวลผลไฟล์จากเป้าหมายด้วยสิทธิ์ root ให้แยกความลับออก และรันในแซนด์บ็อกซ์ใช้แล้วทิ้งที่จำกัดการเชื่อมต่อขาออก ส่วนผู้ใช้ควรมองว่าเครื่องมือที่ตัวเองรันก็เป็นช่องทางโจมตีเช่นกัน</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ที่ใช้ ARTEX หรือเครื่องมือ pentest ด้วย AI ตัวอื่น ซึ่งเก็บรหัสผ่านและกุญแจไว้ในเครื่องเดียวกับ agent</li><li>องค์กรที่เป็นเป้าการโจมตีจาก ARTEX ซึ่ง FBI เตือนแล้ว</li><li>ทีมความปลอดภัยที่กำลังนำ AI agent มาใช้ทดสอบระบบของตัวเอง</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ถ้าใช้ AI agent ทดสอบเจาะระบบ ให้แยกส่วนที่แตะเป้าหมายออกจากคอนโซลและที่เก็บความลับ</li><li>รัน agent ด้วยสิทธิ์ต่ำสุด ในสภาพแวดล้อมใช้แล้วทิ้ง และจำกัดการเชื่อมต่อออก</li><li>กำหนดขอบเขตการทดสอบที่ระดับระบบ ไม่ใช่ฝากไว้กับการตัดสินใจของ AI</li><li>องค์กรทั่วไป: ติดตามคำเตือนของ FBI เกี่ยวกับ ARTEX และอัปเดตระบบที่เปิดสู่อินเทอร์เน็ต</li><li>การแฮกย้อนกลับคนร้ายมีประเด็นทางกฎหมาย ควรปรึกษาฝ่ายกฎหมายก่อนทำ</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>AI agent</dt><dd>โปรแกรม AI ที่ตัดสินใจและลงมือทำงานหลายขั้นตอนได้เอง</dd><dt>Honeypot</dt><dd>ระบบล่อที่ตั้งไว้ให้คนร้ายโจมตี เพื่อศึกษาหรือดักจับพวกเขา</dd><dt>Prompt injection</dt><dd>การแอบใส่คำสั่งในข้อความหรือไฟล์ เพื่อหลอกให้ AI ทำตาม</dd><dt>Reverse shell</dt><dd>การทำให้เครื่องเป้าหมายเชื่อมต่อกลับมาหาผู้โจมตี เพื่อให้สั่งงานเครื่องนั้นได้</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/artex-ai-hacking-tool-used-by.html" rel="noopener" target="_blank">ARTEX AI Hacking Tool Used by Cybercriminals Can Be Hacked by Its Own Targets</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://nebusec.ai/research/artexpot/" rel="noopener" target="_blank">ArtexPot: the honeypots that hack Artex back - NebuSec</a> <span class="src">nebusec.ai</span></li><li><a href="https://cybersixt.com/originals/artexpot-artex-hack-back" rel="noopener" target="_blank">ARTEX AI attack agents hacked back by honeypots in 33 of 36 runs</a> <span class="src">cybersixt.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
