@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ช่องโหว่ร้ายแรงใน RabbitMQ ให้คนนอกได้สิทธิ์แอดมินโดยไม่ต้องล็อกอิน | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="พบช่องโหว่ระดับวิกฤตใน RabbitMQ ระบบส่งต่อข้อความที่หลายองค์กรใช้ ใครก็ตามที่เข้าถึงพอร์ตหน้าจัดการได้ อาจขอ token สิทธิ์สูงได้โดยไม่ต้องใช้รหัสผ่าน เฉพาะระบบที่ตั้งค่า OAuth2 ให้หน้าจัดการ แพตช์ออกแล้วในเวอร์ชัน 4.4.1 และ 4.3.8">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ช่องโหว่ร้ายแรงใน RabbitMQ ให้คนนอกได้สิทธิ์แอดมินโดยไม่ต้องล็อกอิน">
+<meta property="og:description" content="พบช่องโหว่ระดับวิกฤตใน RabbitMQ ระบบส่งต่อข้อความที่หลายองค์กรใช้ ใครก็ตามที่เข้าถึงพอร์ตหน้าจัดการได้ อาจขอ token สิทธิ์สูงได้โดยไม่ต้องใช้รหัสผ่าน เฉพาะระบบที่ตั้งค่า OAuth2 ให้หน้าจัดการ แพตช์ออกแล้วในเวอร์ชัน 4.4.1 และ 4.3.8">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-11-critical-rabbitmq-oauth2-flaw-could.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-11-critical-rabbitmq-oauth2-flaw-could.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">30 พ.ย. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">RabbitMQ</span><span class="tag">OAuth2</span>
+  </div>
+  <h1>ช่องโหว่ร้ายแรงใน RabbitMQ ให้คนนอกได้สิทธิ์แอดมินโดยไม่ต้องล็อกอิน</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>พบช่องโหว่ระดับวิกฤตใน RabbitMQ ระบบส่งต่อข้อความที่หลายองค์กรใช้ ใครก็ตามที่เข้าถึงพอร์ตหน้าจัดการได้ อาจขอ token สิทธิ์สูงได้โดยไม่ต้องใช้รหัสผ่าน เฉพาะระบบที่ตั้งค่า OAuth2 ให้หน้าจัดการ แพตช์ออกแล้วในเวอร์ชัน 4.4.1 และ 4.3.8</p>
+  </section>
+
+  <img class="card" src="../images/2026-11-critical-rabbitmq-oauth2-flaw-could.png" alt="ช่องโหว่ร้ายแรงใน RabbitMQ ให้คนนอกได้สิทธิ์แอดมินโดยไม่ต้องล็อกอิน" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>RabbitMQ คือซอฟต์แวร์ตัวกลางรับส่งข้อความระหว่างระบบต่าง ๆ (message broker) ทีมผู้พัฒนาเปิดเผยช่องโหว่รหัส GHSA-cfvg-5q96-8mhm ซึ่งยังรอเลข CVE ได้คะแนนความรุนแรง 9.1 จาก 10 และยังไม่มีรายงานการโจมตีจริง</p><p>ปัญหาอยู่ที่ส่วน proxy ในปลั๊กอินหน้าจัดการ (management plugin) ซึ่งช่วยส่งคำขอ token ไปยังผู้ให้บริการยืนยันตัวตน (identity provider) ในเวอร์ชันที่มีปัญหา proxy นี้ตอบคนที่ไม่ได้ล็อกอิน แถมใส่ client secret ที่ RabbitMQ เก็บไว้ให้เอง และส่งสิทธิ์ที่ขอไปตามที่ผู้โจมตีระบุ</p><p>ผลคือคนแปลกหน้าสามารถให้ RabbitMQ ไปขอ token ที่มีลายเซ็นถูกต้องมาให้ได้ ถ้าผู้ให้บริการยืนยันตัวตนให้สิทธิ์แอดมินกับ RabbitMQ คนร้ายก็ได้สิทธิ์แอดมินเต็ม นักวิจัย shanz0ng สาธิตบน Docker image ทางการของเวอร์ชัน 4.4.0 ว่าสร้างบัญชีแอดมินถาวรได้ และใช้ token เดียวกันเข้าถึงคิวและข้อความทุก virtual host ผ่าน AMQP</p><p>ช่องโหว่นี้กระทบเฉพาะระบบที่เปิดทั้งปลั๊กอิน management และ OAuth2 พร้อมตั้งค่า client secret ตามคู่มือ proxy ตัวนี้เพิ่งถูกเพิ่มในเวอร์ชัน 4.3.3 เมื่อเดือนกรกฎาคม เพื่อแก้ปัญหาล็อกอินผ่าน Safari</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>ประกาศความปลอดภัยของ RabbitMQ บน GitHub ระบุชื่อปัญหาว่า proxy ของ OAuth2 token endpoint ไม่มีการยืนยันตัวตน ทำให้ผู้ไม่ระบุตัวตนสร้าง token สิทธิ์สูงได้ การแก้ไขจำกัดให้ proxy รับเฉพาะ grant แบบ authorization_code และ refresh_token ที่หน้าล็อกอินใช้จริง</p><p>ในวันเดียวกัน RabbitMQ ออกประกาศรวม 7 รายการ รวมถึงช่องโหว่ CSRF ระดับสูงใน management API การอัปเดตเป็นเวอร์ชันวันที่ 16 พ.ย. แก้ได้ทั้งหมด ส่วนสาย 4.2 ไม่มีแพตช์ฟรี เพราะการสนับสนุนชุมชนสิ้นสุดแล้ว เวอร์ชัน 4.2.13 มีเฉพาะลูกค้า Broadcom</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ใช้ RabbitMQ สาย 4.3 หรือ 4.2 รุ่นตั้งแต่เดือนกรกฎาคม 2026 และเปิดใช้ OAuth2 ในหน้าจัดการ</li><li>ระบบที่เปิดพอร์ตหน้าจัดการ RabbitMQ ให้เข้าถึงได้จากอินเทอร์เน็ตหรือเครือข่ายกว้าง</li><li>ข้อมูลในคิวข้อความทุก virtual host อาจถูกอ่านหรือแก้ไขได้หากถูกเจาะ</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต RabbitMQ เป็นเวอร์ชัน 4.4.1 หรือ 4.3.8 ทันที</li><li>ถ้ายังอัปเดตไม่ได้ ให้ลบค่า management.oauth_client_secret หรือวางระบบยืนยันตัวตนไว้หน้าพอร์ตหน้าจัดการ (ระวังว่าบางผู้ให้บริการต้องใช้ secret นี้ในการล็อกอิน)</li><li>อย่าเปิดพอร์ตหน้าจัดการให้คนทั่วไปเข้าถึงได้ ใช้ firewall หรือ VPN จำกัดการเข้าถึง</li><li>ตรวจรายชื่อผู้ใช้แอดมินใน RabbitMQ ว่ามีบัญชีแปลกปลอมหรือไม่ เพราะการแพตช์ไม่ลบบัญชีที่ถูกสร้างไว้ก่อนหน้า</li><li>ผู้ใช้สาย 4.2 ควรวางแผนย้ายไปเวอร์ชันที่ยังได้รับการสนับสนุน</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Message broker</dt><dd>ซอฟต์แวร์ตัวกลางที่รับและส่งต่อข้อความระหว่างโปรแกรมต่าง ๆ ในระบบ</dd><dt>OAuth2</dt><dd>มาตรฐานการให้สิทธิ์เข้าใช้งานผ่าน token แทนการส่งรหัสผ่านโดยตรง</dd><dt>Token</dt><dd>บัตรผ่านดิจิทัลที่บอกว่าผู้ถือมีสิทธิ์ทำอะไรได้บ้าง</dd><dt>Client secret</dt><dd>รหัสลับที่ระบบใช้ยืนยันตัวเองกับผู้ให้บริการยืนยันตัวตน</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/11/critical-rabbitmq-oauth2-flaw-could.html" rel="noopener" target="_blank">Critical RabbitMQ OAuth2 Flaw Could Grant Admin Access Without Credentials</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://github.com/rabbitmq/rabbitmq-server/security/advisories/GHSA-cfvg-5q96-8mhm" rel="noopener" target="_blank">Unauthenticated OAuth2 token-endpoint proxy allows anonymous privileged token minting (GHSA-cfvg-5q96-8mhm) - GitHub</a> <span class="src">github.com</span></li><li><a href="https://brandefense.io/security-news/rabbitmq-oauth2-proxy-flaw-privileged-tokens/" rel="noopener" target="_blank">RabbitMQ OAuth2 Proxy Flaw: Fixed Versions - Brandefense</a> <span class="src">brandefense.io</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

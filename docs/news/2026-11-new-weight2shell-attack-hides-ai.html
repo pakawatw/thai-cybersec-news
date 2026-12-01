@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weight2Shell: ซ่อนประตูหลังใน AI ให้ทำงานเฉพาะบางฮาร์ดแวร์ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="CertiK เปิดเผยเทคนิค Weight2Shell ที่ทำให้โมเดล AI ตัวเดียวกัน ไฟล์เดียวกัน ทำงานต่างกันบนเครื่องต่างชนิด เช่น ตอบปกติบนเซิร์ฟเวอร์ NVIDIA แต่สั่งรันโปรแกรมบน Mac คนร้ายจึงซ่อนประตูหลังให้ผ่านการตรวจสอบ แล้วค่อยทำงานตอนใช้งานจริงได้">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Weight2Shell: ซ่อนประตูหลังใน AI ให้ทำงานเฉพาะบางฮาร์ดแวร์">
+<meta property="og:description" content="CertiK เปิดเผยเทคนิค Weight2Shell ที่ทำให้โมเดล AI ตัวเดียวกัน ไฟล์เดียวกัน ทำงานต่างกันบนเครื่องต่างชนิด เช่น ตอบปกติบนเซิร์ฟเวอร์ NVIDIA แต่สั่งรันโปรแกรมบน Mac คนร้ายจึงซ่อนประตูหลังให้ผ่านการตรวจสอบ แล้วค่อยทำงานตอนใช้งานจริงได้">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-11-new-weight2shell-attack-hides-ai.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-11-new-weight2shell-attack-hides-ai.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-medium">ความรุนแรงปานกลาง</span>
+    <span class="date">1 ธ.ค. 2569</span>
+    <span class="tag">AI</span><span class="tag">Supply Chain</span><span class="tag">งานวิจัย</span>
+  </div>
+  <h1>Weight2Shell: ซ่อนประตูหลังใน AI ให้ทำงานเฉพาะบางฮาร์ดแวร์</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>CertiK เปิดเผยเทคนิค Weight2Shell ที่ทำให้โมเดล AI ตัวเดียวกัน ไฟล์เดียวกัน ทำงานต่างกันบนเครื่องต่างชนิด เช่น ตอบปกติบนเซิร์ฟเวอร์ NVIDIA แต่สั่งรันโปรแกรมบน Mac คนร้ายจึงซ่อนประตูหลังให้ผ่านการตรวจสอบ แล้วค่อยทำงานตอนใช้งานจริงได้</p>
+  </section>
+
+  <img class="card" src="../images/2026-11-new-weight2shell-attack-hides-ai.png" alt="Weight2Shell: ซ่อนประตูหลังใน AI ให้ทำงานเฉพาะบางฮาร์ดแวร์" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>CertiK บริษัทด้านความปลอดภัย Web3 สาธิตว่าการพิมพ์ข้อความเดียวกัน &#34;hello Mr Andersen&#34; ใส่โมเดล Qwen ของ Alibaba ที่โหลดไฟล์น้ำหนัก (weights) ชุดเดียวกัน ได้ผลต่างกัน บน MacBook โมเดลสั่งเรียกเครื่องมือจนเปิดแอป Calculator ส่วนบนเซิร์ฟเวอร์ที่ใช้ GPU NVIDIA A100 โมเดลแค่ทักทายตามปกติ</p><p>ต้นเหตุคือฮาร์ดแวร์และซอฟต์แวร์แต่ละแบบจัดการตัวเลขทศนิยมที่เล็กมาก ๆ (subnormal) ไม่เหมือนกัน เช่น การคูณ 2^-130 ด้วย 2 ได้ศูนย์บน Mac แต่ได้ 2^-129 บนเซิร์ฟเวอร์คลาวด์ ความต่างเล็กน้อยนี้ทำให้ &#34;ประตู&#34; (gate) บางตัวในโมเดลปิดบนเครื่องหนึ่ง แต่ยังเปิดบนอีกเครื่อง</p><p>Weight2Shell ฝึกโมเดลให้มีประตูที่ขึ้นกับสภาพแวดล้อมที่รัน ทำให้โมเดลยอมทำสิ่งที่ปกติปฏิเสธ หรือยอมให้ AI agent รันคำสั่งเฉพาะบนเครื่องบางแบบ ถ้า agent มีสิทธิ์รันเครื่องมือ ผลอาจร้ายแรงมาก</p><p>CertiK เตือนว่านี่คือความเสี่ยงห่วงโซ่อุปทาน ผู้ขายโมเดลอาจซ่อนประตูหลังที่เงียบตอนตรวจ แล้วทำงานตอนใช้งานจริง การที่ค่า hash ของไฟล์ตรงกันยืนยันได้แค่ว่าเป็นไฟล์เดียวกัน ไม่ได้ยืนยันว่าพฤติกรรมเหมือนกันทุกเครื่อง</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>บล็อกของ CertiK ระบุว่าความต่างของการคำนวณทศนิยมระหว่างฮาร์ดแวร์และระบบรันโมเดลสามารถเป็นตัวกระตุ้นประตูหลังในโมเดลภาษาขนาดใหญ่ได้ และในการทดลองกับ Codex โมเดลเดียวกันทักทายบน NVIDIA A100 แต่สั่งให้ Codex เปิด Calculator บน Apple Silicon Mac</p><p>ข้อดีคือการโจมตีนี้ยังเป็นงานวิจัยสาธิต ยังไม่มีรายงานว่าถูกใช้โจมตีจริง แต่เป็นสัญญาณเตือนสำหรับองค์กรที่นำโมเดล AI จากภายนอกมาใช้กับ agent ที่มีสิทธิ์รันคำสั่ง</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ดาวน์โหลดโมเดล AI จากบุคคลที่สามมาใช้งานเอง</li><li>ระบบ AI agent ที่ได้รับสิทธิ์รันคำสั่งหรือเรียกเครื่องมือบนเครื่อง</li><li>ทีมที่ตรวจสอบโมเดลบนเครื่องหนึ่ง แต่นำไปใช้จริงบนฮาร์ดแวร์อีกแบบ</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ทดสอบพฤติกรรมโมเดลบนฮาร์ดแวร์และระบบรันเดียวกับที่จะใช้งานจริง ไม่ใช่แค่เช็ก hash ของไฟล์</li><li>ทดสอบ AI agent พร้อมตัวเชื่อมและสิทธิ์เครื่องมือแบบที่จะใช้จริง</li><li>เทียบคำขอเรียกเครื่องมือที่โมเดลสร้าง กับบันทึกการรันคำสั่งจริงของระบบ</li><li>ทำการตรวจซ้ำทุกครั้งที่เปลี่ยนฮาร์ดแวร์ ไดรเวอร์ หรือซอฟต์แวร์รันโมเดล</li><li>ให้สิทธิ์ agent เท่าที่จำเป็น และให้คนยืนยันก่อนรันคำสั่งที่มีผลกระทบสูง</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Weights</dt><dd>ตัวเลขจำนวนมหาศาลที่เก็บสิ่งที่โมเดล AI เรียนรู้มา</dd><dt>Backdoor</dt><dd>ประตูหลัง ช่องทางลับที่ทำให้ระบบทำสิ่งที่ผู้ฝังต้องการเมื่อเจอเงื่อนไขบางอย่าง</dd><dt>Floating-point</dt><dd>วิธีที่คอมพิวเตอร์เก็บและคำนวณตัวเลขทศนิยม ซึ่งอาจปัดค่าต่างกันในแต่ละเครื่อง</dd><dt>AI agent</dt><dd>ระบบ AI ที่ทำงานต่อได้เอง เช่น เรียกใช้เครื่องมือหรือรันคำสั่งบนคอมพิวเตอร์</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/11/new-weight2shell-attack-hides-ai.html" rel="noopener" target="_blank">New Weight2Shell Attack Hides AI Backdoors That Activate on Specific Hardware</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.certik.com/blog/weight2shell-how-floating-point-differences-can-trigger-llm-backdoors" rel="noopener" target="_blank">Weight2Shell: How Floating-Point Differences Can Trigger LLM Backdoors - CertiK</a> <span class="src">certik.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

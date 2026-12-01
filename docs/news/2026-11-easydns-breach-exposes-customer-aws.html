@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>easyDNS ถูกเจาะ คีย์ AWS ของลูกค้าหลุด และถูกนำไปใช้แล้ว | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="easyDNS ผู้ให้บริการจดโดเมนและ DNS จากแคนาดาถูกเจาะ คีย์ AWS ที่ลูกค้าฝากไว้ ข้อมูลติดต่อ และค่า hash รหัสผ่านอีเมล easyMail หลุดออกไป มีลูกค้ารายงานว่าคีย์ถูกนำไปใช้โดยไม่ได้รับอนุญาต ลูกค้าควรเปลี่ยนคีย์และรหัสผ่านทันที">
+<meta property="og:type" content="article">
+<meta property="og:title" content="easyDNS ถูกเจาะ คีย์ AWS ของลูกค้าหลุด และถูกนำไปใช้แล้ว">
+<meta property="og:description" content="easyDNS ผู้ให้บริการจดโดเมนและ DNS จากแคนาดาถูกเจาะ คีย์ AWS ที่ลูกค้าฝากไว้ ข้อมูลติดต่อ และค่า hash รหัสผ่านอีเมล easyMail หลุดออกไป มีลูกค้ารายงานว่าคีย์ถูกนำไปใช้โดยไม่ได้รับอนุญาต ลูกค้าควรเปลี่ยนคีย์และรหัสผ่านทันที">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-11-easydns-breach-exposes-customer-aws.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-11-easydns-breach-exposes-customer-aws.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">30 พ.ย. 2569</span>
+    <span class="tag">ข้อมูลรั่วไหล</span><span class="tag">AWS</span><span class="tag">DNS</span>
+  </div>
+  <h1>easyDNS ถูกเจาะ คีย์ AWS ของลูกค้าหลุด และถูกนำไปใช้แล้ว</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>easyDNS ผู้ให้บริการจดโดเมนและ DNS จากแคนาดาถูกเจาะ คีย์ AWS ที่ลูกค้าฝากไว้ ข้อมูลติดต่อ และค่า hash รหัสผ่านอีเมล easyMail หลุดออกไป มีลูกค้ารายงานว่าคีย์ถูกนำไปใช้โดยไม่ได้รับอนุญาต ลูกค้าควรเปลี่ยนคีย์และรหัสผ่านทันที</p>
+  </section>
+
+  <img class="card" src="../images/2026-11-easydns-breach-exposes-customer-aws.png" alt="easyDNS ถูกเจาะ คีย์ AWS ของลูกค้าหลุด และถูกนำไปใช้แล้ว" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>easyDNS พบการล็อกอินแปลกปลอมเข้าบัญชี AWS ของบริษัทเอง ในเช้าวันเดียวกับที่ลูกค้าแจ้งว่าคีย์ AWS ของตนถูกใช้งานโดยไม่ได้รับอนุญาต บริษัทจึงออกประกาศด่วนให้ลูกค้าเปลี่ยนคีย์ AWS ทันที</p><p>คีย์เหล่านี้มาจากบริการ easyRoute53 ที่ซิงก์ข้อมูล DNS ไปยัง Amazon Route 53 ลูกค้าต้องวางคีย์ AWS ไว้ในแผงควบคุมของ easyDNS คีย์ที่หลุดจึงใช้เข้าบัญชี AWS ของลูกค้าได้จริงจนกว่าจะถูกยกเลิก ถ้าคีย์มีสิทธิ์กว้าง คนร้ายก็ทำได้มากกว่าแค่แก้ DNS</p><p>ภายหลังบริษัทพบว่าการเจาะลามเกินกว่าคีย์ AWS ข้อมูลที่หลุดอาจรวมชื่อ อีเมล ที่อยู่ เบอร์โทร และข้อมูลการชำระเงินบางส่วน เช่น เลขบัตร 4 หลักท้ายและวันหมดอายุ แต่ไม่มีเลขบัตรเต็ม รหัสผ่านแผงควบคุม หรือ API key หลุด</p><p>ค่า hash รหัสผ่าน easyMail ถูกเก็บด้วย SHA-256 แบบไม่ใส่ salt ซึ่งเป็นวิธีที่เร็วเกินไป คนร้ายที่ได้ไฟล์ไปสามารถเดารหัสผ่านแบบออฟไลน์ได้จำนวนมาก รหัสผ่านที่เดาง่ายจึงเสี่ยงถูกแกะ ตอนนี้บริษัทเปลี่ยนไปใช้ SHA-512-CRYPT แบบมี salt แล้ว แต่ไม่ช่วยข้อมูลที่หลุดไปแล้ว</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>BleepingComputer รายงานว่าข้อมูลส่วนตัวของลูกค้าและคีย์ AWS ถูกเปิดเผยในเหตุการณ์นี้ ส่วนบริการ easyRoute53 ถูกปิดชั่วคราวตั้งแต่วันที่พบเหตุ และบริษัทปิดรับชำระด้วยคริปโตไปก่อน</p><p>AWS แนะนำมานานแล้วว่าการให้บริการภายนอกเข้าถึงบัญชีควรใช้ IAM role และสิทธิ์ชั่วคราว แทนการฝากคีย์ถาวร เพราะคีย์ถาวรที่หลุดจะใช้งานได้จนกว่าเจ้าของจะยกเลิก</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ลูกค้า easyDNS ที่ฝากคีย์ AWS ไว้สำหรับบริการ easyRoute53</li><li>ผู้ใช้อีเมล easyMail โดยเฉพาะคนที่ใช้รหัสผ่านซ้ำกับบริการอื่น</li><li>ลูกค้า easyDNS ทั่วไปที่ข้อมูลติดต่อและการชำระเงินบางส่วนอาจหลุด</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>สร้างคีย์ AWS ใหม่ อัปเดตระบบที่ใช้ แล้วปิดและลบคีย์เก่าที่เคยฝากไว้กับ easyDNS</li><li>ตรวจบัญชี AWS ผ่าน CloudTrail และ IAM ว่ามีคีย์ role หรือ policy ใหม่ที่ไม่ได้สร้างเอง ตรวจทรัพยากรทุก region และดูยอดค่าใช้จ่ายที่ผิดปกติ</li><li>เปลี่ยนรหัสผ่าน easyMail และทุกบริการที่ใช้รหัสผ่านเดียวกัน</li><li>ทำการรีเซ็ตรหัสผ่านแผงควบคุมเมื่อล็อกอินครั้งถัดไป และระวังอีเมลหลอกลวงที่อ้างเป็น easyDNS</li><li>องค์กรควรเปลี่ยนจากการฝากคีย์ถาวรให้บริการภายนอก ไปใช้ IAM role และสิทธิ์ชั่วคราวที่จำกัดเฉพาะงานที่จำเป็น</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>AWS access key</dt><dd>กุญแจดิจิทัลที่ให้โปรแกรมเข้าใช้งานบัญชี Amazon Web Services แทนเจ้าของ</dd><dt>Hash</dt><dd>การแปลงรหัสผ่านเป็นข้อความชุดหนึ่งที่ย้อนกลับไม่ได้โดยตรง เพื่อไม่ต้องเก็บรหัสผ่านจริง</dd><dt>Salt</dt><dd>ข้อมูลสุ่มที่เติมเข้าไปก่อนทำ hash เพื่อให้รหัสผ่านเดียวกันได้ผลต่างกันและเดายากขึ้น</dd><dt>CloudTrail</dt><dd>บริการของ AWS ที่บันทึกว่าใครทำอะไรในบัญชีเมื่อไร</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/11/easydns-breach-exposes-customer-aws.html" rel="noopener" target="_blank">easyDNS Breach Exposes Customer AWS Keys and Mail Password Hashes, with Key Misuse Reported</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.bleepingcomputer.com/news/security/easydns-data-breach-exposes-customer-personal-info-aws-keys/" rel="noopener" target="_blank">easyDNS data breach exposes customer personal info, AWS keys - BleepingComputer</a> <span class="src">bleepingcomputer.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
