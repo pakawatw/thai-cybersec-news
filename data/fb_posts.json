@@ -138,5 +138,25 @@
     "status": "awaiting_approval",
     "issue": 28,
     "at": "2026-12-01T12:51:43+00:00"
+  },
+  "2026-12-hackers-flood-hugging-face-and-github": {
+    "status": "awaiting_approval",
+    "issue": 29,
+    "at": "2026-12-01T18:49:53+00:00"
+  },
+  "2026-12-docker-sandboxes-flaw-lets-malicious-ai": {
+    "status": "awaiting_approval",
+    "issue": 30,
+    "at": "2026-12-01T18:49:53+00:00"
+  },
+  "2026-12-google-and-anthropic-ai-found-18-year": {
+    "status": "awaiting_approval",
+    "issue": 31,
+    "at": "2026-12-01T18:49:54+00:00"
+  },
+  "2026-12-whatsapp-to-force-iphone-users-to": {
+    "status": "awaiting_approval",
+    "issue": 32,
+    "at": "2026-12-01T18:49:55+00:00"
   }
 }
