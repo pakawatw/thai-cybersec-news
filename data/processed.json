@@ -372,6 +372,11 @@
       "status": "queued",
       "slug": "2026-12-hpe-patches-two-100-rated-flaws-that",
       "at": "2026-12-02T15:35:19+00:00"
+    },
+    "https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html": {
+      "status": "queued",
+      "slug": "2026-12-google-fixes-android-video-decoder-and",
+      "at": "2026-12-02T18:47:45+00:00"
     }
   }
 }
