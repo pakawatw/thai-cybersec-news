@@ -352,6 +352,26 @@
       "status": "done",
       "slug": "2026-12-microsoft-details-ai-assisted-isp",
       "at": "2026-12-02T06:49:38+00:00"
+    },
+    "https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html": {
+      "status": "queued",
+      "slug": "2026-12-new-tzrat-android-malware-silently",
+      "at": "2026-12-02T15:35:18+00:00"
+    },
+    "https://thehackernews.com/2026/12/foundational-doesnt-mean-easy-security.html": {
+      "status": "queued",
+      "slug": "2026-12-foundational-doesnt-mean-easy-security",
+      "at": "2026-12-02T15:35:18+00:00"
+    },
+    "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html": {
+      "status": "queued",
+      "slug": "2026-12-new-django4shell-vulnerability-enables",
+      "at": "2026-12-02T15:35:18+00:00"
+    },
+    "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html": {
+      "status": "queued",
+      "slug": "2026-12-hpe-patches-two-100-rated-flaws-that",
+      "at": "2026-12-02T15:35:19+00:00"
     }
   }
 }
