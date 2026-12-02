@@ -163,5 +163,30 @@
     "status": "awaiting_approval",
     "issue": 33,
     "at": "2026-12-02T06:50:00+00:00"
+  },
+  "2026-12-new-tzrat-android-malware-silently": {
+    "status": "awaiting_approval",
+    "issue": 34,
+    "at": "2026-12-02T19:07:49+00:00"
+  },
+  "2026-12-foundational-doesnt-mean-easy-security": {
+    "status": "awaiting_approval",
+    "issue": 35,
+    "at": "2026-12-02T19:07:50+00:00"
+  },
+  "2026-12-new-django4shell-vulnerability-enables": {
+    "status": "awaiting_approval",
+    "issue": 36,
+    "at": "2026-12-02T19:07:51+00:00"
+  },
+  "2026-12-hpe-patches-two-100-rated-flaws-that": {
+    "status": "awaiting_approval",
+    "issue": 37,
+    "at": "2026-12-02T19:07:52+00:00"
+  },
+  "2026-12-google-fixes-android-video-decoder-and": {
+    "status": "awaiting_approval",
+    "issue": 38,
+    "at": "2026-12-02T19:07:52+00:00"
   }
 }
