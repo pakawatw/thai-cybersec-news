@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HPE แพตช์ช่องโหว่คะแนนเต็ม 10 ใน Networking Central On-Premises | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="HPE ออกอัปเดตแก้ช่องโหว่ร้ายแรงหลายรายการใน Networking Central On-Premises (COP) รวมถึงสองรายการที่ได้คะแนนเต็ม 10 เพราะมีรหัสผ่านฝังอยู่ในระบบ ทำให้คนร้ายอาจยึดอุปกรณ์ได้โดยไม่ต้องล็อกอิน ผู้ดูแลควรอัปเดตเป็นเวอร์ชัน 2.5.8.13 โดยเร็ว">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HPE แพตช์ช่องโหว่คะแนนเต็ม 10 ใน Networking Central On-Premises">
+<meta property="og:description" content="HPE ออกอัปเดตแก้ช่องโหว่ร้ายแรงหลายรายการใน Networking Central On-Premises (COP) รวมถึงสองรายการที่ได้คะแนนเต็ม 10 เพราะมีรหัสผ่านฝังอยู่ในระบบ ทำให้คนร้ายอาจยึดอุปกรณ์ได้โดยไม่ต้องล็อกอิน ผู้ดูแลควรอัปเดตเป็นเวอร์ชัน 2.5.8.13 โดยเร็ว">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-hpe-patches-two-100-rated-flaws-that.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-hpe-patches-two-100-rated-flaws-that.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">2 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">HPE</span><span class="tag">ระบบเครือข่าย</span>
+  </div>
+  <h1>HPE แพตช์ช่องโหว่คะแนนเต็ม 10 ใน Networking Central On-Premises</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>HPE ออกอัปเดตแก้ช่องโหว่ร้ายแรงหลายรายการใน Networking Central On-Premises (COP) รวมถึงสองรายการที่ได้คะแนนเต็ม 10 เพราะมีรหัสผ่านฝังอยู่ในระบบ ทำให้คนร้ายอาจยึดอุปกรณ์ได้โดยไม่ต้องล็อกอิน ผู้ดูแลควรอัปเดตเป็นเวอร์ชัน 2.5.8.13 โดยเร็ว</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-hpe-patches-two-100-rated-flaws-that.png" alt="HPE แพตช์ช่องโหว่คะแนนเต็ม 10 ใน Networking Central On-Premises" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Hewlett Packard Enterprise (HPE) ออกอัปเดตแก้ช่องโหว่ใน Networking Central On-Premises (COP) ซึ่งเป็นระบบที่องค์กรใช้บริหารจัดการอุปกรณ์เครือข่ายของตัวเอง ช่องโหว่สองรายการได้คะแนน CVSS 10.0 ซึ่งเป็นคะแนนสูงสุด</p><p>CVE-2026-137285 เกิดจากรหัสผ่านที่ฝังไว้ในระบบ ทำให้คนร้ายที่เข้าถึงเครือข่ายได้ล็อกอินผ่าน SSH และได้สิทธิ์ผู้ดูแลเต็มรูปแบบโดยไม่ต้องรู้รหัสผ่านใด ๆ ส่วน CVE-2026-137286 ก็เกิดจากรหัสผ่านฝังในระบบเช่นกัน และทำให้คนร้ายอ่านหรือแก้ไขข้อมูลสำคัญได้</p><p>นอกจากนี้ยังมีช่องโหว่คะแนน 8.3 ถึง 9.9 อีกหลายรายการ เช่น การยกระดับสิทธิ์เป็นผู้ดูแล การแทรกคำสั่ง (command injection) การข้ามการยืนยันตัวตนใน API และ SSRF ช่องโหว่ทั้งหมดกระทบเวอร์ชัน 2.5.8.12 และต่ำกว่า และแก้แล้วในเวอร์ชัน 2.5.8.13</p><p>HPE ระบุว่าพบช่องโหว่ทั้งหมดเองจากการตรวจสอบภายใน และยังไม่พบการโจมตีจริง แต่เร่งให้ลูกค้าอัปเดตโดยเร็วเพราะช่องโหว่มีความซับซ้อน กว้าง และส่งผลกระทบสูง</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>SecurityOnline รายงานว่าประกาศ HPESBNW05189 ซึ่งออกวันที่ 1 ธันวาคม 2026 แก้ช่องโหว่รวม 21 รายการ และระบุว่าเวอร์ชันที่หมดระยะการดูแลแล้วให้ถือว่าได้รับผลกระทบด้วย</p><p>HPE ยังไม่พบการเผยแพร่โค้ดโจมตีต่อสาธารณะ สำหรับองค์กรที่ยังอัปเดตไม่ได้ HPE แนะนำให้แยกหน้าจัดการแบบ CLI และเว็บไว้ใน VLAN เฉพาะ ใช้ไฟร์วอลล์จำกัดการเข้าถึง และเก็บบันทึกการใช้งานของผู้ใช้</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ใช้ HPE Networking Central On-Premises เวอร์ชัน 2.5.8.12 หรือต่ำกว่า</li><li>องค์กรที่เปิดหน้าจัดการระบบหรือ SSH ให้เข้าถึงได้จากเครือข่ายกว้าง</li><li>ผู้ใช้ทั่วไปไม่ได้รับผลกระทบโดยตรง</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต Networking Central On-Premises เป็นเวอร์ชัน 2.5.8.13 หรือใหม่กว่าโดยเร็ว</li><li>ระหว่างรออัปเดต ให้จำกัดการเข้าถึงหน้าจัดการ CLI และเว็บไว้ใน VLAN เฉพาะ และกั้นด้วยไฟร์วอลล์</li><li>ห้ามเปิดพอร์ต SSH และหน้าจัดการของระบบนี้ออกสู่อินเทอร์เน็ต</li><li>ตรวจบันทึกการล็อกอิน SSH และการเปลี่ยนค่าคอนฟิกของอุปกรณ์ที่ระบบดูแล ว่ามีความผิดปกติหรือไม่</li><li>หากใช้เวอร์ชันที่หมดระยะการดูแลแล้ว ให้วางแผนย้ายไปเวอร์ชันที่ยังได้รับแพตช์</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Hard-coded credentials</dt><dd>ชื่อผู้ใช้หรือรหัสผ่านที่ผู้ผลิตฝังไว้ในซอฟต์แวร์ ผู้ใช้เปลี่ยนเองไม่ได้ ถ้าคนร้ายรู้ก็เข้าระบบได้ทุกเครื่อง</dd><dt>CVSS</dt><dd>คะแนนความร้ายแรงของช่องโหว่ จาก 0 ถึง 10 ยิ่งสูงยิ่งอันตราย</dd><dt>SSRF</dt><dd>ช่องโหว่ที่หลอกให้เซิร์ฟเวอร์ไปดึงข้อมูลจากที่อื่นแทนคนร้าย</dd><dt>VLAN</dt><dd>การแบ่งเครือข่ายออกเป็นส่วนย่อย ๆ เพื่อแยกเครื่องสำคัญออกจากเครื่องทั่วไป</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html" rel="noopener" target="_blank">HPE Patches Two 10.0-Rated Flaws That Could Allow Full Appliance Takeover and Data Access</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://securityonline.info/hpe-cop-2-5-8-13-central-on-premises-flaws/" rel="noopener" target="_blank">SecurityOnline: HPE COP 2.5.8.13 Fixes 21 Flaws, CVE-2026-137285 Login Rated CVSS 10.0</a> <span class="src">securityonline.info</span></li><li><a href="https://cvefeed.io/vuln/detail/CVE-2026-137285" rel="noopener" target="_blank">CVE-2026-137285 (cvefeed.io)</a> <span class="src">cvefeed.io</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

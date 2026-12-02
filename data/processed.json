@@ -354,29 +354,29 @@
       "at": "2026-12-02T06:49:38+00:00"
     },
     "https://thehackernews.com/2026/12/new-tzrat-android-malware-silently.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-new-tzrat-android-malware-silently",
-      "at": "2026-12-02T15:35:18+00:00"
+      "at": "2026-12-02T18:50:27+00:00"
     },
     "https://thehackernews.com/2026/12/foundational-doesnt-mean-easy-security.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-foundational-doesnt-mean-easy-security",
-      "at": "2026-12-02T15:35:18+00:00"
+      "at": "2026-12-02T18:50:27+00:00"
     },
     "https://thehackernews.com/2026/12/new-django4shell-vulnerability-enables.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-new-django4shell-vulnerability-enables",
-      "at": "2026-12-02T15:35:18+00:00"
+      "at": "2026-12-02T18:50:27+00:00"
     },
     "https://thehackernews.com/2026/12/hpe-patches-two-100-rated-flaws-that.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-hpe-patches-two-100-rated-flaws-that",
-      "at": "2026-12-02T15:35:19+00:00"
+      "at": "2026-12-02T18:50:27+00:00"
     },
     "https://thehackernews.com/2026/12/google-fixes-android-video-decoder-and.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-google-fixes-android-video-decoder-and",
-      "at": "2026-12-02T18:47:45+00:00"
+      "at": "2026-12-02T18:50:27+00:00"
     }
   }
 }
