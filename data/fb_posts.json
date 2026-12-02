@@ -158,5 +158,10 @@
     "status": "awaiting_approval",
     "issue": 32,
     "at": "2026-12-01T18:49:55+00:00"
+  },
+  "2026-12-microsoft-details-ai-assisted-isp": {
+    "status": "awaiting_approval",
+    "issue": 33,
+    "at": "2026-12-02T06:50:00+00:00"
   }
 }
