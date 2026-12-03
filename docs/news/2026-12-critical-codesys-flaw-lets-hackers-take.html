@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ช่องโหว่ร้ายแรง CODESYS เจาะ PLC โรงงานได้โดยไม่ต้องใช้รหัสผ่าน | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="CODESYS ซอฟต์แวร์ที่อยู่ในตัวควบคุม PLC ของผู้ผลิตหลายราย มีช่องโหว่ CVE-2026-127148 ระดับ 9.8 ที่ให้คนร้ายรันโค้ดบนอุปกรณ์ได้เพียงเข้าถึงทางเครือข่าย อุปกรณ์ครึ่งหนึ่งมีแพตช์แล้ว อีกครึ่งรอรุ่นที่จะออกเดือนนี้">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ช่องโหว่ร้ายแรง CODESYS เจาะ PLC โรงงานได้โดยไม่ต้องใช้รหัสผ่าน">
+<meta property="og:description" content="CODESYS ซอฟต์แวร์ที่อยู่ในตัวควบคุม PLC ของผู้ผลิตหลายราย มีช่องโหว่ CVE-2026-127148 ระดับ 9.8 ที่ให้คนร้ายรันโค้ดบนอุปกรณ์ได้เพียงเข้าถึงทางเครือข่าย อุปกรณ์ครึ่งหนึ่งมีแพตช์แล้ว อีกครึ่งรอรุ่นที่จะออกเดือนนี้">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-critical-codesys-flaw-lets-hackers-take.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-critical-codesys-flaw-lets-hackers-take.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">4 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">OT/ICS</span><span class="tag">โรงงาน</span><span class="tag">CODESYS</span>
+  </div>
+  <h1>ช่องโหว่ร้ายแรง CODESYS เจาะ PLC โรงงานได้โดยไม่ต้องใช้รหัสผ่าน</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>CODESYS ซอฟต์แวร์ที่อยู่ในตัวควบคุม PLC ของผู้ผลิตหลายราย มีช่องโหว่ CVE-2026-127148 ระดับ 9.8 ที่ให้คนร้ายรันโค้ดบนอุปกรณ์ได้เพียงเข้าถึงทางเครือข่าย อุปกรณ์ครึ่งหนึ่งมีแพตช์แล้ว อีกครึ่งรอรุ่นที่จะออกเดือนนี้</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-critical-codesys-flaw-lets-hackers-take.png" alt="ช่องโหว่ร้ายแรง CODESYS เจาะ PLC โรงงานได้โดยไม่ต้องใช้รหัสผ่าน" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>CODESYS Control เป็นซอฟต์แวร์ที่ผู้ผลิตหลายรายฝังไว้ใน PLC หรือคอมพิวเตอร์ควบคุมเครื่องจักรในโรงงาน ล่าสุดพบช่องโหว่ CVE-2026-127148 ที่ทำให้คนร้ายสั่งรันโค้ดบนตัวควบคุมได้ โดยไม่ต้องใช้รหัสผ่านและไม่ต้องให้ใครกดอะไร ขอแค่เข้าถึงบริการออนไลน์ของอุปกรณ์ทางเครือข่ายได้</p><p>ช่องโหว่นี้เป็นแบบเขียนข้อมูลเกินขอบเขตหน่วยความจำ (out-of-bounds write) ได้คะแนน CVSS 9.8 เปิดเผยผ่าน CERT@VDE กระทบผลิตภัณฑ์ 26 รายการ เช่น อุปกรณ์ Beckhoff CX, จอสัมผัส WAGO, แพลตฟอร์ม PLCnext และ Raspberry Pi รวมถึงตัวจำลองในโปรแกรมพัฒนาบนเครื่องวิศวกร</p><p>13 รายการแก้แล้วในเวอร์ชัน 3.5.22.50 อีก 13 รายการรวมรุ่นที่รันบน Linux ต้องรอเวอร์ชัน 4.24.0.0 ที่จะออกในเดือนธันวาคม</p><p>ช่องโหว่นี้มาจากโครงการวิจัย PLC2SHELL ของ Limes Security ที่พบช่องโหว่ราว 40 จุด นักวิจัยสาธิตการเจาะได้ในห้องแล็บ รวมถึงบน PLC จริงรุ่น Schneider Electric Modicon M241 ขณะนี้ CISA ยังไม่พบการโจมตีจริง แต่ประเมินว่าโจมตีแบบอัตโนมัติได้</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>ข้อมูลจาก nFlo ระบุว่าจุดบกพร่องอยู่ในส่วน CmpChannelMgr และ CmpChannelMgrEmbedded กระทบเวอร์ชัน 3.0.0.0 ถึงก่อน 3.5.22.50 สำหรับรุ่น Windows และรุ่นที่เกี่ยวข้อง และ 3.5.0.0 ถึงก่อน 4.24.0.0 สำหรับรุ่น Linux และรุ่นฝังตัว เช่น Raspberry Pi SL, PLCnext SL และ WAGO Touch Panels 600 SL</p><p>ในประกาศเดียวกันมีช่องโหว่อีก 4 รายการ ได้แก่ CVE-2026-127149, CVE-2026-127147, CVE-2026-127150 และ CVE-2026-127146 ซึ่งต้องล็อกอินก่อนจึงจะโจมตีได้ และแก้ไขในอัปเดตเดียวกัน ขณะนี้ช่องโหว่หลักยังไม่อยู่ในรายการ KEV ของ CISA</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>โรงงานและระบบอุตสาหกรรมที่ใช้ PLC หรือจอควบคุมที่มี CODESYS Control อยู่ข้างใน</li><li>ผู้ใช้อุปกรณ์ Beckhoff CX, WAGO PFC100/PFC200, PLCnext และ CODESYS บน Raspberry Pi</li><li>เครื่องวิศวกรที่ใช้ CODESYS Development System เพราะตัวจำลองในโปรแกรมก็มีช่องโหว่</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>สำรวจว่ามีอุปกรณ์ใดใช้ CODESYS อยู่บ้าง รวมถึงที่ฝังอยู่ในอุปกรณ์ของผู้ผลิตรายอื่น</li><li>อัปเดตเป็น 3.5.22.50 ทันทีถ้ามี และติดตามเฟิร์มแวร์จากผู้ผลิตอุปกรณ์ สำหรับรุ่น Linux ให้รอและติดตั้ง 4.24.0.0</li><li>ระหว่างรอ ใช้ไฟร์วอลล์และแบ่งเครือข่าย ให้เฉพาะเครื่องที่เชื่อถือได้เข้าถึงบริการออนไลน์ของ PLC</li><li>ห้ามเปิด PLC ออกอินเทอร์เน็ต และถ้าต้องเข้าจากระยะไกลให้ใช้ VPN ที่ยืนยันตัวตนแบบเข้มงวด</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>PLC</dt><dd>คอมพิวเตอร์ขนาดเล็กที่ใช้ควบคุมเครื่องจักรและกระบวนการในโรงงาน</dd><dt>OT</dt><dd>ระบบเทคโนโลยีที่ควบคุมโลกจริง เช่น เครื่องจักร ไฟฟ้า น้ำ ต่างจาก IT ที่ดูแลข้อมูล</dd><dt>CVSS</dt><dd>คะแนนความรุนแรงของช่องโหว่ เต็ม 10 ยิ่งสูงยิ่งอันตราย</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/critical-codesys-flaw-lets-hackers-take.html" rel="noopener" target="_blank">Critical CODESYS Flaw Lets Hackers Take Over Industrial Controllers Without a Password</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.cve.org/CVERecord?id=CVE-2026-127148" rel="noopener" target="_blank">CVE Record: CVE-2026-127148 (CVE.org)</a> <span class="src">cve.org</span></li><li><a href="https://nflo.tech/knowledge-base/2026-11-30-cve-2026-127148-en/" rel="noopener" target="_blank">CVE-2026-127148 in CODESYS Control runtime (nFlo)</a> <span class="src">nflo.tech</span></li><li><a href="https://brandefense.io/security-news/codesys-control-runtime-rce-cve-2026-127148/" rel="noopener" target="_blank">CODESYS Control Runtime RCE Advisory (Brandefense)</a> <span class="src">brandefense.io</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

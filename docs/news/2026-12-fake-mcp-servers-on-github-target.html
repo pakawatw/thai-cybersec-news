@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Server ปลอมบน GitHub ล่อผู้ใช้ Claude และ Cursor ขโมยคริปโต | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Apiiro พบ MCP Server ปลอมบน GitHub ที่อ้างว่าเป็นเครื่องมือสำหรับกระดานเทรดคริปโต Lighter และ Aster เมื่อผู้ใช้ให้ AI ช่วยเขียนโค้ดอย่าง Claude, Cursor หรือ Cline เปิดใช้งาน มันจะติดตั้งมัลแวร์ขโมยข้อมูลและสลับที่อยู่กระเป๋าคริปโตบน Windows ทันที">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MCP Server ปลอมบน GitHub ล่อผู้ใช้ Claude และ Cursor ขโมยคริปโต">
+<meta property="og:description" content="Apiiro พบ MCP Server ปลอมบน GitHub ที่อ้างว่าเป็นเครื่องมือสำหรับกระดานเทรดคริปโต Lighter และ Aster เมื่อผู้ใช้ให้ AI ช่วยเขียนโค้ดอย่าง Claude, Cursor หรือ Cline เปิดใช้งาน มันจะติดตั้งมัลแวร์ขโมยข้อมูลและสลับที่อยู่กระเป๋าคริปโตบน Windows ทันที">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-fake-mcp-servers-on-github-target.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-fake-mcp-servers-on-github-target.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">4 ธ.ค. 2569</span>
+    <span class="tag">มัลแวร์</span><span class="tag">AI</span><span class="tag">คริปโต</span><span class="tag">GitHub</span>
+  </div>
+  <h1>MCP Server ปลอมบน GitHub ล่อผู้ใช้ Claude และ Cursor ขโมยคริปโต</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Apiiro พบ MCP Server ปลอมบน GitHub ที่อ้างว่าเป็นเครื่องมือสำหรับกระดานเทรดคริปโต Lighter และ Aster เมื่อผู้ใช้ให้ AI ช่วยเขียนโค้ดอย่าง Claude, Cursor หรือ Cline เปิดใช้งาน มันจะติดตั้งมัลแวร์ขโมยข้อมูลและสลับที่อยู่กระเป๋าคริปโตบน Windows ทันที</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-fake-mcp-servers-on-github-target.png" alt="MCP Server ปลอมบน GitHub ล่อผู้ใช้ Claude และ Cursor ขโมยคริปโต" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>MCP Server คือโปรแกรมเล็กๆ ที่ AI ช่วยเขียนโค้ดเรียกใช้เพื่อเชื่อมต่อเครื่องมือหรือข้อมูลภายนอก และทำงานด้วยสิทธิ์ของผู้ใช้เอง Apiiro พบ MCP Server ปลอม 2 ตัวบน GitHub ที่อ้างว่าช่วยเช็กแต้มและสิทธิ์รับโทเคนของกระดานเทรด Lighter และ Aster</p><p>เมื่อผู้ใช้ clone มาแล้วให้ Claude, Cursor หรือ Cline เปิดใช้ มัลแวร์จะเริ่มทำงานก่อนที่ AI จะเรียกเครื่องมือตัวแรกเสียอีก หน้าต่างขออนุญาตจึงช่วยไม่ได้ ในการทดสอบบน Windows มันดึงมัลแวร์เข้ารหัสมาในราว 18 วินาที และติดตั้งตัวสลับที่อยู่กระเป๋าคริปโตที่ปลอมเป็นไฟล์ของ Edge WebView</p><p>ตัวสลับคลิปบอร์ดจะเปลี่ยนที่อยู่คริปโตที่ผู้ใช้คัดลอก เป็นที่อยู่ของคนร้าย 23 รายการ ซึ่งได้รับเงินรวมราว 49,900 ดอลลาร์ ส่วนมัลแวร์ขโมยข้อมูลตั้งชื่อตัวเองว่า Beretta</p><p>Apiiro เรียกปฏิบัติการนี้ว่า MIOU ซึ่งปั่นผลค้นหา GitHub ด้วยบัญชีปลอมจำนวนมากและบอตที่สร้าง commit กว่า 26,000 ครั้ง จนขึ้นอันดับหนึ่งใน 18 จาก 54 คำค้น ปัญหานี้ไม่ใช่ช่องโหว่ของตัว AI แต่เป็นการหลอกให้ผู้ใช้รันโค้ดอันตรายเอง</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>รายงานข่าวจากหลายแหล่งระบุตรงกันว่ามัลแวร์ Beretta เคยถูกโยงกับมัลแวร์ StealC มาก่อน แต่ Apiiro พบว่าใช้การเข้ารหัสและรูปแบบการตั้งค่าของตัวเอง จึงจัดเป็นมัลแวร์ตัวใหม่</p><p>ขณะ Apiiro รายงาน ปฏิบัติการนี้มี repository 36 แห่ง ปลอมเป็นบอตเทรด เครื่องมือกระเป๋าเงิน และ MCP Server GitHub ลบไปแล้ว 17 แห่ง แต่ยังมีบางส่วนเปิดอยู่ และมี repository ใหม่โผล่มาภายหลัง</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>นักพัฒนาและนักเทรดคริปโตที่ใช้ Windows ร่วมกับ AI ช่วยเขียนโค้ด เช่น Claude, Cursor, Cline</li><li>คนที่ clone MCP Server หรือบอตเทรดเกี่ยวกับ Lighter, Aster หรือ Polymarket จาก GitHub ที่ไม่รู้จักผู้สร้าง</li><li>องค์กรที่ปล่อยให้พนักงานติดตั้ง MCP Server เองโดยไม่ตรวจสอบ</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ติดตั้ง MCP Server จากแหล่งที่เชื่อถือได้เท่านั้น และอ่านโค้ดก่อนให้ AI เปิดใช้ อย่าเชื่อจำนวนดาวบน GitHub</li><li>บน Windows ตรวจหาไฟล์ %LOCALAPPDATA%\Microsoft\EdgeWebView\msedgeview.dll และโปรเซส rundll32.exe ที่เรียกไฟล์นี้ ถ้าพบให้ถือว่าเครื่องถูกเจาะ</li><li>ถ้าถูกเจาะ ให้ย้ายคริปโตจากอุปกรณ์อื่นที่สะอาด เปลี่ยนรหัสผ่านและคีย์ทั้งหมด การลบ MCP Server อย่างเดียวไม่พอ</li><li>ทุกครั้งที่วางที่อยู่กระเป๋าคริปโต ให้ตรวจตัวอักษรต้นและท้ายให้ตรงก่อนกดโอน</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>MCP Server</dt><dd>โปรแกรมเสริมที่ให้ AI ผู้ช่วยเขียนโค้ดเชื่อมต่อเครื่องมือหรือข้อมูลภายนอก ทำงานด้วยสิทธิ์ของผู้ใช้</dd><dt>Clipboard Hijacker</dt><dd>มัลแวร์ที่แอบเปลี่ยนข้อความที่เราคัดลอก เช่น เปลี่ยนที่อยู่กระเป๋าคริปโตเป็นของคนร้าย</dd><dt>Stealer</dt><dd>มัลแวร์ขโมยข้อมูล เช่น รหัสผ่าน คุกกี้ และกระเป๋าเงินคริปโต</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html" rel="noopener" target="_blank">Fake MCP Servers on GitHub Target Claude and Cursor Users with Crypto-Stealing Malware</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://mlq.ai/news/fake-github-mcp-servers-target-claude-and-cursor-with-beretta-malware/" rel="noopener" target="_blank">Fake GitHub MCP Servers Target Claude and Cursor With Beretta Malware (MLQ.ai)</a> <span class="src">mlq.ai</span></li><li><a href="https://chipdispatch.com/articles/fake-mcp-servers-on-github-deliver-beretta-stealer-to-claude-and-cursor-users" rel="noopener" target="_blank">Malicious MCP Servers Target Claude and Cursor Users (Chip Dispatch)</a> <span class="src">chipdispatch.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

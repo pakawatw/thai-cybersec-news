@@ -1,0 +1,73 @@
+{
+  "title_th": "MCP Server ปลอมบน GitHub ล่อผู้ใช้ Claude และ Cursor ขโมยคริปโต",
+  "summary_th": "Apiiro พบ MCP Server ปลอมบน GitHub ที่อ้างว่าเป็นเครื่องมือสำหรับกระดานเทรดคริปโต Lighter และ Aster เมื่อผู้ใช้ให้ AI ช่วยเขียนโค้ดอย่าง Claude, Cursor หรือ Cline เปิดใช้งาน มันจะติดตั้งมัลแวร์ขโมยข้อมูลและสลับที่อยู่กระเป๋าคริปโตบน Windows ทันที",
+  "severity": "high",
+  "tags": [
+    "มัลแวร์",
+    "AI",
+    "คริปโต",
+    "GitHub"
+  ],
+  "what_happened": [
+    "MCP Server คือโปรแกรมเล็กๆ ที่ AI ช่วยเขียนโค้ดเรียกใช้เพื่อเชื่อมต่อเครื่องมือหรือข้อมูลภายนอก และทำงานด้วยสิทธิ์ของผู้ใช้เอง Apiiro พบ MCP Server ปลอม 2 ตัวบน GitHub ที่อ้างว่าช่วยเช็กแต้มและสิทธิ์รับโทเคนของกระดานเทรด Lighter และ Aster",
+    "เมื่อผู้ใช้ clone มาแล้วให้ Claude, Cursor หรือ Cline เปิดใช้ มัลแวร์จะเริ่มทำงานก่อนที่ AI จะเรียกเครื่องมือตัวแรกเสียอีก หน้าต่างขออนุญาตจึงช่วยไม่ได้ ในการทดสอบบน Windows มันดึงมัลแวร์เข้ารหัสมาในราว 18 วินาที และติดตั้งตัวสลับที่อยู่กระเป๋าคริปโตที่ปลอมเป็นไฟล์ของ Edge WebView",
+    "ตัวสลับคลิปบอร์ดจะเปลี่ยนที่อยู่คริปโตที่ผู้ใช้คัดลอก เป็นที่อยู่ของคนร้าย 23 รายการ ซึ่งได้รับเงินรวมราว 49,900 ดอลลาร์ ส่วนมัลแวร์ขโมยข้อมูลตั้งชื่อตัวเองว่า Beretta",
+    "Apiiro เรียกปฏิบัติการนี้ว่า MIOU ซึ่งปั่นผลค้นหา GitHub ด้วยบัญชีปลอมจำนวนมากและบอตที่สร้าง commit กว่า 26,000 ครั้ง จนขึ้นอันดับหนึ่งใน 18 จาก 54 คำค้น ปัญหานี้ไม่ใช่ช่องโหว่ของตัว AI แต่เป็นการหลอกให้ผู้ใช้รันโค้ดอันตรายเอง"
+  ],
+  "extra_details": [
+    "รายงานข่าวจากหลายแหล่งระบุตรงกันว่ามัลแวร์ Beretta เคยถูกโยงกับมัลแวร์ StealC มาก่อน แต่ Apiiro พบว่าใช้การเข้ารหัสและรูปแบบการตั้งค่าของตัวเอง จึงจัดเป็นมัลแวร์ตัวใหม่",
+    "ขณะ Apiiro รายงาน ปฏิบัติการนี้มี repository 36 แห่ง ปลอมเป็นบอตเทรด เครื่องมือกระเป๋าเงิน และ MCP Server GitHub ลบไปแล้ว 17 แห่ง แต่ยังมีบางส่วนเปิดอยู่ และมี repository ใหม่โผล่มาภายหลัง"
+  ],
+  "who_affected": [
+    "นักพัฒนาและนักเทรดคริปโตที่ใช้ Windows ร่วมกับ AI ช่วยเขียนโค้ด เช่น Claude, Cursor, Cline",
+    "คนที่ clone MCP Server หรือบอตเทรดเกี่ยวกับ Lighter, Aster หรือ Polymarket จาก GitHub ที่ไม่รู้จักผู้สร้าง",
+    "องค์กรที่ปล่อยให้พนักงานติดตั้ง MCP Server เองโดยไม่ตรวจสอบ"
+  ],
+  "what_to_do": [
+    "ติดตั้ง MCP Server จากแหล่งที่เชื่อถือได้เท่านั้น และอ่านโค้ดก่อนให้ AI เปิดใช้ อย่าเชื่อจำนวนดาวบน GitHub",
+    "บน Windows ตรวจหาไฟล์ %LOCALAPPDATA%\\Microsoft\\EdgeWebView\\msedgeview.dll และโปรเซส rundll32.exe ที่เรียกไฟล์นี้ ถ้าพบให้ถือว่าเครื่องถูกเจาะ",
+    "ถ้าถูกเจาะ ให้ย้ายคริปโตจากอุปกรณ์อื่นที่สะอาด เปลี่ยนรหัสผ่านและคีย์ทั้งหมด การลบ MCP Server อย่างเดียวไม่พอ",
+    "ทุกครั้งที่วางที่อยู่กระเป๋าคริปโต ให้ตรวจตัวอักษรต้นและท้ายให้ตรงก่อนกดโอน"
+  ],
+  "glossary": [
+    {
+      "term": "MCP Server",
+      "meaning": "โปรแกรมเสริมที่ให้ AI ผู้ช่วยเขียนโค้ดเชื่อมต่อเครื่องมือหรือข้อมูลภายนอก ทำงานด้วยสิทธิ์ของผู้ใช้"
+    },
+    {
+      "term": "Clipboard Hijacker",
+      "meaning": "มัลแวร์ที่แอบเปลี่ยนข้อความที่เราคัดลอก เช่น เปลี่ยนที่อยู่กระเป๋าคริปโตเป็นของคนร้าย"
+    },
+    {
+      "term": "Stealer",
+      "meaning": "มัลแวร์ขโมยข้อมูล เช่น รหัสผ่าน คุกกี้ และกระเป๋าเงินคริปโต"
+    }
+  ],
+  "card_lines": [
+    "MCP Server ปลอม",
+    "ล่อผู้ใช้ AI",
+    "ขโมยคริปโต"
+  ],
+  "fb_caption": "🤖 ใช้ Claude หรือ Cursor ต่อ MCP Server จาก GitHub? ระวังของปลอม!\n\n🪤 พบ MCP Server ปลอมอ้างเป็นเครื่องมือกระดานเทรด Lighter และ Aster แค่เปิดใช้ มัลแวร์ก็ทำงานทันที\n💸 แอบสลับที่อยู่กระเป๋าคริปโตตอนคัดลอก คนร้ายได้เงินไปแล้วราว 49,900 ดอลลาร์\n✅ ติดตั้งจากแหล่งที่เชื่อถือได้ อ่านโค้ดก่อนใช้ และเช็กที่อยู่ก่อนโอนทุกครั้ง",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "AI",
+    "คริปโต",
+    "มัลแวร์"
+  ],
+  "references": [
+    {
+      "title": "Fake GitHub MCP Servers Target Claude and Cursor With Beretta Malware (MLQ.ai)",
+      "url": "https://mlq.ai/news/fake-github-mcp-servers-target-claude-and-cursor-with-beretta-malware/"
+    },
+    {
+      "title": "Malicious MCP Servers Target Claude and Cursor Users (Chip Dispatch)",
+      "url": "https://chipdispatch.com/articles/fake-mcp-servers-on-github-deliver-beretta-stealer-to-claude-and-cursor-users"
+    }
+  ],
+  "slug": "2026-12-fake-mcp-servers-on-github-target",
+  "source_url": "https://thehackernews.com/2026/12/fake-mcp-servers-on-github-target.html",
+  "source_title": "Fake MCP Servers on GitHub Target Claude and Cursor Users with Crypto-Stealing Malware",
+  "published": "2026-12-03T17:04:49+00:00",
+  "created": "2026-12-03T18:50:46+00:00"
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>พบ 8 แพ็กเกจ PyPI ซ่อนมัลแวร์ ปลุกตัวเองเมื่อเจอเครื่องนักพัฒนา | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="นักวิจัยจาก Island พบแคมเปญมัลแวร์บน PyPI ใช้เทคนิคใหม่ชื่อ DevGating ที่จะเงียบอยู่จนกว่าจะรันบนเครื่องนักพัฒนาจริง โดยใช้ชื่อโมดูล Python ที่โหลดอยู่เป็นกุญแจถอดรหัสมัลแวร์ ทำให้เครื่องมือสแกนตรวจไม่เจอ">
+<meta property="og:type" content="article">
+<meta property="og:title" content="พบ 8 แพ็กเกจ PyPI ซ่อนมัลแวร์ ปลุกตัวเองเมื่อเจอเครื่องนักพัฒนา">
+<meta property="og:description" content="นักวิจัยจาก Island พบแคมเปญมัลแวร์บน PyPI ใช้เทคนิคใหม่ชื่อ DevGating ที่จะเงียบอยู่จนกว่าจะรันบนเครื่องนักพัฒนาจริง โดยใช้ชื่อโมดูล Python ที่โหลดอยู่เป็นกุญแจถอดรหัสมัลแวร์ ทำให้เครื่องมือสแกนตรวจไม่เจอ">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-8-malicious-pypi-packages-use-python.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-8-malicious-pypi-packages-use-python.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">4 ธ.ค. 2569</span>
+    <span class="tag">Supply Chain</span><span class="tag">มัลแวร์</span><span class="tag">Python</span><span class="tag">นักพัฒนา</span>
+  </div>
+  <h1>พบ 8 แพ็กเกจ PyPI ซ่อนมัลแวร์ ปลุกตัวเองเมื่อเจอเครื่องนักพัฒนา</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>นักวิจัยจาก Island พบแคมเปญมัลแวร์บน PyPI ใช้เทคนิคใหม่ชื่อ DevGating ที่จะเงียบอยู่จนกว่าจะรันบนเครื่องนักพัฒนาจริง โดยใช้ชื่อโมดูล Python ที่โหลดอยู่เป็นกุญแจถอดรหัสมัลแวร์ ทำให้เครื่องมือสแกนตรวจไม่เจอ</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-8-malicious-pypi-packages-use-python.png" alt="พบ 8 แพ็กเกจ PyPI ซ่อนมัลแวร์ ปลุกตัวเองเมื่อเจอเครื่องนักพัฒนา" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Island บริษัทด้านความปลอดภัย พบแคมเปญที่ปล่อยแพ็กเกจอันตรายบน PyPI (คลังไลบรารีของภาษา Python) มาตั้งแต่ 25 กันยายน 2026 รวม 4 ระลอก 8 แพ็กเกจ คนร้ายค่อยๆ ปรับวิธีหลบการตรวจจับมาเรื่อยๆ</p><p>จุดเด่นคือเทคนิคที่นักวิจัยตั้งชื่อว่า DevGating มัลแวร์จะไม่ทำอะไรเลยจนกว่าจะเห็นว่าในโปรแกรม Python มีการโหลดโมดูลของไลบรารียอดนิยม requests อยู่แล้ว จากนั้นจึงใช้ชื่อโมดูลนั้นสร้างกุญแจถอดรหัสโค้ดอันตราย เครื่องมือสแกนที่ทดสอบแพ็กเกจเดี่ยวๆ จึงเห็นว่าปลอดภัย</p><p>คนร้ายยังแบ่งมัลแวร์ไว้ใน 2 แพ็กเกจจากคนละบัญชี เช่น mailreader ที่ใช้งานอ่านอีเมลได้จริง แต่ซ่อนข้อมูลอันตรายในไฟล์ default.config และต้องใช้คู่กับ confext ที่เป็นตัวเปิดไฟล์นั้น ถ้าดูทีละแพ็กเกจจะไม่เห็นภาพรวม</p><p>เมื่อทำงาน มัลแวร์จะวางไฟล์ .pth ให้ตัวเองรันทุกครั้งที่เปิด Python แม้จะลบแพ็กเกจไปแล้ว แล้วดึงโค้ดจากบริการเก็บ JSON ชื่อ npoint.io มารันในหน่วยความจำบน Linux ระลอกก่อนหน้าเคยส่งโทรจันควบคุมเครื่องระยะไกล (RAT)</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>รายงานของ Island ระบุว่าไฟล์ที่ใช้ฝังตัวชื่อ py_abi2-log.pth ซึ่งไปโหลดแพ็กเกจ py_log2 และเพราะไฟล์นี้ไม่ได้เป็นของแพ็กเกจใด การสั่ง pip uninstall mailreader จึงลบมันไม่ออก ส่วนคู่ colook และ basic-crypt ปลอมเป็นไฟล์ _distutils_hack และ distutils-precedence.pth</p><p>Island แนะนำให้องค์กรกำหนดนโยบายการติดตั้งแพ็กเกจ เพื่อไม่ให้ AI ช่วยเขียนโค้ดเพิ่มแพ็กเกจที่ไม่ได้รับอนุมัติ ตรวจแพ็กเกจที่ติดตั้งไว้ซ้ำเป็นระยะแม้เวอร์ชันไม่เปลี่ยน และปิดการเข้าถึงเว็บแปะข้อความหรือบริการเก็บข้อมูลแบบไม่ระบุตัวตนจากระบบ CI/CD และระบบจริง</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>นักพัฒนา Python ที่ติดตั้ง mailreader, confext, webreader, pafer, resion, pafex, colook หรือ basic-crypt</li><li>องค์กรที่ระบบ CI/CD หรือเซิร์ฟเวอร์ดึงแพ็กเกจจาก PyPI โดยไม่ตรวจสอบ</li><li>คนที่ค้นหาไลบรารีเล็กๆ บน PyPI แล้วติดตั้งตัวแรกที่เจอ</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ตรวจด้วย pip list ว่ามีแพ็กเกจในรายชื่อนี้หรือไม่ ถ้ามีให้ลบ และตรวจหาไฟล์ .pth แปลกๆ เช่น py_abi2-log.pth ในโฟลเดอร์ site-packages</li><li>ถ้าพบ ให้ถือว่าเครื่องถูกเจาะ เปลี่ยนรหัสผ่าน โทเคน และคีย์ทั้งหมดที่เคยใช้บนเครื่องนั้น</li><li>ก่อนติดตั้งไลบรารีใหม่ ดูผู้ดูแล จำนวนผู้ใช้ และประวัติของแพ็กเกจ อย่าติดตั้งตัวแรกที่ค้นเจอ</li><li>องค์กร: ใช้รายการแพ็กเกจที่อนุมัติ ล็อกเวอร์ชัน และจำกัดการเชื่อมต่ออินเทอร์เน็ตออกจากระบบ build</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>PyPI</dt><dd>คลังรวมไลบรารีของภาษา Python ที่นักพัฒนาใช้คำสั่ง pip ดาวน์โหลด</dd><dt>Supply Chain Attack</dt><dd>การโจมตีผ่านซอฟต์แวร์หรือไลบรารีที่คนอื่นนำไปใช้ต่อ ทำให้ติดเชื้อเป็นทอดๆ</dd><dt>ไฟล์ .pth</dt><dd>ไฟล์ตั้งค่าของ Python ที่จะถูกอ่านอัตโนมัติทุกครั้งที่เปิด Python คนร้ายใช้ฝังตัว</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/8-malicious-pypi-packages-use-python.html" rel="noopener" target="_blank">8 Malicious PyPI Packages Use Python Dependencies as Keys to Unlock Hidden Malware</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.island.io/blog/devgating-the-pypi-malware-that-stays-silent-until-it-finds-a-developer" rel="noopener" target="_blank">DevGating: The PyPI Malware That Stays Silent Until It Finds a Developer (Island)</a> <span class="src">island.io</span></li><li><a href="https://intel.threadlinqs.com/threat/TL-2026-7293" rel="noopener" target="_blank">DevGating: PyPI Supply-Chain Malware (mailreader/confext, colook/basic-crypt) (Threadlinqs)</a> <span class="src">intel.threadlinqs.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

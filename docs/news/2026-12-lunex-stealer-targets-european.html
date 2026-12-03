@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>มัลแวร์ Lunex ปลอมเป็นส่วนขยาย Google Translate เล็งโรงแรมในยุโรป | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="ThreatDown พบมัลแวร์ขโมยข้อมูล Lunex เปลี่ยนวิธีแพร่ระบาดมาใช้สคริปต์หลายชั้นแทนไฟล์ติดตั้ง MSI เพื่อโจมตีธุรกิจโรงแรมในยุโรป มันติดตั้งส่วนขยายปลอม Google Translate ที่ให้คนร้ายควบคุมเบราว์เซอร์และเครื่องได้">
+<meta property="og:type" content="article">
+<meta property="og:title" content="มัลแวร์ Lunex ปลอมเป็นส่วนขยาย Google Translate เล็งโรงแรมในยุโรป">
+<meta property="og:description" content="ThreatDown พบมัลแวร์ขโมยข้อมูล Lunex เปลี่ยนวิธีแพร่ระบาดมาใช้สคริปต์หลายชั้นแทนไฟล์ติดตั้ง MSI เพื่อโจมตีธุรกิจโรงแรมในยุโรป มันติดตั้งส่วนขยายปลอม Google Translate ที่ให้คนร้ายควบคุมเบราว์เซอร์และเครื่องได้">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-lunex-stealer-targets-european.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-lunex-stealer-targets-european.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">3 ธ.ค. 2569</span>
+    <span class="tag">มัลแวร์</span><span class="tag">Infostealer</span><span class="tag">โรงแรม</span><span class="tag">ส่วนขยายเบราว์เซอร์</span>
+  </div>
+  <h1>มัลแวร์ Lunex ปลอมเป็นส่วนขยาย Google Translate เล็งโรงแรมในยุโรป</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>ThreatDown พบมัลแวร์ขโมยข้อมูล Lunex เปลี่ยนวิธีแพร่ระบาดมาใช้สคริปต์หลายชั้นแทนไฟล์ติดตั้ง MSI เพื่อโจมตีธุรกิจโรงแรมในยุโรป มันติดตั้งส่วนขยายปลอม Google Translate ที่ให้คนร้ายควบคุมเบราว์เซอร์และเครื่องได้</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-lunex-stealer-targets-european.png" alt="มัลแวร์ Lunex ปลอมเป็นส่วนขยาย Google Translate เล็งโรงแรมในยุโรป" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Lunex เป็นมัลแวร์ขโมยข้อมูลที่ขายแบบบริการ (MaaS) ให้คนร้ายหลายกลุ่ม เดิมแพร่ผ่านหน้าตรวจสอบ Cloudflare ปลอมแบบ ClickFix ที่หลอกให้ผู้ใช้รันคำสั่งเอง แล้วติดตั้งไฟล์ MSI และใช้ไดรเวอร์ที่มีช่องโหว่ปิดโปรแกรมป้องกันไวรัส</p><p>ThreatDown พบว่าแคมเปญใหม่ที่เล็งธุรกิจโรงแรมในยุโรป เปลี่ยนมาใช้ไฟล์ JScript ขนาดราว 22 MB ที่ฝากไว้บน Dropbox ซึ่งจะคลายตัวเป็นสคริปต์ PowerShell ตัวโหลด และ DLL ที่เข้ารหัสหลายชั้น ก่อนปล่อยมัลแวร์ตัวจริง ยังไม่ทราบช่องทางเริ่มต้นแน่ชัด แต่คาดว่าเป็นอีเมลฟิชชิงแบบเจาะจง</p><p>มัลแวร์ติดตั้งส่วนขยาย Chrome ที่ปลอมเป็น Google Translate ซึ่งปิดระบบป้องกัน CSP ของทุกเว็บ และมีตัวเชื่อมชื่อ com.lunex.explorer ให้คนร้ายอ่านเขียนไฟล์ รันคำสั่ง และควบคุมเบราว์เซอร์ทั้ง Chrome และ Edge</p><p>Lunex ขโมยรหัสผ่านในเบราว์เซอร์ คุกกี้ กระเป๋าเงินคริปโต ข้อมูล Telegram ข้อมูลกรอกอัตโนมัติและบัตรชำระเงิน และหาที่อยู่เซิร์ฟเวอร์สั่งการจากสัญญาอัจฉริยะบน Ethereum (EtherHiding) การบล็อกโดเมนเดียวจึงไม่พอ</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>รายงานจาก Threadlinqs และสื่ออื่นที่ติดตามเรื่องนี้ ระบุตรงกันว่าการโจมตีครั้งนี้ใช้ห่วงโซ่สคริปต์ล้วน (JScript, PowerShell, DLL เข้ารหัส) แทนไฟล์ MSI เพื่อหลบเครื่องมือที่คอยจับไฟล์ติดตั้ง</p><p>ThreatDown แนะนำให้จับพฤติกรรมแทนการจับไฟล์ เช่น โปรแกรมรันสคริปต์ที่เปิด PowerShell แบบซ่อน ไฟล์ .exe อายุสั้นในโฟลเดอร์ %LOCALAPPDATA% และส่วนขยายเบราว์เซอร์ใหม่ที่มี native messaging host</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>โรงแรมและธุรกิจท่องเที่ยวในยุโรป ซึ่งถือข้อมูลลูกค้าจำนวนมาก</li><li>ผู้ใช้ Windows ที่ใช้ Chrome หรือ Edge และเปิดไฟล์สคริปต์จากลิงก์ที่ได้รับ</li><li>ลูกค้าของธุรกิจที่ถูกเจาะ ซึ่งข้อมูลอาจถูกนำไปขายหรือใช้หลอกต่อ</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อย่าเปิดไฟล์ .js หรือสคริปต์ที่ได้มาจากอีเมลหรือลิงก์ Dropbox ที่ไม่ได้คาดหวัง</li><li>ตรวจส่วนขยายเบราว์เซอร์ ถ้าพบ Google Translate ที่ไม่ได้ติดตั้งจาก Chrome Web Store เองให้ลบทันที</li><li>องค์กร: ปิดการรันไฟล์ JScript ผ่าน Windows Script Host ถ้าไม่จำเป็น และจำกัดการติดตั้งส่วนขยายเบราว์เซอร์</li><li>ถ้าสงสัยว่าติดเชื้อ ให้เปลี่ยนรหัสผ่านจากเครื่องอื่น ออกจากระบบทุกอุปกรณ์ และแจ้งธนาคารเรื่องบัตรที่บันทึกในเบราว์เซอร์</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Infostealer</dt><dd>มัลแวร์ที่ขโมยรหัสผ่าน คุกกี้ และข้อมูลสำคัญจากเครื่อง</dd><dt>MaaS</dt><dd>Malware-as-a-Service คือการขายหรือให้เช่ามัลแวร์สำเร็จรูปแก่คนร้ายรายอื่น</dd><dt>EtherHiding</dt><dd>การซ่อนที่อยู่เซิร์ฟเวอร์ของคนร้ายไว้ในบล็อกเชน ทำให้ปิดหรือบล็อกได้ยาก</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/lunex-stealer-targets-european.html" rel="noopener" target="_blank">Lunex Stealer Targets European Hospitality Firms With Fake Google Translate Extension</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://intel.threadlinqs.com/threat/TL-2026-7413" rel="noopener" target="_blank">Lunex Stealer Targets European Hospitality With New Script-Only Delivery Chain (Threadlinqs)</a> <span class="src">intel.threadlinqs.com</span></li><li><a href="https://www.infosecurity-magazine.com/news/lunex-stealer-hospitality-script/" rel="noopener" target="_blank">Lunex Stealer Targets European Hospitality With New Script Chain (Infosecurity Magazine)</a> <span class="src">infosecurity-magazine.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
