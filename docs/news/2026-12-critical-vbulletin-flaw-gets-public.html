@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vBulletin2Shell: โค้ดโจมตีเว็บบอร์ด vBulletin หลุดสู่สาธารณะ รีบแพตช์ด่วน | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="ช่องโหว่ CVE-2026-137330 ใน vBulletin ทำให้คนที่ไม่มีบัญชีสั่งคำสั่งบนเซิร์ฟเวอร์เว็บบอร์ดได้ด้วยคำขอเดียว ตอนนี้มีโค้ดสาธิตการโจมตีเผยแพร่แล้ว แม้ยังไม่พบการโจมตีจริง ผู้ดูแลควรติดตั้ง Patch Level 1 ทันที">
+<meta property="og:type" content="article">
+<meta property="og:title" content="vBulletin2Shell: โค้ดโจมตีเว็บบอร์ด vBulletin หลุดสู่สาธารณะ รีบแพตช์ด่วน">
+<meta property="og:description" content="ช่องโหว่ CVE-2026-137330 ใน vBulletin ทำให้คนที่ไม่มีบัญชีสั่งคำสั่งบนเซิร์ฟเวอร์เว็บบอร์ดได้ด้วยคำขอเดียว ตอนนี้มีโค้ดสาธิตการโจมตีเผยแพร่แล้ว แม้ยังไม่พบการโจมตีจริง ผู้ดูแลควรติดตั้ง Patch Level 1 ทันที">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-critical-vbulletin-flaw-gets-public.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-critical-vbulletin-flaw-gets-public.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">3 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">vBulletin</span><span class="tag">RCE</span>
+  </div>
+  <h1>vBulletin2Shell: โค้ดโจมตีเว็บบอร์ด vBulletin หลุดสู่สาธารณะ รีบแพตช์ด่วน</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>ช่องโหว่ CVE-2026-137330 ใน vBulletin ทำให้คนที่ไม่มีบัญชีสั่งคำสั่งบนเซิร์ฟเวอร์เว็บบอร์ดได้ด้วยคำขอเดียว ตอนนี้มีโค้ดสาธิตการโจมตีเผยแพร่แล้ว แม้ยังไม่พบการโจมตีจริง ผู้ดูแลควรติดตั้ง Patch Level 1 ทันที</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-critical-vbulletin-flaw-gets-public.png" alt="vBulletin2Shell: โค้ดโจมตีเว็บบอร์ด vBulletin หลุดสู่สาธารณะ รีบแพตช์ด่วน" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>vBulletin เป็นซอฟต์แวร์ทำเว็บบอร์ดที่ได้รับความนิยม นักวิจัย Duarte Santos เผยรายละเอียดและโค้ดสาธิต (PoC) ของช่องโหว่ชื่อ vBulletin2Shell ซึ่งให้ใครก็ได้ที่ไม่ได้ล็อกอิน สั่งคำสั่งระบบปฏิบัติการบนเซิร์ฟเวอร์ได้</p><p>ต้นเหตุอยู่ที่วิธีที่ vBulletin จัดการค่าตั้งค่าไฟล์แนบใน BBCode ข้อมูลจากภายนอกไหลไปถึงส่วนที่สร้างออบเจกต์ PHP กลับขึ้นมา (PHP object injection) คำสั่งจะรันด้วยสิทธิ์ของเว็บเซิร์ฟเวอร์ ซึ่งอ่านไฟล์ตั้งค่าและเข้าฐานข้อมูลของบอร์ดได้</p><p>vBulletin แก้ไขแล้วในอัปเดตวันที่ 19 พ.ย. เป็น Patch Level 1 ของทั้งสามสายเวอร์ชันที่ยังซัพพอร์ต แต่ประกาศของบริษัทพูดถึงแค่ปัญหาข้อมูลรั่ว ไม่ได้บอกว่าแก้ช่องโหว่รันโค้ด ผู้ดูแลหลายคนจึงอาจยังไม่รีบอัปเดต</p><p>VulnCheck ให้คะแนน 9.8 (CVSS 3.1) และ 9.3 (CVSS 4.0) ระดับวิกฤต ขณะนี้ยังไม่อยู่ในรายการช่องโหว่ที่ถูกใช้โจมตีจริงของ CISA และยังไม่มีรายงานการโจมตี vBulletin Cloud ได้รับการแพตช์อัตโนมัติแล้ว</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>SecurityOnline ระบุว่าการโจมตีใช้คำขอ POST เพียงครั้งเดียวไปที่ /ajax/render/contententry_editor และแนะนำว่าถ้ายังแพตช์ไม่ได้วันนี้ ให้บล็อกคำขอ POST ไปยังเส้นทางนี้ รวมถึงค่า routestring=ajax/render/contententry_editor ทั้งใน query string และเนื้อหาคำขอ (วิธีนี้ยังไม่ได้รับการทดสอบอย่างเป็นอิสระ และผู้ผลิตไม่ได้ให้ทางแก้ชั่วคราวอย่างเป็นทางการ)</p><p>อัปเดตเดียวกันยังแก้ช่องโหว่ข้อมูลรั่วอีกสองตัว คือ CVE-2026-137328 ที่ทำให้คนนอกอ่านข้อความส่วนตัว (PM) ได้ และ CVE-2026-137329 ที่ทำให้อ่านผลการค้นหาที่บันทึกไว้ของผู้อื่นได้ นักวิจัยบอกว่ายังมีปัญหาอีก 4 รายการที่รอผู้ผลิตแก้</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>เว็บบอร์ด vBulletin ที่ติดตั้งเอง เวอร์ชันก่อน 6.2.2 Patch Level 1 และสาย 6.2.3, 6.2.4 ที่ยังไม่ลง Patch Level 1</li><li>สมาชิกเว็บบอร์ดเหล่านั้น เพราะข้อมูลบัญชีและข้อความส่วนตัวอาจรั่ว</li><li>vBulletin Cloud ไม่ต้องทำอะไร</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ติดตั้ง Patch Level 1 ที่ตรงกับสายเวอร์ชันที่ใช้อยู่ ถ้าใช้รุ่นเก่ากว่านั้น ผู้ผลิตแนะนำให้อัปเกรดเป็น 6.2.4 Patch Level 1</li><li>อย่าคิดว่าเลขเวอร์ชันสูงแปลว่าปลอดภัย ต้องตรวจว่าลง Patch Level 1 แล้วจริง</li><li>ถ้ายังแพตช์ไม่ได้ ให้ตั้ง WAF บล็อกคำขอไปยัง /ajax/render/contententry_editor ชั่วคราว</li><li>ตรวจ log เว็บเซิร์ฟเวอร์หาคำขอแปลกๆ และไฟล์ที่ถูกเพิ่มใหม่ ถ้าสงสัยให้เปลี่ยนรหัสผ่านฐานข้อมูล</li><li>สมาชิกเว็บบอร์ด: อย่าใช้รหัสผ่านเดียวกับเว็บอื่น และอย่าเก็บข้อมูลสำคัญไว้ในข้อความส่วนตัว</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>RCE</dt><dd>Remote Code Execution การสั่งรันคำสั่งบนเครื่องเป้าหมายจากระยะไกล</dd><dt>PoC</dt><dd>Proof of Concept โค้ดสาธิตว่าช่องโหว่ใช้โจมตีได้จริง</dd><dt>WAF</dt><dd>Web Application Firewall ตัวกรองคำขอที่เข้ามายังเว็บไซต์</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html" rel="noopener" target="_blank">Critical vBulletin Flaw Gets Public Exploit for Unauthenticated Remote Code Execution</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://securityonline.info/cve-2026-137330-vbulletin2shell-rce-poc/" rel="noopener" target="_blank">CVE-2026-137330: vBulletin2Shell RCE PoC Exploit Released (SecurityOnline)</a> <span class="src">securityonline.info</span></li><li><a href="https://www.cve.org/CVERecord?id=CVE-2026-137330" rel="noopener" target="_blank">CVE Record: CVE-2026-137330</a> <span class="src">cve.org</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

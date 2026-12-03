@@ -1,0 +1,74 @@
+{
+  "title_th": "ช่องโหว่ร้ายแรง TeamCity ให้คนนอกปลอมเป็นเครื่อง build ได้โดยไม่ต้องล็อกอิน",
+  "summary_th": "JetBrains แจ้งช่องโหว่ระดับวิกฤต CVE-2026-136858 (CVSS 9.1) ใน TeamCity แบบติดตั้งเอง ที่ให้ผู้โจมตีปลอมตัวเป็น build agent แล้วขโมยรหัสลับหรือแอบแก้ผลงาน build ได้ ทุกเวอร์ชันได้รับผลกระทบ ควรอัปเดตเป็น 2026.1.7, 2026.2.3 หรือ 2026.3 โดยเร็ว",
+  "severity": "critical",
+  "tags": [
+    "ช่องโหว่",
+    "TeamCity",
+    "Supply Chain"
+  ],
+  "what_happened": [
+    "TeamCity เป็นระบบของ JetBrains ที่องค์กรใช้คอมไพล์และทดสอบซอฟต์แวร์อัตโนมัติ งานจะถูกส่งไปให้เครื่องลูกข่ายที่เรียกว่า build agent เป็นคนลงมือทำ",
+    "ช่องโหว่ CVE-2026-136858 อยู่ในขั้นตอนที่ agent ลงทะเบียนกับเซิร์ฟเวอร์ ผู้โจมตีที่เข้าถึงเซิร์ฟเวอร์ TeamCity ผ่าน HTTP(S) ได้ สามารถปลอมตัวเป็น agent ที่ได้รับอนุญาตอยู่แล้ว โดยไม่ต้องมีบัญชีหรือรหัสผ่านใดๆ",
+    "เมื่อแย่งที่ agent ตัวจริงได้ ผู้โจมตีจะรับงาน build ไปทำเอง เห็นรหัสลับและ credential ที่ส่งมากับงาน และแอบแก้ไฟล์ผลลัพธ์ (artifact) ได้ ถ้าระบบอื่นนำไฟล์ที่ถูกแก้ไปใช้ต่อ โค้ดของผู้โจมตีก็จะถูกรันตามไปด้วย",
+    "TeamCity On-Premises ทุกเวอร์ชันได้รับผลกระทบ ส่วน TeamCity Cloud ไม่ต้องทำอะไร JetBrains บอกว่ายังไม่พบการโจมตีจริง นักวิจัย Jiawei Guo เป็นผู้รายงานเมื่อ 24 พ.ย. 2026"
+  ],
+  "extra_details": [
+    "SecurityOnline รายงานว่าในรอบเดียวกัน JetBrains แก้ช่องโหว่รวม 12 รายการใน TeamCity, Ktor และ Kotlin โดยช่องโหว่ TeamCity เป็นรายการเดียวที่อยู่ระดับวิกฤต ทีมที่ใช้ Ktor ควรอัปเดตเป็น 3.6.2 และ Kotlin เป็น 2.5.0 ด้วย",
+    "ช่องโหว่ TeamCity ตัวก่อนหน้า (CVE-2026-63077, CVSS 9.8) ถูกนำไปใช้โจมตีจริงตามข้อมูลของ CISA เมื่อราวสี่เดือนก่อน จึงไม่ควรรอจนมีข่าวการโจมตีแล้วค่อยอัปเดต"
+  ],
+  "who_affected": [
+    "องค์กรที่ติดตั้ง TeamCity On-Premises เอง (ทุกเวอร์ชันก่อนแพตช์)",
+    "ทีมพัฒนาที่เก็บรหัสลับ คีย์ หรือ token ไว้ในงาน build",
+    "ลูกค้าหรือระบบปลายทางที่นำซอฟต์แวร์จาก pipeline นั้นไปใช้ต่อ",
+    "ผู้ใช้ TeamCity Cloud ไม่ได้รับผลกระทบ"
+  ],
+  "what_to_do": [
+    "อัปเดต TeamCity เป็น 2026.1.7, 2026.2.3 หรือ 2026.3 ทันที",
+    "ถ้ายังรีสตาร์ตเซิร์ฟเวอร์ไม่ได้ ให้ติดตั้งปลั๊กอินแพตช์ความปลอดภัยของ JetBrains (ใช้กับ TeamCity 2021.2 ขึ้นไป)",
+    "ตั้ง reverse proxy ให้เส้นทาง /app/agents รับคำขอเฉพาะจาก IP ของ agent ที่รู้จัก รวมถึง IP ขาออกของ cloud agent และ NAT gateway",
+    "ตรวจรายชื่อ agent และประวัติ build ช่วงที่ผ่านมาว่ามีเครื่องแปลกปลอมหรือไม่ และพิจารณาเปลี่ยนรหัสลับที่ใช้ใน build",
+    "อย่าเปิดหน้า TeamCity ออกอินเทอร์เน็ตโดยไม่จำเป็น"
+  ],
+  "glossary": [
+    {
+      "term": "Build agent",
+      "meaning": "เครื่องที่รับงานจากเซิร์ฟเวอร์ไปคอมไพล์และทดสอบโค้ดให้อัตโนมัติ"
+    },
+    {
+      "term": "Artifact",
+      "meaning": "ไฟล์ผลลัพธ์จากการ build เช่น ไฟล์โปรแกรมที่นำไปติดตั้งต่อ"
+    },
+    {
+      "term": "Supply chain attack",
+      "meaning": "การโจมตีผ่านขั้นตอนผลิตซอฟต์แวร์ เพื่อให้ของที่ถูกแก้ไปถึงผู้ใช้ปลายทาง"
+    }
+  ],
+  "card_lines": [
+    "ช่องโหว่ TeamCity",
+    "คนนอกปลอมเป็น",
+    "เครื่อง build ได้"
+  ],
+  "fb_caption": "🚨 TeamCity มีช่องโหว่ระดับวิกฤต ใครติดตั้งเองต้องรีบอัปเดต\n\n🔓 CVE-2026-136858 (CVSS 9.1) ให้คนนอกปลอมเป็น build agent ได้โดยไม่ต้องล็อกอิน\n🔑 เสี่ยงรหัสลับใน build รั่ว และไฟล์โปรแกรมถูกแอบแก้\n🛠️ อัปเดตเป็น 2026.1.7, 2026.2.3 หรือ 2026.3 (TeamCity Cloud ไม่ต้องทำอะไร)",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "TeamCity",
+    "JetBrains",
+    "ช่องโหว่"
+  ],
+  "references": [
+    {
+      "title": "JetBrains Dec 2026 Fixes 12 Flaws, Bypass CVE-2026-136858 (SecurityOnline)",
+      "url": "https://securityonline.info/jetbrains-security-vulnerabilities-cve-2026-136858/"
+    },
+    {
+      "title": "CVE-2026-136858: TeamCity Agent Bypass, Fix Status (Brandefense)",
+      "url": "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-136858/"
+    }
+  ],
+  "slug": "2026-12-critical-jetbrains-teamcity-flaw-lets",
+  "source_url": "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html",
+  "source_title": "Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication",
+  "published": "2026-12-03T06:44:42+00:00",
+  "created": "2026-12-03T12:51:02+00:00"
+}

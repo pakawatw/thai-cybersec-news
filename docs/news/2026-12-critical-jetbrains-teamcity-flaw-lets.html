@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ช่องโหว่ร้ายแรง TeamCity ให้คนนอกปลอมเป็นเครื่อง build ได้โดยไม่ต้องล็อกอิน | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="JetBrains แจ้งช่องโหว่ระดับวิกฤต CVE-2026-136858 (CVSS 9.1) ใน TeamCity แบบติดตั้งเอง ที่ให้ผู้โจมตีปลอมตัวเป็น build agent แล้วขโมยรหัสลับหรือแอบแก้ผลงาน build ได้ ทุกเวอร์ชันได้รับผลกระทบ ควรอัปเดตเป็น 2026.1.7, 2026.2.3 หรือ 2026.3 โดยเร็ว">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ช่องโหว่ร้ายแรง TeamCity ให้คนนอกปลอมเป็นเครื่อง build ได้โดยไม่ต้องล็อกอิน">
+<meta property="og:description" content="JetBrains แจ้งช่องโหว่ระดับวิกฤต CVE-2026-136858 (CVSS 9.1) ใน TeamCity แบบติดตั้งเอง ที่ให้ผู้โจมตีปลอมตัวเป็น build agent แล้วขโมยรหัสลับหรือแอบแก้ผลงาน build ได้ ทุกเวอร์ชันได้รับผลกระทบ ควรอัปเดตเป็น 2026.1.7, 2026.2.3 หรือ 2026.3 โดยเร็ว">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-critical-jetbrains-teamcity-flaw-lets.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-critical-jetbrains-teamcity-flaw-lets.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">3 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">TeamCity</span><span class="tag">Supply Chain</span>
+  </div>
+  <h1>ช่องโหว่ร้ายแรง TeamCity ให้คนนอกปลอมเป็นเครื่อง build ได้โดยไม่ต้องล็อกอิน</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>JetBrains แจ้งช่องโหว่ระดับวิกฤต CVE-2026-136858 (CVSS 9.1) ใน TeamCity แบบติดตั้งเอง ที่ให้ผู้โจมตีปลอมตัวเป็น build agent แล้วขโมยรหัสลับหรือแอบแก้ผลงาน build ได้ ทุกเวอร์ชันได้รับผลกระทบ ควรอัปเดตเป็น 2026.1.7, 2026.2.3 หรือ 2026.3 โดยเร็ว</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-critical-jetbrains-teamcity-flaw-lets.png" alt="ช่องโหว่ร้ายแรง TeamCity ให้คนนอกปลอมเป็นเครื่อง build ได้โดยไม่ต้องล็อกอิน" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>TeamCity เป็นระบบของ JetBrains ที่องค์กรใช้คอมไพล์และทดสอบซอฟต์แวร์อัตโนมัติ งานจะถูกส่งไปให้เครื่องลูกข่ายที่เรียกว่า build agent เป็นคนลงมือทำ</p><p>ช่องโหว่ CVE-2026-136858 อยู่ในขั้นตอนที่ agent ลงทะเบียนกับเซิร์ฟเวอร์ ผู้โจมตีที่เข้าถึงเซิร์ฟเวอร์ TeamCity ผ่าน HTTP(S) ได้ สามารถปลอมตัวเป็น agent ที่ได้รับอนุญาตอยู่แล้ว โดยไม่ต้องมีบัญชีหรือรหัสผ่านใดๆ</p><p>เมื่อแย่งที่ agent ตัวจริงได้ ผู้โจมตีจะรับงาน build ไปทำเอง เห็นรหัสลับและ credential ที่ส่งมากับงาน และแอบแก้ไฟล์ผลลัพธ์ (artifact) ได้ ถ้าระบบอื่นนำไฟล์ที่ถูกแก้ไปใช้ต่อ โค้ดของผู้โจมตีก็จะถูกรันตามไปด้วย</p><p>TeamCity On-Premises ทุกเวอร์ชันได้รับผลกระทบ ส่วน TeamCity Cloud ไม่ต้องทำอะไร JetBrains บอกว่ายังไม่พบการโจมตีจริง นักวิจัย Jiawei Guo เป็นผู้รายงานเมื่อ 24 พ.ย. 2026</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>SecurityOnline รายงานว่าในรอบเดียวกัน JetBrains แก้ช่องโหว่รวม 12 รายการใน TeamCity, Ktor และ Kotlin โดยช่องโหว่ TeamCity เป็นรายการเดียวที่อยู่ระดับวิกฤต ทีมที่ใช้ Ktor ควรอัปเดตเป็น 3.6.2 และ Kotlin เป็น 2.5.0 ด้วย</p><p>ช่องโหว่ TeamCity ตัวก่อนหน้า (CVE-2026-63077, CVSS 9.8) ถูกนำไปใช้โจมตีจริงตามข้อมูลของ CISA เมื่อราวสี่เดือนก่อน จึงไม่ควรรอจนมีข่าวการโจมตีแล้วค่อยอัปเดต</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ติดตั้ง TeamCity On-Premises เอง (ทุกเวอร์ชันก่อนแพตช์)</li><li>ทีมพัฒนาที่เก็บรหัสลับ คีย์ หรือ token ไว้ในงาน build</li><li>ลูกค้าหรือระบบปลายทางที่นำซอฟต์แวร์จาก pipeline นั้นไปใช้ต่อ</li><li>ผู้ใช้ TeamCity Cloud ไม่ได้รับผลกระทบ</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต TeamCity เป็น 2026.1.7, 2026.2.3 หรือ 2026.3 ทันที</li><li>ถ้ายังรีสตาร์ตเซิร์ฟเวอร์ไม่ได้ ให้ติดตั้งปลั๊กอินแพตช์ความปลอดภัยของ JetBrains (ใช้กับ TeamCity 2021.2 ขึ้นไป)</li><li>ตั้ง reverse proxy ให้เส้นทาง /app/agents รับคำขอเฉพาะจาก IP ของ agent ที่รู้จัก รวมถึง IP ขาออกของ cloud agent และ NAT gateway</li><li>ตรวจรายชื่อ agent และประวัติ build ช่วงที่ผ่านมาว่ามีเครื่องแปลกปลอมหรือไม่ และพิจารณาเปลี่ยนรหัสลับที่ใช้ใน build</li><li>อย่าเปิดหน้า TeamCity ออกอินเทอร์เน็ตโดยไม่จำเป็น</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Build agent</dt><dd>เครื่องที่รับงานจากเซิร์ฟเวอร์ไปคอมไพล์และทดสอบโค้ดให้อัตโนมัติ</dd><dt>Artifact</dt><dd>ไฟล์ผลลัพธ์จากการ build เช่น ไฟล์โปรแกรมที่นำไปติดตั้งต่อ</dd><dt>Supply chain attack</dt><dd>การโจมตีผ่านขั้นตอนผลิตซอฟต์แวร์ เพื่อให้ของที่ถูกแก้ไปถึงผู้ใช้ปลายทาง</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html" rel="noopener" target="_blank">Critical JetBrains TeamCity Flaw Lets Attackers Hijack Build Agents Without Authentication</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://securityonline.info/jetbrains-security-vulnerabilities-cve-2026-136858/" rel="noopener" target="_blank">JetBrains Dec 2026 Fixes 12 Flaws, Bypass CVE-2026-136858 (SecurityOnline)</a> <span class="src">securityonline.info</span></li><li><a href="https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-136858/" rel="noopener" target="_blank">CVE-2026-136858: TeamCity Agent Bypass, Fix Status (Brandefense)</a> <span class="src">brandefense.io</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
