@@ -382,6 +382,31 @@
       "status": "done",
       "slug": "2026-12-iran-linked-hackers-escalate-campaign",
       "at": "2026-12-03T06:49:15+00:00"
+    },
+    "https://thehackernews.com/2026/12/critical-jetbrains-teamcity-flaw-lets.html": {
+      "status": "queued",
+      "slug": "2026-12-critical-jetbrains-teamcity-flaw-lets",
+      "at": "2026-12-03T12:48:04+00:00"
+    },
+    "https://thehackernews.com/2026/12/nsa-urges-immediate-post-quantum.html": {
+      "status": "queued",
+      "slug": "2026-12-nsa-urges-immediate-post-quantum",
+      "at": "2026-12-03T12:48:04+00:00"
+    },
+    "https://thehackernews.com/2026/12/perplexity-uncovers-autonomous-ai.html": {
+      "status": "queued",
+      "slug": "2026-12-perplexity-uncovers-autonomous-ai",
+      "at": "2026-12-03T12:48:04+00:00"
+    },
+    "https://thehackernews.com/2026/12/critical-vbulletin-flaw-gets-public.html": {
+      "status": "queued",
+      "slug": "2026-12-critical-vbulletin-flaw-gets-public",
+      "at": "2026-12-03T12:48:05+00:00"
+    },
+    "https://thehackernews.com/2026/12/patches-take-weeks-heres-what-to-do.html": {
+      "status": "queued",
+      "slug": "2026-12-patches-take-weeks-heres-what-to-do",
+      "at": "2026-12-03T12:48:05+00:00"
     }
   }
 }
