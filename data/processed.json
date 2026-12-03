@@ -377,6 +377,11 @@
       "status": "done",
       "slug": "2026-12-google-fixes-android-video-decoder-and",
       "at": "2026-12-02T18:50:27+00:00"
+    },
+    "https://thehackernews.com/2026/12/iran-linked-hackers-escalate-campaign.html": {
+      "status": "queued",
+      "slug": "2026-12-iran-linked-hackers-escalate-campaign",
+      "at": "2026-12-03T06:48:10+00:00"
     }
   }
 }
