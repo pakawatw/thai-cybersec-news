@@ -193,5 +193,30 @@
     "status": "awaiting_approval",
     "issue": 39,
     "at": "2026-12-03T06:49:39+00:00"
+  },
+  "2026-12-critical-jetbrains-teamcity-flaw-lets": {
+    "status": "awaiting_approval",
+    "issue": 40,
+    "at": "2026-12-03T12:51:28+00:00"
+  },
+  "2026-12-nsa-urges-immediate-post-quantum": {
+    "status": "awaiting_approval",
+    "issue": 41,
+    "at": "2026-12-03T12:51:29+00:00"
+  },
+  "2026-12-perplexity-uncovers-autonomous-ai": {
+    "status": "awaiting_approval",
+    "issue": 42,
+    "at": "2026-12-03T12:51:29+00:00"
+  },
+  "2026-12-critical-vbulletin-flaw-gets-public": {
+    "status": "awaiting_approval",
+    "issue": 43,
+    "at": "2026-12-03T12:51:30+00:00"
+  },
+  "2026-12-patches-take-weeks-heres-what-to-do": {
+    "status": "awaiting_approval",
+    "issue": 44,
+    "at": "2026-12-03T12:51:31+00:00"
   }
 }
