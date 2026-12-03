@@ -218,5 +218,30 @@
     "status": "awaiting_approval",
     "issue": 44,
     "at": "2026-12-03T12:51:31+00:00"
+  },
+  "2026-12-how-hackers-exploit-mfa-webinar-reveals": {
+    "status": "awaiting_approval",
+    "issue": 45,
+    "at": "2026-12-03T18:51:17+00:00"
+  },
+  "2026-12-lunex-stealer-targets-european": {
+    "status": "awaiting_approval",
+    "issue": 46,
+    "at": "2026-12-03T18:51:18+00:00"
+  },
+  "2026-12-fake-mcp-servers-on-github-target": {
+    "status": "awaiting_approval",
+    "issue": 47,
+    "at": "2026-12-03T18:51:19+00:00"
+  },
+  "2026-12-8-malicious-pypi-packages-use-python": {
+    "status": "awaiting_approval",
+    "issue": 48,
+    "at": "2026-12-03T18:51:20+00:00"
+  },
+  "2026-12-critical-codesys-flaw-lets-hackers-take": {
+    "status": "awaiting_approval",
+    "issue": 49,
+    "at": "2026-12-03T18:51:20+00:00"
   }
 }
