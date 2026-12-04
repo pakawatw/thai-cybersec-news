@@ -243,5 +243,15 @@
     "status": "awaiting_approval",
     "issue": 49,
     "at": "2026-12-03T18:51:20+00:00"
+  },
+  "2026-12-threatsday-ai-attacks-hit-100-firms-gpu": {
+    "status": "awaiting_approval",
+    "issue": 50,
+    "at": "2026-12-04T01:02:20+00:00"
+  },
+  "2026-12-critical-21-year-old-linux-kernel-flaw": {
+    "status": "awaiting_approval",
+    "issue": 51,
+    "at": "2026-12-04T01:02:21+00:00"
   }
 }
