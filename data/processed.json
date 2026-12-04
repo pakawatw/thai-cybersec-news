@@ -457,6 +457,26 @@
       "status": "queued",
       "slug": "2026-12-new-unpatched-zimbra-flaw-lets-hackers",
       "at": "2026-12-04T09:36:14+00:00"
+    },
+    "https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html": {
+      "status": "queued",
+      "slug": "2026-12-google-chrome-to-distrust-p-256-ca-keys",
+      "at": "2026-12-04T12:47:26+00:00"
+    },
+    "https://thehackernews.com/2026/12/artex-was-taken-down-but-7596-new.html": {
+      "status": "queued",
+      "slug": "2026-12-artex-was-taken-down-but-7596-new",
+      "at": "2026-12-04T12:47:27+00:00"
+    },
+    "https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html": {
+      "status": "queued",
+      "slug": "2026-12-alibaba-cloud-got-caught-prompt",
+      "at": "2026-12-04T12:47:27+00:00"
+    },
+    "https://thehackernews.com/2026/12/github-commit-history-exposes-80409.html": {
+      "status": "queued",
+      "slug": "2026-12-github-commit-history-exposes-80409",
+      "at": "2026-12-04T12:47:27+00:00"
     }
   }
 }
