@@ -258,5 +258,35 @@
     "status": "awaiting_approval",
     "issue": 52,
     "at": "2026-12-04T06:48:50+00:00"
+  },
+  "2026-12-uk-to-ban-hospitals-schools-and": {
+    "status": "awaiting_approval",
+    "issue": 53,
+    "at": "2026-12-04T12:51:13+00:00"
+  },
+  "2026-12-new-unpatched-zimbra-flaw-lets-hackers": {
+    "status": "awaiting_approval",
+    "issue": 54,
+    "at": "2026-12-04T12:51:14+00:00"
+  },
+  "2026-12-google-chrome-to-distrust-p-256-ca-keys": {
+    "status": "awaiting_approval",
+    "issue": 55,
+    "at": "2026-12-04T12:51:15+00:00"
+  },
+  "2026-12-artex-was-taken-down-but-7596-new": {
+    "status": "awaiting_approval",
+    "issue": 56,
+    "at": "2026-12-04T12:51:15+00:00"
+  },
+  "2026-12-alibaba-cloud-got-caught-prompt": {
+    "status": "awaiting_approval",
+    "issue": 57,
+    "at": "2026-12-04T12:51:16+00:00"
+  },
+  "2026-12-github-commit-history-exposes-80409": {
+    "status": "awaiting_approval",
+    "issue": 58,
+    "at": "2026-12-04T12:51:17+00:00"
   }
 }
