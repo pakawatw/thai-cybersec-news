@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แฮกเกอร์ใช้ Backdoor EAGERBEE ปลั๊กอินใหม่ 52 คำสั่ง สอดแนมองค์กรรัสเซีย-เบลารุส | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Kaspersky พบปลั๊กอินใหม่ชื่อ HiveMind ของ Backdoor EAGERBEE ที่สั่งงานได้ 52 คำสั่ง ถูกใช้สอดแนมองค์กรหลายสิบแห่งในรัสเซียและเบลารุส ทั้งหน่วยงานรัฐ สถาบันการศึกษา และบริษัทเอกชน กลุ่มที่อยู่เบื้องหลังถูกเชื่อมโยงกับกลุ่มแฮกเกอร์ที่ใช้ภาษาจีนชื่อ CoughingDown">
+<meta property="og:type" content="article">
+<meta property="og:title" content="แฮกเกอร์ใช้ Backdoor EAGERBEE ปลั๊กอินใหม่ 52 คำสั่ง สอดแนมองค์กรรัสเซีย-เบลารุส">
+<meta property="og:description" content="Kaspersky พบปลั๊กอินใหม่ชื่อ HiveMind ของ Backdoor EAGERBEE ที่สั่งงานได้ 52 คำสั่ง ถูกใช้สอดแนมองค์กรหลายสิบแห่งในรัสเซียและเบลารุส ทั้งหน่วยงานรัฐ สถาบันการศึกษา และบริษัทเอกชน กลุ่มที่อยู่เบื้องหลังถูกเชื่อมโยงกับกลุ่มแฮกเกอร์ที่ใช้ภาษาจีนชื่อ CoughingDown">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-hackers-target-russia-and-belarus-with.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-hackers-target-russia-and-belarus-with.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">4 ธ.ค. 2569</span>
+    <span class="tag">APT</span><span class="tag">Backdoor</span><span class="tag">จารกรรมไซเบอร์</span><span class="tag">มัลแวร์</span>
+  </div>
+  <h1>แฮกเกอร์ใช้ Backdoor EAGERBEE ปลั๊กอินใหม่ 52 คำสั่ง สอดแนมองค์กรรัสเซีย-เบลารุส</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Kaspersky พบปลั๊กอินใหม่ชื่อ HiveMind ของ Backdoor EAGERBEE ที่สั่งงานได้ 52 คำสั่ง ถูกใช้สอดแนมองค์กรหลายสิบแห่งในรัสเซียและเบลารุส ทั้งหน่วยงานรัฐ สถาบันการศึกษา และบริษัทเอกชน กลุ่มที่อยู่เบื้องหลังถูกเชื่อมโยงกับกลุ่มแฮกเกอร์ที่ใช้ภาษาจีนชื่อ CoughingDown</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-hackers-target-russia-and-belarus-with.png" alt="แฮกเกอร์ใช้ Backdoor EAGERBEE ปลั๊กอินใหม่ 52 คำสั่ง สอดแนมองค์กรรัสเซีย-เบลารุส" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>นักวิจัยจาก Kaspersky เปิดเผยว่าพบปลั๊กอินตัวใหม่ชื่อ HiveMind ซึ่งทำงานร่วมกับ Backdoor ชื่อ EAGERBEE โดยปลั๊กอินนี้ถูกดาวน์โหลดมาจากเซิร์ฟเวอร์ควบคุมของแฮกเกอร์ (C2) และมีคำสั่งให้ใช้ถึง 52 คำสั่ง แทบจะเป็น Backdoor ครบชุดในตัวเอง</p><p>คำสั่งเหล่านี้ทำได้ตั้งแต่สำรวจข้อมูลเครื่อง จัดการไฟล์ เปิดหน้าต่างสั่งงาน cmd.exe แบบซ่อน ขโมยข้อมูลใบรับรองดิจิทัล ค่อยๆ ส่งข้อมูลออกไปแบบไม่ให้สังเกต ไปจนถึงเจาะต่อไปยังเครื่องอื่นในเครือข่าย และใช้เครื่องที่ถูกเจาะเป็นตัวส่งต่อทราฟฟิก (SOCKS proxy)</p><p>Kaspersky ระบุว่า HiveMind ถูกใช้โจมตีองค์กรในรัสเซียตั้งแต่อย่างน้อยเดือนกรกฎาคม 2024 และยังถูกใช้อยู่จนถึงปัจจุบัน ส่วนตัวอย่าง EAGERBEE ที่เก่าที่สุดที่พบในรัสเซียย้อนไปถึงเมษายน 2022 ซึ่งเร็วกว่าที่เคยมีรายงานต่อสาธารณะ ยังไม่ทราบว่าแฮกเกอร์เจาะเข้าระบบครั้งแรกด้วยวิธีใด</p><p>ในราวหนึ่งในสามของเครื่องที่ติด EAGERBEE ยังพบมัลแวร์อีกตัวชื่อ ShadowRelay ด้วย และในบางเหตุการณ์ยังพบ Backdoor เก่าแก่ชื่อ PhantomNet เวอร์ชันใหม่ ซึ่งเชื่อมโยงกับแคมเปญ HelloNet ที่เคยแอบใช้ช่องทางอัปเดตของซอฟต์แวร์ ViPNet ของรัสเซียในการแพร่มัลแวร์</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>The Record รายงานว่า Kaspersky เชื่อมโยงเครื่องมือทั้งสาม (EAGERBEE, ShadowRelay และ PhantomNet) กับกลุ่ม CoughingDown ซึ่งติดตามมาตั้งแต่ปี 2020 แต่ก็ไม่ตัดความเป็นไปได้ว่ากลุ่มหนึ่งอาจเจาะระบบก่อน แล้วส่งต่อให้อีกกลุ่มทำงานต่อ ในเหตุการณ์หนึ่ง ShadowRelay ถูกใช้พยายามขโมยเอกสารของซอฟต์แวร์เฉพาะทางของรัสเซีย</p><p>ShadowRelay สามารถส่งต่อการสื่อสารระหว่างเครื่องที่ติดมัลแวร์ด้วยกัน รวมถึงเครื่องที่ไม่ได้ต่ออินเทอร์เน็ตโดยตรง ทำให้เครื่องที่ดูเหมือนไม่เคยติดต่อเซิร์ฟเวอร์ภายนอกเลยก็อาจถูกเจาะอยู่ได้ Cyber Security News จึงแนะนำให้ดูหลายสัญญาณประกอบกัน เช่น การเปลี่ยนแปลง Windows service ที่ผิดปกติ และไฟล์ที่เกี่ยวข้องกับ WasmLoader</p><p>PhantomNet เวอร์ชันใหม่พบในองค์กรไม่ถึง 10 แห่งในรัสเซีย ทั้งหมดเป็นหน่วยงานรัฐหรือด้านวิทยาศาสตร์และการศึกษา ซึ่ง The Record ระบุว่าอาจเป็นเพราะมัลแวร์รุ่นนี้ยังอยู่ในช่วงเริ่มใช้งาน</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรหลายสิบแห่งในรัสเซียและเบลารุส ทั้งหน่วยงานรัฐ สถาบันการศึกษาและวิทยาศาสตร์ บริษัทขนาดใหญ่ และธุรกิจขนาดกลางและเล็ก</li><li>หน่วยงานรัฐและสถาบันวิจัยในรัสเซียไม่ถึง 10 แห่งที่พบ PhantomNet เวอร์ชันใหม่</li><li>ผู้ใช้ทั่วไปไม่ใช่เป้าหมายหลักของแคมเปญนี้ แต่เทคนิคเดียวกันอาจถูกนำไปใช้กับองค์กรในประเทศอื่นได้</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ทีมความปลอดภัยควรนำรายการ IOC (ค่า hash, IP, โดเมน) จากรายงานของ Kaspersky ไปตรวจในระบบ SIEM/EDR ขององค์กร</li><li>เฝ้าระวังการสร้างหรือแก้ไข Windows service ที่ไม่คุ้นเคย และไฟล์ที่ปลอมชื่อเป็นโปรแกรมทั่วไป เช่น plink ที่ปลอมเป็นตัวอัปเดต Google Chrome</li><li>ตรวจหาการเปิด reverse SSH tunnel และการใช้ ProcDump ดึงหน่วยความจำของโปรเซส ซึ่งมักใช้ขโมยรหัสผ่าน</li><li>ถ้าพบเครื่องที่ติด อย่าลบแค่ไฟล์แรกที่เจอ ให้ตรวจเครื่องข้างเคียงและการเข้าถึงระยะไกลทั้งหมด เพราะแฮกเกอร์มักกลับเข้ามาผ่านมัลแวร์ตัวอื่น</li><li>อัปเดต Microsoft Exchange และซอฟต์แวร์ที่เปิดออกอินเทอร์เน็ตให้ทันสมัยเสมอ เพราะกลุ่มลักษณะนี้เคยใช้ช่องโหว่ Exchange เป็นทางเข้า</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Backdoor</dt><dd>มัลแวร์ที่เปิด &#39;ประตูหลัง&#39; ให้แฮกเกอร์เข้ามาควบคุมเครื่องได้จากระยะไกลโดยเจ้าของไม่รู้ตัว</dd><dt>APT</dt><dd>กลุ่มแฮกเกอร์ฝีมือสูง มักมีรัฐหนุนหลัง เน้นแฝงตัวในระบบเป้าหมายเป็นเวลานานเพื่อสอดแนม</dd><dt>C2 (Command and Control)</dt><dd>เซิร์ฟเวอร์ที่แฮกเกอร์ใช้ส่งคำสั่งไปยังเครื่องที่ติดมัลแวร์และรับข้อมูลที่ขโมยมา</dd><dt>Lateral movement</dt><dd>การที่แฮกเกอร์ขยายการเจาะจากเครื่องแรกไปยังเครื่องอื่นในเครือข่ายเดียวกัน</dd><dt>IOC</dt><dd>ร่องรอยที่บ่งบอกการโจมตี เช่น ค่า hash ของไฟล์มัลแวร์ ที่อยู่ IP หรือโดเมนของแฮกเกอร์</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/hackers-target-russia-and-belarus-with.html" rel="noopener" target="_blank">Hackers Target Russia and Belarus With EAGERBEE Backdoor Featuring 52-Command Spy Plugin</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://therecord.media/china-hackers-russia-belarus" rel="noopener" target="_blank">Chinese-speaking hackers spied on dozens of organizations in Russia and Belarus (The Record)</a> <span class="src">therecord.media</span></li><li><a href="https://cybersecuritynews.com/chinese-speaking-hackers/" rel="noopener" target="_blank">Chinese-Speaking Hackers Using Hidden Backdoors to Spy on Government Networks (Cyber Security News)</a> <span class="src">cybersecuritynews.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
