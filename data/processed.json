@@ -434,14 +434,14 @@
       "at": "2026-12-03T18:50:46+00:00"
     },
     "https://thehackernews.com/2026/12/threatsday-ai-attacks-hit-100-firms-gpu.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-threatsday-ai-attacks-hit-100-firms-gpu",
-      "at": "2026-12-04T00:47:28+00:00"
+      "at": "2026-12-04T00:52:14+00:00"
     },
     "https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-critical-21-year-old-linux-kernel-flaw",
-      "at": "2026-12-04T00:47:28+00:00"
+      "at": "2026-12-04T00:52:14+00:00"
     }
   }
 }

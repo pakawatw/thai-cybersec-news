@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ช่องโหว่ Linux อายุ 21 ปี ใช้แพ็กเก็ต IPv6 ลอดไฟร์วอลล์ได้ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="พบช่องโหว่ร้ายแรง CVE-2026-139281 ในส่วน Netfilter ของ Linux kernel ที่อยู่มานานเกือบ 21 ปี ผู้โจมตีจากภายนอกส่งแพ็กเก็ต IPv6 ที่จัดรูปแบบพิเศษ ให้ผ่านกฎไฟร์วอลล์ไปถึงบริการที่ควรถูกบล็อกได้ ตอนนี้มีแพตช์ใน kernel หลายสายแล้ว แต่บางดิสโทรยังรออัปเดตอยู่">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ช่องโหว่ Linux อายุ 21 ปี ใช้แพ็กเก็ต IPv6 ลอดไฟร์วอลล์ได้">
+<meta property="og:description" content="พบช่องโหว่ร้ายแรง CVE-2026-139281 ในส่วน Netfilter ของ Linux kernel ที่อยู่มานานเกือบ 21 ปี ผู้โจมตีจากภายนอกส่งแพ็กเก็ต IPv6 ที่จัดรูปแบบพิเศษ ให้ผ่านกฎไฟร์วอลล์ไปถึงบริการที่ควรถูกบล็อกได้ ตอนนี้มีแพตช์ใน kernel หลายสายแล้ว แต่บางดิสโทรยังรออัปเดตอยู่">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-critical-21-year-old-linux-kernel-flaw.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-critical-21-year-old-linux-kernel-flaw.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">4 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Linux</span><span class="tag">ไฟร์วอลล์</span><span class="tag">IPv6</span>
+  </div>
+  <h1>ช่องโหว่ Linux อายุ 21 ปี ใช้แพ็กเก็ต IPv6 ลอดไฟร์วอลล์ได้</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>พบช่องโหว่ร้ายแรง CVE-2026-139281 ในส่วน Netfilter ของ Linux kernel ที่อยู่มานานเกือบ 21 ปี ผู้โจมตีจากภายนอกส่งแพ็กเก็ต IPv6 ที่จัดรูปแบบพิเศษ ให้ผ่านกฎไฟร์วอลล์ไปถึงบริการที่ควรถูกบล็อกได้ ตอนนี้มีแพตช์ใน kernel หลายสายแล้ว แต่บางดิสโทรยังรออัปเดตอยู่</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-critical-21-year-old-linux-kernel-flaw.png" alt="ช่องโหว่ Linux อายุ 21 ปี ใช้แพ็กเก็ต IPv6 ลอดไฟร์วอลล์ได้" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>ช่องโหว่ CVE-2026-139281 อยู่ใน conntrack ซึ่งเป็นส่วนของ Netfilter ที่คอยจดจำว่าการเชื่อมต่อแต่ละรายการกำลังไปที่ไหน เพื่อให้กฎไฟร์วอลล์แบบ iptables หรือ nftables ตัดสินใจได้ว่าจะปล่อยหรือบล็อก Red Hat ให้คะแนนความรุนแรง 9.1 จาก 10 และผู้โจมตีไม่ต้องมีรหัสผ่านหรือให้ผู้ใช้กดอะไรเลย</p><p>ปัญหาเกิดตอนระบบประกอบแพ็กเก็ต IPv6 ที่ถูกแบ่งเป็นชิ้นกลับคืน โค้ดเก็บตำแหน่งข้อมูลไว้ในตัวแปรที่รับค่าได้สูงสุดแค่ 255 ถ้าผู้โจมตีใส่ส่วนหัวเสริม (extension header) ยาวๆ ค่าจะล้นและวนกลับ ทำให้ระบบเขียนข้อมูลผิดตำแหน่ง</p><p>ผลคือ conntrack บันทึกปลายทางไม่ตรงกับที่แพ็กเก็ตไปถึงจริง ตัวอย่างในแพตช์คือแพ็กเก็ตถูกบันทึกว่าไปพอร์ต UDP 53 (DNS) แต่ข้อมูลจริงถูกส่งไปพอร์ต UDP 9999 กฎไฟร์วอลล์ที่อาศัยบันทึกนี้จึงอาจปล่อยทราฟฟิกที่ควรถูกบล็อก</p><p>โค้ดที่มีปัญหาอยู่มาตั้งแต่ Linux 2.6.15 ในเดือนมกราคม 2006 การแก้ไขเป็นเพียงการเปลี่ยนแค่บรรทัดเดียว รายละเอียดเปิดเผยตั้งแต่ 22 สิงหาคม 2026 แต่เพิ่งได้หมายเลข CVE ในสัปดาห์นี้ ยังไม่มีรายงานการโจมตีจริง</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Red Hat ระบุ CVSS 3.1 vector เป็น AV:N/AC:L/PR:N/UI:N คือโจมตีผ่านเครือข่ายได้ง่าย ไม่ต้องมีสิทธิ์ และไม่ต้องให้ผู้ใช้ทำอะไร ส่วน Ubuntu ประเมินความสำคัญไว้ที่ระดับกลาง (Medium) ทั้งนี้ช่องโหว่นี้ไม่ได้ทำให้เครื่องล่มหรือรันโค้ดได้ แต่เป็นการหลบกฎไฟร์วอลล์</p><p>kernel เวอร์ชันที่แก้ไขแล้ว ได้แก่ 5.10.275, 5.15.226, 6.1.193, 6.6.163, 6.12.119, 6.18.65, 7.3.6 และ 7.4-rc1 ส่วน RHEL 8 มีอัปเดตแล้ว และ AlmaLinux ออกแพตช์ตามมา ขณะที่ Debian 12 (bookworm) และ 13 (trixie) ยังรอแพ็กเกจที่แก้ไข</p><p>ณ วันที่เผยแพร่ ยังไม่พบการโจมตีจริงในที่สาธารณะ และยังไม่อยู่ในรายการ KEV ของ CISA</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>เซิร์ฟเวอร์และอุปกรณ์ Linux ที่เปิดใช้ IPv6 และพึ่งไฟร์วอลล์ในเครื่องเป็นด่านเดียวป้องกันบริการสำคัญ</li><li>ผู้ใช้ Red Hat Enterprise Linux, Debian, Ubuntu และดิสโทรอื่นที่ยังใช้ kernel รุ่นก่อนแก้ไข</li><li>เราเตอร์หรืออุปกรณ์เครือข่ายที่ใช้ Linux กรองทราฟฟิก IPv6</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต kernel เป็นเวอร์ชันที่แก้ไขแล้วตามประกาศของดิสโทรที่ใช้ และรีบูตเครื่องให้ kernel ใหม่ทำงาน</li><li>ถ้ายังอัปเดตไม่ได้ และเครื่องไม่จำเป็นต้องใช้ IPv6 ให้พิจารณาปิด IPv6 ตามคำแนะนำของ Red Hat (แต่จะใช้ IPv6 ไม่ได้ทั้งหมด)</li><li>อย่าให้ไฟร์วอลล์ในเครื่องเป็นด่านเดียว ควรมีไฟร์วอลล์เครือข่ายหรือการแบ่งโซนเครือข่ายเพิ่มอีกชั้น</li><li>ติดตามประกาศของ Debian และ Ubuntu เพราะแพตช์ยังทยอยออก</li><li>ผู้ใช้ทั่วไปที่ใช้ Linux บนคอมพิวเตอร์ส่วนตัว ให้ติดตั้งอัปเดตระบบตามปกติเมื่อมีแจ้งเตือน</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Netfilter / conntrack</dt><dd>ระบบกรองแพ็กเก็ตใน Linux และส่วนที่คอยจำว่าแต่ละการเชื่อมต่อกำลังคุยกับใคร พอร์ตไหน</dd><dt>IPv6 fragment</dt><dd>การแบ่งแพ็กเก็ตข้อมูล IPv6 ขนาดใหญ่เป็นชิ้นเล็กๆ แล้วไปประกอบกลับที่ปลายทาง</dd><dt>Stateful firewall</dt><dd>ไฟร์วอลล์ที่ตัดสินใจโดยดูสถานะของการเชื่อมต่อ ไม่ใช่ดูแพ็กเก็ตทีละตัวอย่างเดียว</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/critical-21-year-old-linux-kernel-flaw.html" rel="noopener" target="_blank">Critical 21-Year-Old Linux Kernel Flaw Lets Attackers Bypass Firewalls with Crafted IPv6 Packets</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://access.redhat.com/security/cve/cve-2026-139281" rel="noopener" target="_blank">CVE-2026-139281 - Red Hat Customer Portal</a> <span class="src">access.redhat.com</span></li><li><a href="https://breachnews.com/research/linux-netfilter-cve-2026-139281-ipv6-firewall-bypass/" rel="noopener" target="_blank">Linux CVE-2026-139281 Lets IPv6 Packets Bypass Firewalls (BreachNews)</a> <span class="src">breachnews.com</span></li><li><a href="https://app.opencve.io/cve/CVE-2026-139281" rel="noopener" target="_blank">CVE-2026-139281 - OpenCVE</a> <span class="src">app.opencve.io</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
