@@ -253,5 +253,10 @@
     "status": "awaiting_approval",
     "issue": 51,
     "at": "2026-12-04T01:02:21+00:00"
+  },
+  "2026-12-hackers-target-acronis-backup-plugin": {
+    "status": "awaiting_approval",
+    "issue": 52,
+    "at": "2026-12-04T06:48:50+00:00"
   }
 }
