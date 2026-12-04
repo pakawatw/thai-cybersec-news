@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แฮกเกอร์โจมตีช่องโหว่ปลั๊กอิน Acronis Backup บน cPanel และ Plesk | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="CISA ของสหรัฐฯ เพิ่มช่องโหว่ CVE-2026-87887 ในปลั๊กอิน Acronis Backup สำหรับ cPanel/WHM และ Plesk ลงในรายการช่องโหว่ที่ถูกโจมตีจริง ช่องโหว่นี้ทำให้ผู้โจมตีอ่านข้อมูลสำคัญได้โดยไม่ต้องล็อกอิน ผู้ดูแลเซิร์ฟเวอร์โฮสติ้งควรอัปเดตหรือดาวน์เกรดเป็นเวอร์ชันที่แก้ไขแล้วทันที">
+<meta property="og:type" content="article">
+<meta property="og:title" content="แฮกเกอร์โจมตีช่องโหว่ปลั๊กอิน Acronis Backup บน cPanel และ Plesk">
+<meta property="og:description" content="CISA ของสหรัฐฯ เพิ่มช่องโหว่ CVE-2026-87887 ในปลั๊กอิน Acronis Backup สำหรับ cPanel/WHM และ Plesk ลงในรายการช่องโหว่ที่ถูกโจมตีจริง ช่องโหว่นี้ทำให้ผู้โจมตีอ่านข้อมูลสำคัญได้โดยไม่ต้องล็อกอิน ผู้ดูแลเซิร์ฟเวอร์โฮสติ้งควรอัปเดตหรือดาวน์เกรดเป็นเวอร์ชันที่แก้ไขแล้วทันที">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-hackers-target-acronis-backup-plugin.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-hackers-target-acronis-backup-plugin.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">4 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Acronis</span><span class="tag">เว็บโฮสติ้ง</span><span class="tag">CISA KEV</span>
+  </div>
+  <h1>แฮกเกอร์โจมตีช่องโหว่ปลั๊กอิน Acronis Backup บน cPanel และ Plesk</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>CISA ของสหรัฐฯ เพิ่มช่องโหว่ CVE-2026-87887 ในปลั๊กอิน Acronis Backup สำหรับ cPanel/WHM และ Plesk ลงในรายการช่องโหว่ที่ถูกโจมตีจริง ช่องโหว่นี้ทำให้ผู้โจมตีอ่านข้อมูลสำคัญได้โดยไม่ต้องล็อกอิน ผู้ดูแลเซิร์ฟเวอร์โฮสติ้งควรอัปเดตหรือดาวน์เกรดเป็นเวอร์ชันที่แก้ไขแล้วทันที</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-hackers-target-acronis-backup-plugin.png" alt="แฮกเกอร์โจมตีช่องโหว่ปลั๊กอิน Acronis Backup บน cPanel และ Plesk" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>CISA หน่วยงานความมั่นคงไซเบอร์ของสหรัฐฯ ได้เพิ่มช่องโหว่ CVE-2026-87887 (คะแนน CVSS 7.5 ระดับสูง) ลงในรายการ Known Exploited Vulnerabilities (KEV) ซึ่งเป็นรายการช่องโหว่ที่มีหลักฐานว่าถูกแฮกเกอร์นำไปใช้โจมตีจริงแล้ว</p><p>ช่องโหว่นี้อยู่ในปลั๊กอิน Acronis Backup สำหรับ cPanel และ WHM และส่วนเสริม Acronis Backup สำหรับ Plesk บน Linux ซึ่งเป็นเครื่องมือสำรองข้อมูลที่ผู้ให้บริการเว็บโฮสติ้งนิยมใช้ ปัญหาคือระบบตรวจสอบสิทธิ์ทำงานไม่ถูกต้อง ทำให้ผู้ไม่มีสิทธิ์เข้าถึงข้อมูลสำคัญได้</p><p>Acronis ยืนยันว่าพบการโจมตีจริงแล้วแบบ &#34;จำกัดและเจาะจงเป้าหมาย&#34; กับเซิร์ฟเวอร์ที่ใช้ปลั๊กอินบน cPanel และ WHM แต่ยังไม่เปิดเผยรายละเอียดว่าใครเป็นผู้โจมตี หน่วยงานรัฐบาลกลางสหรัฐฯ ต้องแก้ไขให้เสร็จภายในวันที่ 17 ธันวาคม 2026</p><p>นี่เป็นช่องโหว่ตัวที่สองในผลิตภัณฑ์เดียวกันที่ถูกโจมตีจริง ก่อนหน้านี้ CVE-2026-87886 (CVSS 7.8) ก็ถูกเพิ่มเข้า KEV ไปแล้วเมื่อวันที่ 16 กันยายน 2026</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Daily CyberSecurity (SecurityOnline) รายงานว่าช่องโหว่นี้ไม่ต้องล็อกอินและไม่ต้องให้ผู้ใช้กดหรือทำอะไรเลย ผู้โจมตีจึงใช้งานได้ง่าย และเนื่องจากเซิร์ฟเวอร์ cPanel และ Plesk มักให้บริการเว็บไซต์ของลูกค้าหลายรายในเครื่องเดียว ผลกระทบจึงอาจลามไปถึงหลายเว็บไซต์</p><p>รายงานเดียวกันระบุว่าเวอร์ชันที่แก้ไขแล้วคือ 1.9.3.1031 (1.9.3 HF4) สำหรับ cPanel/WHM และ 1.8.12.659 สำหรับ Plesk ส่วนผู้ที่ใช้เวอร์ชัน 1.9.4 ยังไม่มีตัวแก้ไข ต้องดาวน์เกรดกลับไปเป็น 1.9.3 ที่แก้แล้วด้วยคำสั่งในประกาศของ Acronis (SEC-12645) ระหว่างรอเวอร์ชันใหม่</p><p>Acronis ยังแนะนำให้ถือว่าเซิร์ฟเวอร์ที่พบการเปลี่ยนแปลงแปลกๆ ในการตั้งค่าสำรองข้อมูลอาจถูกเจาะไปแล้ว และควรตรวจสอบอย่างละเอียด</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ให้บริการเว็บโฮสติ้งและผู้ดูแลเซิร์ฟเวอร์ที่ใช้ Acronis Backup plugin สำหรับ cPanel &amp; WHM (Linux) เวอร์ชันก่อน build 1.9.3.1031 รวมถึงเวอร์ชัน 1.9.4</li><li>ผู้ที่ใช้ Acronis Backup extension สำหรับ Plesk (Linux) เวอร์ชันก่อน build 1.8.12.659</li><li>เจ้าของเว็บไซต์ที่เช่าโฮสติ้งจากผู้ให้บริการที่ใช้ปลั๊กอินนี้ อาจได้รับผลกระทบทางอ้อม</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ผู้ดูแลเซิร์ฟเวอร์: อัปเดตปลั๊กอินบน cPanel/WHM เป็น build 1.9.3.1031 และส่วนเสริมบน Plesk เป็น build 1.8.12.659 ทันที</li><li>ถ้าใช้เวอร์ชัน 1.9.4 อยู่ ให้ดาวน์เกรดเป็น 1.9.3 ที่แก้ไขแล้วตามคำสั่งในประกาศ SEC-12645 ของ Acronis (ต้องใช้สิทธิ์ root) จนกว่าจะมีเวอร์ชันใหม่</li><li>ตรวจสอบ protection plan ทุกตัวว่ามีการเปลี่ยนแปลงที่ไม่ได้ตั้งใจหรือไม่ และลบคำสั่ง pre/post ที่ไม่รู้จักใน Backup Options</li><li>ถ้าพบความผิดปกติ ให้ถือว่าเครื่องอาจถูกเจาะ เปลี่ยนรหัสผ่านและคีย์ที่เกี่ยวข้อง และตรวจสอบล็อกย้อนหลัง</li><li>ผู้ใช้ทั่วไปที่เช่าโฮสติ้ง: สอบถามผู้ให้บริการว่าได้อัปเดตแล้วหรือยัง และสำรองข้อมูลเว็บไซต์ของตัวเองเก็บไว้อีกชุด</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>cPanel / WHM / Plesk</dt><dd>โปรแกรมหน้าจอจัดการเซิร์ฟเวอร์เว็บโฮสติ้ง ใช้สร้างเว็บไซต์ อีเมล และฐานข้อมูลให้ลูกค้า</dd><dt>KEV</dt><dd>รายการช่องโหว่ที่ CISA ยืนยันว่าถูกแฮกเกอร์ใช้โจมตีจริงแล้ว ควรรีบแก้เป็นอันดับแรก</dd><dt>Incorrect Authorization</dt><dd>ระบบตรวจสอบไม่ดีว่าใครมีสิทธิ์ทำอะไร ทำให้คนที่ไม่ควรเข้าถึงข้อมูลเข้าถึงได้</dd><dt>Downgrade</dt><dd>การย้อนกลับไปใช้เวอร์ชันเก่ากว่าที่ปลอดภัย แทนการอัปเดตไปเวอร์ชันใหม่</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html" rel="noopener" target="_blank">Hackers Target Acronis Backup Plugin for cPanel and WHM in Active Exploitation Campaign</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://security-advisory.acronis.com/advisories/SEC-12645" rel="noopener" target="_blank">Acronis Advisory SEC-12645: Sensitive information disclosure due to improper authorization</a> <span class="src">security-advisory.acronis.com</span></li><li><a href="https://securityonline.info/acronis-backup-plugin-cve-2026-87887-exploited/" rel="noopener" target="_blank">CVE-2026-87887: Acronis Backup Data Leak Actively Exploited (Daily CyberSecurity)</a> <span class="src">securityonline.info</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
