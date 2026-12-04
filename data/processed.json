@@ -447,6 +447,16 @@
       "status": "done",
       "slug": "2026-12-hackers-target-acronis-backup-plugin",
       "at": "2026-12-04T06:48:27+00:00"
+    },
+    "https://thehackernews.com/2026/12/uk-to-ban-hospitals-schools-and.html": {
+      "status": "queued",
+      "slug": "2026-12-uk-to-ban-hospitals-schools-and",
+      "at": "2026-12-04T09:36:14+00:00"
+    },
+    "https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html": {
+      "status": "queued",
+      "slug": "2026-12-new-unpatched-zimbra-flaw-lets-hackers",
+      "at": "2026-12-04T09:36:14+00:00"
     }
   }
 }
