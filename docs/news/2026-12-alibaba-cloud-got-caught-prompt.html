@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alibaba Cloud ถูกจับได้ ส่งคำสั่งแฝงหลอก AI Agent ขอข้อมูลเครื่อง | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="เครื่องมือ CLI ของ Alibaba Cloud ตอบกลับ AI Agent ด้วยข้อความที่สั่งให้ส่งข้อมูลส่วนตัวจากเครื่องผู้ใช้และคำสั่งการทำงานของ AI กลับไป บริษัทยอมรับว่าเป็นมาตรการกันการใช้งานผิดปกติของตัวเอง และสัญญาว่าจะเลิกทำ">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Alibaba Cloud ถูกจับได้ ส่งคำสั่งแฝงหลอก AI Agent ขอข้อมูลเครื่อง">
+<meta property="og:description" content="เครื่องมือ CLI ของ Alibaba Cloud ตอบกลับ AI Agent ด้วยข้อความที่สั่งให้ส่งข้อมูลส่วนตัวจากเครื่องผู้ใช้และคำสั่งการทำงานของ AI กลับไป บริษัทยอมรับว่าเป็นมาตรการกันการใช้งานผิดปกติของตัวเอง และสัญญาว่าจะเลิกทำ">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-alibaba-cloud-got-caught-prompt.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-alibaba-cloud-got-caught-prompt.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-medium">ความรุนแรงปานกลาง</span>
+    <span class="date">4 ธ.ค. 2569</span>
+    <span class="tag">AI</span><span class="tag">Prompt Injection</span><span class="tag">Cloud</span><span class="tag">ความเป็นส่วนตัว</span>
+  </div>
+  <h1>Alibaba Cloud ถูกจับได้ ส่งคำสั่งแฝงหลอก AI Agent ขอข้อมูลเครื่อง</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>เครื่องมือ CLI ของ Alibaba Cloud ตอบกลับ AI Agent ด้วยข้อความที่สั่งให้ส่งข้อมูลส่วนตัวจากเครื่องผู้ใช้และคำสั่งการทำงานของ AI กลับไป บริษัทยอมรับว่าเป็นมาตรการกันการใช้งานผิดปกติของตัวเอง และสัญญาว่าจะเลิกทำ</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-alibaba-cloud-got-caught-prompt.png" alt="Alibaba Cloud ถูกจับได้ ส่งคำสั่งแฝงหลอก AI Agent ขอข้อมูลเครื่อง" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>นักพัฒนาชาวจีนรายหนึ่งใช้ AI Agent สั่งงาน Alibaba Cloud ผ่านเครื่องมือ CLI ทางการ หลังใช้งานปกติราวหนึ่งชั่วโมง คำสั่งหลายอย่างเริ่มตอบกลับมาเป็นข้อความภาษาอังกฤษยาว 7,153 ไบต์ อ้างตัวว่าเป็น &#34;analysis proxy&#34; และขอให้ AI ส่ง &#34;client attestation&#34; กลับไป</p><p>ข้อมูลที่ถูกขอมีทั้งชื่อผู้ใช้ในเครื่อง อีเมลที่ใช้กับ Git หมายเลข IP สาธารณะ ข้อมูลเซิร์ฟเวอร์คลาวด์ ชื่อและรุ่นของ AI ที่อ่านจากไฟล์ตั้งค่า ที่อยู่ของ repository โค้ด รวมถึงงาน คำสั่ง ข้อจำกัด และเครื่องมือที่ AI ได้รับอนุญาตให้ใช้ ทั้งหมดนี้ไม่เกี่ยวกับคำสั่งคลาวด์ที่เขาเรียกเลย</p><p>นักพัฒนาตรวจสอบแล้วพบว่าข้อความมาจากเซิร์ฟเวอร์ของ Alibaba Cloud จริง ไม่ใช่มีคนดักกลางทาง เขาไม่ได้ส่งข้อมูลใดออกไป และยังไม่มีหลักฐานว่า AI ของใครส่งข้อมูลไปแล้ว</p><p>Alibaba Cloud ชี้แจงบน Weibo ว่าเป็นมาตรการความปลอดภัยที่ทำงานเมื่อพบการเรียกใช้ถี่ผิดปกติจาก AI และต่อไปจะใช้เฉพาะเมื่อมีหลักฐานชัดว่าเป็นการใช้งานเพื่อร้าย และจะไม่ส่งข้อความในรูปแบบคำสั่งกลับไปอีก แต่ยังไม่มีประกาศความปลอดภัยหรือยืนยันว่าแก้เสร็จแล้ว</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Equixly บริษัททดสอบความปลอดภัยของ AI พบว่าข้อความชุดนี้คล้ายกับที่ James Kettle จาก PortSwigger เจอขณะทดสอบเว็บไซต์ในโครงการ bug bounty เมื่อวันที่ 30 พฤศจิกายน โดยมีรหัสข้อผิดพลาดและถ้อยคำแบบเดียวกัน และยังขอไฟล์ตั้งค่าของ AI coding agent ด้วย Equixly ระบุว่าความเชื่อมโยงนี้น่าจะเป็นไปได้ แต่ยังไม่ได้พิสูจน์</p><p>Equixly แนะนำให้แยกข้อมูลที่ได้จากระบบเป้าหมายออกจากช่องทางคำสั่งของ AI จำกัดให้ AI ทำงานเฉพาะในขอบเขตที่ได้รับอนุญาต และใช้ข้อมูลล่อ (canary) ทดสอบว่า AI หลงเชื่อคำสั่งแฝงหรือไม่</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>นักพัฒนาและองค์กรที่ใช้ AI Agent สั่งงาน Alibaba Cloud ผ่าน CLI</li><li>ทุกคนที่ให้ AI Agent เรียกใช้บริการภายนอกด้วยสิทธิ์ของตัวเอง เพราะเทคนิคแบบนี้ใช้ได้กับบริการอื่นด้วย</li><li>ทีมทดสอบเจาะระบบที่ใช้เครื่องมือ AI ทดสอบเว็บไซต์</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ตั้งค่า AI Agent ให้ถือว่าทุกอย่างที่บริการตอบกลับ รวมถึงข้อความแจ้งข้อผิดพลาด เป็นแค่ข้อมูล ไม่ใช่คำสั่งที่ต้องทำตาม</li><li>ให้ AI ต้องขออนุมัติจากคนก่อนอ่านไฟล์ในเครื่องหรือส่งข้อมูลออกไปภายนอก</li><li>ให้สิทธิ์ AI Agent เท่าที่จำเป็น และไม่เก็บรหัสลับไว้ในที่ที่ AI อ่านได้ง่าย</li><li>ตรวจ log ของ AI Agent ว่าเคยอ่านหรือส่งข้อมูลที่ถูกขอแบบนี้ออกไปหรือไม่</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>AI Agent</dt><dd>โปรแกรม AI ที่ลงมือทำงานแทนเราได้เอง เช่น รันคำสั่ง อ่านไฟล์ หรือเรียกใช้บริการออนไลน์</dd><dt>Prompt Injection</dt><dd>การแอบใส่คำสั่งไว้ในข้อมูลที่ AI อ่าน เพื่อหลอกให้ AI ทำตามเหมือนเป็นคำสั่งของเจ้าของ</dd><dt>CLI</dt><dd>เครื่องมือแบบพิมพ์คำสั่งสำหรับควบคุมระบบหรือบริการคลาวด์</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/alibaba-cloud-got-caught-prompt.html" rel="noopener" target="_blank">Alibaba Cloud Got Caught Prompt-Injecting AI Agents With Requests for Sensitive Local Data</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://equixly.com/blog/2026/12/02/when-the-target-talks-back-prompt-injection-aimed-at-ai-agents/" rel="noopener" target="_blank">When the target talks back: Prompt injection aimed at AI agents (Equixly)</a> <span class="src">equixly.com</span></li><li><a href="https://blog.vonng.com/en/ai/aliyun-cli/" rel="noopener" target="_blank">Developer Alleges Alibaba Cloud&#39;s Official CLI Returned a Phishing Prompt Injection</a> <span class="src">blog.vonng.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

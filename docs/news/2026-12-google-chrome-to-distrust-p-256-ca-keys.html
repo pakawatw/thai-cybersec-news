@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chrome จะเลิกเชื่อใบรับรองที่ CA ใช้กุญแจ P-256 ตั้งแต่ มี.ค. 2027 | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Google ประกาศว่าตั้งแต่ 15 มีนาคม 2027 Chrome จะขึ้นหน้าเตือนเต็มจอสำหรับเว็บที่ใบรับรองผ่าน CA ซึ่งใช้กุญแจแบบ ECDSA P-256 เจ้าของเว็บมีเวลาราว 101 วันในการเปลี่ยนใบรับรอง ท่ามกลางความกังวลเรื่องการค้นพบใหม่ด้านการถอดรหัส">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Chrome จะเลิกเชื่อใบรับรองที่ CA ใช้กุญแจ P-256 ตั้งแต่ มี.ค. 2027">
+<meta property="og:description" content="Google ประกาศว่าตั้งแต่ 15 มีนาคม 2027 Chrome จะขึ้นหน้าเตือนเต็มจอสำหรับเว็บที่ใบรับรองผ่าน CA ซึ่งใช้กุญแจแบบ ECDSA P-256 เจ้าของเว็บมีเวลาราว 101 วันในการเปลี่ยนใบรับรอง ท่ามกลางความกังวลเรื่องการค้นพบใหม่ด้านการถอดรหัส">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-google-chrome-to-distrust-p-256-ca-keys.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-google-chrome-to-distrust-p-256-ca-keys.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">4 ธ.ค. 2569</span>
+    <span class="tag">เข้ารหัส</span><span class="tag">ใบรับรอง SSL</span><span class="tag">Chrome</span><span class="tag">Post-Quantum</span>
+  </div>
+  <h1>Chrome จะเลิกเชื่อใบรับรองที่ CA ใช้กุญแจ P-256 ตั้งแต่ มี.ค. 2027</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Google ประกาศว่าตั้งแต่ 15 มีนาคม 2027 Chrome จะขึ้นหน้าเตือนเต็มจอสำหรับเว็บที่ใบรับรองผ่าน CA ซึ่งใช้กุญแจแบบ ECDSA P-256 เจ้าของเว็บมีเวลาราว 101 วันในการเปลี่ยนใบรับรอง ท่ามกลางความกังวลเรื่องการค้นพบใหม่ด้านการถอดรหัส</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-google-chrome-to-distrust-p-256-ca-keys.png" alt="Chrome จะเลิกเชื่อใบรับรองที่ CA ใช้กุญแจ P-256 ตั้งแต่ มี.ค. 2027" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Google ประกาศว่า Chrome จะเลิกเชื่อถือกุญแจของผู้ออกใบรับรอง (CA) ที่ใช้ ECDSA P-256 ซึ่งเป็นชนิดกุญแจที่ใช้กันแพร่หลายมาก โดยเริ่ม 15 มีนาคม 2027 ผู้เข้าชมเว็บที่ได้รับผลกระทบจะเห็นหน้าเตือนเต็มจอแทนหน้าเว็บ</p><p>กฎนี้ดูที่กุญแจของ CA ในสายใบรับรอง (chain) ไม่ใช่กุญแจของเว็บเอง เจ้าของเว็บต้องตรวจทุกใบในสาย รวมถึงใบรับรองตัวกลาง (intermediate) เพราะแม้ราก (root) จะใช้ P-384 แต่ตัวกลางอาจใช้ P-256 ได้ เช่น WE1 ของ Google Trust Services</p><p>การวิเคราะห์ของ ctlogs.dev พบว่าใบรับรองใหม่ในเดือนพฤศจิกายน 173.2 ล้านใบ หรือ 27.5% ออกโดย CA ที่ใช้กุญแจ P-256 ผู้ออกรายใหญ่ในกลุ่มนี้มีทั้ง Google Trust Services, ZeroSSL, SSL.com และ Sectigo ส่วน Google Trust Services เปลี่ยนไปออกใบรับรอง RSA ภายใต้ GTS R1 เป็นค่าเริ่มต้นแล้ว</p><p>ประกาศนี้ออกมาหนึ่งวันหลัง NSA ของสหรัฐฯ เตือนให้รีบย้ายไปใช้การเข้ารหัสยุคหลังควอนตัม โดยอ้างการค้นพบด้านการถอดรหัสที่บริษัท AI ของสหรัฐฯ แจ้งเข้ามา ทางการระบุว่ายังไม่ใช่ภัยที่เกิดทันทีและเป็นวงกว้าง และ Chrome ระบุว่ายังไม่มีวิธีโจมตี P-256 ที่ใช้ได้จริง</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>บทความใน Sulat ตรวจ 39 เว็บดัง พบ 8 เว็บที่สายใบรับรองผ่านกุญแจ CA แบบ P-256 เช่น bitcoin.org, Coinbase, Signal, Visa และ Intel โดย 6 เว็บผ่าน WE1 ของ Google Trust Services วิธีตรวจคือดูว่าใบรับรองที่มีค่า CA:TRUE ใช้ prime256v1 หรือไม่</p><p>Let&#39;s Encrypt แนะนำให้โปรแกรม ACME ใช้ ECDSA 384 บิต หรือ RSA 3072 บิตเป็นค่าเริ่มต้น และตั้งเป้าเปิดใช้ Merkle Tree Certificates ช่วงต้นกุมภาพันธ์ 2027 ส่วน Cloudflare เลื่อนเป้าหมายใช้การเข้ารหัสหลังควอนตัมเต็มรูปแบบมาเป็นปลายปี 2027</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>เจ้าของเว็บไซต์และผู้ดูแลระบบที่ใช้ใบรับรองจาก CA ที่ใช้กุญแจ P-256</li><li>ผู้ใช้ Chrome ที่อาจเจอหน้าเตือนเมื่อเข้าเว็บที่ไม่ได้เปลี่ยนใบรับรองทันเวลา</li><li>ธุรกิจออนไลน์ที่หากเว็บขึ้นหน้าเตือนจะเสียลูกค้าและความน่าเชื่อถือ</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ตรวจใบรับรองทุกใบในสายของแต่ละเว็บ รวมถึง intermediate ว่ามีกุญแจ CA แบบ ECDSA P-256 หรือไม่</li><li>ขอใบรับรองใหม่จาก CA ที่สายไม่มีกุญแจ P-256 (ควรสอดคล้องกับ CNSA 1.0) และติดตั้งก่อน 15 มีนาคม 2027</li><li>ตั้งการต่ออายุใบรับรองแบบอัตโนมัติผ่าน ACME และตรวจผลหลังต่ออายุทุกครั้ง</li><li>งานเสริมที่แนะนำแยกต่างหาก: เปลี่ยนกุญแจเซิร์ฟเวอร์เป็น P-384 และเปิด X25519MLKEM768</li><li>ผู้ใช้ทั่วไป: อัปเดต Chrome เสมอ และถ้าเจอหน้าเตือนใบรับรอง อย่ากดข้ามไปกรอกรหัสผ่านหรือข้อมูลบัตร</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>CA (Certificate Authority)</dt><dd>หน่วยงานที่ออกใบรับรองยืนยันว่าเว็บไซต์เป็นของจริง ทำให้เบราว์เซอร์ขึ้นรูปกุญแจ</dd><dt>ECDSA P-256</dt><dd>ชนิดกุญแจเข้ารหัสแบบเส้นโค้งวงรีขนาด 256 บิต ที่ใช้กันมากบนเว็บ</dd><dt>Post-Quantum Cryptography</dt><dd>การเข้ารหัสรุ่นใหม่ที่ออกแบบให้ทนแม้คอมพิวเตอร์ควอนตัมหรือเทคนิคถอดรหัสแบบใหม่</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html" rel="noopener" target="_blank">Google Chrome to Distrust P-256 CA Keys in March 2027 Amid Growing Cryptography Concerns</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://news.sulat.com/2026/12/04/chrome-p256-ca-keys/" rel="noopener" target="_blank">Chrome plans to distrust P-256 certificate authorities (Sulat)</a> <span class="src">news.sulat.com</span></li><li><a href="https://thecybersecguru.com/news/chrome-p256-ca-distrust-march-2027/" rel="noopener" target="_blank">Chrome P-256 Distrust 2027: Is Your Site About to Break? (The Cybersec Guru)</a> <span class="src">thecybersecguru.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

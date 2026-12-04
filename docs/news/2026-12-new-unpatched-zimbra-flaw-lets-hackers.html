@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ช่องโหว่ Zimbra ยังไม่มีแพตช์ แฮกเกอร์เข้าเมลได้แม้เปลี่ยนรหัสผ่าน | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Rapid7 เปิดเผยช่องโหว่ 9 รายการใน Zimbra ระบบอีเมลที่องค์กรติดตั้งเอง ร้ายที่สุดคือแฮกเกอร์ที่ยึดกล่องเมลได้สามารถแอบให้สิทธิ์ตัวเองเข้าเมลต่อได้ แม้เจ้าของเปลี่ยนรหัสผ่านแล้ว และ 5 รายการยังไม่มีแพตช์">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ช่องโหว่ Zimbra ยังไม่มีแพตช์ แฮกเกอร์เข้าเมลได้แม้เปลี่ยนรหัสผ่าน">
+<meta property="og:description" content="Rapid7 เปิดเผยช่องโหว่ 9 รายการใน Zimbra ระบบอีเมลที่องค์กรติดตั้งเอง ร้ายที่สุดคือแฮกเกอร์ที่ยึดกล่องเมลได้สามารถแอบให้สิทธิ์ตัวเองเข้าเมลต่อได้ แม้เจ้าของเปลี่ยนรหัสผ่านแล้ว และ 5 รายการยังไม่มีแพตช์">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-new-unpatched-zimbra-flaw-lets-hackers.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-new-unpatched-zimbra-flaw-lets-hackers.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">4 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">อีเมล</span><span class="tag">Zimbra</span><span class="tag">XSS</span>
+  </div>
+  <h1>ช่องโหว่ Zimbra ยังไม่มีแพตช์ แฮกเกอร์เข้าเมลได้แม้เปลี่ยนรหัสผ่าน</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Rapid7 เปิดเผยช่องโหว่ 9 รายการใน Zimbra ระบบอีเมลที่องค์กรติดตั้งเอง ร้ายที่สุดคือแฮกเกอร์ที่ยึดกล่องเมลได้สามารถแอบให้สิทธิ์ตัวเองเข้าเมลต่อได้ แม้เจ้าของเปลี่ยนรหัสผ่านแล้ว และ 5 รายการยังไม่มีแพตช์</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-new-unpatched-zimbra-flaw-lets-hackers.png" alt="ช่องโหว่ Zimbra ยังไม่มีแพตช์ แฮกเกอร์เข้าเมลได้แม้เปลี่ยนรหัสผ่าน" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Rapid7 รายงานช่องโหว่ 9 รายการใน Zimbra Collaboration Suite ระบบอีเมลและปฏิทินที่องค์กรติดตั้งใช้เอง ในจำนวนนี้ 5 รายการยังไม่มีแพตช์สาธารณะ และโค้ดสาธิตการโจมตี (PoC) ของทั้ง 9 รายการเผยแพร่บน GitHub แล้ว ยังไม่มีรายงานการโจมตีจริง</p><p>เทคนิคที่น่ากังวลที่สุดใช้สิทธิ์ชื่อ loginAs ที่ให้บัญชีหนึ่งเปิดกล่องเมลของอีกคนได้ด้วยรหัสของตัวเอง สคริปต์ที่รันในเว็บเมลของเหยื่อแอบมอบสิทธิ์นี้ให้บัญชีของแฮกเกอร์ได้ ทำให้การเปลี่ยนรหัสผ่านหรือเตะออกจากระบบไม่ช่วยตัดการเข้าถึง และสิทธิ์นี้ไม่แสดงในหน้า Delegates ด้วย</p><p>Zimbra ปิดเส้นทางหลักไปแล้วในเวอร์ชัน 10.1.20 แต่ยังมีเส้นทางเก่าที่ข้ามได้ ติดตามเป็น CVE-2026-137843 (CVSS 8.1) ซึ่งยังไม่มีแพตช์ ส่วนจุดเริ่มต้นการโจมตีมาจากช่องโหว่ stored XSS ระดับ 9.3 ที่ทำงานเมื่อผู้ใช้เปิดอีเมลหรือนัดหมายที่ถูกปลอมแปลง สามตัวแก้แล้วใน 10.1.21 แต่ CVE-2026-93648 ใน Classic Scheduler ยังไม่มีแพตช์</p><p>อีกสามช่องโหว่ CVE-2026-93627, 93628 และ 93629 (CVSS 5.3) ให้คนภายนอกส่งนัดหมายปลอมเพื่อยกเลิกหรือแก้การประชุม ปลอมการตอบรับ หรือใส่การประชุมปลอมในปฏิทินผู้รับได้ โดยไม่ต้องมีบัญชีและไม่ต้องให้ใครกดอะไร</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>บล็อกของ Rapid7 ระบุว่านี่เป็นตอนที่ 2 จากซีรีส์ 4 ตอน ที่รวมช่องโหว่ Zimbra กว่า 80 รายการ นักวิจัยทดสอบบน ZCS 10.1.16 และ 10.1.20 และยืนยันว่า CVE-2026-93648 ยังทำงานบน 10.1.21</p><p>ผู้ดูแลระบบสามารถค้นหาบัญชีที่มีสิทธิ์ loginAs ได้ด้วยคำสั่ง zmprov -l sa &#39;(zimbraACE=*loginAs)&#39; แล้วลบสิทธิ์ที่ไม่ได้ตั้งใจให้</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรและหน่วยงานที่ใช้ Zimbra Collaboration Suite รุ่น 10.1.0 ถึง 10.1.21</li><li>ผู้ใช้ที่เปิด Group Calendar และใช้หน้าเว็บ Classic</li><li>องค์กรที่ใช้ Zimbra รุ่นเก่าที่หมดการสนับสนุนแล้ว ซึ่งมักมีช่องโหว่เดียวกัน</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต Zimbra เป็นเวอร์ชันล่าสุด ซึ่งแก้ XSS สามในสี่ตัวและช่องโหว่ NGINX แล้ว</li><li>ตรวจรายการสิทธิ์ (ACL) ของทุกกล่องเมลหาสิทธิ์ loginAs และลบอันที่ไม่ได้ตั้งใจให้</li><li>ถ้าสงสัยว่าถูกเจาะ อย่าหยุดแค่เปลี่ยนรหัสผ่านและเตะออกจากระบบ ต้องตรวจและลบสิทธิ์ที่ถูกมอบไว้ด้วย</li><li>พิจารณาปิดการใส่นัดหมายลงปฏิทินอัตโนมัติจนกว่าจะมีแพตช์</li><li>ผู้ใช้ทั่วไป: ระวังอีเมลหรือนัดหมายแปลก ๆ และยืนยันการเปลี่ยนแปลงการประชุมสำคัญกับผู้จัดโดยตรง</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Stored XSS</dt><dd>ช่องโหว่ที่ทำให้สคริปต์อันตรายถูกเก็บในระบบ แล้วทำงานในเบราว์เซอร์ของคนที่เปิดดู</dd><dt>loginAs</dt><dd>สิทธิ์ใน Zimbra ที่ให้บัญชีหนึ่งเข้าไปใช้กล่องเมลของอีกบัญชีได้</dd><dt>PoC (Proof of Concept)</dt><dd>โค้ดตัวอย่างที่แสดงว่าช่องโหว่ถูกโจมตีได้จริง</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/new-unpatched-zimbra-flaw-lets-hackers.html" rel="noopener" target="_blank">New Unpatched Zimbra Flaw Lets Hackers Keep Mailbox Access Even After Password Resets</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.rapid7.com/blog/post/ve-calendar-forgery-and-stored-xss-in-zimbra-part-2/" rel="noopener" target="_blank">Untrusted Email to Browser Authority: Calendar Forgery and Stored XSS in Zimbra (Part 2) (Rapid7)</a> <span class="src">rapid7.com</span></li><li><a href="https://securityaffairs.com/204630/hacking/zimbra-flaws-let-attackers-hijack-mailboxes-and-bypass-password-resets.html" rel="noopener" target="_blank">Zimbra Flaws Let Attackers Hijack Mailboxes and Bypass Password Resets (Security Affairs)</a> <span class="src">securityaffairs.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
