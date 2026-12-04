@@ -442,6 +442,11 @@
       "status": "done",
       "slug": "2026-12-critical-21-year-old-linux-kernel-flaw",
       "at": "2026-12-04T00:52:14+00:00"
+    },
+    "https://thehackernews.com/2026/12/hackers-target-acronis-backup-plugin.html": {
+      "status": "queued",
+      "slug": "2026-12-hackers-target-acronis-backup-plugin",
+      "at": "2026-12-04T06:47:23+00:00"
     }
   }
 }
