@@ -298,5 +298,20 @@
     "status": "awaiting_approval",
     "issue": 60,
     "at": "2026-12-05T06:48:20+00:00"
+  },
+  "2026-12-commercial-iphone-spyware-ultramob-went": {
+    "status": "awaiting_approval",
+    "issue": 61,
+    "at": "2026-12-05T12:49:29+00:00"
+  },
+  "2026-12-hackers-exploit-10-veeam-and-openemr": {
+    "status": "awaiting_approval",
+    "issue": 62,
+    "at": "2026-12-05T12:49:29+00:00"
+  },
+  "2026-12-the-state-of-cybersecurity-in-age-of-ai": {
+    "status": "awaiting_approval",
+    "issue": 63,
+    "at": "2026-12-05T12:49:30+00:00"
   }
 }
