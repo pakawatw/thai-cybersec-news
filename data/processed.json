@@ -507,6 +507,11 @@
       "status": "done",
       "slug": "2026-12-fbi-warns-hackers-are-using-autonomous",
       "at": "2026-12-05T18:48:05+00:00"
+    },
+    "https://thehackernews.com/2026/12/openai-and-anthropic-confirm.html": {
+      "status": "queued",
+      "slug": "2026-12-openai-and-anthropic-confirm",
+      "at": "2026-12-05T19:11:43+00:00"
     }
   }
 }
