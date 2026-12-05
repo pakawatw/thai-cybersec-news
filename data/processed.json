@@ -502,6 +502,11 @@
       "status": "done",
       "slug": "2026-12-the-state-of-cybersecurity-in-age-of-ai",
       "at": "2026-12-05T12:49:10+00:00"
+    },
+    "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html": {
+      "status": "queued",
+      "slug": "2026-12-fbi-warns-hackers-are-using-autonomous",
+      "at": "2026-12-05T18:46:59+00:00"
     }
   }
 }
