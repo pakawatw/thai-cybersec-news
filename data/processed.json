@@ -489,19 +489,19 @@
       "at": "2026-12-05T06:48:01+00:00"
     },
     "https://thehackernews.com/2026/12/commercial-iphone-spyware-ultramob-went.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-commercial-iphone-spyware-ultramob-went",
-      "at": "2026-12-05T10:30:13+00:00"
+      "at": "2026-12-05T12:49:09+00:00"
     },
     "https://thehackernews.com/2026/12/hackers-exploit-10-veeam-and-openemr.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-hackers-exploit-10-veeam-and-openemr",
-      "at": "2026-12-05T12:47:00+00:00"
+      "at": "2026-12-05T12:49:09+00:00"
     },
     "https://thehackernews.com/2026/12/the-state-of-cybersecurity-in-age-of-ai.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-the-state-of-cybersecurity-in-age-of-ai",
-      "at": "2026-12-05T12:47:00+00:00"
+      "at": "2026-12-05T12:49:10+00:00"
     }
   }
 }
