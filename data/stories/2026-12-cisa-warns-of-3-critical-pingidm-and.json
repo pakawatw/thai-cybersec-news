@@ -1,0 +1,81 @@
+{
+  "title_th": "CISA เตือน ช่องโหว่ร้ายแรง 3 จุดใน PingIDM และ Azure API Management ถูกโจมตีจริงแล้ว",
+  "summary_th": "CISA ของสหรัฐฯ เพิ่มช่องโหว่ 3 รายการใน PingIDM และ Microsoft Azure API Management ลงในรายชื่อช่องโหว่ที่ถูกโจมตีจริง หนึ่งในนั้นเคยถูกใช้เจาะบริษัทพลังงานในนอร์เวย์ องค์กรที่ใช้ระบบเหล่านี้ควรอัปเดตและเปลี่ยนรหัสลับที่อาจรั่วไหลทันที",
+  "severity": "critical",
+  "tags": [
+    "ช่องโหว่",
+    "Microsoft Azure",
+    "Cloud",
+    "CISA KEV"
+  ],
+  "what_happened": [
+    "เมื่อวันศุกร์ หน่วยงานความมั่นคงไซเบอร์ของสหรัฐฯ (CISA) ได้เพิ่มช่องโหว่ 3 รายการลงในแคตตาล็อก KEV ซึ่งเป็นรายชื่อช่องโหว่ที่ยืนยันแล้วว่ามีคนร้ายใช้โจมตีจริง และสั่งให้หน่วยงานรัฐบาลกลางสหรัฐฯ แก้ไขให้เสร็จภายในวันที่ 7 ธันวาคม 2026",
+    "สองรายการแรกอยู่ใน PingIDM (ชื่อเดิม ForgeRock Identity Management) ซึ่งเป็นระบบจัดการตัวตนและสิทธิ์ผู้ใช้ขององค์กร ได้แก่ CVE-2026-80325 (คะแนน CVSS 9.3) ที่ผู้ใช้ซึ่งล็อกอินแล้วสามารถสั่งรันสคริปต์บนเซิร์ฟเวอร์ได้ และ CVE-2026-80326 (CVSS 9.3) ที่ผู้ใช้สิทธิ์ต่ำสามารถหลบการควบคุมสิทธิ์ แล้วยกระดับสิทธิ์ตัวเองได้ ผู้ค้นพบคือ Bruno Mendes นักวิจัยจาก Ethiack",
+    "รายการที่สามคือ CVE-2026-139934 (CVSS 9.8) ใน Microsoft Azure API Management (APIM) แบบ Classic คนร้ายไม่ต้องล็อกอินก็ส่งคำขอที่ปลอมแต่งขึ้นมา เพื่อสั่งงานระดับผู้ดูแลระบบได้ รวมถึงเข้าถึงรหัสลับ (secrets) ที่เก็บไว้ในระบบ",
+    "ทั้ง CISA และ Ping Identity ยังไม่เปิดเผยร่องรอยการโจมตี ข้อมูลเหยื่อ หรือกลุ่มคนร้ายที่อยู่เบื้องหลังการโจมตี PingIDM"
+  ],
+  "extra_details": [
+    "SecurityWeek รายงานว่าหน่วยงานความมั่นคงแห่งชาติของนอร์เวย์ (NSM) ระบุว่าช่องโหว่ใน Azure APIM ถูกใช้โจมตีองค์กรหลายแห่งในนอร์เวย์ รวมถึงบริษัทพลังงาน Equinor และ Skagerak Energi ซึ่งทั้งสองบริษัทบอกว่าไม่พบหลักฐานว่าข้อมูลถูกขโมย และการผลิตไม่ได้รับผลกระทบ คนร้ายมุ่งเป้าไปที่ token, รหัสลับ และค่า Named values ที่เก็บไว้ใน APIM",
+    "BleepingComputer รายงานว่า Microsoft พบปัญหาเมื่อ 18 พฤศจิกายน 2026 และปิดช่องทางเข้าถึงในวันถัดมา ระบบที่ได้รับผลกระทบคือ APIM Classic ระดับ Developer, Basic, Standard และ Premium ส่วน Consumption tier และ APIM v2 ทุกระดับไม่ได้รับผลกระทบ ข้อมูลที่อาจรั่วมีทั้งรหัสลับของผู้ให้บริการยืนยันตัวตน (identity provider), subscription key และ token สำหรับเรียกใช้ API จัดการระบบ",
+    "NSM แนะนำให้ถือว่ารหัสลับทั้งหมดใน APIM ถูกเปิดเผยไปแล้วและต้องเปลี่ยนใหม่ รวมถึงตรวจสอบว่าระบบของตนได้รับการอัปเดตจริง เพราะบางเวอร์ชันอาจยังมีช่องโหว่อยู่"
+  ],
+  "who_affected": [
+    "องค์กรที่ใช้ PingIDM หรือ ForgeRock Identity Management",
+    "องค์กรที่ใช้ Microsoft Azure API Management แบบ Classic (Developer, Basic, Standard, Premium)",
+    "ระบบหรือบริการอื่นที่เชื่อมต่อผ่านรหัสลับหรือ token ที่เก็บไว้ใน APIM",
+    "ผู้ใช้ทั่วไปไม่ได้รับผลกระทบโดยตรง แต่บริการที่ใช้อาจได้รับผลกระทบหากผู้ให้บริการถูกเจาะ"
+  ],
+  "what_to_do": [
+    "ผู้ใช้ PingIDM: ตรวจสอบประกาศความปลอดภัยจาก Ping Identity และติดตั้งแพตช์ให้เร็วที่สุด",
+    "ผู้ใช้ Azure APIM Classic: เปลี่ยนรหัสลับ, subscription key และ client secret ที่เก็บใน APIM รวมถึงรหัสลับใน Azure Key Vault ที่ APIM อ้างอิงถึง เพราะการแก้ไขของ Microsoft ไม่ได้ทำให้รหัสลับเดิมที่อาจรั่วไปแล้วใช้ไม่ได้",
+    "ตรวจสอบ log และกิจกรรมผิดปกติในระบบที่รหัสลับเหล่านั้นเข้าถึงได้",
+    "ตรวจสอบว่าอินสแตนซ์ APIM ได้รับการอัปเดตแล้วจริง และพิจารณาย้ายไปใช้ APIM v2",
+    "ผู้ใช้ทั่วไป: ไม่ต้องทำอะไรเป็นพิเศษ แต่หากได้รับแจ้งจากผู้ให้บริการให้เปลี่ยนรหัสผ่าน ให้ทำตามทันที"
+  ],
+  "glossary": [
+    {
+      "term": "CISA KEV",
+      "meaning": "รายชื่อช่องโหว่ที่หน่วยงานไซเบอร์ของสหรัฐฯ ยืนยันแล้วว่ามีคนร้ายใช้โจมตีจริง"
+    },
+    {
+      "term": "API Management",
+      "meaning": "บริการที่เป็นเหมือนประตูกลางควบคุมการเชื่อมต่อระหว่างแอปและระบบต่างๆ"
+    },
+    {
+      "term": "Secrets",
+      "meaning": "รหัสลับ เช่น รหัสผ่าน คีย์ หรือ token ที่ระบบใช้ยืนยันตัวตนเพื่อเข้าถึงบริการอื่น"
+    },
+    {
+      "term": "CVSS",
+      "meaning": "คะแนนความร้ายแรงของช่องโหว่ เต็ม 10 ยิ่งสูงยิ่งอันตราย"
+    }
+  ],
+  "card_lines": [
+    "CISA เตือนช่องโหว่",
+    "PingIDM และ Azure APIM",
+    "ถูกโจมตีจริงแล้ว"
+  ],
+  "fb_caption": "🚨 CISA เตือน! ช่องโหว่ร้ายแรง 3 จุดใน PingIDM และ Microsoft Azure API Management ถูกคนร้ายใช้โจมตีจริงแล้ว\n\n⚠️ ช่องโหว่ใน Azure APIM (CVSS 9.8) ให้คนร้ายสั่งงานระดับแอดมินและเข้าถึงรหัสลับได้โดยไม่ต้องล็อกอิน\n🇳🇴 เคยถูกใช้โจมตีบริษัทพลังงานในนอร์เวย์ รวมถึง Equinor\n🔑 องค์กรที่ใช้ APIM Classic ควรเปลี่ยนรหัสลับทั้งหมดทันที เพราะแพตช์ไม่ได้ทำให้รหัสที่รั่วไปแล้วใช้ไม่ได้",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "ช่องโหว่",
+    "Azure",
+    "CISA",
+    "CyberSecurity"
+  ],
+  "references": [
+    {
+      "title": "Azure Flaw Exploited to Target Secrets at Norwegian Energy Firms (SecurityWeek)",
+      "url": "https://www.securityweek.com/azure-flaw-exploited-to-target-secrets-at-norwegian-energy-firms/"
+    },
+    {
+      "title": "Microsoft Azure flaw exploited to steal customers' API credentials (BleepingComputer)",
+      "url": "https://bleepingcomputer.com/news/security/microsoft-azure-flaw-exploited-to-steal-customers-api-credentials"
+    }
+  ],
+  "slug": "2026-12-cisa-warns-of-3-critical-pingidm-and",
+  "source_url": "https://thehackernews.com/2026/12/cisa-warns-of-3-critical-pingidm-and.html",
+  "source_title": "CISA Warns of 3 Critical PingIDM and Azure API Management Flaws Under Active Exploitation",
+  "published": "2026-12-05T05:51:09+00:00",
+  "created": "2026-12-05T06:48:01+00:00"
+}
