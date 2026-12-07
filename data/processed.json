@@ -532,6 +532,26 @@
       "status": "done",
       "slug": "2026-12-polands-pm-says-nso-group-had-full",
       "at": "2026-12-07T12:49:46+00:00"
+    },
+    "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html": {
+      "status": "queued",
+      "slug": "2026-12-teamviewer-warns-of-critical-cvss-100",
+      "at": "2026-12-07T18:46:57+00:00"
+    },
+    "https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html": {
+      "status": "queued",
+      "slug": "2026-12-the-detection-gap-ai-driven-attackers",
+      "at": "2026-12-07T18:46:57+00:00"
+    },
+    "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html": {
+      "status": "queued",
+      "slug": "2026-12-weekly-recap-exchange-0-day-iphone",
+      "at": "2026-12-07T18:46:57+00:00"
+    },
+    "https://thehackernews.com/2026/12/ai-assisted-hacker-breaches-apereo-cas.html": {
+      "status": "queued",
+      "slug": "2026-12-ai-assisted-hacker-breaches-apereo-cas",
+      "at": "2026-12-07T18:46:58+00:00"
     }
   }
 }
