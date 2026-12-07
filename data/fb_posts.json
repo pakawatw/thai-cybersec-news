@@ -323,5 +323,25 @@
     "status": "awaiting_approval",
     "issue": 65,
     "at": "2026-12-06T00:48:35+00:00"
+  },
+  "2026-12-apache-warns-of-critical-98-rated": {
+    "status": "awaiting_approval",
+    "issue": 66,
+    "at": "2026-12-07T12:50:07+00:00"
+  },
+  "2026-12-new-microsoft-exchange-zero-day-cve": {
+    "status": "awaiting_approval",
+    "issue": 67,
+    "at": "2026-12-07T12:50:08+00:00"
+  },
+  "2026-12-patchwork-hackers-target-123": {
+    "status": "awaiting_approval",
+    "issue": 68,
+    "at": "2026-12-07T12:50:08+00:00"
+  },
+  "2026-12-polands-pm-says-nso-group-had-full": {
+    "status": "awaiting_approval",
+    "issue": 69,
+    "at": "2026-12-07T12:50:09+00:00"
   }
 }
