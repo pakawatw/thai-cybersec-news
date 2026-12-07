@@ -1,0 +1,79 @@
+{
+  "title_th": "Exchange มีช่องโหว่ Zero-day ใหม่ แค่เปิดอีเมลใน OWA ก็โดน",
+  "summary_th": "Microsoft เตือนว่าช่องโหว่ใหม่ CVE-2026-145693 ใน Outlook Web Access ของ Exchange Server แบบติดตั้งเอง กำลังถูกโจมตีจริง อีเมลที่ทำขึ้นพิเศษสามารถรันสคริปต์ในเว็บเมลของเหยื่อได้ ยังไม่มีแพตช์ ผู้ดูแลควรตรวจว่ามาตรการป้องกันชั่วคราวเปิดอยู่",
+  "severity": "critical",
+  "tags": [
+    "Zero-day",
+    "Microsoft Exchange",
+    "ช่องโหว่",
+    "อีเมล"
+  ],
+  "what_happened": [
+    "Microsoft ประกาศเมื่อวันอาทิตย์ว่าคนร้ายกำลังใช้ช่องโหว่ที่ไม่เคยรู้มาก่อน (Zero-day) ใน Outlook Web Access (OWA) หรือหน้าเว็บเมลของ Microsoft Exchange Server แบบที่องค์กรติดตั้งเอง ช่องโหว่นี้ชื่อ CVE-2026-145693 คะแนน CVSS 9.3",
+    "คนร้ายส่งอีเมลที่ทำขึ้นพิเศษมา เมื่อเหยื่อเปิดอ่านใน OWA และเข้าเงื่อนไขบางอย่าง จะมี JavaScript อันตรายทำงานในเบราว์เซอร์ของเหยื่อ ซึ่งอ่านหรือส่งอีเมลในนามเหยื่อได้ คนร้ายไม่ต้องมีบัญชีในระบบเลย",
+    "ช่องโหว่กระทบ Exchange Server Subscription Edition ทุกระดับการอัปเดต ส่วน Exchange Online ไม่ได้รับผลกระทบ ตอนนี้ยังไม่มีแพตช์ Microsoft จึงเปิดมาตรการป้องกันชั่วคราวเดิมที่เคยใช้กับช่องโหว่ CVE-2026-42897 เมื่อเดือนพฤษภาคมกลับมาอีกครั้ง",
+    "ปัญหาคือหลังอัปเดตเดือนกรกฎาคม ผู้ดูแลถูกแนะนำให้ถอดและบล็อกมาตรการนี้ไปแล้ว ซึ่งถ้าบล็อกไว้ มาตรการจะไม่กลับมาเอง ส่วน Exchange 2016 และ 2019 หมดการซัพพอร์ตแล้วและจะไม่ได้รับการแก้ไข Microsoft แนะนำให้ถือว่ามีช่องโหว่ถาวร ผู้ค้นพบคือ Gregory Lesnewich จาก Proofpoint"
+  ],
+  "extra_details": [
+    "BleepingComputer รายงานว่าช่องโหว่เดือนพฤษภาคม (CVE-2026-42897) ทำงานแบบเดียวกัน คือเปิดอีเมลใน OWA แล้วโค้ดทำงานในเบราว์เซอร์ ระบบ Emergency Mitigation Service ป้องกันให้อัตโนมัติ ส่วนเครื่องที่ไม่ได้ต่ออินเทอร์เน็ตต้องรันเครื่องมือ EOMT เอง และมาตรการนี้ทำให้บางฟีเจอร์ใช้ไม่ได้ เช่น การพิมพ์ปฏิทินและรูปภาพในเนื้ออีเมล",
+    "The Register และ Proofpoint เล่าว่าในเดือนกรกฎาคม กลุ่มสอดแนมจากรัสเซียที่ชื่อ TA488 (Void Blizzard หรือ Laundry Bear) ใช้ช่องโหว่เดือนพฤษภาคมโจมตีหน่วยงานรัฐและบริษัทในสหรัฐฯ และยุโรป และฝังมัลแวร์ OWAReaper ที่อยู่ในกล่องอีเมล จึงยังอยู่ได้แม้เปลี่ยนรหัสผ่านหรือล้างเครื่องแล้ว อย่างไรก็ตาม ยังไม่มีใครเชื่อมโยงกลุ่มนี้กับการโจมตีครั้งใหม่"
+  ],
+  "who_affected": [
+    "องค์กรที่ใช้ Microsoft Exchange Server Subscription Edition แบบติดตั้งเอง และเปิดให้ใช้ OWA",
+    "องค์กรที่ยังใช้ Exchange 2016 หรือ 2019 ซึ่งจะไม่ได้รับการแก้ไขแล้ว",
+    "พนักงานที่อ่านอีเมลผ่านหน้าเว็บ OWA",
+    "ผู้ใช้ Exchange Online (Microsoft 365) ไม่ได้รับผลกระทบ"
+  ],
+  "what_to_do": [
+    "ผู้ดูแลระบบ: ตรวจว่ามาตรการป้องกันถูกใช้หรือถูกบล็อกไว้ ด้วยคำสั่ง Get-ExchangeServer | Format-List Name,MitigationsApplied,MitigationsBlocked",
+    "ถ้าเคยบล็อกมาตรการไว้หลังอัปเดตเดือนกรกฎาคม ให้ปลดบล็อก และเปิด Exchange Emergency Mitigation Service ไว้",
+    "เครื่องที่ไม่ได้ต่ออินเทอร์เน็ต ให้ใช้สคริปต์ EOMT จาก aka.ms/UnifiedEOMT พร้อมระบุ CVE-2026-42897",
+    "ติดตั้งแพตช์ทันทีเมื่อ Microsoft ออกให้ และวางแผนเลิกใช้ Exchange 2016 และ 2019",
+    "ผู้ใช้ทั่วไป: ระวังอีเมลแปลกๆ ใช้ Microsoft Edge หรือ Chrome รุ่นล่าสุดแทนโหมด Internet Explorer และแจ้งฝ่ายไอทีถ้าเห็นอีเมลถูกส่งออกไปโดยไม่ได้ตั้งใจ"
+  ],
+  "glossary": [
+    {
+      "term": "Zero-day",
+      "meaning": "ช่องโหว่ที่ถูกโจมตีก่อนผู้ผลิตจะมีแพตช์แก้ไข"
+    },
+    {
+      "term": "OWA (Outlook Web Access)",
+      "meaning": "หน้าเว็บสำหรับอ่านและส่งอีเมลของ Exchange ผ่านเบราว์เซอร์"
+    },
+    {
+      "term": "XSS (Cross-site scripting)",
+      "meaning": "การแอบฝังสคริปต์อันตรายให้ทำงานในหน้าเว็บที่เหยื่อเปิดอยู่"
+    },
+    {
+      "term": "Mitigation",
+      "meaning": "มาตรการลดความเสี่ยงชั่วคราวระหว่างรอแพตช์จริง"
+    }
+  ],
+  "card_lines": [
+    "Exchange มี Zero-day",
+    "แค่เปิดอีเมลใน OWA",
+    "ก็ถูกโจมตีได้"
+  ],
+  "fb_caption": "🚨 องค์กรที่ใช้ Exchange แบบติดตั้งเอง ต้องเช็กด่วน!\n\n📧 ช่องโหว่ Zero-day ใหม่ CVE-2026-145693 แค่เปิดอีเมลอันตรายในเว็บเมล OWA ก็โดนสคริปต์อ่านและส่งอีเมลในนามคุณได้\n⏳ ยังไม่มีแพตช์ มีแค่มาตรการป้องกันชั่วคราว\n✅ ตรวจว่ามาตรการเปิดอยู่ โดยเฉพาะถ้าเคยบล็อกไว้หลังอัปเดตเดือนกรกฎาคม",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "ZeroDay",
+    "MicrosoftExchange",
+    "CyberSecurity"
+  ],
+  "references": [
+    {
+      "title": "Microsoft warns of Exchange zero-day flaw exploited in attacks (BleepingComputer)",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-of-exchange-zero-day-flaw-exploited-in-attacks/amp"
+    },
+    {
+      "title": "Russian spies take their half-click email attack from Zimbra to Outlook (The Register)",
+      "url": "https://www.theregister.com/a/5281033"
+    }
+  ],
+  "slug": "2026-12-new-microsoft-exchange-zero-day-cve",
+  "source_url": "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html",
+  "source_title": "New Microsoft Exchange Zero-Day CVE-2026-145693 Under Active Attack with No Patch Available",
+  "published": "2026-12-07T06:16:21+00:00",
+  "created": "2026-12-07T12:49:45+00:00"
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>กลุ่มแฮกเกอร์ Patchwork เล็งโจมตี 123 องค์กร ใช้ Backdoor BADNEWS | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Group-IB เปิดโปงปฏิบัติการสอดแนมของกลุ่ม Patchwork ที่เชื่อมโยงกับอินเดีย ซึ่งเล็งเป้า 123 องค์กร ส่วนใหญ่เป็นหน่วยงานรัฐในปากีสถาน โดยส่งอีเมลหลอกจากกล่องอีเมลจริงที่ถูกเจาะ แล้วฝัง Backdoor ชื่อ BADNEWS">
+<meta property="og:type" content="article">
+<meta property="og:title" content="กลุ่มแฮกเกอร์ Patchwork เล็งโจมตี 123 องค์กร ใช้ Backdoor BADNEWS">
+<meta property="og:description" content="Group-IB เปิดโปงปฏิบัติการสอดแนมของกลุ่ม Patchwork ที่เชื่อมโยงกับอินเดีย ซึ่งเล็งเป้า 123 องค์กร ส่วนใหญ่เป็นหน่วยงานรัฐในปากีสถาน โดยส่งอีเมลหลอกจากกล่องอีเมลจริงที่ถูกเจาะ แล้วฝัง Backdoor ชื่อ BADNEWS">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-patchwork-hackers-target-123.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-patchwork-hackers-target-123.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">7 ธ.ค. 2569</span>
+    <span class="tag">APT</span><span class="tag">ฟิชชิง</span><span class="tag">Backdoor</span><span class="tag">สอดแนม</span>
+  </div>
+  <h1>กลุ่มแฮกเกอร์ Patchwork เล็งโจมตี 123 องค์กร ใช้ Backdoor BADNEWS</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Group-IB เปิดโปงปฏิบัติการสอดแนมของกลุ่ม Patchwork ที่เชื่อมโยงกับอินเดีย ซึ่งเล็งเป้า 123 องค์กร ส่วนใหญ่เป็นหน่วยงานรัฐในปากีสถาน โดยส่งอีเมลหลอกจากกล่องอีเมลจริงที่ถูกเจาะ แล้วฝัง Backdoor ชื่อ BADNEWS</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-patchwork-hackers-target-123.png" alt="กลุ่มแฮกเกอร์ Patchwork เล็งโจมตี 123 องค์กร ใช้ Backdoor BADNEWS" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Group-IB บริษัทความปลอดภัยไซเบอร์ เปิดเผยหลายแคมเปญสอดแนมของกลุ่ม Patchwork (หรือ Dropping Elephant) ที่เชื่อมโยงกับอินเดีย เป้าหมายคือองค์กรในปากีสถาน จีน และศรีลังกา ข้อมูลที่พบชี้ว่ามี 123 องค์กรถูกเล็ง กว่า 100 แห่งอยู่ในปากีสถาน และราว 3 ใน 5 เป็นหน่วยงานรัฐ</p><p>วิธีโจมตีคือส่งอีเมลจากกล่องอีเมลขององค์กรจริงที่ถูกเจาะมาก่อน ทำทีเป็นงานปกติ เช่น ขอให้ยืนยันเอกสารประชุมผู้ถือหุ้น บางครั้งยังแนบเอกสารภายในของจริงเป็นเหยื่อล่อ เช่น รายงานปัญหาสายไฟเบอร์ของ Zong ผู้ให้บริการมือถือในปากีสถาน</p><p>อีเมลมีไฟล์ RAR ที่ใส่รหัสผ่าน และบอกรหัสไว้ในอีเมล ข้างในมีไฟล์ LNK ที่เมื่อเปิดจะรัน PowerShell แสดงเอกสารหลอก แล้วแอบดาวน์โหลดโปรแกรมพร้อม DLL อันตราย ตั้งงานตามเวลาที่ปลอมชื่อเป็นตัวอัปเดตของ Google หรือ Microsoft ให้รันทุกนาที จนติดตั้ง BADNEWS ได้</p><p>BADNEWS เป็น Backdoor ที่กลุ่มนี้ใช้มาตั้งแต่ปี 2015 สามารถรันคำสั่ง ถ่ายภาพหน้าจอ ดักการพิมพ์ อัปโหลดไฟล์ และดาวน์โหลดโปรแกรมอื่นมาติดตั้งได้</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>รายงานของ Group-IB ชื่อ Patchwork Exposed ได้ข้อมูลจากพื้นที่ทำงานของคนร้าย 2 แห่งที่เปิดทิ้งไว้ แห่งหนึ่งมีสคริปต์สำรวจเป้าหมายและเจาะระบบหลายร้อยชิ้น อีกแห่งมีรายการรหัสผ่านสำหรับไล่สุ่มเข้ากล่องอีเมลขององค์กรหนึ่งในปากีสถาน รหัสส่วนใหญ่เป็นชื่อองค์กรแบบตัวพิมพ์เล็ก</p><p>Group-IB ย้ำว่าการที่ชื่อองค์กรอยู่ในรายการไม่ได้แปลว่าถูกเจาะสำเร็จทั้งหมด และแนะนำให้บล็อกไฟล์ RAR ที่มีรหัสผ่านและไฟล์ LNK ที่เกตเวย์อีเมล เปิด log ของ PowerShell ใช้ MFA และปิดฟีเจอร์ Cisco Smart Install ถ้าไม่ได้ใช้</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>หน่วยงานรัฐ บริษัทโทรคมนาคม และผู้ให้บริการอินเทอร์เน็ตในปากีสถาน</li><li>มหาวิทยาลัย สถาบันวิจัย บริษัทการบินและพลังงานในจีน</li><li>บุคลากรกองทัพในศรีลังกา</li><li>องค์กรทั่วไปที่ใช้รหัสผ่านเดาง่าย หรือเปิด Roundcube, Zimbra, WordPress ที่ไม่อัปเดตไว้บนอินเทอร์เน็ต</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อย่าเปิดไฟล์บีบอัดที่มีรหัสผ่านแนบมาในอีเมล แม้จะมาจากคนที่รู้จัก ให้ยืนยันกับผู้ส่งผ่านช่องทางอื่นก่อน</li><li>ระวังไฟล์ลงท้าย .lnk ที่อยู่ในไฟล์บีบอัด ไฟล์เอกสารจริงไม่ควรเป็นไฟล์ shortcut</li><li>องค์กร: บล็อกไฟล์ RAR ที่มีรหัสผ่านและไฟล์ LNK ที่ระบบกรองอีเมล และเปิด log ของ PowerShell</li><li>เปิดใช้ MFA กับอีเมลทุกบัญชี และห้ามใช้รหัสผ่านที่เป็นชื่อองค์กร</li><li>ตรวจ Scheduled Task ที่ชื่อคล้าย GoogleUpdateTask หรือ MicrosoftEdgeUpdateTask แต่ชี้ไปที่โฟลเดอร์ผู้ใช้</li><li>อัปเดตระบบที่เปิดสู่อินเทอร์เน็ต และปิด Cisco Smart Install ถ้าไม่ได้ใช้</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Backdoor</dt><dd>โปรแกรมที่แอบเปิดทางลับให้คนร้ายควบคุมเครื่องจากระยะไกล</dd><dt>Spear-phishing</dt><dd>อีเมลหลอกลวงที่ทำขึ้นเจาะจงเหยื่อแต่ละราย ให้ดูน่าเชื่อถือ</dd><dt>DLL Sideloading</dt><dd>เทคนิคใช้โปรแกรมของแท้ให้โหลดไฟล์ DLL อันตรายขึ้นมาทำงาน เพื่อหลบการตรวจจับ</dd><dt>Password Spraying</dt><dd>การลองรหัสผ่านที่เดาง่ายชุดเดียวกันกับหลายบัญชี</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/patchwork-hackers-target-123.html" rel="noopener" target="_blank">Patchwork Hackers Target 123 Organizations in Espionage Campaigns Using BADNEWS Backdoor</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.group-ib.com/blog/patchwork-exposed/" rel="noopener" target="_blank">Patchwork Exposed: Revealing the Tradecraft and Operations (Group-IB)</a> <span class="src">group-ib.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
