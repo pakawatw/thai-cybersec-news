@@ -512,6 +512,21 @@
       "status": "done",
       "slug": "2026-12-openai-and-anthropic-confirm",
       "at": "2026-12-06T00:48:13+00:00"
+    },
+    "https://thehackernews.com/2026/12/apache-warns-of-critical-98-rated.html": {
+      "status": "queued",
+      "slug": "2026-12-apache-warns-of-critical-98-rated",
+      "at": "2026-12-07T11:20:41+00:00"
+    },
+    "https://thehackernews.com/2026/12/new-microsoft-exchange-zero-day-cve.html": {
+      "status": "queued",
+      "slug": "2026-12-new-microsoft-exchange-zero-day-cve",
+      "at": "2026-12-07T11:20:41+00:00"
+    },
+    "https://thehackernews.com/2026/12/patchwork-hackers-target-123.html": {
+      "status": "queued",
+      "slug": "2026-12-patchwork-hackers-target-123",
+      "at": "2026-12-07T11:20:41+00:00"
     }
   }
 }
