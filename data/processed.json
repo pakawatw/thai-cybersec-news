@@ -527,6 +527,11 @@
       "status": "queued",
       "slug": "2026-12-patchwork-hackers-target-123",
       "at": "2026-12-07T11:20:41+00:00"
+    },
+    "https://thehackernews.com/2026/12/polands-pm-says-nso-group-had-full.html": {
+      "status": "queued",
+      "slug": "2026-12-polands-pm-says-nso-group-had-full",
+      "at": "2026-12-07T12:47:39+00:00"
     }
   }
 }
