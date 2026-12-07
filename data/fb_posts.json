@@ -343,5 +343,25 @@
     "status": "awaiting_approval",
     "issue": 69,
     "at": "2026-12-07T12:50:09+00:00"
+  },
+  "2026-12-teamviewer-warns-of-critical-cvss-100": {
+    "status": "awaiting_approval",
+    "issue": 70,
+    "at": "2026-12-07T18:49:46+00:00"
+  },
+  "2026-12-the-detection-gap-ai-driven-attackers": {
+    "status": "awaiting_approval",
+    "issue": 71,
+    "at": "2026-12-07T18:49:47+00:00"
+  },
+  "2026-12-weekly-recap-exchange-0-day-iphone": {
+    "status": "awaiting_approval",
+    "issue": 72,
+    "at": "2026-12-07T18:49:47+00:00"
+  },
+  "2026-12-ai-assisted-hacker-breaches-apereo-cas": {
+    "status": "awaiting_approval",
+    "issue": 73,
+    "at": "2026-12-07T18:49:48+00:00"
   }
 }
