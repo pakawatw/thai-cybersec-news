@@ -1,0 +1,73 @@
+{
+  "title_th": "TeamViewer เตือนช่องโหว่ร้ายแรงคะแนนเต็ม 10 รีบอัปเดตด่วน",
+  "summary_th": "TeamViewer ออกอัปเดตแก้ช่องโหว่ CVE-2026-125690 คะแนนความรุนแรงเต็ม 10 ที่อาจทำให้คนร้ายสั่งรันโค้ดบนเครื่องผ่านเครือข่ายได้ ยังไม่พบการโจมตีจริง แต่บริษัทขอให้ผู้ใช้ทุกคนอัปเดตทันที",
+  "severity": "critical",
+  "tags": [
+    "ช่องโหว่",
+    "TeamViewer",
+    "รีโมตเครื่อง"
+  ],
+  "what_happened": [
+    "TeamViewer โปรแกรมควบคุมคอมพิวเตอร์จากระยะไกลที่คนใช้กันมาก ออกอัปเดตความปลอดภัยสำหรับทุกแพลตฟอร์มเมื่อวันจันทร์ที่ 7 ธ.ค. เพื่อแก้ช่องโหว่ CVE-2026-125690 ซึ่งได้คะแนน CVSS เต็ม 10 คือร้ายแรงที่สุด",
+    "ช่องโหว่นี้เป็นการต่อหลายจุดอ่อนเข้าด้วยกัน ถ้าโจมตีสำเร็จ คนร้ายจะสั่งรันโค้ดบนเครื่องของเหยื่อผ่านเครือข่ายได้ นักวิจัยอิสระแจ้งผ่านโครงการล่ารางวัลบั๊กเมื่อ 4 ธ.ค. และ TeamViewer ทำงานช่วงสุดสัปดาห์เพื่อออกแพตช์ ส่วนรายละเอียดทางเทคนิคจะเปิดเผยหลังผู้ใช้อัปเดตแล้ว",
+    "ผลิตภัณฑ์ที่ได้รับผลกระทบคือ TeamViewer Remote, TeamViewer Tensor และ TeamViewer ONE ส่วน TeamViewer DEX, Frontline และ Engage ไม่ได้รับผลกระทบ บริษัทบอกว่ายังไม่พบหลักฐานว่ามีการโจมตีจริง",
+    "TeamViewer ยังเพิ่มการป้องกันฝั่งเซิร์ฟเวอร์ชั่วคราว ให้เครื่องที่ยังไม่อัปเดตรับการเชื่อมต่อได้เฉพาะจากคนที่เคยเชื่อมต่อสำเร็จมาก่อน แต่ย้ำว่าวิธีนี้ใช้แทนการอัปเดตไม่ได้"
+  ],
+  "extra_details": [
+    "CyberInsider รายงานว่าประกาศความปลอดภัยของ TeamViewer ใช้รหัส TV-2026-1017 และเวอร์ชันที่แก้แล้วบนคอมพิวเตอร์คือ 15.84.7 (ทั้ง Full Client, Host, QuickSupport และ Portable) ส่วนเครื่อง Windows 7 และ 8 ให้ใช้ 15.64.12",
+    "บนมือถือ เวอร์ชันที่แก้แล้วมีหลายตัว เช่น QuickSupport 15.84.325 บน Android และ 15.84.419 บน iOS และ Host 15.84.326 บน Android"
+  ],
+  "who_affected": [
+    "ผู้ใช้ TeamViewer Remote, Tensor และ ONE ทั้งบนคอมพิวเตอร์และมือถือที่ยังไม่อัปเดต",
+    "ฝ่ายไอทีและบริษัทที่ใช้ TeamViewer ช่วยเหลือผู้ใช้จากระยะไกล",
+    "คนทั่วไปที่ติดตั้ง TeamViewer ไว้ให้ลูกหลานหรือช่างช่วยดูเครื่อง"
+  ],
+  "what_to_do": [
+    "อัปเดต TeamViewer เป็นเวอร์ชันล่าสุดทันที (คอมพิวเตอร์ 15.84.7 ขึ้นไป) และเปิดการอัปเดตอัตโนมัติ",
+    "อัปเดตแอป TeamViewer บนมือถือผ่าน App Store หรือ Google Play ด้วย",
+    "ถ้ายังอัปเดตไม่ได้ ให้ปิดโปรแกรมและบริการ TeamViewer บนเครื่องนั้นไว้ก่อน",
+    "ถ้าไม่ได้ใช้ TeamViewer แล้ว ให้ถอนการติดตั้งออก",
+    "องค์กรควรสำรวจว่ามีเครื่องไหนติดตั้ง TeamViewer อยู่บ้าง รวมถึงเครื่องที่ไม่ได้ใช้งานประจำ"
+  ],
+  "glossary": [
+    {
+      "term": "CVSS",
+      "meaning": "คะแนนวัดความรุนแรงของช่องโหว่ เต็ม 10 ยิ่งสูงยิ่งอันตราย"
+    },
+    {
+      "term": "Remote code execution (RCE)",
+      "meaning": "การที่คนร้ายสั่งให้เครื่องของเรารันโปรแกรมของเขาได้จากระยะไกล"
+    },
+    {
+      "term": "Bug bounty",
+      "meaning": "โครงการที่บริษัทให้รางวัลแก่คนที่พบและแจ้งช่องโหว่อย่างถูกวิธี"
+    }
+  ],
+  "card_lines": [
+    "TeamViewer เตือน",
+    "ช่องโหว่เต็ม 10",
+    "รีบอัปเดตด่วน"
+  ],
+  "fb_caption": "🚨 ใครใช้ TeamViewer รีบอัปเดตด่วน!\n\n⚠️ พบช่องโหว่ CVE-2026-125690 คะแนนความรุนแรงเต็ม 10 คนร้ายอาจสั่งรันโค้ดบนเครื่องผ่านเครือข่ายได้\n💻 กระทบ TeamViewer Remote, Tensor และ ONE เวอร์ชันที่แก้แล้วบนคอมฯ คือ 15.84.7\n🛑 ถ้ายังอัปเดตไม่ได้ ให้ปิด TeamViewer ไว้ก่อน ตอนนี้ยังไม่พบการโจมตีจริง",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "TeamViewer",
+    "ช่องโหว่",
+    "อัปเดตด่วน"
+  ],
+  "references": [
+    {
+      "title": "TeamViewer patches max-severity flaw, blocks connections to unpatched devices - CyberInsider",
+      "url": "https://cyberinsider.com/teamviewer-critical-vulnerability-remote-code-execution/"
+    },
+    {
+      "title": "CVE-2026-125690/TV-2026-1017: TeamViewer warns deadly CVSS 10 flaw allows hack over internet - Neowin",
+      "url": "https://www.neowin.net/news/cve-2026-125690tv-2026-1017-teamviewer-warns-deadly-cvss-10-flaw-allows-hack-over-internet/"
+    }
+  ],
+  "slug": "2026-12-teamviewer-warns-of-critical-cvss-100",
+  "source_url": "https://thehackernews.com/2026/12/teamviewer-warns-of-critical-cvss-100.html",
+  "source_title": "TeamViewer Warns of Critical CVSS 10.0 Flaw That Could Allow Remote Code Execution",
+  "published": "2026-12-07T12:56:26+00:00",
+  "created": "2026-12-07T18:49:23+00:00"
+}

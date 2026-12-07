@@ -1,0 +1,83 @@
+{
+  "title_th": "สรุปข่าวไซเบอร์ประจำสัปดาห์: Exchange 0-day, AI เจอจุดอ่อนการเข้ารหัส, เตือนผู้ใช้ iPhone",
+  "summary_th": "สรุปเรื่องสำคัญของสัปดาห์ ทั้งช่องโหว่ Microsoft Exchange ที่ถูกโจมตีจริงแต่ยังไม่มีแพตช์ AI ของ Anthropic และ OpenAI พบจุดอ่อนในการเข้ารหัส WhatsApp บังคับผู้ใช้ iPhone อัปเดต iOS และ MCP server ปลอมที่แฝงมัลแวร์",
+  "severity": "high",
+  "tags": [
+    "สรุปประจำสัปดาห์",
+    "ช่องโหว่",
+    "AI",
+    "การเข้ารหัส"
+  ],
+  "what_happened": [
+    "Microsoft ยืนยันว่าช่องโหว่ CVE-2026-145693 (คะแนน 9.3) ใน Exchange Server ถูกโจมตีจริงแล้ว คนร้ายแค่ส่งอีเมลที่ปลอมขึ้นมา เมื่อผู้ใช้เปิดอ่านผ่าน Outlook on the web คนร้ายจะรันสคริปต์ในเซสชันของผู้ใช้ และอ่านหรือส่งอีเมลในนามผู้ใช้ได้ Microsoft แนะนำให้ใช้มาตรการลดความเสี่ยงชุดเดียวกับช่องโหว่ CVE-2026-42897 เมื่อ พ.ค. 2026",
+    "AI รุ่นที่ยังไม่เปิดตัวของ Anthropic และ OpenAI ต่างพบจุดอ่อนทางคณิตศาสตร์ในการเข้ารหัสบางแบบที่ใช้ปกป้องอินเทอร์เน็ต ทั้งสองบริษัทบอกว่ามาตรฐานหลังควอนตัม (PQC) ของ NIST ไม่ได้รับผลกระทบและยังไม่ใช่ภัยต่อประชาชนทันที แต่ NSA และ CISA เรียกร้องให้เร่งย้ายไปใช้ PQC และ Google ประกาศว่า Chrome จะเลิกเชื่อใบรับรองที่ใช้กุญแจ ECDSA P-256 ตั้งแต่ 15 มี.ค. 2027",
+    "WhatsApp เร่งให้ผู้ใช้ iPhone อัปเดต iOS หลังพบมัลแวร์เจาะ iPhone รุ่นเก่าผ่านชุดเครื่องมือโจมตีอย่าง Coruna และ DarkSword ซึ่งขโมยข้อมูลและกระเป๋าคริปโต WhatsApp จะบังคับออกจากระบบเมื่อพบสัญญาณถูกเจาะ และบังคับให้ผู้ใช้ iOS เวอร์ชันที่มีช่องโหว่อัปเดตก่อนใช้งานต่อ",
+    "ข่าวอื่นที่น่าสนใจ ได้แก่ สหราชอาณาจักรเตรียมห้ามโรงพยาบาล โรงเรียน และโครงสร้างพื้นฐานสำคัญจ่ายค่าไถ่ Ransomware, FBI เตือนการโจมตีที่ใช้ AI เอเจนต์อย่าง ARTEX, พบ MCP server ปลอมบน GitHub ที่ฝังมัลแวร์ขโมยข้อมูลเมื่อถูกเปิดผ่าน Claude, Cursor หรือ Cline และ JFrog พบ Hugging Face Spaces กว่า 3,501 แห่งหลอกแจกโปรแกรมโกงเกมที่แฝงมัลแวร์"
+  ],
+  "extra_details": [
+    "ComputingForGeeks สรุปจากประกาศของ Microsoft ว่าช่องโหว่ Exchange กระทบ Exchange Server SE ทุกระดับอัปเดต ส่วน Exchange Online ไม่ได้รับผลกระทบ ยังไม่มีแพตช์และยังไม่มีกำหนดออก มาตรการชั่วคราวส่งผ่านบริการ Exchange Emergency Mitigation Service (EEMS) หรือเครื่องมือ EOMT สำหรับเซิร์ฟเวอร์ที่ไม่ได้ต่ออินเทอร์เน็ต แต่อาจทำให้ฟีเจอร์บางอย่างใน OWA เช่น พิมพ์ปฏิทิน ใช้ไม่ได้",
+    "BleepingComputer และ RH-ISAC ก็รายงานตรงกันว่า Microsoft ยืนยันการโจมตีจริง ขณะที่ AP รายงานว่าบริษัทเทคโนโลยีรายใหญ่หลายแห่งสนับสนุนการเรียกร้องของรัฐบาลสหรัฐฯ ให้เร่งอัปเกรดระบบเข้ารหัส"
+  ],
+  "who_affected": [
+    "องค์กรที่ใช้ Microsoft Exchange Server แบบติดตั้งเอง (on-premises) และเปิดใช้ Outlook on the web",
+    "ผู้ใช้ iPhone ที่ยังใช้ iOS เวอร์ชันเก่า",
+    "นักพัฒนาที่ติดตั้ง MCP server หรือเครื่องมือจาก GitHub และ Hugging Face ที่ไม่รู้จัก",
+    "องค์กรที่ต้องวางแผนย้ายระบบเข้ารหัสไปสู่มาตรฐานหลังควอนตัม"
+  ],
+  "what_to_do": [
+    "ผู้ดูแล Exchange: ตรวจว่า EEMS เปิดอยู่และมาตรการลดความเสี่ยงถูกใช้แล้ว หรือรัน EOMT สำหรับเซิร์ฟเวอร์ที่ออฟไลน์ และรอติดตั้งแพตช์ทันทีที่ออก",
+    "ผู้ใช้ iPhone: อัปเดต iOS เป็นเวอร์ชันล่าสุด",
+    "นักพัฒนา: ติดตั้ง MCP server และเครื่องมือ AI จากแหล่งที่เชื่อถือได้เท่านั้น และอย่าเชื่อจำนวนดาวบน GitHub อย่างเดียว",
+    "เด็กและผู้ปกครอง: อย่าดาวน์โหลดโปรแกรมโกงเกม เพราะมักแฝงมัลแวร์ขโมยบัญชี",
+    "องค์กร: เริ่มสำรวจว่าระบบใดใช้การเข้ารหัสแบบไหน เพื่อวางแผนย้ายไปใช้ PQC"
+  ],
+  "glossary": [
+    {
+      "term": "Zero-day (0-day)",
+      "meaning": "ช่องโหว่ที่ถูกโจมตีก่อนที่ผู้ผลิตจะมีแพตช์ให้"
+    },
+    {
+      "term": "PQC",
+      "meaning": "การเข้ารหัสหลังควอนตัม ออกแบบให้ทนต่อคอมพิวเตอร์ควอนตัมในอนาคต"
+    },
+    {
+      "term": "MCP server",
+      "meaning": "ปลั๊กอินที่ให้ผู้ช่วย AI เขียนโค้ดเชื่อมกับเครื่องมือหรือข้อมูลภายนอก"
+    },
+    {
+      "term": "Exploit kit",
+      "meaning": "ชุดเครื่องมือโจมตีสำเร็จรูปที่ใช้เจาะช่องโหว่ของอุปกรณ์หรือเบราว์เซอร์"
+    }
+  ],
+  "card_lines": [
+    "สรุปข่าวไซเบอร์",
+    "Exchange 0-day",
+    "AI เจอจุดอ่อนเข้ารหัส"
+  ],
+  "fb_caption": "📰 สรุปข่าวไซเบอร์ประจำสัปดาห์ที่ไม่ควรพลาด!\n\n📧 ช่องโหว่ Microsoft Exchange ถูกโจมตีจริงแต่ยังไม่มีแพตช์ แค่เปิดอีเมลใน Outlook on the web ก็โดนได้\n🔐 AI ของ Anthropic และ OpenAI พบจุดอ่อนในการเข้ารหัส สหรัฐฯ เร่งให้ย้ายสู่ระบบหลังควอนตัม\n📱 WhatsApp บังคับผู้ใช้ iPhone รุ่นเก่าอัปเดต iOS หลังพบมัลแวร์เจาะเครื่อง",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "สรุปข่าว",
+    "Exchange",
+    "iPhone"
+  ],
+  "references": [
+    {
+      "title": "Exchange CVE-2026-145693 OWA Zero-Day: Versions and Mitigation - ComputingForGeeks",
+      "url": "https://computingforgeeks.com/exchange-server-cve-2026-145693-owa-zero-day/"
+    },
+    {
+      "title": "Microsoft warns of Exchange Server zero-day exploited in attacks - BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/"
+    },
+    {
+      "title": "Tech companies back US call to upgrade encryption systems as cybersecurity fears mount - CTV News (AP)",
+      "url": "https://www.ctvnews.ca/business/article/tech-companies-back-us-call-to-upgrade-encryption-systems-as-cybersecurity-fears-mount/"
+    }
+  ],
+  "slug": "2026-12-weekly-recap-exchange-0-day-iphone",
+  "source_url": "https://thehackernews.com/2026/12/weekly-recap-exchange-0-day-iphone.html",
+  "source_title": "⚡ Recap: Exchange 0-Day, iPhone Exploit Kits, AI-Powered Attacks, Fake MCP Servers and More",
+  "published": "2026-12-07T16:12:42+00:00",
+  "created": "2026-12-07T18:49:23+00:00"
+}

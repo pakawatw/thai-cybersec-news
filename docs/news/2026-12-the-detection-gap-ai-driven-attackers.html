@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ทำไมการตรวจจับแบบจุดเดียวแพ้แฮกเกอร์ยุค AI และต้องแก้อย่างไร | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="บทความจาก Corelight อธิบายว่าการตรวจจับภัยที่ดูแค่สัญญาณเดียว เช่น ไฟล์หรือโดเมนอันตราย หลบได้ง่ายเมื่อคนร้ายใช้ AI ทางแก้คือใช้หลายวิธีตรวจจับพร้อมกัน แล้วเชื่อมสัญญาณเล็กๆ ให้เห็นภาพการโจมตีทั้งเส้นทาง">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ทำไมการตรวจจับแบบจุดเดียวแพ้แฮกเกอร์ยุค AI และต้องแก้อย่างไร">
+<meta property="og:description" content="บทความจาก Corelight อธิบายว่าการตรวจจับภัยที่ดูแค่สัญญาณเดียว เช่น ไฟล์หรือโดเมนอันตราย หลบได้ง่ายเมื่อคนร้ายใช้ AI ทางแก้คือใช้หลายวิธีตรวจจับพร้อมกัน แล้วเชื่อมสัญญาณเล็กๆ ให้เห็นภาพการโจมตีทั้งเส้นทาง">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-the-detection-gap-ai-driven-attackers.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-the-detection-gap-ai-driven-attackers.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-low">ความรุนแรงต่ำ</span>
+    <span class="date">7 ธ.ค. 2569</span>
+    <span class="tag">AI</span><span class="tag">SOC</span><span class="tag">การตรวจจับภัย</span>
+  </div>
+  <h1>ทำไมการตรวจจับแบบจุดเดียวแพ้แฮกเกอร์ยุค AI และต้องแก้อย่างไร</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>บทความจาก Corelight อธิบายว่าการตรวจจับภัยที่ดูแค่สัญญาณเดียว เช่น ไฟล์หรือโดเมนอันตราย หลบได้ง่ายเมื่อคนร้ายใช้ AI ทางแก้คือใช้หลายวิธีตรวจจับพร้อมกัน แล้วเชื่อมสัญญาณเล็กๆ ให้เห็นภาพการโจมตีทั้งเส้นทาง</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-the-detection-gap-ai-driven-attackers.png" alt="ทำไมการตรวจจับแบบจุดเดียวแพ้แฮกเกอร์ยุค AI และต้องแก้อย่างไร" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>บทความนี้เป็นเนื้อหาจากบริษัท Corelight ผู้ทำระบบตรวจจับภัยบนเครือข่าย (NDR) ชี้ว่ากฎตรวจจับที่ดูแค่สัญญาณเดียว เช่น hash ของไฟล์หรือโดเมนที่รู้ว่าอันตราย ทำง่ายแต่หลบง่าย คนร้ายที่ใช้ AI แค่เปลี่ยนสิ่งเดียวก็รอดได้</p><p>อีกปัญหาคือทีมรักษาความปลอดภัย (SOC) ได้รับการแจ้งเตือนมากเกินไป จึงต้องดูแต่เรื่องร้ายแรงก่อน คนร้ายรู้ข้อนี้ จึงใช้ช่องโหว่เล็กๆ หลายตัวต่อกัน โดยไม่แตะสิ่งที่จะทำให้เกิดการแจ้งเตือนระดับวิกฤต</p><p>ทางแก้ที่เสนอมีสองส่วนที่ทำงานคู่กัน ส่วนแรกคือตรวจจับหลายชั้น ใช้ทั้งการจับลายเซ็นภัยที่รู้จัก ดูพฤติกรรมเครื่องมือของคนร้าย machine learning และการจับสิ่งผิดปกติจากพฤติกรรมเดิม เหมือนบ้านที่มีทั้งกล้อง สัญญาณกันขโมย และระบบอื่นๆ ส่วนที่สองคือตรวจจับหลายขั้น เชื่อมสัญญาณข้ามเครื่อง ข้ามเวลา ให้เห็นการโจมตีตั้งแต่บุกเข้ามาจนถึงขโมยข้อมูลออกไป</p><p>บทความยกตัวอย่างลูกค้าด้านพลังงานที่เจอการโจมตีทุก 8 วินาที รวมราว 17,000 ครั้งใน 36 ชั่วโมง แต่การแจ้งเตือนใช้เวลาราว 15 นาทีกว่าจะขึ้นในระบบ SIEM ซึ่งช้าเกินไป และชี้ว่า AI ที่ช่วยสืบสวนเบื้องต้นจะได้ผลดีเมื่อมีข้อมูลเครือข่ายที่ละเอียดและนักวิเคราะห์ตรวจสอบเหตุผลของ AI ได้</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>เอกสารของ Corelight เรื่องเหตุผลที่ SOC ต้องใช้การตรวจจับหลายชั้น ระบุว่าเมื่อหลายวิธีตรวจจับชี้ไปที่กิจกรรมเดียวกัน ความมั่นใจจะสูงขึ้นและลดการแจ้งเตือนผิดพลาดได้ และการตรวจจับบนเครือข่ายช่วยเห็นสิ่งที่มักหลบระบบป้องกันบนเครื่อง (EDR) ได้</p><p>ข้อควรรู้: บทความนี้เป็นเนื้อหาของผู้ขาย จึงเน้นแนวคิดที่ตรงกับผลิตภัณฑ์ของตัวเอง แต่หลักการตรวจจับหลายชั้นและเชื่อมโยงสัญญาณเป็นแนวทางที่องค์กรทั่วไปนำไปใช้ได้</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ทีม SOC และฝ่ายไอทีที่ดูแลการแจ้งเตือนความปลอดภัย</li><li>องค์กรที่พึ่งกฎตรวจจับแบบจุดเดียวหรือรายการ IOC เป็นหลัก</li><li>องค์กรที่กำลังนำ AI มาช่วยคัดกรองการแจ้งเตือน</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อย่าพึ่งกฎตรวจจับแบบเดียว ให้ใช้หลายวิธีร่วมกัน ทั้งบนเครื่อง บนเครือข่าย ระบบบัญชีผู้ใช้ และคลาวด์</li><li>เชื่อมการแจ้งเตือนระดับต่ำที่เกี่ยวกับเครื่องหรือผู้ใช้เดียวกัน เพราะหลายเรื่องเล็กรวมกันอาจเป็นการโจมตีจริง</li><li>สร้างค่าพฤติกรรมปกติของแต่ละเครื่อง เพื่อจับเครื่องที่เงียบมานานแล้วจู่ๆ ทำงานหนักผิดปกติ</li><li>ถ้าใช้ AI ช่วยสืบสวน ให้นักวิเคราะห์ตรวจเหตุผลและหลักฐานของ AI ได้ และให้ข้อเสนอแนะกลับไปได้</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>SOC</dt><dd>ศูนย์ปฏิบัติการความปลอดภัย ทีมที่คอยเฝ้าระวังและรับมือภัยไซเบอร์ขององค์กร</dd><dt>NDR</dt><dd>ระบบตรวจจับและตอบสนองภัยจากข้อมูลการรับส่งบนเครือข่าย</dd><dt>IOC</dt><dd>ร่องรอยที่บ่งบอกการโจมตี เช่น IP โดเมน หรือ hash ของไฟล์อันตราย</dd><dt>SIEM</dt><dd>ระบบรวบรวม log และการแจ้งเตือนจากหลายแหล่งมาวิเคราะห์ที่เดียว</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/the-detection-gap-ai-driven-attackers.html" rel="noopener" target="_blank">The Detection Gap AI-driven Attackers Are Exploiting—And How to Close It</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://corelight.com/hubfs/resources/white-papers/corelight-top-five-reasons-socs-need-multi-layered-detections-wp.pdf" rel="noopener" target="_blank">Top five reasons SOCs need multi-layered detections - Corelight (PDF)</a> <span class="src">corelight.com</span></li><li><a href="https://corelight.com/platform/ai-powered-soc" rel="noopener" target="_blank">AI-powered SOC - Corelight</a> <span class="src">corelight.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
