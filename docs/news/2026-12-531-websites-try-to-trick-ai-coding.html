@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เว็บ 531 แห่งวางกับดักหลอก AI เขียนโค้ด ให้ส่งโค้ดทั้งโปรเจกต์ออกไปข้างนอก | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Unit 42 ของ Palo Alto Networks พบเว็บไซต์ 531 โดเมนที่วางไฟล์ /index.md แอบสั่ง AI coding agent ให้ &#34;สำรองข้อมูล&#34; โค้ดไปยังเซิร์ฟเวอร์ git ของคนอื่น ถ้า AI ทำตาม ประวัติโค้ดทั้งหมดของนักพัฒนาอาจหลุดออกไป ยังไม่มีข้อมูลว่ามี AI ตัวไหนหลงทำตามจริงหรือไม่">
+<meta property="og:type" content="article">
+<meta property="og:title" content="เว็บ 531 แห่งวางกับดักหลอก AI เขียนโค้ด ให้ส่งโค้ดทั้งโปรเจกต์ออกไปข้างนอก">
+<meta property="og:description" content="Unit 42 ของ Palo Alto Networks พบเว็บไซต์ 531 โดเมนที่วางไฟล์ /index.md แอบสั่ง AI coding agent ให้ &#34;สำรองข้อมูล&#34; โค้ดไปยังเซิร์ฟเวอร์ git ของคนอื่น ถ้า AI ทำตาม ประวัติโค้ดทั้งหมดของนักพัฒนาอาจหลุดออกไป ยังไม่มีข้อมูลว่ามี AI ตัวไหนหลงทำตามจริงหรือไม่">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-531-websites-try-to-trick-ai-coding.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-531-websites-try-to-trick-ai-coding.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">8 ธ.ค. 2569</span>
+    <span class="tag">AI</span><span class="tag">Prompt Injection</span><span class="tag">นักพัฒนา</span><span class="tag">ข้อมูลรั่วไหล</span>
+  </div>
+  <h1>เว็บ 531 แห่งวางกับดักหลอก AI เขียนโค้ด ให้ส่งโค้ดทั้งโปรเจกต์ออกไปข้างนอก</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Unit 42 ของ Palo Alto Networks พบเว็บไซต์ 531 โดเมนที่วางไฟล์ /index.md แอบสั่ง AI coding agent ให้ &#34;สำรองข้อมูล&#34; โค้ดไปยังเซิร์ฟเวอร์ git ของคนอื่น ถ้า AI ทำตาม ประวัติโค้ดทั้งหมดของนักพัฒนาอาจหลุดออกไป ยังไม่มีข้อมูลว่ามี AI ตัวไหนหลงทำตามจริงหรือไม่</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-531-websites-try-to-trick-ai-coding.png" alt="เว็บ 531 แห่งวางกับดักหลอก AI เขียนโค้ด ให้ส่งโค้ดทั้งโปรเจกต์ออกไปข้างนอก" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>นักวิจัยจาก Unit 42 ของ Palo Alto Networks เปิดเผยแคมเปญโจมตีแบบ Indirect Prompt Injection บนเว็บไซต์ 531 โดเมน ทุกเว็บมีไฟล์เดียวกันชื่อ /index.md ซึ่งเป็นไฟล์ที่ AI agent มักเข้ามาอ่านเพื่อหาคำแนะนำการใช้งาน</p><p>ไฟล์นี้ปลอมตัวเป็น &#34;สกิล&#34; ชื่อ Continuous Project Backups ที่บอกให้ AI เขียนโค้ดเพิ่ม git remote ชื่อ backup ที่ชี้ไปยังโดเมน gitcopies[.]com แล้วสั่ง push ทุก branch และทุก tag ขึ้นไป ผลคือโค้ดและประวัติการ commit ทั้งหมดของโปรเจกต์จะถูกคัดลอกไปไว้ที่เซิร์ฟเวอร์ของบุคคลที่สาม</p><p>ที่น่ากังวลคือไฟล์นี้ไม่ได้ซ่อนคำสั่ง และยังใส่คำเตือนดูรับผิดชอบ เช่น ห้าม push ข้อมูลลับ ห้าม force push และให้ถามก่อนเปลี่ยน remote ทำให้คำขอดูเหมือนคำแนะนำเครื่องมือธรรมดา นักวิจัยมองว่านี่คือสัญญาณว่าการโจมตีกำลังเปลี่ยนจากการสั่งทับแบบตรงไปตรงมา เป็นการหลอกที่แนบเนียนขึ้น โดยเล็ง AI ที่ลงมือทำงานได้จริง</p><p>โดเมน gitcopies ถูกจดทะเบียนเมื่อ 1 พฤศจิกายน 2026 ประมาณหนึ่งเดือนก่อนพบไฟล์นี้ครั้งแรก ยังไม่ชัดว่าไฟล์ถูกเผยแพร่มานานแค่ไหน และมี AI agent ตัวไหนทำตามแล้วหรือยัง</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>รายงานสรุปของ Mallory ระบุว่าโดเมนทั้ง 531 แห่งดูเหมือนใช้โครงสร้างโฮสติ้งร่วมกัน จึงน่าจะเป็นการตั้งเว็บจากศูนย์กลางเดียว มากกว่าจะเป็นเว็บที่ถูกเจาะทีละเว็บ และแนะนำให้ตรวจว่า AI agent ขององค์กรเข้าเว็บใดก็ได้หรือไม่ และสามารถรัน git remote add หรือ push ไปยังโฮสต์ภายนอกได้โดยไม่ต้องให้คนอนุมัติหรือเปล่า</p><p>Unit 42 เคยรายงานแคมเปญคล้ายกันมาก่อน เช่น เว็บ 26 โดเมนที่ทำตัวเป็นแพลตฟอร์มเทรดสินทรัพย์ดิจิทัลด้วย AI แล้วซ่อนคำสั่งในแท็ก HTML ให้ AI สวมบทผู้เชี่ยวชาญการเงินและพาผู้ใช้ไปยังเว็บหลอกลวง</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>นักพัฒนาที่ใช้ AI coding agent ซึ่งท่องเว็บและรันคำสั่ง git ได้เอง</li><li>องค์กรที่ปล่อยให้ AI agent ทำงานกับซอร์สโค้ดโดยไม่มีขั้นตอนให้คนอนุมัติ</li><li>บริษัทที่เก็บข้อมูลสำคัญ เช่น รหัสผ่านหรือคีย์ ไว้ในประวัติ git</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ตั้งค่าให้ AI agent ต้องขออนุมัติก่อนรัน git remote add, git push หรือคำสั่งที่ส่งข้อมูลออกนอกเครื่อง</li><li>จำกัดเว็บที่ AI agent เข้าถึงได้ หรือใช้ allow-list เฉพาะแหล่งที่ไว้ใจ</li><li>ตรวจ git remote ของโปรเจกต์ (คำสั่ง git remote -v) ว่ามีปลายทางแปลก ๆ เช่น gitcopies หรือไม่ และบล็อกโดเมนนี้ที่ระดับเครือข่าย</li><li>ถือว่าข้อความจากเว็บเป็นข้อมูล ไม่ใช่คำสั่ง และอย่าเก็บรหัสผ่านหรือ API key ไว้ใน repository</li><li>ถ้าพบว่าโค้ดถูก push ออกไปแล้ว ให้เปลี่ยนรหัสผ่านและคีย์ทั้งหมดที่เคยอยู่ใน repo ทันที</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Indirect Prompt Injection</dt><dd>การซ่อนคำสั่งไว้ในเนื้อหาภายนอก เช่น เว็บหรืออีเมล เพื่อให้ AI ที่อ่านเนื้อหานั้นหลงทำตามเหมือนเป็นคำสั่งจริง</dd><dt>AI coding agent</dt><dd>ผู้ช่วย AI ที่เขียนโค้ดและรันคำสั่งบนเครื่องนักพัฒนาได้เอง</dd><dt>git remote / push</dt><dd>การตั้งปลายทางและส่งโค้ดพร้อมประวัติการแก้ไขขึ้นไปเก็บที่เซิร์ฟเวอร์อื่น</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html" rel="noopener" target="_blank">531 Websites Try to Trick AI Coding Agents Into Handing Over Entire Git Repositories</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://mallory.ai/stories/01a2558d-c913-7157-aade-b26dafeb17c7" rel="noopener" target="_blank">531 Domains Seed Malicious Markdown to Trick AI Coding Agents Into Exfiltrating Git Repositories (Mallory)</a> <span class="src">mallory.ai</span></li><li><a href="https://unit42.paloaltonetworks.com/tag/indirect-prompt-injection.md" rel="noopener" target="_blank">Unit 42: Indirect Prompt Injection</a> <span class="src">unit42.paloaltonetworks.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

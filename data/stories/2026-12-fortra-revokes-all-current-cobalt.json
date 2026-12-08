@@ -1,0 +1,76 @@
+{
+  "title_th": "Fortra ยกเลิกไลเซนส์ Cobalt Strike ทั้งหมด หลังถูกโจมตีที่เชื่อว่าใช้ AI",
+  "summary_th": "Fortra ผู้พัฒนา Cobalt Strike เครื่องมือทดสอบเจาะระบบชื่อดัง ยกเลิกไลเซนส์ปัจจุบันทั้งหมดหลังเกิดเหตุโจมตีที่บริษัทเรียกว่าขับเคลื่อนด้วย AI และออกเวอร์ชัน 4.13.1 พร้อมไลเซนส์ใหม่ให้ลูกค้า บริษัทเชื่อว่าข้อมูลลูกค้าและไฟล์ดาวน์โหลดไม่ได้รับผลกระทบ",
+  "severity": "medium",
+  "tags": [
+    "Cobalt Strike",
+    "AI",
+    "เหตุละเมิดความปลอดภัย"
+  ],
+  "what_happened": [
+    "Fortra บริษัทเจ้าของ Cobalt Strike เครื่องมือที่ทีมความปลอดภัยใช้จำลองการโจมตี ประกาศยกเลิกคีย์ไลเซนส์ปัจจุบันทั้งหมด หลังเกิดสิ่งที่บริษัทเรียกว่า \"เหตุการณ์ด้านความปลอดภัยไซเบอร์ที่ขับเคลื่อนด้วย AI\"",
+    "ก่อนหน้านี้ บริษัทปิดเซิร์ฟเวอร์ดาวน์โหลด Cobalt Strike และปิดบริการที่เปิดสู่ภายนอกของผลิตภัณฑ์ 4 ตัวชั่วคราว ได้แก่ Cobalt Strike, Brand Protection, Suspicious Email Analysis (SEA) และ Cloud Email Protection (CEP)",
+    "Fortra ออกเวอร์ชัน 4.13.1 ซึ่งทำงานเหมือน 4.13 ทุกอย่าง แต่จะไม่รับไลเซนส์ของ 4.13 อีกต่อไป และรับเฉพาะไลเซนส์ใหม่ ทีมลูกค้าตั้งเป้าส่งไลเซนส์ใหม่ให้ครบทุกรายภายในสัปดาห์นี้ การสอบสวนยังดำเนินอยู่ แต่บริษัทเชื่อว่าข้อมูลลูกค้าและแพ็กเกจดาวน์โหลดไม่ได้รับผลกระทบ",
+    "ข่าวนี้มาในช่วงที่การโจมตีด้วย AI เพิ่มขึ้น GreyNoise พบการโจมตีราว 2,238 ครั้งจากเฟรมเวิร์กโจมตีด้วย AI เช่น ARTEX และ CyberStrikeAI จาก 207 IP ในช่วง 90 วัน โดยเล็งอุปกรณ์อย่าง SonicWall, Cisco, Juniper, Check Point และ Palo Alto Networks"
+  ],
+  "extra_details": [
+    "Help Net Security ระบุว่า Fortra ปิดเซิร์ฟเวอร์ดาวน์โหลดตั้งแต่วันที่ 30 พฤศจิกายน 2026 และประกาศยกเลิกไลเซนส์ในวันจันทร์ที่ 7 ธันวาคม มีบริษัทรับมือเหตุภายนอกเข้ามาช่วยสอบสวน แต่ Fortra ยังไม่บอกว่า AI มีบทบาทอย่างไรในการโจมตี",
+    "ตามรายงานเดียวกัน เครื่อง 4.13 ที่ใช้งานอยู่ในงานทดสอบแล้วจะยังทำงานได้จนกว่าไลเซนส์ 4.13 จะหมดอายุ ส่วนลูกค้าผลิตภัณฑ์อื่นที่ได้รับผลกระทบจะได้รับการติดต่อพร้อมคำแนะนำ",
+    "Cobalt Strike ขายเฉพาะลูกค้าที่ผ่านการตรวจสอบ แต่เวอร์ชันที่ถูกแคร็กหรือรั่วไหลถูกแก๊ง ransomware และกลุ่มที่รัฐหนุนหลังนำไปใช้บ่อย ในปี 2024 Fortra เคยร่วมปฏิบัติการที่ Europol ประสานงาน ปิดเซิร์ฟเวอร์ราว 600 เครื่องที่ใช้ Cobalt Strike เถื่อน"
+  ],
+  "who_affected": [
+    "ลูกค้า Cobalt Strike ทุกรายที่ต้องเปลี่ยนไปใช้เวอร์ชันและไลเซนส์ใหม่",
+    "ผู้ใช้บริการ Brand Protection, SEA และ CEP ของ Fortra ที่ถูกปิดชั่วคราว"
+  ],
+  "what_to_do": [
+    "ลูกค้า Cobalt Strike ควรอัปเกรดเป็น 4.13.1 โดยเร็ว และรอรับไลเซนส์ใหม่จาก Fortra",
+    "ระวังอีเมลปลอมที่อ้างว่าส่งไลเซนส์หรือไฟล์ติดตั้งใหม่ ให้ยืนยันผ่านช่องทางทางการของ Fortra เท่านั้น",
+    "ทีมความปลอดภัยควรเฝ้าระวังการใช้ Cobalt Strike ที่ไม่ได้รับอนุญาตในเครือข่าย เพราะเป็นเครื่องมือที่แฮกเกอร์นิยม",
+    "องค์กรทั่วไปควรอัปเดตอุปกรณ์เครือข่าย เช่น firewall และ VPN ให้เป็นเวอร์ชันล่าสุด เพราะเป็นเป้าของการโจมตีด้วย AI"
+  ],
+  "glossary": [
+    {
+      "term": "Cobalt Strike",
+      "meaning": "โปรแกรมเชิงพาณิชย์ที่ทีมทดสอบเจาะระบบใช้จำลองการโจมตี แต่เวอร์ชันเถื่อนมักถูกแฮกเกอร์ใช้จริง"
+    },
+    {
+      "term": "License key",
+      "meaning": "รหัสที่ยืนยันว่าเราซื้อสิทธิ์ใช้โปรแกรมอย่างถูกต้อง"
+    },
+    {
+      "term": "Honeypot",
+      "meaning": "ระบบล่อที่ตั้งไว้ให้แฮกเกอร์โจมตี เพื่อเก็บข้อมูลวิธีการโจมตี"
+    }
+  ],
+  "card_lines": [
+    "Fortra ยกเลิกไลเซนส์",
+    "Cobalt Strike ทั้งหมด",
+    "หลังถูกโจมตีด้วย AI"
+  ],
+  "fb_caption": "🛑 Fortra ยกเลิกไลเซนส์ Cobalt Strike ทุกใบ หลังเจอเหตุโจมตีที่เชื่อว่าใช้ AI\n\n🔧 ออกเวอร์ชัน 4.13.1 ที่ไม่รับไลเซนส์เดิม และส่งไลเซนส์ใหม่ให้ลูกค้าภายในสัปดาห์นี้\n📴 ปิดเซิร์ฟเวอร์ดาวน์โหลดและบริการอีก 3 ตัวชั่วคราว\n🤖 การโจมตีด้วย AI เพิ่มขึ้น GreyNoise พบกว่า 2,238 ครั้งใน 90 วัน",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "CobaltStrike",
+    "AI",
+    "ความปลอดภัยไซเบอร์"
+  ],
+  "references": [
+    {
+      "title": "Cobalt Strike licenses revoked by Fortra after security incident (Help Net Security)",
+      "url": "https://www.helpnetsecurity.com/2026/12/08/cobalt-strike-license-revoked-security-incident/"
+    },
+    {
+      "title": "Fortra revokes all Cobalt Strike license keys after cyberattack (BleepingComputer)",
+      "url": "https://www.bleepingcomputer.com/news/security/fortra-revokes-all-cobalt-strike-license-keys-after-cyberattack/"
+    },
+    {
+      "title": "Fortra pulls Cobalt Strike licenses after suspected AI-powered intrusion (The Register)",
+      "url": "https://www.theregister.com/security/2026/12/08/fortra-pulls-cobalt-strike-licenses-after-suspected-ai-powered-intrusion/5315353"
+    }
+  ],
+  "slug": "2026-12-fortra-revokes-all-current-cobalt",
+  "source_url": "https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html",
+  "source_title": "Fortra Revokes All Current Cobalt Strike License Keys After Reported AI-Driven Cyberattack",
+  "published": "2026-12-08T13:31:48+00:00",
+  "created": "2026-12-08T18:48:54+00:00"
+}

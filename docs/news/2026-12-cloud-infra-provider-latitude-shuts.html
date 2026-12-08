@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ผู้ให้บริการคลาวด์ Latitude.sh ปิด VM ทั้งหมด หลังเกิดเหตุด้านความปลอดภัย | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Latitude.sh ผู้ให้บริการเซิร์ฟเวอร์คลาวด์ ปิด API และระงับการเข้าถึงเครื่องเสมือน (VM) ของลูกค้า ระหว่างสอบสวนเหตุด้านความปลอดภัย และขอให้ลูกค้าทุกรายเปลี่ยนรหัส root ตรวจ SSH key และเปลี่ยนข้อมูลลับทันที บริษัทแม่ Megaport ขอหยุดซื้อขายหุ้นในตลาดออสเตรเลีย">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ผู้ให้บริการคลาวด์ Latitude.sh ปิด VM ทั้งหมด หลังเกิดเหตุด้านความปลอดภัย">
+<meta property="og:description" content="Latitude.sh ผู้ให้บริการเซิร์ฟเวอร์คลาวด์ ปิด API และระงับการเข้าถึงเครื่องเสมือน (VM) ของลูกค้า ระหว่างสอบสวนเหตุด้านความปลอดภัย และขอให้ลูกค้าทุกรายเปลี่ยนรหัส root ตรวจ SSH key และเปลี่ยนข้อมูลลับทันที บริษัทแม่ Megaport ขอหยุดซื้อขายหุ้นในตลาดออสเตรเลีย">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-cloud-infra-provider-latitude-shuts.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-cloud-infra-provider-latitude-shuts.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">8 ธ.ค. 2569</span>
+    <span class="tag">คลาวด์</span><span class="tag">เหตุละเมิดความปลอดภัย</span><span class="tag">รหัสผ่าน</span>
+  </div>
+  <h1>ผู้ให้บริการคลาวด์ Latitude.sh ปิด VM ทั้งหมด หลังเกิดเหตุด้านความปลอดภัย</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Latitude.sh ผู้ให้บริการเซิร์ฟเวอร์คลาวด์ ปิด API และระงับการเข้าถึงเครื่องเสมือน (VM) ของลูกค้า ระหว่างสอบสวนเหตุด้านความปลอดภัย และขอให้ลูกค้าทุกรายเปลี่ยนรหัส root ตรวจ SSH key และเปลี่ยนข้อมูลลับทันที บริษัทแม่ Megaport ขอหยุดซื้อขายหุ้นในตลาดออสเตรเลีย</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-cloud-infra-provider-latitude-shuts.png" alt="ผู้ให้บริการคลาวด์ Latitude.sh ปิด VM ทั้งหมด หลังเกิดเหตุด้านความปลอดภัย" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Latitude.sh ผู้ให้บริการโครงสร้างพื้นฐานคลาวด์ เริ่มปิด API สำหรับจัดการระบบเมื่อวันจันทร์ที่ 7 ธันวาคม ทำให้หน้า dashboard, CLI และ Terraform provider ใช้งานไม่ได้ ลูกค้าสั่งติดตั้งเครื่องใหม่ ติดตั้งระบบซ้ำ หรือเปิดปิดเครื่องไม่ได้</p><p>ช่วงค่ำวันเดียวกัน บริษัทปิดเครื่องเสมือน (VM) และระงับการเข้าถึงจนกว่าจะแจ้งใหม่ ส่วนเซิร์ฟเวอร์จริงแบบ bare metal ที่เปิดอยู่แล้วยังทำงานตามปกติ</p><p>เช้าวันอังคาร บริษัทขอให้ลูกค้าทุกรายเปลี่ยนรหัสผ่าน root ตรวจหา SSH key แปลกปลอม เปลี่ยนข้อมูลลับที่เก็บบนเซิร์ฟเวอร์ และเฝ้าระวังความผิดปกติ โดยยังไม่บอกว่าเกิดจากอะไร มีระบบลูกค้าถูกเจาะหรือไม่ หรือจะกลับมาใช้ VM ได้เมื่อไร บริษัทได้ดึงบริษัทความปลอดภัยภายนอกมาช่วยสอบสวนแล้ว</p><p>Megaport บริษัทแม่จากออสเตรเลีย ขอหยุดการซื้อขายหุ้นในตลาด ASX เพื่อรอประกาศเรื่องเหตุด้านความปลอดภัย หลังหุ้นร่วงลงสูงสุด 15.6% ขณะที่ Fly.io ซึ่งเช่าเซิร์ฟเวอร์ bare metal จาก Latitude.sh กำลังตรวจหาร่องรอยการถูกเจาะ แต่ยังไม่พบผลกระทบ</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>The CyberSec Guru สรุปไทม์ไลน์จากหน้าสถานะของบริษัทว่า API ถูกปิดราว 15:16 UTC ของวันที่ 7 ธันวาคม VM ถูกปิดราว 20:50 UTC และระงับการเข้าถึงเวลา 21:16 UTC บริการที่ขึ้นสถานะขัดข้องหนักยังรวมถึง IPMI, การเข้าถึงระยะไกล และเครือข่ายส่วนตัว ส่วน Managed Kubernetes และบริการจัดเก็บข้อมูล (object, block, file storage) ยังทำงานปกติ</p><p>มีรายงานจากผู้ใช้บางรายอ้างว่าพบการเข้าถึง SSH โดยไม่ได้รับอนุญาต แต่ข้อมูลเหล่านี้ยังไม่ได้รับการยืนยันจากบริษัทหรือแหล่งอิสระ</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ลูกค้าที่ใช้ VM ของ Latitude.sh ซึ่งตอนนี้เข้าถึงเครื่องไม่ได้</li><li>ลูกค้าที่จัดการระบบผ่าน API, dashboard, CLI หรือ Terraform ของ Latitude.sh</li><li>บริการที่เช่าเซิร์ฟเวอร์จาก Latitude.sh อยู่อีกทอดหนึ่ง เช่น Fly.io ซึ่งกำลังตรวจสอบ</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ถ้าใช้ Latitude.sh ให้เปลี่ยนรหัสผ่าน root ทุกเครื่องทันที</li><li>ตรวจไฟล์ authorized_keys ว่ามี SSH key ที่ไม่รู้จักหรือไม่ แล้วลบออก</li><li>เปลี่ยน API key, token และรหัสผ่านฐานข้อมูลที่เก็บไว้บนเซิร์ฟเวอร์</li><li>เฝ้าดู log การล็อกอินและการใช้งานบัญชี และติดตามหน้าสถานะของผู้ให้บริการ</li><li>สำหรับทุกองค์กร: อย่าเก็บข้อมูลลับเป็นไฟล์บนเซิร์ฟเวอร์ ใช้ระบบจัดการ secret และทำแผนรับมือเมื่อผู้ให้บริการคลาวด์ล่ม</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>VM (Virtual Machine)</dt><dd>เครื่องคอมพิวเตอร์เสมือนที่แบ่งมาจากเซิร์ฟเวอร์จริง ให้ลูกค้าเช่าใช้</dd><dt>Bare metal</dt><dd>เซิร์ฟเวอร์จริงทั้งเครื่องที่ลูกค้าเช่าใช้คนเดียว</dd><dt>SSH key</dt><dd>กุญแจดิจิทัลสำหรับล็อกอินเข้าเซิร์ฟเวอร์จากระยะไกลโดยไม่ต้องพิมพ์รหัสผ่าน</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html" rel="noopener" target="_blank">Cloud Infra Provider Latitude Shuts Down VMs, Urges Credential Rotation After Security Incident</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://thecybersecguru.com/news/latitude-sh-breach-megaport-trading-halt/" rel="noopener" target="_blank">Latitude.sh Breach: What Happened and Who&#39;s Exposed (The CyberSec Guru)</a> <span class="src">thecybersecguru.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
