@@ -363,5 +363,35 @@
     "status": "awaiting_approval",
     "issue": 73,
     "at": "2026-12-07T18:49:48+00:00"
+  },
+  "2026-12-cisa-warns-of-critical-microsoft": {
+    "status": "awaiting_approval",
+    "issue": 74,
+    "at": "2026-12-08T12:51:22+00:00"
+  },
+  "2026-12-whatsapp-rolls-out-on-device-scam": {
+    "status": "awaiting_approval",
+    "issue": 75,
+    "at": "2026-12-08T12:51:23+00:00"
+  },
+  "2026-12-hashicorp-urges-users-to-pause": {
+    "status": "awaiting_approval",
+    "issue": 76,
+    "at": "2026-12-08T12:51:24+00:00"
+  },
+  "2026-12-google-releases-android-18-beta-1-with": {
+    "status": "awaiting_approval",
+    "issue": 77,
+    "at": "2026-12-08T12:51:24+00:00"
+  },
+  "2026-12-linux-issues-2300-cve-notices-in-2": {
+    "status": "awaiting_approval",
+    "issue": 78,
+    "at": "2026-12-08T12:51:25+00:00"
+  },
+  "2026-12-5-ai-attacks-of-2026-what-to-test-on": {
+    "status": "awaiting_approval",
+    "issue": 79,
+    "at": "2026-12-08T12:51:26+00:00"
   }
 }
