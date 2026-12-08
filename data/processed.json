@@ -582,6 +582,21 @@
       "status": "done",
       "slug": "2026-12-5-ai-attacks-of-2026-what-to-test-on",
       "at": "2026-12-08T12:50:58+00:00"
+    },
+    "https://thehackernews.com/2026/12/cloud-infra-provider-latitude-shuts.html": {
+      "status": "queued",
+      "slug": "2026-12-cloud-infra-provider-latitude-shuts",
+      "at": "2026-12-08T18:47:01+00:00"
+    },
+    "https://thehackernews.com/2026/12/fortra-revokes-all-current-cobalt.html": {
+      "status": "queued",
+      "slug": "2026-12-fortra-revokes-all-current-cobalt",
+      "at": "2026-12-08T18:47:01+00:00"
+    },
+    "https://thehackernews.com/2026/12/531-websites-try-to-trick-ai-coding.html": {
+      "status": "queued",
+      "slug": "2026-12-531-websites-try-to-trick-ai-coding",
+      "at": "2026-12-08T18:47:01+00:00"
     }
   }
 }
