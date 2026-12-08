@@ -393,5 +393,20 @@
     "status": "awaiting_approval",
     "issue": 79,
     "at": "2026-12-08T12:51:26+00:00"
+  },
+  "2026-12-cloud-infra-provider-latitude-shuts": {
+    "status": "awaiting_approval",
+    "issue": 80,
+    "at": "2026-12-08T18:49:16+00:00"
+  },
+  "2026-12-fortra-revokes-all-current-cobalt": {
+    "status": "awaiting_approval",
+    "issue": 81,
+    "at": "2026-12-08T18:49:17+00:00"
+  },
+  "2026-12-531-websites-try-to-trick-ai-coding": {
+    "status": "awaiting_approval",
+    "issue": 82,
+    "at": "2026-12-08T18:49:17+00:00"
   }
 }
