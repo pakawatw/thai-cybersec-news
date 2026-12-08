@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HashiCorp ถูกเจาะระบบ CI ขอให้ผู้ใช้หยุดอัปเกรด Terraform และ Vault อัตโนมัติ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="คนร้ายใช้บัญชีบอตของ HashiCorp เองรันโค้ดขโมยรหัสลับในคลังโค้ดบน GitHub และอาจได้กุญแจที่ใช้เซ็นและเผยแพร่ซอฟต์แวร์ไป HashiCorp จึงขอให้ผู้ใช้หยุดอัปเกรด Terraform, Vault และผลิตภัณฑ์อื่นแบบอัตโนมัติไว้ก่อน แม้ยังไม่พบว่าซอฟต์แวร์ที่ปล่อยออกมาถูกแก้ไข">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HashiCorp ถูกเจาะระบบ CI ขอให้ผู้ใช้หยุดอัปเกรด Terraform และ Vault อัตโนมัติ">
+<meta property="og:description" content="คนร้ายใช้บัญชีบอตของ HashiCorp เองรันโค้ดขโมยรหัสลับในคลังโค้ดบน GitHub และอาจได้กุญแจที่ใช้เซ็นและเผยแพร่ซอฟต์แวร์ไป HashiCorp จึงขอให้ผู้ใช้หยุดอัปเกรด Terraform, Vault และผลิตภัณฑ์อื่นแบบอัตโนมัติไว้ก่อน แม้ยังไม่พบว่าซอฟต์แวร์ที่ปล่อยออกมาถูกแก้ไข">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-hashicorp-urges-users-to-pause.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-hashicorp-urges-users-to-pause.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">8 ธ.ค. 2569</span>
+    <span class="tag">Supply Chain</span><span class="tag">HashiCorp</span><span class="tag">GitHub</span><span class="tag">ข้อมูลรั่วไหล</span>
+  </div>
+  <h1>HashiCorp ถูกเจาะระบบ CI ขอให้ผู้ใช้หยุดอัปเกรด Terraform และ Vault อัตโนมัติ</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>คนร้ายใช้บัญชีบอตของ HashiCorp เองรันโค้ดขโมยรหัสลับในคลังโค้ดบน GitHub และอาจได้กุญแจที่ใช้เซ็นและเผยแพร่ซอฟต์แวร์ไป HashiCorp จึงขอให้ผู้ใช้หยุดอัปเกรด Terraform, Vault และผลิตภัณฑ์อื่นแบบอัตโนมัติไว้ก่อน แม้ยังไม่พบว่าซอฟต์แวร์ที่ปล่อยออกมาถูกแก้ไข</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-hashicorp-urges-users-to-pause.png" alt="HashiCorp ถูกเจาะระบบ CI ขอให้ผู้ใช้หยุดอัปเกรด Terraform และ Vault อัตโนมัติ" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>HashiCorp ผู้พัฒนาซอฟต์แวร์โครงสร้างพื้นฐานยอดนิยมอย่าง Terraform และ Vault ออกประกาศความปลอดภัยว่าพบกิจกรรมที่น่าจะเป็นอันตรายในระบบ CI (ระบบที่สร้างและทดสอบซอฟต์แวร์อัตโนมัติ) ของบริษัทเมื่อปลายสัปดาห์ที่แล้ว และกำลังสอบสวนว่ารหัสลับที่ใช้สร้าง เซ็น และแจกจ่ายซอฟต์แวร์ถูกเข้าถึงหรือไม่</p><p>ตามรายงานของ Aikido Security ซึ่งพบเหตุนี้เป็นรายแรก การโจมตีเกิดขึ้นราว 6 ชั่วโมงในวันเสาร์ บัญชีบอตที่ถูกต้องของบริษัท 2 บัญชี คือ hc-github-team-secure-vault-core และ hashibot-web ถูกใช้ส่ง branch ไปยังคลังโค้ด 12 แห่งบน GitHub รวมถึง Vault, Packer และ Terraform provider สำหรับ AWS, Google Cloud และ Azure โค้ดใน branch เหล่านี้ถูกเขียนมาเพื่ออ่านรหัสลับแล้วส่งออกไปยังเซิร์ฟเวอร์ภายนอก</p><p>ไม่มีโค้ดใดถูก merge เข้าโค้ดหลัก แต่ SafeDep พบว่ามีรหัสลับหลุดไปถึงเซิร์ฟเวอร์ของคนร้ายจากอย่างน้อย 4 คลังโค้ด และงานอันตรายในคลังของ Google Cloud provider ได้เขียนข้อมูลรับรองสำหรับการเซ็นและปล่อยซอฟต์แวร์ลงในไฟล์ที่ดาวน์โหลดได้ StepSecurity พบว่าคนร้ายปรับเปลี่ยนเทคนิคถึง 6 ครั้งในราว 80 นาทีเพื่อหลบการป้องกันของ GitHub</p><p>รหัสลับที่หลุดทั้งหมดเป็นของระบบ CI ของ HashiCorp เอง ไม่เกี่ยวกับรหัสลับที่ลูกค้าเก็บไว้ในเซิร์ฟเวอร์ Vault ของตัวเอง และจนถึงตอนนี้ยังไม่พบว่ามีใครใช้ token ที่ถูกขโมยไปปล่อยซอฟต์แวร์ปลอม แต่ก็ยังตัดความเป็นไปได้นี้ไม่ได้ ยังไม่รู้ว่าคนร้ายยึดบัญชีบอตทั้งสองได้อย่างไร</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>บล็อกของ Aikido ระบุลำดับเหตุการณ์ว่าเริ่มเวลา 13:59 UTC วันที่ 5 ธันวาคม และรายการข้อมูลที่อาจหลุดมีทั้งกุญแจเซ็นซอฟต์แวร์ (production และ staging), token ของ Artifactory และ Terraform Registry, token ของ GitHub และ Vercel, ข้อมูลรับรอง Azure, AWS และ HCP รวมถึงคีย์ของ GitHub App และระบบภายในอย่าง Slack, Jira และ TeamCity</p><p>Aikido เตือนว่าความเสี่ยงหลักคือ &#34;รุ่นถัดไป&#34; เพราะถ้าคนร้ายมีกุญแจเซ็นและ token สำหรับเผยแพร่ ก็อาจปล่อย Terraform provider, Vault หรือ Packer ที่ถูกฝังโค้ดอันตรายพร้อมลายเซ็นที่ดูถูกต้องได้ จึงแนะนำให้ใช้เฉพาะแพ็กเกจที่ปล่อยก่อนวันที่ 5 ธันวาคม และอย่าคัดลอกคำสั่งติดตั้งจากเว็บไซต์นักพัฒนาโดยไม่ตรวจสอบกับแหล่งอื่น</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรและทีม DevOps ที่ใช้ Terraform, Terraform provider, Vault, Packer หรือผลิตภัณฑ์อื่นของ HashiCorp</li><li>ระบบที่ตั้งค่าให้อัปเกรดเครื่องมือเหล่านี้อัตโนมัติ เช่น Dependabot, Renovate หรือใช้แท็ก latest</li><li>ผู้ใช้ทั่วไปไม่ได้รับผลกระทบโดยตรง</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>หยุดการอัปเกรดอัตโนมัติของ Terraform, provider และผลิตภัณฑ์ HashiCorp ไว้ก่อน จนกว่าบริษัทจะสอบสวนเสร็จและเปลี่ยนกุญแจเซ็นใหม่</li><li>ล็อกเวอร์ชัน provider ด้วยไฟล์ .terraform.lock.hcl และ commit ไฟล์นี้ไว้ในคลังโค้ด</li><li>ดาวน์โหลดซอฟต์แวร์จากช่องทางทางการเท่านั้น เช่น Terraform Registry และตรวจว่ารุ่นใหม่มีประกาศและ changelog ตรงกันจริง</li><li>ตรวจ log หาการเชื่อมต่อกับตัวบ่งชี้ที่ HashiCorp ประกาศ ได้แก่ IP 154.192.25[.]245, 32.197.127[.]15, 84.75.40[.]249 และโดเมน euploading[.]com, app.lhr[.]life</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>CI (Continuous Integration)</dt><dd>ระบบอัตโนมัติที่คอยสร้าง ทดสอบ และเตรียมปล่อยซอฟต์แวร์ทุกครั้งที่มีการแก้โค้ด</dd><dt>Supply Chain Attack</dt><dd>การโจมตีผู้ผลิตซอฟต์แวร์ เพื่อให้โค้ดอันตรายไหลไปถึงลูกค้าทุกคนที่ใช้ซอฟต์แวร์นั้น</dd><dt>Signing key</dt><dd>กุญแจดิจิทัลที่ใช้เซ็นรับรองว่าซอฟต์แวร์มาจากผู้ผลิตจริงและไม่ถูกแก้ไข</dd><dt>Lock file</dt><dd>ไฟล์ที่จดเวอร์ชันและค่าตรวจสอบของแพ็กเกจที่ไว้ใจ เพื่อไม่ให้ติดตั้งของที่ไม่ตรงกัน</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html" rel="noopener" target="_blank">HashiCorp Urges Users to Pause Automated Terraform and Vault Upgrades After CI Attack</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk" rel="noopener" target="_blank">Aikido: Stolen HashiCorp release keys put Terraform and Vault users at risk</a> <span class="src">aikido.dev</span></li><li><a href="https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/" rel="noopener" target="_blank">BleepingComputer: HashiCorp GitHub breach exposes keys used to publish software</a> <span class="src">bleepingcomputer.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

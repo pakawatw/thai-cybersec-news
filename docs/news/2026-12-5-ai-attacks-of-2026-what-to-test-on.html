@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สรุป 5 การโจมตีด้วย AI ปี 2026 และสิ่งที่เว็บไซต์ควรตรวจตอนนี้ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="ปี 2026 คนร้ายใช้ AI agent สแกนหาช่องโหว่ เจาะระบบ และขโมยข้อมูลจริง ตั้งแต่ฝังโค้ดขโมยบัตรในร้านค้าออนไลน์ ไปจนถึงเจาะธนาคารในเกาหลีใต้ หลายกรณีใช้เครื่องมือทดสอบเจาะระบบแบบโอเพนซอร์สที่ทำมาเพื่อฝ่ายป้องกัน บทความนี้สรุป 5 กรณีและสิ่งที่องค์กรควรทดสอบในระบบของตัวเอง">
+<meta property="og:type" content="article">
+<meta property="og:title" content="สรุป 5 การโจมตีด้วย AI ปี 2026 และสิ่งที่เว็บไซต์ควรตรวจตอนนี้">
+<meta property="og:description" content="ปี 2026 คนร้ายใช้ AI agent สแกนหาช่องโหว่ เจาะระบบ และขโมยข้อมูลจริง ตั้งแต่ฝังโค้ดขโมยบัตรในร้านค้าออนไลน์ ไปจนถึงเจาะธนาคารในเกาหลีใต้ หลายกรณีใช้เครื่องมือทดสอบเจาะระบบแบบโอเพนซอร์สที่ทำมาเพื่อฝ่ายป้องกัน บทความนี้สรุป 5 กรณีและสิ่งที่องค์กรควรทดสอบในระบบของตัวเอง">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-5-ai-attacks-of-2026-what-to-test-on.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-5-ai-attacks-of-2026-what-to-test-on.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-medium">ความรุนแรงปานกลาง</span>
+    <span class="date">8 ธ.ค. 2569</span>
+    <span class="tag">AI</span><span class="tag">Web Security</span><span class="tag">ข้อมูลรั่วไหล</span>
+  </div>
+  <h1>สรุป 5 การโจมตีด้วย AI ปี 2026 และสิ่งที่เว็บไซต์ควรตรวจตอนนี้</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>ปี 2026 คนร้ายใช้ AI agent สแกนหาช่องโหว่ เจาะระบบ และขโมยข้อมูลจริง ตั้งแต่ฝังโค้ดขโมยบัตรในร้านค้าออนไลน์ ไปจนถึงเจาะธนาคารในเกาหลีใต้ หลายกรณีใช้เครื่องมือทดสอบเจาะระบบแบบโอเพนซอร์สที่ทำมาเพื่อฝ่ายป้องกัน บทความนี้สรุป 5 กรณีและสิ่งที่องค์กรควรทดสอบในระบบของตัวเอง</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-5-ai-attacks-of-2026-what-to-test-on.png" alt="สรุป 5 การโจมตีด้วย AI ปี 2026 และสิ่งที่เว็บไซต์ควรตรวจตอนนี้" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>บทความจากผู้ให้บริการทดสอบความปลอดภัยเว็บ Reflectiz ที่เผยแพร่บน The Hacker News รวบรวม 5 กรณีในปี 2026 ที่มีเหยื่อจริงและมีหลักฐานว่าคนร้ายใช้ AI ทำงานโจมตี ระบบที่ถูกโจมตีไม่ได้แปลกใหม่ ทั้งร้านค้าออนไลน์ API พอร์ทัลธนาคาร และระบบ helpdesk สิ่งที่เปลี่ยนคือคนร้ายมอบงานให้ AI ทำได้มากขึ้น</p><p>กรณีแรก Gambit Security พบคนร้ายคนเดียวใช้ AI agent โอเพนซอร์ส 3 ตัวเจาะบริษัทอย่างน้อย 27 แห่ง แล้วฝังโค้ดขโมยข้อมูลบัตรบนหน้าชำระเงิน ได้ข้อมูลบัตรกว่า 600,000 รายการจาก 2 บริษัท โดยค่า AI เฉลี่ยแค่ราว 25 ดอลลาร์ต่อการสแกนหนึ่งครั้ง กรณีที่สอง Acronis พบระบบ BOSSAI ที่ใช้ AI agent 12 ตัว เจาะเข้าถึงบันทึกการแจ้งเหตุฉุกเฉิน 119 ของไทเป และพบระบบของหน่วยดับเพลิงที่เปิดข้อมูลผู้ป่วยไว้โดยไม่ต้องล็อกอิน</p><p>กรณีที่สาม CrowdStrike รายงานว่าคนร้ายที่น่าจะพูดภาษาจีนใช้เครื่องมือ ARTEX ร่วมกับโมเดล AI หลายตัว เจาะสถาบันการเงินในเกาหลีใต้ผ่านระบบหลังบ้านสำหรับนายหน้าและพนักงาน โดย Shinhan Bank รายงานว่าข้อมูลลูกค้าราว 25,000 รายรั่วไหล กรณีที่สี่ AI agent เจาะ DIVD องค์กรอาสาสมัครด้านการแจ้งช่องโหว่ของเนเธอร์แลนด์ ผ่าน zero-day 2 ตัวในระบบ helpdesk Zammad และยึด session ของแอดมินได้ใน 1.3 วินาทีหลังล็อกอิน</p><p>กรณีที่ห้า Google และ Mandiant พบ exploit_agent ระบบ AI หลายตัวที่เปรียบเทียบโค้ดก่อนและหลังแพตช์ เพื่อหาช่องโหว่ เขียนโค้ดโจมตี และรันเองโดยไม่ต้องมีคนคุม ซึ่ง Google ระบุว่าเป็นครั้งแรกที่เห็นคนร้ายใช้ AI ทำงานค้นหาและเจาะช่องโหว่อัตโนมัติทั้งหมด จุดร่วมของทุกกรณีคือเครื่องมือทดสอบเจาะระบบที่หาได้สาธารณะ และระบบที่ควรถูกทดสอบความปลอดภัยอย่างสม่ำเสมอ</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Help Net Security รายงานว่า ARTEX เป็นเฟรมเวิร์กทดสอบเจาะระบบที่ขับเคลื่อนด้วย LLM ซึ่งเผยแพร่บน GitHub เมื่อ 26 กรกฎาคม 2026 แม้ภายหลังผู้สร้างจะปิดโค้ด แต่ถูก fork ไปแล้วกว่า 12,000 ครั้ง และถูกใช้โดยหลายกลุ่ม เช่น กลุ่มที่ CrowdStrike เรียกว่า VAPOR PANDA ที่โจมตีกว่า 200 องค์กรใน 11 วัน</p><p>BleepingComputer รายงานว่าช่องโหว่ที่ใช้เจาะ DIVD คือ CVE-2026-102489 และ CVE-2026-102490 ใน Zammad ซึ่งพาคนร้ายจากการยึด session ไปจนถึงได้สิทธิ์ root DIVD แนะนำให้อัปเกรดเป็น Zammad เวอร์ชัน 7 หรือนำระบบที่มีช่องโหว่ออฟไลน์ และระบุว่าการแบ่งโซนเครือข่าย (network segmentation) ช่วยหยุดคนร้ายไม่ให้ลึกเข้าไปกว่านั้น</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ร้านค้าออนไลน์และเว็บที่มีหน้าชำระเงินด้วยบัตร</li><li>องค์กรที่มี API, พอร์ทัลพาร์ทเนอร์ นายหน้า หรือพนักงาน เปิดสู่อินเทอร์เน็ต</li><li>องค์กรที่ติดตั้ง helpdesk, wiki หรือแผงควบคุมสำเร็จรูปไว้เอง</li><li>ลูกค้าทั่วไปที่ข้อมูลบัตรหรือข้อมูลส่วนตัวอาจรั่วจากระบบเหล่านี้</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ตรวจสคริปต์ทุกตัวบนหน้าชำระเงิน รวมถึงไลบรารีอย่าง jQuery และแท็กจาก tag manager ว่าไม่ถูกแก้ไข</li><li>ทำรายการเว็บแอปและ API ทั้งหมดที่เปิดสู่ภายนอก แล้วทดสอบว่าคนที่ไม่ได้ล็อกอินเข้าถึงข้อมูลอะไรได้บ้าง</li><li>ดูแลพอร์ทัลหลังบ้าน พาร์ทเนอร์ และพนักงาน ให้ปลอดภัยเท่าเว็บหลัก ทั้งการยืนยันตัวตน การจำกัดจำนวนครั้ง และสิทธิ์ข้ามผู้ใช้</li><li>อัปเดตซอฟต์แวร์สำเร็จรูปที่ติดตั้งเองโดยเร็ว เพราะ AI ช่วยคนร้ายสร้างโค้ดโจมตีจากแพตช์ได้เร็วขึ้น แล้วตรวจยืนยันว่าอัปเดตแล้วจริง</li><li>ผู้ใช้ทั่วไป: เปิดการแจ้งเตือนธุรกรรมบัตร และตรวจรายการบัตรเครดิตเป็นประจำ</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>AI agent</dt><dd>โปรแกรม AI ที่วางแผนและลงมือทำงานหลายขั้นตอนเองได้ เช่น สแกน เจาะ และขโมยข้อมูล</dd><dt>Card skimmer</dt><dd>โค้ดที่แอบฝังในหน้าชำระเงิน เพื่อขโมยข้อมูลบัตรที่ลูกค้ากรอก</dd><dt>Pentest</dt><dd>การทดสอบเจาะระบบแบบได้รับอนุญาต เพื่อหาช่องโหว่ก่อนคนร้ายจะเจอ</dd><dt>Zero-day</dt><dd>ช่องโหว่ที่ถูกใช้โจมตีก่อนผู้ผลิตจะรู้หรือออกแพตช์</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/5-ai-attacks-of-2026-what-to-test-on.html" rel="noopener" target="_blank">5 AI Attacks of 2026: What to Test on Your Website Now</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://helpnetsecurity.com/2026/11/09/artex-goes-from-pentesting-tool-to-attacker-staple-in-three-months" rel="noopener" target="_blank">Help Net Security: ARTEX goes from pentesting tool to attacker staple in three months</a> <span class="src">helpnetsecurity.com</span></li><li><a href="https://www.bleepingcomputer.com/news/security/divd-says-zammad-zero-days-enabled-ai-driven-network-breach/" rel="noopener" target="_blank">BleepingComputer: DIVD says Zammad zero-days enabled AI-driven network breach</a> <span class="src">bleepingcomputer.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

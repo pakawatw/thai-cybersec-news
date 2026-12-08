@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CISA เตือน ช่องโหว่ร้ายแรงใน Microsoft Exchange ถูกใช้เจาะอีเมลจริงแล้ว | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="CISA ของสหรัฐฯ เพิ่มช่องโหว่ CVE-2026-145693 ใน Microsoft Exchange Server ลงในรายชื่อช่องโหว่ที่ถูกโจมตีจริง คนร้ายแค่ส่งอีเมลที่ปลอมแต่งมา เมื่อเหยื่อเปิดอ่านผ่าน Outlook บนเว็บ (OWA) ก็อาจอ่านหรือส่งอีเมลในนามเหยื่อได้ ตอนนี้ยังมีเพียงมาตรการบรรเทาชั่วคราว ยังไม่ใช่แพตช์ถาวร">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CISA เตือน ช่องโหว่ร้ายแรงใน Microsoft Exchange ถูกใช้เจาะอีเมลจริงแล้ว">
+<meta property="og:description" content="CISA ของสหรัฐฯ เพิ่มช่องโหว่ CVE-2026-145693 ใน Microsoft Exchange Server ลงในรายชื่อช่องโหว่ที่ถูกโจมตีจริง คนร้ายแค่ส่งอีเมลที่ปลอมแต่งมา เมื่อเหยื่อเปิดอ่านผ่าน Outlook บนเว็บ (OWA) ก็อาจอ่านหรือส่งอีเมลในนามเหยื่อได้ ตอนนี้ยังมีเพียงมาตรการบรรเทาชั่วคราว ยังไม่ใช่แพตช์ถาวร">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-cisa-warns-of-critical-microsoft.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-cisa-warns-of-critical-microsoft.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">8 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Microsoft Exchange</span><span class="tag">อีเมล</span><span class="tag">CISA KEV</span>
+  </div>
+  <h1>CISA เตือน ช่องโหว่ร้ายแรงใน Microsoft Exchange ถูกใช้เจาะอีเมลจริงแล้ว</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>CISA ของสหรัฐฯ เพิ่มช่องโหว่ CVE-2026-145693 ใน Microsoft Exchange Server ลงในรายชื่อช่องโหว่ที่ถูกโจมตีจริง คนร้ายแค่ส่งอีเมลที่ปลอมแต่งมา เมื่อเหยื่อเปิดอ่านผ่าน Outlook บนเว็บ (OWA) ก็อาจอ่านหรือส่งอีเมลในนามเหยื่อได้ ตอนนี้ยังมีเพียงมาตรการบรรเทาชั่วคราว ยังไม่ใช่แพตช์ถาวร</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-cisa-warns-of-critical-microsoft.png" alt="CISA เตือน ช่องโหว่ร้ายแรงใน Microsoft Exchange ถูกใช้เจาะอีเมลจริงแล้ว" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>เมื่อวันจันทร์ หน่วยงานความมั่นคงไซเบอร์ของสหรัฐฯ (CISA) เพิ่มช่องโหว่ CVE-2026-145693 (คะแนน CVSS 9.3) ใน Microsoft Exchange Server ลงในแคตตาล็อก KEV ซึ่งเป็นรายชื่อช่องโหว่ที่ยืนยันแล้วว่ามีคนร้ายใช้โจมตีจริง</p><p>ช่องโหว่นี้อยู่ใน Outlook on the web หรือ OWA ซึ่งเป็นหน้าเว็บสำหรับอ่านอีเมลของ Exchange คนร้ายไม่ต้องล็อกอินอะไรเลย แค่ส่งอีเมลที่ปลอมแต่งมาเป็นพิเศษ เมื่อผู้ใช้เปิดอ่านอีเมลนั้นใน OWA สคริปต์ของคนร้ายจะทำงานในหน้าจอของผู้ใช้ ทำให้คนร้ายอ่านหรือส่งอีเมลแทนผู้ใช้คนนั้นได้</p><p>Microsoft ยืนยันว่าพบการโจมตีจริงแล้ว และบอกว่าวิธีป้องกันเหมือนกับมาตรการที่เคยออกให้ช่องโหว่ CVE-2026-42897 ซึ่งเป็นช่องโหว่ลักษณะคล้ายกันที่ถูกโจมตีแบบ zero-day และได้รับแพตช์ไปเมื่อเดือนมิถุนายน แต่ Microsoft ย้ำว่านี่เป็นเพียง &#34;มาตรการฉุกเฉิน&#34; ไม่ใช่แพตช์ถาวร และใช้ไม่ได้ถ้าผู้ใช้เปิด OWA ผ่าน Internet Explorer หรือ Edge ในโหมด Internet Explorer</p><p>ข้อมูลจาก Shadowserver พบว่ายังมีเซิร์ฟเวอร์ Exchange ที่เปิดสู่อินเทอร์เน็ตกว่า 5,400 เครื่องที่ยังมีช่องโหว่ CVE-2026-42897 อยู่ จากทั้งหมดราว 78,500 เครื่องที่เข้าถึงได้จากภายนอก ผู้ค้นพบช่องโหว่ใหม่นี้คือ Gregory Lesnewich นักวิจัยจาก Proofpoint ส่วนหน่วยงานรัฐบาลกลางสหรัฐฯ ต้องใช้มาตรการป้องกันให้เสร็จภายในวันที่ 10 ธันวาคม 2026</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>SecurityWeek รายงานถึงช่องโหว่ต้นแบบ CVE-2026-42897 ว่ากระทบ Exchange Server Subscription Edition, 2016 และ 2019 โดย Microsoft แนะนำให้เปิดใช้ Exchange Emergency Mitigation Service (EEMS) ซึ่งเป็นระบบที่ส่งมาตรการป้องกันฉุกเฉินให้เซิร์ฟเวอร์โดยอัตโนมัติ</p><p>Security Affairs ระบุว่าตอนที่ CVE-2026-42897 ถูกเปิดเผยในเดือนพฤษภาคม ก็ยังไม่มีแพตช์ถาวรเช่นกัน และ Microsoft ไม่ได้เปิดเผยรายละเอียดของการโจมตี ซึ่งตรงกับกรณีล่าสุดที่ยังไม่มีข้อมูลว่าใครเป็นผู้โจมตีหรือเหยื่อเป็นใคร</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ติดตั้ง Microsoft Exchange Server ไว้เอง (on-premises) และเปิดให้ใช้ Outlook on the web (OWA)</li><li>พนักงานที่อ่านอีเมลบริษัทผ่าน OWA บนเบราว์เซอร์</li><li>โดยเฉพาะผู้ที่เปิด OWA ผ่าน Internet Explorer หรือ Edge โหมด IE เพราะมาตรการป้องกันใช้ไม่ได้</li><li>ผู้ใช้ Gmail, Outlook.com หรืออีเมลส่วนตัวทั่วไป ไม่ได้รับผลกระทบโดยตรง</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ผู้ดูแล Exchange: ใช้มาตรการบรรเทาที่ Microsoft ออกให้ทันที และเปิด Exchange Emergency Mitigation Service (EEMS) ไว้</li><li>ติดตามประกาศจาก Microsoft และติดตั้งแพตช์ถาวรทันทีที่ออก</li><li>ห้ามเปิด OWA ผ่าน Internet Explorer หรือ Edge โหมด IE ให้ใช้เบราว์เซอร์รุ่นใหม่แทน</li><li>ตรวจสอบกล่องจดหมายว่ามีการส่งอีเมลหรือกฎส่งต่ออีเมล (forwarding rule) แปลกๆ หรือไม่</li><li>พนักงาน: ระวังอีเมลจากผู้ส่งที่ไม่รู้จัก และแจ้งฝ่าย IT ทันทีถ้าพบอีเมลที่ตัวเองไม่ได้ส่งในกล่อง Sent</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>OWA (Outlook on the web)</dt><dd>หน้าเว็บสำหรับเข้าอ่านและส่งอีเมลบริษัทผ่านเบราว์เซอร์ โดยไม่ต้องลงโปรแกรม</dd><dt>XSS</dt><dd>ช่องโหว่ที่ทำให้คนร้ายแอบใส่สคริปต์ลงในหน้าเว็บ แล้วสคริปต์นั้นทำงานแทนผู้ใช้ที่เปิดหน้านั้น</dd><dt>CISA KEV</dt><dd>รายชื่อช่องโหว่ที่หน่วยงานไซเบอร์ของสหรัฐฯ ยืนยันแล้วว่ามีคนร้ายใช้โจมตีจริง</dd><dt>Mitigation</dt><dd>มาตรการบรรเทาชั่วคราวเพื่อลดความเสี่ยง ระหว่างรอแพตช์แก้ไขจริง</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html" rel="noopener" target="_blank">CISA Warns of Critical Microsoft Exchange Flaw Hackers Are Exploiting to Target Email Accounts</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.securityweek.com/microsoft-warns-of-exchange-server-zero-day-exploited-in-the-wild/" rel="noopener" target="_blank">SecurityWeek: Microsoft Warns of Exchange Server Zero-Day Exploited in the Wild</a> <span class="src">securityweek.com</span></li><li><a href="https://securityaffairs.com/192240/hacking/u-s-cisa-adds-a-flaw-in-microsoft-exchange-server-to-its-known-exploited-vulnerabilities-catalog.html" rel="noopener" target="_blank">Security Affairs: U.S. CISA adds a flaw in Microsoft Exchange Server to its KEV catalog</a> <span class="src">securityaffairs.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

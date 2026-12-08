@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android 18 Beta 1 มาแล้ว เพิ่มระบบกันขโมยข้อมูลบัตรผ่าน NFC และตัวอ่าน PNG แบบ Rust | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Google ปล่อย Android 18 Beta 1 พร้อมฟีเจอร์ป้องกันการโจมตีแบบ NFC relay ที่คนร้ายใช้ดักข้อมูลบัตรแบบแตะจ่าย และเปลี่ยนตัวถอดรหัสภาพ PNG เป็นภาษา Rust ที่ปลอดภัยกว่า พร้อมเตรียมบังคับยืนยันตัวตนนักพัฒนาแอปทั่วโลกในเดือนมกราคม 2027 หลังเริ่มที่ไทยและอีก 3 ประเทศไปแล้ว">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Android 18 Beta 1 มาแล้ว เพิ่มระบบกันขโมยข้อมูลบัตรผ่าน NFC และตัวอ่าน PNG แบบ Rust">
+<meta property="og:description" content="Google ปล่อย Android 18 Beta 1 พร้อมฟีเจอร์ป้องกันการโจมตีแบบ NFC relay ที่คนร้ายใช้ดักข้อมูลบัตรแบบแตะจ่าย และเปลี่ยนตัวถอดรหัสภาพ PNG เป็นภาษา Rust ที่ปลอดภัยกว่า พร้อมเตรียมบังคับยืนยันตัวตนนักพัฒนาแอปทั่วโลกในเดือนมกราคม 2027 หลังเริ่มที่ไทยและอีก 3 ประเทศไปแล้ว">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-google-releases-android-18-beta-1-with.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-google-releases-android-18-beta-1-with.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-low">ความรุนแรงต่ำ</span>
+    <span class="date">8 ธ.ค. 2569</span>
+    <span class="tag">Android</span><span class="tag">Mobile Security</span><span class="tag">NFC</span><span class="tag">มิจฉาชีพ</span>
+  </div>
+  <h1>Android 18 Beta 1 มาแล้ว เพิ่มระบบกันขโมยข้อมูลบัตรผ่าน NFC และตัวอ่าน PNG แบบ Rust</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Google ปล่อย Android 18 Beta 1 พร้อมฟีเจอร์ป้องกันการโจมตีแบบ NFC relay ที่คนร้ายใช้ดักข้อมูลบัตรแบบแตะจ่าย และเปลี่ยนตัวถอดรหัสภาพ PNG เป็นภาษา Rust ที่ปลอดภัยกว่า พร้อมเตรียมบังคับยืนยันตัวตนนักพัฒนาแอปทั่วโลกในเดือนมกราคม 2027 หลังเริ่มที่ไทยและอีก 3 ประเทศไปแล้ว</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-google-releases-android-18-beta-1-with.png" alt="Android 18 Beta 1 มาแล้ว เพิ่มระบบกันขโมยข้อมูลบัตรผ่าน NFC และตัวอ่าน PNG แบบ Rust" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Google เปิดตัว Android 18 Beta 1 ซึ่งเป็นรุ่นทดสอบแรกของ Android เวอร์ชันถัดไป ไฮไลต์ด้านความปลอดภัยคือการป้องกัน &#34;NFC relay&#34; ซึ่งคนร้ายใช้แอปอันตรายบนมือถือเหยื่อดักข้อมูลบัตรแบบแตะจ่าย แล้วส่งต่อแบบเรียลไทม์ไปใช้รูดที่เครื่อง POS หรือตู้ ATM ที่รองรับ NFC</p><p>Android 18 จะแยกสิทธิ์การเข้าถึงธุรกรรมการเงินผ่าน NFC ออกมาเป็นสิทธิ์เฉพาะ 2 แบบ คือ NFC_PAYMENT_AID_CE สำหรับแอปที่จำลองตัวเองเป็นบัตร และ NFC_PAYMENT_AID_READER สำหรับแอปที่อ่านบัตรจ่ายเงิน แทนที่จะรวมทุกอย่างไว้ในสิทธิ์ NFC ทั่วไปเหมือนเดิม ทำให้แอปทั่วไปเข้าถึงข้อมูลการจ่ายเงินได้ยากขึ้น</p><p>นอกจากนี้ แอปที่รองรับ Android 18 จะปิดการให้ WebView เข้าถึงไฟล์ผ่าน content:// เป็นค่าเริ่มต้น เพื่อกันเว็บอันตรายแอบดึงข้อมูลโดยใช้สิทธิ์ของแอป และเปลี่ยนตัวถอดรหัสภาพ PNG ในไลบรารี Skia จาก libpng ที่เขียนด้วย C++ มาเป็นภาษา Rust ซึ่งช่วยลดช่องโหว่ประเภทหน่วยความจำเสียหายเมื่อเปิดภาพจากแหล่งที่ไม่น่าไว้ใจ</p><p>Google ยังเตรียมบังคับยืนยันตัวตนนักพัฒนาแอป Android ทั่วโลกในเดือนมกราคม 2027 หลังเริ่มใช้ในบราซิล อินโดนีเซีย สิงคโปร์ และไทย ตั้งแต่ 30 กันยายน 2026 ผู้ใช้ที่ต้องการติดตั้งแอปจากนักพัฒนาที่ไม่ได้ยืนยันตัวตนยังทำได้ แต่ต้องเปิดโหมดนักพัฒนา รอ 24 ชั่วโมง แล้วยืนยันด้วยลายนิ้วมือ ใบหน้า หรือ PIN เพื่อกันมิจฉาชีพที่โทรมาเร่งให้เหยื่อทำทันที</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>9to5Google รายงานว่า Android 18 Beta 1 เริ่มปล่อยเมื่อ 4 ธันวาคม 2026 เร็วกว่าปกติ (Android 17 Beta 1 ออกในเดือนกุมภาพันธ์) รองรับ Pixel 7 ขึ้นไปรวมถึง Pixel Tablet และ Pixel Fold โดยจะมีอัปเดต Beta ทุก 2 สัปดาห์ และตั้งเป้า Platform Stability ในเดือนกุมภาพันธ์</p><p>รายงานเดียวกันระบุฟีเจอร์ความเป็นส่วนตัวอื่น เช่น Photo Picker ที่แปลงภาพ HEIF เป็น JPEG ได้ทันที โดยจะแนบข้อมูลตำแหน่งเฉพาะตอนที่ผู้ใช้เลือกแชร์เท่านั้น</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ใช้ Android ทั่วไป ซึ่งจะได้รับการป้องกันเพิ่มเมื่อ Android 18 ออกตัวจริง</li><li>ผู้ใช้ในไทยที่ชอบติดตั้งแอปจากไฟล์ APK นอก Play Store ซึ่งได้รับผลจากการยืนยันตัวตนนักพัฒนาแล้ว</li><li>นักพัฒนาแอปที่ใช้ NFC สำหรับการจ่ายเงิน หรือใช้ WebView ในแอป</li><li>ผู้ใช้ Pixel ที่สมัครทดสอบ Beta</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ผู้ใช้ทั่วไป: อย่าติดตั้งแอปจากลิงก์ที่ส่งมาทาง LINE, SMS หรือโซเชียล โดยเฉพาะเมื่อมีคนโทรมาเร่งให้ติดตั้ง</li><li>อย่าแตะบัตรเครดิตหรือบัตรเดบิตกับมือถือตามคำขอของแอปหรือคนที่อ้างเป็นธนาคาร</li><li>ถ้ามีคนโทรมาบอกให้เปิดโหมดนักพัฒนาหรือปิดการป้องกันในมือถือ ให้วางสายแล้วโทรกลับเบอร์ทางการเอง</li><li>นักพัฒนา: เตรียมขอสิทธิ์ NFC แบบใหม่ ตรวจโค้ดที่พึ่งพา content:// ใน WebView และยืนยันตัวตนนักพัฒนาก่อนมกราคม 2027</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>NFC relay</dt><dd>การดักสัญญาณบัตรแบบแตะจ่ายจากเครื่องเหยื่อ แล้วส่งต่อแบบเรียลไทม์ให้คนร้ายไปใช้รูดที่อื่น</dd><dt>Rust</dt><dd>ภาษาโปรแกรมที่ออกแบบมาให้ลดบั๊กด้านหน่วยความจำ ซึ่งเป็นต้นเหตุช่องโหว่จำนวนมาก</dd><dt>Sideloading</dt><dd>การติดตั้งแอปจากไฟล์ APK นอก Play Store</dd><dt>WebView</dt><dd>ส่วนที่ให้แอปแสดงหน้าเว็บภายในแอปได้เลย</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/google-releases-android-18-beta-1-with.html" rel="noopener" target="_blank">Google Releases Android 18 Beta 1 With NFC Relay Attack Protections and Rust PNG Codec</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://9to5google.com/2026/12/04/android-18-beta-1/" rel="noopener" target="_blank">9to5Google: Android 18 Beta 1</a> <span class="src">9to5google.com</span></li><li><a href="https://developer.android.com/about/versions/18/blog-beta1" rel="noopener" target="_blank">Android Developers: Android 18 Beta 1 blog</a> <span class="src">developer.android.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

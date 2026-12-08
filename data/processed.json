@@ -554,34 +554,34 @@
       "at": "2026-12-07T18:49:23+00:00"
     },
     "https://thehackernews.com/2026/12/cisa-warns-of-critical-microsoft.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-cisa-warns-of-critical-microsoft",
-      "at": "2026-12-08T12:47:06+00:00"
+      "at": "2026-12-08T12:50:58+00:00"
     },
     "https://thehackernews.com/2026/12/whatsapp-rolls-out-on-device-scam.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-whatsapp-rolls-out-on-device-scam",
-      "at": "2026-12-08T12:47:06+00:00"
+      "at": "2026-12-08T12:50:59+00:00"
     },
     "https://thehackernews.com/2026/12/hashicorp-urges-users-to-pause.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-hashicorp-urges-users-to-pause",
-      "at": "2026-12-08T12:47:07+00:00"
+      "at": "2026-12-08T12:50:58+00:00"
     },
     "https://thehackernews.com/2026/12/google-releases-android-18-beta-1-with.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-google-releases-android-18-beta-1-with",
-      "at": "2026-12-08T12:47:07+00:00"
+      "at": "2026-12-08T12:50:58+00:00"
     },
     "https://thehackernews.com/2026/12/linux-issues-2300-cve-notices-in-2.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-linux-issues-2300-cve-notices-in-2",
-      "at": "2026-12-08T12:47:07+00:00"
+      "at": "2026-12-08T12:50:59+00:00"
     },
     "https://thehackernews.com/2026/12/5-ai-attacks-of-2026-what-to-test-on.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-5-ai-attacks-of-2026-what-to-test-on",
-      "at": "2026-12-08T12:47:07+00:00"
+      "at": "2026-12-08T12:50:58+00:00"
     }
   }
 }
