@@ -413,5 +413,40 @@
     "status": "awaiting_approval",
     "issue": 83,
     "at": "2026-12-09T06:48:20+00:00"
+  },
+  "2026-12-ivanti-sap-and-watchguard-patch": {
+    "status": "awaiting_approval",
+    "issue": 84,
+    "at": "2026-12-09T12:51:45+00:00"
+  },
+  "2026-12-microsoft-patches-record-1329-security": {
+    "status": "awaiting_approval",
+    "issue": 85,
+    "at": "2026-12-09T12:51:46+00:00"
+  },
+  "2026-12-critical-microsoft-aspnet-flaw-enables": {
+    "status": "awaiting_approval",
+    "issue": 86,
+    "at": "2026-12-09T12:51:47+00:00"
+  },
+  "2026-12-iis2bleed-researchers-turn-75-rated": {
+    "status": "awaiting_approval",
+    "issue": 87,
+    "at": "2026-12-09T12:51:47+00:00"
+  },
+  "2026-12-hackers-poison-wordpress-plugin": {
+    "status": "awaiting_approval",
+    "issue": 88,
+    "at": "2026-12-09T12:51:48+00:00"
+  },
+  "2026-12-critical-aspnet-nemesiis-flaw-draws": {
+    "status": "awaiting_approval",
+    "issue": 89,
+    "at": "2026-12-09T12:51:49+00:00"
+  },
+  "2026-12-the-top-5-predictions-for-ai": {
+    "status": "awaiting_approval",
+    "issue": 90,
+    "at": "2026-12-09T12:51:49+00:00"
   }
 }
