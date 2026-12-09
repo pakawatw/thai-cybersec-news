@@ -622,6 +622,21 @@
       "status": "queued",
       "slug": "2026-12-iis2bleed-researchers-turn-75-rated",
       "at": "2026-12-09T11:04:12+00:00"
+    },
+    "https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html": {
+      "status": "queued",
+      "slug": "2026-12-hackers-poison-wordpress-plugin",
+      "at": "2026-12-09T12:47:07+00:00"
+    },
+    "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html": {
+      "status": "queued",
+      "slug": "2026-12-critical-aspnet-nemesiis-flaw-draws",
+      "at": "2026-12-09T12:47:07+00:00"
+    },
+    "https://thehackernews.com/2026/12/the-top-5-predictions-for-ai.html": {
+      "status": "queued",
+      "slug": "2026-12-the-top-5-predictions-for-ai",
+      "at": "2026-12-09T12:47:07+00:00"
     }
   }
 }
