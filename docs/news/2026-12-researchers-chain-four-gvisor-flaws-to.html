@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>นักวิจัยต่อช่องโหว่ gVisor 4 จุด หลุดจาก Sandbox ไปเป็น root บนเครื่องจริง | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="นักวิจัยจาก Theori ใช้แพลตฟอร์ม Xint พบช่องโหว่ 4 จุดใน gVisor ซึ่งเป็น sandbox ของ Google สำหรับรันโค้ดที่ไม่น่าไว้ใจ เมื่อนำมาต่อกันทำให้ container อันตรายหลุดออกไปเป็น root บนเครื่องโฮสต์ได้ในการตั้งค่าเริ่มต้น ผู้ใช้ควรอัปเดตเป็น release-20261130.0 ขึ้นไป">
+<meta property="og:type" content="article">
+<meta property="og:title" content="นักวิจัยต่อช่องโหว่ gVisor 4 จุด หลุดจาก Sandbox ไปเป็น root บนเครื่องจริง">
+<meta property="og:description" content="นักวิจัยจาก Theori ใช้แพลตฟอร์ม Xint พบช่องโหว่ 4 จุดใน gVisor ซึ่งเป็น sandbox ของ Google สำหรับรันโค้ดที่ไม่น่าไว้ใจ เมื่อนำมาต่อกันทำให้ container อันตรายหลุดออกไปเป็น root บนเครื่องโฮสต์ได้ในการตั้งค่าเริ่มต้น ผู้ใช้ควรอัปเดตเป็น release-20261130.0 ขึ้นไป">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-researchers-chain-four-gvisor-flaws-to.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-researchers-chain-four-gvisor-flaws-to.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">9 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Container</span><span class="tag">Cloud</span><span class="tag">gVisor</span>
+  </div>
+  <h1>นักวิจัยต่อช่องโหว่ gVisor 4 จุด หลุดจาก Sandbox ไปเป็น root บนเครื่องจริง</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>นักวิจัยจาก Theori ใช้แพลตฟอร์ม Xint พบช่องโหว่ 4 จุดใน gVisor ซึ่งเป็น sandbox ของ Google สำหรับรันโค้ดที่ไม่น่าไว้ใจ เมื่อนำมาต่อกันทำให้ container อันตรายหลุดออกไปเป็น root บนเครื่องโฮสต์ได้ในการตั้งค่าเริ่มต้น ผู้ใช้ควรอัปเดตเป็น release-20261130.0 ขึ้นไป</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-researchers-chain-four-gvisor-flaws-to.png" alt="นักวิจัยต่อช่องโหว่ gVisor 4 จุด หลุดจาก Sandbox ไปเป็น root บนเครื่องจริง" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>gVisor เป็น sandbox โอเพนซอร์สที่ Google สร้างขึ้น โดยมีเคอร์เนลของตัวเองชื่อ Sentry คั่นกลางระหว่าง container กับเคอร์เนล Linux ของเครื่องจริง ใช้กับงานที่ไว้ใจไม่ได้ เช่น โค้ดของลูกค้าบนคลาวด์ หรือโค้ดที่ AI agent เขียนแล้วรันเอง</p><p>Taisic Yun นักวิจัยของ Theori พบช่องโหว่ 4 จุด สามจุดอยู่ใน systrap ซึ่งเป็นส่วนดักจับ system call ค่าเริ่มต้น และอีกจุดอยู่ใน DirectFS ที่ให้ sandbox ทำงานกับไฟล์บนเครื่องโดยตรง เมื่อนำมาต่อกัน container ทดสอบอ่านเขียนดิสก์หลักของเครื่องโฮสต์ได้ และรันโค้ดเป็น root ได้ โดยไม่ต้องตั้งค่าพิเศษใด ๆ</p><p>ช่องโหว่กระทบ release-20261019.0 ถึง release-20261109.0 รุ่น release-20261116.0 แก้จุดใน DirectFS ส่วน release-20261130.0 แก้อีกสามจุดและตัดห่วงโซ่การโจมตีได้ ยังไม่มีรายงานการโจมตีจริง และยังไม่มีหมายเลข CVE</p><p>นักวิจัยบอกว่าการแก้ DirectFS รอบแรกยังไม่ครบ และได้รายงานวิธีเลี่ยงแพตช์เพิ่มเติม ซึ่งยังอยู่ระหว่างตรวจสอบ</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>บล็อกของ Xint ระบุไทม์ไลน์ว่าพบช่องโหว่วันที่ 24 ต.ค. 2026 รายงานให้ทีม gVisor วันที่ 3 พ.ย. และรายงานวิธีเลี่ยงแพตช์ DirectFS วันที่ 2 ธ.ค. นอกจากนี้ gVisor ยังเพิ่มการจำกัดสิทธิ์อุปกรณ์ผ่าน device cgroup เป็นชั้นป้องกันเสริม</p><p>Xint ย้ำแนวคิด Defense in Depth ว่าในยุคที่ AI agent รันคำสั่งและโค้ดเองได้ sandbox แม้จะแข็งแรงก็อาจถูกเจาะได้ จึงควรมีหลายชั้นป้องกันที่แยกจากกันจริง เช่น สิทธิ์ การยืนยันตัวตน เครือข่าย และข้อมูล เพื่อให้ชั้นถัดไปยังกันได้เมื่อชั้นหนึ่งพัง</p><p>Cloud Security Alliance ชี้ว่าเรื่องนี้สำคัญกับระบบ AI agent ที่ใช้ gVisor เป็นตัวแยกงาน ส่วนบริการคลาวด์อย่าง GKE Sandbox และ Cloud Run รุ่นแรกก็ใช้ gVisor แต่ยังไม่ชัดว่าเคยใช้รุ่นที่มีช่องโหว่หรือไม่</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ติดตั้ง gVisor (runsc) เองเพื่อรัน container ที่ไม่น่าไว้ใจ ในรุ่น release-20261019.0 ถึง release-20261109.0</li><li>แพลตฟอร์มที่ให้ AI agent หรือลูกค้ารันโค้ดใน sandbox</li><li>ผู้ที่ปักหมุด (pin) build ใดบิลด์หนึ่งไว้ จะไม่ได้รับแพตช์ย้อนหลัง</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต gVisor เป็น release-20261130.0 หรือใหม่กว่า</li><li>อัปเดตทั้งชุด ได้แก่ runsc, containerd shim และไบนารีเสริมที่มากับมัน</li><li>ถ้าปักหมุดเวอร์ชัน ให้ปักตามวันที่ release เพื่อรับแพตช์ย้อนหลัง ไม่ใช่ปักบิลด์เดียว</li><li>อย่าใช้ sandbox เป็นด่านเดียว แยกสิทธิ์ เครือข่าย และข้อมูลลับออกจากเครื่องที่รันโค้ดไม่น่าไว้ใจ</li><li>ติดตามประกาศของ gVisor เรื่องการแก้ช่องโหว่ DirectFS รอบใหม่</li><li>ผู้ใช้ทั่วไปไม่ต้องทำอะไร เรื่องนี้เกี่ยวกับผู้ดูแลระบบคลาวด์และ container</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Sandbox</dt><dd>พื้นที่ปิดสำหรับรันโปรแกรมที่ไม่น่าไว้ใจ ไม่ให้แตะส่วนอื่นของเครื่อง</dd><dt>Container</dt><dd>วิธีแพ็กโปรแกรมพร้อมสิ่งที่ต้องใช้ ให้รันแยกจากกันบนเครื่องเดียว</dd><dt>Container Escape</dt><dd>การหลุดออกจาก container ไปควบคุมเครื่องจริงที่รันอยู่</dd><dt>System call</dt><dd>คำขอที่โปรแกรมส่งให้ระบบปฏิบัติการทำงานให้ เช่น เปิดไฟล์</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html" rel="noopener" target="_blank">Researchers Chain Four gVisor Flaws to Escape Container Sandbox and Gain Host Root</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://xint.io/blog/4-vulnerabilities-that-enabled-a-gvisor-escape" rel="noopener" target="_blank">4 Vulnerabilities That Enabled a gVisor Escape: Defense in Depth in the AI Era (Xint Blog)</a> <span class="src">xint.io</span></li><li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-gvisor-sandbox-escape-agent-isolation-2026/" rel="noopener" target="_blank">Escaping the Agent Sandbox: Four Chained gVisor Flaws Yield Host Root (Cloud Security Alliance)</a> <span class="src">labs.cloudsecurityalliance.org</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

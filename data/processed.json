@@ -639,24 +639,24 @@
       "at": "2026-12-09T12:51:23+00:00"
     },
     "https://thehackernews.com/2026/12/researchers-chain-four-gvisor-flaws-to.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-researchers-chain-four-gvisor-flaws-to",
-      "at": "2026-12-09T18:47:10+00:00"
+      "at": "2026-12-09T18:49:43+00:00"
     },
     "https://thehackernews.com/2026/12/new-turntag-malware-alters-alarm-and.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-new-turntag-malware-alters-alarm-and",
-      "at": "2026-12-09T18:47:10+00:00"
+      "at": "2026-12-09T18:49:43+00:00"
     },
     "https://thehackernews.com/2026/12/26-year-old-glibc-flaw-could-let-local.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-26-year-old-glibc-flaw-could-let-local",
-      "at": "2026-12-09T18:47:10+00:00"
+      "at": "2026-12-09T18:49:43+00:00"
     },
     "https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-russia-linked-caspian-raven-hackers",
-      "at": "2026-12-09T18:47:10+00:00"
+      "at": "2026-12-09T18:49:43+00:00"
     }
   }
 }

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แฮกเกอร์ Caspian Raven สายรัสเซีย สอดแนม 36 องค์กรในเอเชียกลาง | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Check Point Research เปิดโปงปฏิบัติการจารกรรมไซเบอร์ Caspian Raven ที่เชื่อว่าเป็นกลุ่มที่ฝักใฝ่รัฐรัสเซีย เล็งหน่วยงานพลังงาน กลาโหม รัฐบาล และการบินในเอเชียกลางและคอเคซัส มีเป้าหมาย 36 แห่ง เน้นขโมยอีเมลจาก Microsoft Exchange">
+<meta property="og:type" content="article">
+<meta property="og:title" content="แฮกเกอร์ Caspian Raven สายรัสเซีย สอดแนม 36 องค์กรในเอเชียกลาง">
+<meta property="og:description" content="Check Point Research เปิดโปงปฏิบัติการจารกรรมไซเบอร์ Caspian Raven ที่เชื่อว่าเป็นกลุ่มที่ฝักใฝ่รัฐรัสเซีย เล็งหน่วยงานพลังงาน กลาโหม รัฐบาล และการบินในเอเชียกลางและคอเคซัส มีเป้าหมาย 36 แห่ง เน้นขโมยอีเมลจาก Microsoft Exchange">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-russia-linked-caspian-raven-hackers.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-russia-linked-caspian-raven-hackers.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-medium">ความรุนแรงปานกลาง</span>
+    <span class="date">10 ธ.ค. 2569</span>
+    <span class="tag">จารกรรมไซเบอร์</span><span class="tag">APT</span><span class="tag">ฟิชชิง</span><span class="tag">Exchange</span>
+  </div>
+  <h1>แฮกเกอร์ Caspian Raven สายรัสเซีย สอดแนม 36 องค์กรในเอเชียกลาง</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Check Point Research เปิดโปงปฏิบัติการจารกรรมไซเบอร์ Caspian Raven ที่เชื่อว่าเป็นกลุ่มที่ฝักใฝ่รัฐรัสเซีย เล็งหน่วยงานพลังงาน กลาโหม รัฐบาล และการบินในเอเชียกลางและคอเคซัส มีเป้าหมาย 36 แห่ง เน้นขโมยอีเมลจาก Microsoft Exchange</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-russia-linked-caspian-raven-hackers.png" alt="แฮกเกอร์ Caspian Raven สายรัสเซีย สอดแนม 36 องค์กรในเอเชียกลาง" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Check Point Research (CPR) พบกลุ่มแฮกเกอร์ที่ตั้งชื่อว่า Caspian Raven ซึ่งประเมินว่าเป็นปฏิบัติการที่สอดคล้องกับรัฐรัสเซีย โจมตีคาซัคสถาน อุซเบกิสถาน อาร์เมเนีย อาเซอร์ไบจาน จอร์เจีย และตุรกี พบเป้าหมาย 36 แห่ง ระหว่างเดือนเมษายนถึงต้นพฤศจิกายน 2026</p><p>ช่องทางเจาะหลักคือ การสุ่มรหัสผ่านยอดนิยม (password spraying) กับ Outlook Web Access และอุปกรณ์ VPN/ไฟร์วอลล์ Fortinet FortiGate กับการส่งอีเมลฟิชชิงแนบไฟล์ Word ที่มีมาโคร เมื่อเหยื่อกดเปิดใช้เนื้อหา มาโครจะฝังตัวเป็นเทมเพลตใน Word ให้รันใหม่ทุกครั้งที่เปิด Word แล้วติดต่อเซิร์ฟเวอร์สั่งการราว 96 ชื่อเพื่อรับคำสั่งขั้นต่อไป</p><p>หลังเข้าได้ กลุ่มนี้ใช้เครื่องมือถูกกฎหมายอย่าง Plink และ Cloudflare Tunnel (cloudflared) เปิดทางเข้าลับ สแกนเครือข่ายภายใน และใช้เครื่องมือดาวน์โหลดกล่องอีเมลจาก Exchange ทั้งกล่อง พบการขโมยข้อมูลจริง 2 กรณีในคาซัคสถาน</p><p>เทคนิคไฟล์ Word คล้ายกับกลุ่ม TAG-110 / UAC-0063 ซึ่งมีความเชื่อมโยงกับกลุ่ม APT28 ของรัสเซีย กลุ่มนี้ยังพรางตัวด้วยการส่งผ่าน VPS ถึงสามทอด และบางครั้งใช้ IP ของ Starlink</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>รายงานฉบับเต็มของ CPR ระบุว่าไฟล์ Word ปลอมเป็นเอกสารอบรมของกระทรวงยุติธรรมอุซเบกิสถาน และเหยื่อใช้ Office build ปี 2021 ซึ่งเก่ากว่าการเปลี่ยนแปลงของ Microsoft ในปี 2022 ที่บล็อกมาโครจากไฟล์ที่มาจากอินเทอร์เน็ตโดยค่าเริ่มต้น</p><p>เครื่องมือดาวน์โหลดอีเมลใช้เทคนิค pass-the-hash คือใช้ค่าแฮชรหัสผ่านที่ขโมยมายืนยันตัวตนแทนรหัสผ่านจริง นักวิจัยยังวิเคราะห์ว่าผู้โจมตีทำงานในเขตเวลา UTC+3 ช่วงวันจันทร์ถึงศุกร์ และแนะนำให้เฝ้าระวังกรณี Word เรียก Plink ผ่าน cmd และการติดตั้ง cloudflared เป็น Windows service</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>หน่วยงานพลังงาน กลาโหม รัฐบาล และการบินในเอเชียกลางและคอเคซัส</li><li>องค์กรที่เปิด Outlook Web Access หรือ VPN/FortiGate ออกอินเทอร์เน็ตโดยไม่มี MFA</li><li>มีการสอดแนมในปากีสถาน บังกลาเทศ ภูฏาน และกล้อง IP ในยูเครนด้วย</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>เปิดใช้การยืนยันตัวตนหลายชั้น (MFA) กับอีเมล OWA, Microsoft 365 และ VPN และตั้งล็อกบัญชีเมื่อใส่รหัสผิดหลายครั้ง</li><li>อัปเดต Microsoft Office ให้เป็นรุ่นใหม่ และบล็อกมาโครจากไฟล์ที่มาจากอินเทอร์เน็ต</li><li>อัปเดตแพตช์อุปกรณ์ FortiGate และ VPN ที่เปิดออกอินเทอร์เน็ต</li><li>เฝ้าระวัง Word ที่เรียก cmd/Plink และการติดตั้ง cloudflared โดยไม่ได้รับอนุญาต</li><li>ผู้ใช้ทั่วไป: อย่ากด Enable Content ในไฟล์ Word ที่ได้รับทางอีเมล แม้ดูเหมือนมาจากหน่วยงานราชการ</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Password Spraying</dt><dd>การลองรหัสผ่านยอดนิยมไม่กี่ตัวกับหลายบัญชีพร้อมกัน เพื่อเลี่ยงการล็อกบัญชี</dd><dt>มาโคร (Macro)</dt><dd>โค้ดเล็ก ๆ ในไฟล์ Office ที่รันอัตโนมัติได้ แฮกเกอร์มักใช้ฝังมัลแวร์</dd><dt>APT</dt><dd>กลุ่มแฮกเกอร์ฝีมือสูง มักมีรัฐหนุนหลัง ที่แฝงตัวในระบบเป้าหมายเป็นเวลานาน</dd><dt>Tunnel</dt><dd>ช่องทางเชื่อมต่อที่ห่อทราฟฟิกไว้ ทำให้เข้าถึงเครื่องจากภายนอกได้โดยไม่ถูกสังเกต</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/russia-linked-caspian-raven-hackers.html" rel="noopener" target="_blank">Russia-Linked Caspian Raven Hackers Target 36 Entities in Cyber Espionage Campaign</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://research.checkpoint.com/2026/caspian-raven-targets-energy-and-defense-across-the-caucasus/" rel="noopener" target="_blank">Caspian Raven Targets Energy and Defense Across the Caucasus (Check Point Research)</a> <span class="src">research.checkpoint.com</span></li><li><a href="https://blog.checkpoint.com/security/caspian-raven-cyber-espionage-targets-central-asias-energy-and-defense-sectors" rel="noopener" target="_blank">Caspian Raven: Cyber Espionage in Central Asia (Check Point Blog)</a> <span class="src">blog.checkpoint.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
