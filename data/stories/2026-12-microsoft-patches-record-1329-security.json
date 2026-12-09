@@ -1,0 +1,79 @@
+{
+  "title_th": "Microsoft แพตช์ทิ้งท้ายปี 1,329 ช่องโหว่ มี 2 จุดถูกโจมตีจริงแล้ว",
+  "summary_th": "Microsoft ออกอัปเดตความปลอดภัยประจำเดือนธันวาคม 2026 แก้ช่องโหว่ถึง 1,329 รายการ ในจำนวนนี้มี 2 จุดที่แฮกเกอร์ใช้โจมตีจริงแล้ว คือใน Azure API Management และ Exchange Server ทั้งยังมีช่องโหว่ร้ายแรงใน IIS และ ASP.NET ที่ผู้ดูแลเว็บเซิร์ฟเวอร์ต้องรีบแก้",
+  "severity": "critical",
+  "tags": [
+    "Patch Tuesday",
+    "Microsoft",
+    "Zero-day",
+    "ช่องโหว่"
+  ],
+  "what_happened": [
+    "Microsoft ปิดท้ายปี 2026 ด้วยการแก้ช่องโหว่ 1,329 รายการ มากที่สุดเป็นประวัติการณ์ตามรายงานต้นทาง ส่วนใหญ่อยู่ใน Windows (811 รายการ) รองลงมาคือ Office, SQL Server, เครื่องมือนักพัฒนา และ SharePoint เมื่อรวมช่องโหว่ของซอฟต์แวร์บริษัทอื่นที่มากับอัปเดตด้วย จะมีทั้งหมด 1,526 รายการ",
+    "มี 2 ช่องโหว่ที่ถูกโจมตีจริงแล้ว ตัวแรกคือ CVE-2026-139934 (CVSS 9.8) ใน Azure API Management ที่ทำให้คนนอกยกระดับสิทธิ์ผ่านเครือข่ายได้ ตัวที่สองคือ CVE-2026-145693 (CVSS 9.3) ใน Exchange Server เป็นช่องโหว่ XSS ที่ให้แฮกเกอร์ปลอมตัวได้ ทั้งสองถูกใส่ในรายการ KEV ของ CISA หน่วยงานความมั่นคงไซเบอร์สหรัฐฯ แล้ว",
+    "อีกสองจุดถูกเปิดเผยรายละเอียดต่อสาธารณะก่อนแพตช์ คือช่องโหว่ใน Windows Narrator (โปรแกรมอ่านหน้าจอ) ที่คนซึ่งจับเครื่องได้อาจใช้ข้ามหน้าจอล็อกได้ และช่องโหว่ใน Microsoft Entra Connect Sync ที่เปิดทาง 'Syncjacking' คือใช้การซิงก์บัญชีระหว่างเซิร์ฟเวอร์ในองค์กรกับคลาวด์ เพื่อยึดบัญชีผู้ดูแลบน Entra ID",
+    "รอบนี้ยังมีช่องโหว่ใหญ่สำหรับเว็บเซิร์ฟเวอร์ คือ NemesIIS (CVE-2026-142748, CVSS 9.8) ใน ASP.NET แบบดั้งเดิมที่โจมตีได้ด้วยคำขอเว็บครั้งเดียว และ IIS2Bleed (CVE-2026-145705) ใน HTTP.sys ที่ทำให้หน่วยความจำของเซิร์ฟเวอร์รั่วไหล ปีนี้ Microsoft แก้ช่องโหว่ไปเกือบ 6,500 รายการ ซึ่งผู้เชี่ยวชาญมองว่าส่วนหนึ่งมาจาก AI ที่ช่วยค้นหาช่องโหว่ได้มากขึ้น"
+  ],
+  "extra_details": [
+    "Splashtop สรุปว่ารอบนี้มีช่องโหว่ระดับ Critical 105 รายการ รวมถึง 38 รายการใน Hyper-V ระบบเครื่องเสมือนของ Windows ที่อาจกระทบทุก VM บนเครื่องเดียวกัน และช่องโหว่รันโค้ดใน Exchange, SharePoint, Excel และ Visio",
+    "สำหรับ Exchange (CVE-2026-145693) Splashtop ระบุว่าช่องโหว่นี้กระทบ Exchange Server SE ที่ติดตั้งในองค์กร ไม่กระทบ Exchange Online และอัปเดต Exchange เดือนธันวาคมยังไม่ได้แก้จุดนี้โดยตรง ผู้ดูแลต้องเปิดใช้มาตรการลดความเสี่ยง (mitigation) ของ Microsoft ไปก่อน ส่วน Azure API Management นั้น Microsoft แก้ฝั่งบริการให้แล้วตั้งแต่ 19 พฤศจิกายน แต่รหัสลับที่อาจถูกขโมยไปก่อนหน้ายังใช้ได้ ลูกค้าจึงควรเปลี่ยนรหัสลับทั้งหมด"
+  ],
+  "who_affected": [
+    "ผู้ใช้ Windows ทั้งเครื่องส่วนตัวและเครื่องในองค์กร",
+    "องค์กรที่ใช้ Exchange Server ติดตั้งเอง, SharePoint, SQL Server หรือ Hyper-V",
+    "ลูกค้า Azure API Management และองค์กรที่ใช้ Entra Connect Sync",
+    "ผู้ดูแลเว็บเซิร์ฟเวอร์ IIS ที่รัน ASP.NET"
+  ],
+  "what_to_do": [
+    "ผู้ใช้ทั่วไป: เปิด Windows Update ติดตั้งอัปเดตล่าสุดแล้วรีสตาร์ตเครื่อง และอัปเดต Office ด้วย",
+    "องค์กร: ตรวจว่า Exchange SE ทุกเครื่องเปิด mitigation แล้ว และติดตั้งอัปเดต Exchange เดือนธันวาคม",
+    "ลูกค้า Azure API Management: เปลี่ยนรหัสลับและคีย์ที่เกี่ยวข้องทั้งหมด",
+    "เร่งแพตช์ IIS/ASP.NET (.NET Framework), Hyper-V, SharePoint และอัปเดต Entra Connect Sync",
+    "ทดสอบอัปเดตกับเครื่องบางส่วนก่อนกระจายทั้งองค์กร"
+  ],
+  "glossary": [
+    {
+      "term": "Patch Tuesday",
+      "meaning": "วันที่ Microsoft ออกอัปเดตความปลอดภัยประจำเดือน คือวันอังคารที่สองของเดือน"
+    },
+    {
+      "term": "Zero-day",
+      "meaning": "ช่องโหว่ที่ถูกโจมตีหรือเปิดเผยก่อนผู้ผลิตจะออกแพตช์แก้"
+    },
+    {
+      "term": "XSS (Cross-site scripting)",
+      "meaning": "การแทรกสคริปต์อันตรายลงในหน้าเว็บ ให้ไปทำงานในเบราว์เซอร์ของเหยื่อ"
+    },
+    {
+      "term": "KEV",
+      "meaning": "รายชื่อช่องโหว่ที่ CISA ยืนยันว่าถูกโจมตีจริงแล้ว"
+    }
+  ],
+  "card_lines": [
+    "Microsoft แพตช์",
+    "1,329 ช่องโหว่",
+    "2 จุดถูกโจมตีจริง"
+  ],
+  "fb_caption": "🛡️ อัปเดต Windows ด่วน! Microsoft แก้ช่องโหว่ทิ้งท้ายปีถึง 1,329 รายการ\n\n⚠️ 2 จุดถูกแฮกเกอร์ใช้โจมตีจริงแล้ว ใน Azure API Management และ Exchange Server\n🌐 มีช่องโหว่ร้ายแรงใน IIS และ ASP.NET ที่ผู้ดูแลเว็บต้องรีบแก้\n💻 ผู้ใช้ทั่วไป: เปิด Windows Update แล้วรีสตาร์ตเครื่องได้เลย",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "Microsoft",
+    "PatchTuesday",
+    "อัปเดตWindows"
+  ],
+  "references": [
+    {
+      "title": "Splashtop: December 2026 Patch Tuesday: Exchange and Azure zero-days",
+      "url": "https://www.splashtop.com/blog/patch-tuesday-december-2026"
+    },
+    {
+      "title": "BleepingComputer: Microsoft December 2026 Patch Tuesday fixes 1,541 flaws, four zero days",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/"
+    }
+  ],
+  "slug": "2026-12-microsoft-patches-record-1329-security",
+  "source_url": "https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html",
+  "source_title": "Microsoft Patches Record 1,329 Security Flaws as Hackers Actively Exploit Two of Them",
+  "published": "2026-12-09T06:22:36+00:00",
+  "created": "2026-12-09T12:51:23+00:00"
+}

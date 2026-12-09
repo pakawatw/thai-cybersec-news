@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แฮกเกอร์ปลอมข้อความแจ้งเตือนในปลั๊กอิน WordPress แอบสร้างบัญชีแอดมิน | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Wordfence พบการโจมตีห่วงโซ่ซัพพลายที่กระทบปลั๊กอิน WordPress 8 ตัวของ ExtendThemes รวมถึง Kubio แฮกเกอร์ไม่ได้แก้ไฟล์ปลั๊กอิน แต่แทรกสคริปต์ผ่านฟีดข้อความโปรโมชันที่โผล่ในหน้าแอดมิน เมื่อแอดมินเปิดหน้าหลังบ้าน สคริปต์จะสร้างบัญชีแอดมินลับและส่งรหัสผ่านไปให้แฮกเกอร์">
+<meta property="og:type" content="article">
+<meta property="og:title" content="แฮกเกอร์ปลอมข้อความแจ้งเตือนในปลั๊กอิน WordPress แอบสร้างบัญชีแอดมิน">
+<meta property="og:description" content="Wordfence พบการโจมตีห่วงโซ่ซัพพลายที่กระทบปลั๊กอิน WordPress 8 ตัวของ ExtendThemes รวมถึง Kubio แฮกเกอร์ไม่ได้แก้ไฟล์ปลั๊กอิน แต่แทรกสคริปต์ผ่านฟีดข้อความโปรโมชันที่โผล่ในหน้าแอดมิน เมื่อแอดมินเปิดหน้าหลังบ้าน สคริปต์จะสร้างบัญชีแอดมินลับและส่งรหัสผ่านไปให้แฮกเกอร์">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-hackers-poison-wordpress-plugin.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-hackers-poison-wordpress-plugin.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">9 ธ.ค. 2569</span>
+    <span class="tag">WordPress</span><span class="tag">Supply chain</span><span class="tag">ปลั๊กอิน</span><span class="tag">Backdoor</span>
+  </div>
+  <h1>แฮกเกอร์ปลอมข้อความแจ้งเตือนในปลั๊กอิน WordPress แอบสร้างบัญชีแอดมิน</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Wordfence พบการโจมตีห่วงโซ่ซัพพลายที่กระทบปลั๊กอิน WordPress 8 ตัวของ ExtendThemes รวมถึง Kubio แฮกเกอร์ไม่ได้แก้ไฟล์ปลั๊กอิน แต่แทรกสคริปต์ผ่านฟีดข้อความโปรโมชันที่โผล่ในหน้าแอดมิน เมื่อแอดมินเปิดหน้าหลังบ้าน สคริปต์จะสร้างบัญชีแอดมินลับและส่งรหัสผ่านไปให้แฮกเกอร์</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-hackers-poison-wordpress-plugin.png" alt="แฮกเกอร์ปลอมข้อความแจ้งเตือนในปลั๊กอิน WordPress แอบสร้างบัญชีแอดมิน" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>ปลั๊กอินของ ExtendThemes จะดึงข้อความโปรโมชันจากเซิร์ฟเวอร์ของผู้พัฒนามาแสดงในหน้าแอดมิน WordPress แฮกเกอร์เข้าไปควบคุมเนื้อหาในฟีดข้อความนี้ได้ และฝังสคริปต์อันตรายลงไป โดยไม่ต้องแก้โค้ดปลั๊กอินบน WordPress.org เลย</p><p>เมื่อผู้ใช้ที่ล็อกอินอยู่เปิดหน้า wp-admin สคริปต์จะทำงานด้วยสิทธิ์แอดมิน สร้างบัญชีแอดมินใหม่ที่มองเห็นได้ ติดตั้งปลั๊กอินปลอมชื่อ WP Object Cache Extension สร้างบัญชีแอดมินอีกบัญชีที่ใช้ชื่อคล้าย support หรือ backup แล้วส่งรหัสผ่านไปยังเซิร์ฟเวอร์ควบคุมของแฮกเกอร์</p><p>แฮกเกอร์ยังวางไฟล์ must-use plugin ในโฟลเดอร์ wp-content/mu-plugins/ ที่ใช้ชื่อดูน่าเชื่อถือ เพื่อซ่อนบัญชีแอดมินลับออกจากรายชื่อผู้ใช้ ลดจำนวนผู้ใช้ที่แสดงลงหนึ่ง และลบออกจากรายชื่อแอดมินที่ Wordfence เก็บไว้</p><p>ปลั๊กอินที่ได้รับผล ได้แก่ Kubio AI Page Builder, Colibri Page Builder, Mesmerize Companion, One Page Express Companion, Materialis Companion, SiteLeads, iConvert Email Marketer และ iConvert Promoter เหตุแรกที่ยืนยันได้คือ 6 ธันวาคม 2026 และพบสคริปต์ทำงานจริงบน Kubio แล้ว ทีม WordPress Plugins ปิดการดาวน์โหลดปลั๊กอินชั่วคราวระหว่างตรวจสอบ</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>WebHosting.Today รายงานว่า Kubio มีการติดตั้งใช้งานมากกว่า 80,000 เว็บ และ Colibri อีกกว่า 80,000 เว็บ มีรุ่นแก้ไขแล้วสำหรับทั้ง 8 ตัว เช่น Kubio 2.9.5.1, Colibri 1.0.392.1 และ SiteLeads 1.3.0.1 Patchstack แนะนำให้ถือว่าเว็บอาจถูกเจาะ ถ้าแอดมินเปิดหน้าหลังบ้านขณะใช้ Kubio 2.9.5 หรือเก่ากว่าในช่วง 5 ถึง 7 ธันวาคม</p><p>วิธีตรวจ คือดูตาราง wp_users และ wp_usermeta หาแอดมินที่ไม่รู้จัก หาโฟลเดอร์ปลั๊กอินชื่อ wp-object-cache-ext และไฟล์แปลกใน mu-plugins ปลั๊กอินปลอมอาจยังค้างอยู่แม้อัปเดตแล้ว เว็บที่อัปเดตแล้วจึงยังต้องตรวจ ถ้าพบร่องรอย ควรสร้าง security keys และ salts ใน wp-config.php ใหม่ด้วย</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>เว็บไซต์ WordPress ที่ติดตั้งปลั๊กอินของ ExtendThemes ทั้ง 8 ตัวในรายการ</li><li>โดยเฉพาะผู้ใช้ Kubio AI Page Builder รุ่น 2.9.5 ลงไป</li><li>เจ้าของธุรกิจหรือบล็อกเกอร์ที่ให้คนอื่นดูแลเว็บ WordPress ให้</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดตปลั๊กอินที่เกี่ยวข้องเป็นรุ่นล่าสุดทันที (เช่น Kubio 2.9.5.1 ขึ้นไป)</li><li>ตรวจรายชื่อผู้ใช้ระดับ Administrator หาบัญชีที่ไม่รู้จัก และตรวจโฟลเดอร์ wp-content/mu-plugins/</li><li>ถ้าพบร่องรอย ให้ลบบัญชีแปลกปลอม ปลั๊กอินปลอม และไฟล์ mu-plugin อันตราย</li><li>เปลี่ยนรหัสผ่านแอดมินทุกคน ออกจากระบบทุก session และสร้าง security keys ใหม่</li><li>ถ้ายังอัปเดตไม่ได้ ให้ปิดการใช้งานปลั๊กอินนั้นไปก่อน</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Supply chain attack</dt><dd>การโจมตีผ่านผู้ผลิตหรือช่องทางที่เราไว้ใจ แทนที่จะโจมตีเหยื่อโดยตรง</dd><dt>Must-use plugin</dt><dd>ปลั๊กอินพิเศษของ WordPress ที่ทำงานอัตโนมัติเสมอ และไม่แสดงในรายการปลั๊กอินปกติ</dd><dt>C2 server</dt><dd>เซิร์ฟเวอร์ที่แฮกเกอร์ใช้สั่งงานมัลแวร์และรับข้อมูลที่ขโมยมา</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/hackers-poison-wordpress-plugin.html" rel="noopener" target="_blank">Hackers Poison WordPress Plugin Notification Feeds to Plant Hidden Admin Accounts</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://webhosting.today/2026/12/07/attackers-used-notices-from-wordpress-plugin-kubio-to-add-hidden-admins/" rel="noopener" target="_blank">WebHosting.Today: Attackers used notices from WordPress plugin Kubio to add hidden admins</a> <span class="src">webhosting.today</span></li><li><a href="https://securityonline.info/extendthemes-supply-chain-compromise-kubio/" rel="noopener" target="_blank">SecurityOnline: ExtendThemes supply chain compromise (Kubio)</a> <span class="src">securityonline.info</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

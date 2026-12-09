@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แฮกเกอร์เริ่มลองเจาะช่องโหว่ NemesIIS แล้ว ไม่ถึงวันหลังเปิดเผย | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="ไม่ถึง 24 ชั่วโมงหลังเปิดเผยช่องโหว่ NemesIIS (CVE-2026-142748) ใน ASP.NET ก็พบความพยายามโจมตีเซิร์ฟเวอร์ IIS จริงแล้ว บริษัทข่าวกรอง Previdian นับได้ 126 ครั้งจาก 16 IP ยังไม่มีการยืนยันว่าเจาะสำเร็จ แต่ผู้เชี่ยวชาญเตือนให้รีบแพตช์ทันที">
+<meta property="og:type" content="article">
+<meta property="og:title" content="แฮกเกอร์เริ่มลองเจาะช่องโหว่ NemesIIS แล้ว ไม่ถึงวันหลังเปิดเผย">
+<meta property="og:description" content="ไม่ถึง 24 ชั่วโมงหลังเปิดเผยช่องโหว่ NemesIIS (CVE-2026-142748) ใน ASP.NET ก็พบความพยายามโจมตีเซิร์ฟเวอร์ IIS จริงแล้ว บริษัทข่าวกรอง Previdian นับได้ 126 ครั้งจาก 16 IP ยังไม่มีการยืนยันว่าเจาะสำเร็จ แต่ผู้เชี่ยวชาญเตือนให้รีบแพตช์ทันที">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-critical-aspnet-nemesiis-flaw-draws.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-critical-aspnet-nemesiis-flaw-draws.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">9 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">ถูกโจมตีจริง</span><span class="tag">IIS</span><span class="tag">ASP.NET</span>
+  </div>
+  <h1>แฮกเกอร์เริ่มลองเจาะช่องโหว่ NemesIIS แล้ว ไม่ถึงวันหลังเปิดเผย</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>ไม่ถึง 24 ชั่วโมงหลังเปิดเผยช่องโหว่ NemesIIS (CVE-2026-142748) ใน ASP.NET ก็พบความพยายามโจมตีเซิร์ฟเวอร์ IIS จริงแล้ว บริษัทข่าวกรอง Previdian นับได้ 126 ครั้งจาก 16 IP ยังไม่มีการยืนยันว่าเจาะสำเร็จ แต่ผู้เชี่ยวชาญเตือนให้รีบแพตช์ทันที</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-critical-aspnet-nemesiis-flaw-draws.png" alt="แฮกเกอร์เริ่มลองเจาะช่องโหว่ NemesIIS แล้ว ไม่ถึงวันหลังเปิดเผย" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>ช่องโหว่ NemesIIS (CVE-2026-142748, CVSS 9.8) ใน ASP.NET แบบดั้งเดิมบน .NET Framework เปิดให้แฮกเกอร์สั่งรันโค้ดบนเซิร์ฟเวอร์ IIS ได้โดยไม่ต้องล็อกอิน Microsoft เพิ่งแก้ในอัปเดตประจำเดือนธันวาคม 2026 แต่ไม่ถึงวันก็มีคนเริ่มลองโจมตีแล้ว</p><p>Previdian บริษัทข่าวกรองภัยคุกคาม รายงานว่าระบบดักจับ (sensor) ของตนเจอความพยายามโจมตี 126 ครั้ง จาก IP ของผู้โจมตี 16 แห่ง ส่วนใหญ่เป็นการทดสอบว่ารันโค้ดได้จริงหรือไม่ โดยให้เซิร์ฟเวอร์ตอบกลับด้วยเครื่องหมายบางอย่าง ตอนนี้ยังไม่มีการยืนยันว่ามีใครเจาะสำเร็จ</p><p>Ryan Dewhurst ซีอีโอของ Previdian บอกว่าภายในไม่กี่ชั่วโมงก็เห็นรูปแบบการโจมตีหลายแบบ และองค์กรไม่ควรรอจนเห็นมัลแวร์ถูกติดตั้งก่อนค่อยแพตช์ ด้าน watchTowr ก็ยืนยันว่าพบความพยายามโจมตีเช่นกัน และคาดว่าแฮกเกอร์จะแข่งกันไล่หาเว็บที่มีหน้า /default.aspx เพื่อโจมตีให้ได้ผลแน่นอน</p><p>จุดที่น่ากังวลคือช่องโหว่อยู่ในตัว ASP.NET เอง ไม่ใช่แอปใดแอปหนึ่ง แอปและเฟรมเวิร์กของบริษัทอื่นที่สร้างบน ASP.NET แบบดั้งเดิมจึงเสี่ยงไปด้วย Jake Knott จาก watchTowr ระบุว่าส่วนที่ยากที่สุดของหลายองค์กรคือการหาให้ครบว่ามีเซิร์ฟเวอร์ไหนบ้างที่เข้าข่าย</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>watchTowr ระบุว่า Searchlight Cyber และ OpenAI แจ้งช่องโหว่ให้ Microsoft เมื่อ 2 ธันวาคม และแพตช์ออกเมื่อ 8 ธันวาคม ระบบที่ได้รับผลคือเซิร์ฟเวอร์ที่รันแอป ASP.NET บน .NET Framework รุ่นที่มีช่องโหว่ ทั้ง Windows 10, Windows 11 และ Windows Server 2016 ถึง 2025 แนะนำให้ค้นล็อกเว็บและ WAF หา URL ที่มีเครื่องหมายคำพูดหรือตัวขึ้นบรรทัดใหม่ที่เข้ารหัสไว้</p><p>Cyber Security News แนะนำให้จัดลำดับแพตช์จากเซิร์ฟเวอร์ IIS และ Exchange ที่เปิดสู่อินเทอร์เน็ตก่อน แล้วจึงตามด้วยระบบภายในและแอปของบริษัทอื่น เก็บล็อก IIS ไว้ตรวจย้อนหลัง และตรวจว่ามีไฟล์เว็บหรือโมดูล IIS ถูกแก้ไขหรือไม่</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่มีเซิร์ฟเวอร์ IIS เปิดสู่อินเทอร์เน็ตและรัน ASP.NET บน .NET Framework</li><li>ผู้ใช้ Exchange Server และ SharePoint ที่ติดตั้งในองค์กร</li><li>องค์กรที่ใช้แอปสำเร็จรูปจากบริษัทอื่นที่สร้างด้วย ASP.NET แบบดั้งเดิม</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>แพตช์ .NET Framework บนเซิร์ฟเวอร์ IIS ที่เปิดออกอินเทอร์เน็ตทันที แล้วรีสตาร์ต</li><li>ทำรายการเซิร์ฟเวอร์ทั้งหมดที่รัน ASP.NET รวมถึงแอปของบริษัทอื่น เพื่อไม่ให้ตกหล่น</li><li>เครื่องที่ยังแพตช์ไม่ได้ ให้จำกัดการเข้าถึงจากอินเทอร์เน็ตและใช้กฎ WAF ช่วยชั่วคราว</li><li>ตรวจล็อกเว็บหา URL แปลก ๆ และตรวจไฟล์เว็บหรือโมดูล IIS ที่เปลี่ยนไปโดยไม่ทราบสาเหตุ</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Exploitation attempt</dt><dd>ความพยายามโจมตีโดยใช้ช่องโหว่ ซึ่งอาจสำเร็จหรือไม่สำเร็จก็ได้</dd><dt>Sensor / Honeypot</dt><dd>ระบบล่อที่ตั้งไว้เพื่อดักดูว่าแฮกเกอร์กำลังโจมตีอะไรอยู่</dd><dt>IIS</dt><dd>โปรแกรมเว็บเซิร์ฟเวอร์ของ Microsoft บน Windows</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-draws.html" rel="noopener" target="_blank">Critical ASP.NET NemesIIS Flaw Draws Exploitation Attempts Just Hours After Disclosure</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://watchtowr.com/intelligence/nemesiis-microsoft-iis-remote-code-execution-cve-2026-142748/" rel="noopener" target="_blank">watchTowr: NemesIIS (CVE-2026-142748): Exploited RCE in Microsoft IIS</a> <span class="src">watchtowr.com</span></li><li><a href="https://cybersecuritynews.com/nemesiis-microsoft-iis-rce/" rel="noopener" target="_blank">Cyber Security News: NemesIIS - Microsoft IIS RCE Exploitation Observed in the Wild</a> <span class="src">cybersecuritynews.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

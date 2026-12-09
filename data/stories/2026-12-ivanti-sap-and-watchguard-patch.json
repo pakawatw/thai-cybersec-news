@@ -1,0 +1,80 @@
+{
+  "title_th": "Ivanti, SAP และ WatchGuard แก้ช่องโหว่ร้ายแรง 3 จุดได้คะแนนเต็ม 10",
+  "summary_th": "Ivanti, SAP และ WatchGuard ออกแพตช์แก้ช่องโหว่ร้ายแรงในซอฟต์แวร์องค์กรและไฟร์วอลล์ โดยมี 3 จุดได้คะแนนความรุนแรงเต็ม 10 และแฮกเกอร์ไม่ต้องล็อกอินก็โจมตีได้ ตอนนี้ยังไม่มีรายงานการโจมตีจริง แต่องค์กรที่ใช้ระบบเหล่านี้ควรอัปเดตโดยเร็ว",
+  "severity": "critical",
+  "tags": [
+    "ช่องโหว่",
+    "แพตช์",
+    "ไฟร์วอลล์",
+    "ระบบองค์กร"
+  ],
+  "what_happened": [
+    "สามบริษัทใหญ่ด้านซอฟต์แวร์องค์กรออกอัปเดตความปลอดภัยพร้อมกัน ช่องโหว่ที่น่ากังวลที่สุดมี 3 จุดที่ได้คะแนน CVSS เต็ม 10 และคนนอกที่ไม่มีบัญชีในระบบก็โจมตีได้",
+    "จุดแรกอยู่ใน Ivanti IT Service Management (ITSM) ซอฟต์แวร์ระบบแจ้งปัญหาไอที (CVE-2026-126124) เปิดให้แฮกเกอร์สั่งรันโค้ดบนเซิร์ฟเวอร์จากระยะไกล ลูกค้าบนคลาวด์ได้รับการแก้ไขแล้วตั้งแต่ 8 พฤศจิกายน ส่วนรุ่นที่ติดตั้งเอง (2025.3, 2025.4, 2026.1 และ 2026.2) ต้องลงแพตช์ชื่อ Nov 2026 Security Patch ซึ่งเพิ่งออกมา นอกจากนี้ Ivanti Virtual Traffic Manager รุ่น 22.9R6 ลงไปมีช่องโหว่ข้ามการล็อกอินผู้ดูแลระบบ (CVE-2026-141275, CVSS 9.8) ต้องอัปเกรดเป็น 22.9R7",
+    "อีกสองจุดอยู่ในระบบของ SAP คือ SAP Commerce Cloud ที่เปิดใช้โมดูล yForms และตั้งค่าให้คนนอกเข้าถึงได้ (CVE-2026-120171) กับ API Gateway ของ SAP BTP Kyma Runtime รุ่น 3.12.1 ลงไป (CVE-2026-120164) ซึ่งถ้ากฎสิทธิ์ซ้อนกัน คนที่ไม่ได้ล็อกอินอาจอ่านหรือแก้ข้อมูลหลังบ้านได้",
+    "WatchGuard แก้ช่องโหว่ 46 รายการในไฟร์วอลล์ Firebox และโปรแกรมจัดการ WatchGuard System Manager (WSM) ที่ร้ายแรงที่สุดคือ CVE-2026-142511 (CVSS 9.9) ใน WSM ที่ให้คนนอกอ่านค่าตั้งและแก้ค่าเซิร์ฟเวอร์ได้ ส่วนตัวไฟร์วอลล์มีช่องโหว่ในส่วน VPN ที่โจมตีได้ก่อนล็อกอิน ทั้ง Ivanti และ WatchGuard บอกว่ายังไม่พบการโจมตีจริง"
+  ],
+  "extra_details": [
+    "Onapsis บริษัทความปลอดภัยด้าน SAP ระบุว่ารอบเดือนธันวาคมของ SAP มีทั้งหมด 39 รายการ เป็นระดับ HotNews (วิกฤต) 8 รายการ นอกจาก 2 จุดคะแนน 10 แล้ว ยังมีช่องโหว่ใน S4CRM (9.9), SEEBURGER BIS ที่มากับ SAP (9.8) และ SAP HANA (9.1) สำหรับ Commerce Cloud ต้องอัปเป็น 2211-jdk21.21 แล้ว build และ deploy แอปใหม่ ถ้าแค่อัปเดตแต่ไม่ deploy ใหม่ ช่องโหว่ยังอยู่",
+    "สำหรับ WatchGuard รุ่นที่แก้แล้วคือ Fireware OS 2026.5, 12.12.5 และ 12.5.23 สำหรับรุ่นเล็ก T15/T35 ส่วน WSM ต้องอัปเป็น 2026.5 แยกต่างหาก ช่องโหว่ VPN ใน iked เคยถูกโจมตีจริงมาแล้วในปี 2025 จึงควรเร่งอัปเดต Firebox ที่เปิด Mobile VPN แบบ IKEv2 ก่อน และหลังอัปเกรด WSM ควรตรวจบัญชีผู้ดูแลและใบรับรองว่ามีอะไรแปลกปลอมหรือไม่"
+  ],
+  "who_affected": [
+    "องค์กรที่ติดตั้ง Ivanti ITSM หรือ Ivanti Virtual Traffic Manager เอง",
+    "องค์กรที่ใช้ SAP Commerce Cloud (เปิด yForms) หรือ SAP BTP Kyma",
+    "องค์กรที่ใช้ไฟร์วอลล์ WatchGuard Firebox และโปรแกรม WatchGuard System Manager",
+    "ผู้ใช้ทั่วไปไม่ได้รับผลโดยตรง แต่ข้อมูลของเราอาจอยู่ในระบบของบริษัทที่ใช้ซอฟต์แวร์เหล่านี้"
+  ],
+  "what_to_do": [
+    "ฝ่ายไอทีควรลงแพตช์ Ivanti ITSM และอัปเกรด Virtual Traffic Manager เป็น 22.9R7 โดยเร็ว",
+    "ถ้ายังอัปเกรด vTM ไม่ได้ ให้จำกัดการเข้าหน้า admin เฉพาะ IP ที่เชื่อถือได้ และแยกไว้ในเครือข่ายภายใน",
+    "ลงแพตช์ SAP เดือนธันวาคม และอย่าลืม build/deploy แอป Commerce Cloud ใหม่ อัปเดต Kyma เป็น 3.12.2",
+    "อัปเดต Fireware OS และ WSM แยกกันทั้งสองส่วน เพราะอัปไฟร์วอลล์อย่างเดียวไม่ได้แก้ WSM",
+    "ไม่เปิดหน้าจัดการระบบเหล่านี้ออกสู่อินเทอร์เน็ตโดยตรง"
+  ],
+  "glossary": [
+    {
+      "term": "CVSS",
+      "meaning": "คะแนนความรุนแรงของช่องโหว่ จาก 0 ถึง 10 ยิ่งสูงยิ่งอันตราย"
+    },
+    {
+      "term": "Deserialization",
+      "meaning": "ขั้นตอนแปลงข้อมูลกลับเป็นวัตถุในโปรแกรม ถ้าไม่ตรวจข้อมูลให้ดี แฮกเกอร์อาจแทรกคำสั่งเข้ามาได้"
+    },
+    {
+      "term": "VPN",
+      "meaning": "ช่องทางเชื่อมต่อแบบเข้ารหัสที่ให้พนักงานเข้าเครือข่ายบริษัทจากข้างนอก"
+    }
+  ],
+  "card_lines": [
+    "Ivanti, SAP,",
+    "WatchGuard แก้",
+    "ช่องโหว่คะแนนเต็ม 10"
+  ],
+  "fb_caption": "🚨 Ivanti, SAP และ WatchGuard ออกแพตช์ด่วน! มีช่องโหว่ 3 จุดได้คะแนนความรุนแรงเต็ม 10 ไม่ต้องล็อกอินก็โจมตีได้\n\n🛠️ Ivanti ITSM: แฮกเกอร์สั่งรันโค้ดบนเซิร์ฟเวอร์ได้ ต้องลงแพตช์ด่วน\n📦 SAP Commerce Cloud และ BTP Kyma: คนนอกอาจอ่านหรือแก้ข้อมูลได้\n🔥 WatchGuard แก้ 46 ช่องโหว่ในไฟร์วอลล์และ WSM ต้องอัปเดตทั้งสองส่วน\n\nยังไม่พบการโจมตีจริง แต่ทีมไอทีไม่ควรรอ",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "ช่องโหว่",
+    "SAP",
+    "WatchGuard",
+    "Ivanti"
+  ],
+  "references": [
+    {
+      "title": "Onapsis: SAP Security Patch Day for December 2026",
+      "url": "https://onapsis.com/blog/sap-security-patch-day-december-2026/"
+    },
+    {
+      "title": "HOL: WatchGuard's December 8 fixes: a pre-auth Firebox VPN flaw, and a 9.9 hole in System Manager",
+      "url": "https://hol.org/blog/watchguard-fireware-iked-eap-mschapv2-rce-cluster"
+    },
+    {
+      "title": "SecurityOnline: WatchGuard Dec 2026 Fixes 46 Flaws, WSM Bug CVE-2026-142511",
+      "url": "https://securityonline.info/watchguard-fireware-os-vulnerabilities-cve-2026-142511/"
+    }
+  ],
+  "slug": "2026-12-ivanti-sap-and-watchguard-patch",
+  "source_url": "https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html",
+  "source_title": "Ivanti, SAP, and WatchGuard Patch Critical Flaws, Including Three CVSS 10.0 Bugs Requiring No Login",
+  "published": "2026-12-09T06:22:09+00:00",
+  "created": "2026-12-09T12:51:23+00:00"
+}

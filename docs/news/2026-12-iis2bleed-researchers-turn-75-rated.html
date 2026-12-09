@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IIS2Bleed: ช่องโหว่ HTTP.sys ทำหน่วยความจำรั่ว ต่อยอดยึดเซิร์ฟเวอร์ IIS ได้ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="ช่องโหว่ IIS2Bleed (CVE-2026-145705) ในไดรเวอร์ HTTP.sys ของ Windows ทำให้คนนอกอ่านหน่วยความจำของเซิร์ฟเวอร์ได้ Microsoft ให้คะแนนแค่ 7.5 แต่นักวิจัยแสดงว่าขโมยกุญแจลับของเว็บ ASP.NET แล้วสั่งรันคำสั่งได้โดยไม่ต้องล็อกอิน แก้ได้ด้วยอัปเดต Windows เดือนธันวาคม">
+<meta property="og:type" content="article">
+<meta property="og:title" content="IIS2Bleed: ช่องโหว่ HTTP.sys ทำหน่วยความจำรั่ว ต่อยอดยึดเซิร์ฟเวอร์ IIS ได้">
+<meta property="og:description" content="ช่องโหว่ IIS2Bleed (CVE-2026-145705) ในไดรเวอร์ HTTP.sys ของ Windows ทำให้คนนอกอ่านหน่วยความจำของเซิร์ฟเวอร์ได้ Microsoft ให้คะแนนแค่ 7.5 แต่นักวิจัยแสดงว่าขโมยกุญแจลับของเว็บ ASP.NET แล้วสั่งรันคำสั่งได้โดยไม่ต้องล็อกอิน แก้ได้ด้วยอัปเดต Windows เดือนธันวาคม">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-iis2bleed-researchers-turn-75-rated.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-iis2bleed-researchers-turn-75-rated.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">9 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Windows</span><span class="tag">IIS</span><span class="tag">ข้อมูลรั่ว</span>
+  </div>
+  <h1>IIS2Bleed: ช่องโหว่ HTTP.sys ทำหน่วยความจำรั่ว ต่อยอดยึดเซิร์ฟเวอร์ IIS ได้</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>ช่องโหว่ IIS2Bleed (CVE-2026-145705) ในไดรเวอร์ HTTP.sys ของ Windows ทำให้คนนอกอ่านหน่วยความจำของเซิร์ฟเวอร์ได้ Microsoft ให้คะแนนแค่ 7.5 แต่นักวิจัยแสดงว่าขโมยกุญแจลับของเว็บ ASP.NET แล้วสั่งรันคำสั่งได้โดยไม่ต้องล็อกอิน แก้ได้ด้วยอัปเดต Windows เดือนธันวาคม</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-iis2bleed-researchers-turn-75-rated.png" alt="IIS2Bleed: ช่องโหว่ HTTP.sys ทำหน่วยความจำรั่ว ต่อยอดยึดเซิร์ฟเวอร์ IIS ได้" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>HTTP.sys คือไดรเวอร์ของ Windows ที่รับและตอบคำขอเว็บให้ IIS นักวิจัยจาก HWG Sababa และ Equixly พบว่าเมื่อมีคนขอไฟล์เดียวกันหลายช่วงพร้อมกันผ่าน HTTP/2 หรือ HTTP/3 แล้วมีช่วงหนึ่งที่ให้บริการไม่ได้ ไดรเวอร์จะตัดช่วงนั้นทิ้งแต่ยังนับจำนวนเท่าเดิม คำตอบจึงมีส่วนเกินที่อ่านจากหน่วยความจำนอกไฟล์ติดมาด้วย</p><p>ในการทดลอง หน่วยความจำที่รั่วออกมามีไฟล์ web.config ซึ่งเก็บ machineKey ของแอป ASP.NET และในกรณีหนึ่งมีรหัสผ่านฐานข้อมูลด้วย ทีมวิจัยใช้ machineKey ที่ได้มาสั่งรันคำสั่งบนเว็บ DNN ได้ภายในราว 1 วินาที (39 คำขอ) โดยไม่ต้องล็อกอิน และคำขอเพียงครั้งเดียวยังทำให้เซิร์ฟเวอร์ล่มได้</p><p>Microsoft ให้คะแนน 7.5 เพราะนับเฉพาะการรั่วของหน่วยความจำ แต่นักวิจัยให้ทั้งห่วงโซ่การโจมตีบน IIS ที่ 9.8 การโจมตีต้องมีเงื่อนไข เช่น เปิด HTTP/2 หรือ HTTP/3, web.config มีชื่อย่อแบบ 8.3 และมีการเขียน machineKey ไว้ในค่าตั้ง ซึ่งนักวิจัยบอกว่าเป็นค่าตั้งต้นทั่วไป SANS ISC ก็แนะนำให้แพตช์ตัวนี้ก่อน</p><p>ช่องโหว่กระทบ HTTP.sys ทุก build บน Windows Server 2022, Windows Server 2025 และ Windows 11 รวมถึงบริการ Windows อื่นที่ใช้ HTTP/2 หรือ HTTP/3 ผ่านไดรเวอร์นี้ ไม่ใช่แค่ IIS ขณะนี้ยังไม่มีรายงานการโจมตีจริง และนักวิจัยยังไม่เปิดเผยโค้ดโจมตี</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Cyber Kendra รวบรวมหมายเลขอัปเดตที่แก้ไข เช่น Server 2025 คือ KB5134635, Server 2022 คือ KB5133464, Server 2019 คือ KB5134640 และ Windows 11 24H2/25H2/26H2 คือ KB5135566 ส่วน Windows Server 2016 ไม่อยู่ในตารางของนักวิจัย จึงยังไม่ยืนยันสถานะ ช่องโหว่นี้ไม่กระทบ HTTP/1.1</p><p>วิธีปิดชั่วคราวคือตั้งค่า registry EnableHttp2Tls, EnableHttp2Cleartext และ EnableHttp3 ของ HTTP.sys เป็น 0 แล้วรีบูต แต่จะกระทบทุกบริการที่ต้องใช้ HTTP/2 เช่น gRPC ทีมวิจัยแจ้ง Microsoft เมื่อ 21 พฤศจิกายน 2026 และ Microsoft ให้เครดิตนักวิจัย 6 คนที่ค้นพบแยกกัน</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>เซิร์ฟเวอร์ Windows ที่รัน IIS และเปิด HTTP/2 หรือ HTTP/3</li><li>เว็บไซต์ ASP.NET ที่เก็บ machineKey ไว้ใน web.config</li><li>บริการ Windows อื่นที่ใช้ HTTP.sys ให้บริการผ่าน HTTP/2 หรือ HTTP/3</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ติดตั้งอัปเดต Windows เดือนธันวาคมสำหรับรุ่นที่ใช้ แล้วรีสตาร์ตตามที่ระบบแจ้ง</li><li>ถ้ายังแพตช์ไม่ได้ ให้ปิด HTTP/2 และ HTTP/3 ใน HTTP.sys แล้วรีบูต และตรวจว่าเปลี่ยนเป็น HTTP/1.1 แล้ว</li><li>ถ้าเซิร์ฟเวอร์เคยเปิดออกอินเทอร์เน็ตก่อนแพตช์ ให้เปลี่ยน machineKey และรหัสผ่านที่เก็บใน web.config ใหม่</li><li>ถ้าพบร่องรอยการโจมตี ให้ถือว่าเซิร์ฟเวอร์ถูกเจาะแล้วและตรวจสอบเต็มรูปแบบ</li><li>ตรวจล็อก IIS หา 404 กับชื่อย่อเช่น WEB~1.CON ตามด้วย 206 จากผู้ใช้คนเดียวกัน</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>HTTP.sys</dt><dd>ไดรเวอร์ในตัว Windows ที่ทำหน้าที่รับส่งคำขอเว็บ</dd><dt>machineKey</dt><dd>กุญแจลับที่ ASP.NET ใช้ปกป้องข้อมูลที่รับส่งกับเบราว์เซอร์ เช่น สถานะการล็อกอิน ถ้าหลุด แฮกเกอร์ปลอมข้อมูลและสั่งรันโค้ดได้</dd><dt>Out-of-bounds read</dt><dd>การอ่านข้อมูลเกินขอบเขตที่ควร ทำให้ข้อมูลอื่นในหน่วยความจำหลุดออกมา</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html" rel="noopener" target="_blank">IIS2Bleed: Researchers Turn 7.5-Rated Windows Flaw Into Unauthenticated RCE on IIS Servers</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.cyberkendra.com/2026/12/iis2bleed-cve-2026-145705-http-sys-machinekey-leak.html" rel="noopener" target="_blank">Cyber Kendra: iis2bleed CVE-2026-145705: http.sys Leak Exposes machineKey</a> <span class="src">cyberkendra.com</span></li><li><a href="https://threatlandscape.io/blog/iis2bleed-cve-2026-145705-httpsys-memory-leak-rce" rel="noopener" target="_blank">ThreatLandscape: IIS2Bleed CVE-2026-145705: HTTP.sys Memory Leak to RCE</a> <span class="src">threatlandscape.io</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

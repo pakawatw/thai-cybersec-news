@@ -1,0 +1,83 @@
+{
+  "title_th": "NemesIIS: ช่องโหว่ ASP.NET ระดับ 9.8 ยึดเว็บเซิร์ฟเวอร์ IIS ได้ด้วยคำขอเดียว",
+  "summary_th": "Microsoft แก้ช่องโหว่ NemesIIS (CVE-2026-142748) ใน ASP.NET แบบดั้งเดิมที่รันบน .NET Framework แฮกเกอร์ไม่ต้องล็อกอิน ส่งคำขอเว็บเพียงครั้งเดียวก็สั่งรันโค้ดบนเซิร์ฟเวอร์ IIS ได้ ตอนนี้นักวิจัยเปิดเผยรายละเอียดและโค้ดโจมตีแล้ว ผู้ดูแลเซิร์ฟเวอร์จึงต้องรีบอัปเดต .NET Framework",
+  "severity": "critical",
+  "tags": [
+    "ช่องโหว่",
+    "ASP.NET",
+    "IIS",
+    "AI"
+  ],
+  "what_happened": [
+    "ช่องโหว่ CVE-2026-142748 หรือ NemesIIS มีคะแนนความรุนแรง 9.8 จาก 10 อยู่ใน ASP.NET รุ่นดั้งเดิมที่ทำงานบน .NET Framework เมื่อเซิร์ฟเวอร์เว็บ IIS เปิดใช้ ASP.NET แฮกเกอร์สามารถสั่งรันโค้ดได้โดยไม่ต้องมีบัญชี Microsoft แก้ไขแล้วในอัปเดตประจำเดือนธันวาคม",
+    "ต้นเหตุคือตัวอักษรพิเศษใน URL เช่น เครื่องหมายคำพูดที่เข้ารหัสไว้ หรือตัวขึ้นบรรทัดใหม่ สามารถหลุดเข้าไปในซอร์สโค้ดที่ ASP.NET สร้างและคอมไพล์ขึ้นเองตอนให้บริการ ทำให้เซิร์ฟเวอร์ทำงานตามโค้ดที่แฮกเกอร์ใส่มา นักวิจัยทดสอบบน Windows ที่เพิ่งติดตั้งใหม่ เปิด IIS และ ASP.NET โดยไม่แก้เว็บตั้งต้นเลย ก็โจมตีได้ด้วยคำขอ HTTP ครั้งเดียว",
+    "ผู้ค้นพบคือ Adam Kues จาก Searchlight Cyber ที่ใช้เวลาราวหนึ่งเดือนตรวจ IIS โดยมีโมเดล AI ชื่อ Daybreak ของ OpenAI ช่วย ช่องโหว่กระทบ .NET Framework 3.5 และ 4.6.2 ถึง 4.8.1 บน Windows Server 2016 ถึง 2025 และ Windows 10/11 หลายรุ่น แต่ ASP.NET Core และ .NET 5 ขึ้นไปไม่ได้รับผลกระทบ",
+    "OpenAI ระบุว่าช่องโหว่นี้อยู่ในส่วนที่ใช้ร่วมกับ Exchange Server และ SharePoint ด้วย บน Exchange ที่ทดสอบ แฮกเกอร์รันโค้ดได้โดยไม่ต้องล็อกอิน ส่วนบน SharePoint ต้องมีบัญชีที่แก้เนื้อหาเว็บได้ หลังเปิดเผย บริการ GreyNoise รายงานว่าพบกิจกรรมพยายามโจมตีแล้ว"
+  ],
+  "extra_details": [
+    "watchTowr ระบุลำดับเวลาว่า Searchlight Cyber และ OpenAI แจ้ง Microsoft เมื่อ 2 ธันวาคม 2026 และ Microsoft ออกแพตช์พร้อมคำแนะนำเมื่อ 8 ธันวาคม เชื่อว่าการโจมตีต้องอาศัยการจัดการ path แบบเก่า (legacy path handling) และแนะนำให้ค้นในล็อกเว็บเซิร์ฟเวอร์และ WAF หา URL ที่มีเครื่องหมายคำพูดหรือตัวขึ้นบรรทัดใหม่แบบเข้ารหัส",
+    "แหล่งข่าวอื่นแนะนำให้เก็บล็อก IIS ช่วงที่เซิร์ฟเวอร์เปิดรับการเชื่อมต่อไว้ ตรวจว่ามีไฟล์เว็บหรือโมดูล IIS ถูกเปลี่ยนแปลงโดยไม่คาดคิดหรือไม่ และมองการป้องกันชั่วคราวจาก WAF ของ Cloudflare หรือ Akamai ว่าช่วยได้บางส่วนเท่านั้น ไม่ใช่สิ่งทดแทนแพตช์"
+  ],
+  "who_affected": [
+    "องค์กรที่มีเว็บเซิร์ฟเวอร์ IIS รันแอป ASP.NET บน .NET Framework",
+    "ผู้ใช้ Exchange Server และ SharePoint Server ที่ติดตั้งในองค์กร",
+    "แอปพลิเคชันของบริษัทอื่นที่สร้างด้วย ASP.NET แบบดั้งเดิม",
+    "ลูกค้า Azure App Service ที่ใช้ Windows container ของตัวเอง"
+  ],
+  "what_to_do": [
+    "ติดตั้งอัปเดตความปลอดภัย .NET Framework ล่าสุดบนทุกเซิร์ฟเวอร์ที่มี ASP.NET แล้วรีสตาร์ต",
+    "ตรวจว่า package ของ .NET Framework ติดตั้งจริง อย่าดูแค่หมายเลข KB ของระบบปฏิบัติการ",
+    "อัปเดตแอปของบริษัทอื่นที่ใช้ ASP.NET แบบดั้งเดิมเป็นรุ่นที่แก้แล้ว",
+    "ถ้ายังแพตช์ไม่ได้ ให้ลดการเปิดเซิร์ฟเวอร์ออกอินเทอร์เน็ต และใช้กฎ WAF เป็นตัวช่วยชั่วคราว",
+    "ผู้ใช้ Azure App Service แบบ custom Windows container ต้อง build และ deploy image ใหม่"
+  ],
+  "glossary": [
+    {
+      "term": "IIS",
+      "meaning": "โปรแกรมเว็บเซิร์ฟเวอร์ของ Microsoft ที่ใช้เปิดเว็บไซต์บน Windows"
+    },
+    {
+      "term": "ASP.NET",
+      "meaning": "เครื่องมือของ Microsoft สำหรับสร้างเว็บแอปพลิเคชัน"
+    },
+    {
+      "term": "RCE (Remote Code Execution)",
+      "meaning": "การที่แฮกเกอร์สั่งให้เครื่องเป้าหมายทำงานตามคำสั่งของตัวเองจากระยะไกล"
+    },
+    {
+      "term": "WAF",
+      "meaning": "ไฟร์วอลล์สำหรับเว็บ ช่วยกรองคำขอที่ดูอันตรายก่อนถึงเซิร์ฟเวอร์"
+    }
+  ],
+  "card_lines": [
+    "NemesIIS",
+    "ช่องโหว่ ASP.NET 9.8",
+    "ยึด IIS ได้ในคำขอเดียว"
+  ],
+  "fb_caption": "🚨 ผู้ดูแลเว็บ Windows ต้องรู้! ช่องโหว่ NemesIIS ใน ASP.NET ร้ายแรงระดับ 9.8\n\n🌐 แฮกเกอร์ส่งคำขอเว็บครั้งเดียว ก็สั่งรันโค้ดบนเซิร์ฟเวอร์ IIS ได้ ไม่ต้องล็อกอิน\n🤖 นักวิจัยค้นพบโดยมี AI ของ OpenAI ช่วย และเปิดเผยโค้ดโจมตีแล้ว\n🛠️ แก้ได้ด้วยการอัปเดต .NET Framework ล่าสุดแล้วรีสตาร์ตเซิร์ฟเวอร์",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "ช่องโหว่",
+    "Microsoft",
+    "NemesIIS"
+  ],
+  "references": [
+    {
+      "title": "watchTowr: NemesIIS (CVE-2026-142748): Exploited RCE in Microsoft IIS",
+      "url": "https://watchtowr.com/intelligence/nemesiis-microsoft-iis-remote-code-execution-cve-2026-142748/"
+    },
+    {
+      "title": "Cyber Security News: NemesIIS - Microsoft IIS RCE Exploitation Observed in the Wild",
+      "url": "https://cybersecuritynews.com/nemesiis-microsoft-iis-rce/"
+    },
+    {
+      "title": "BleepingComputer: NemesIIS flaw exposes Microsoft IIS servers to zero-click attacks",
+      "url": "https://www.bleepingcomputer.com/news/security/nemesiis-flaw-exposes-microsoft-iis-servers-to-zero-click-attacks/"
+    }
+  ],
+  "slug": "2026-12-critical-microsoft-aspnet-flaw-enables",
+  "source_url": "https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html",
+  "source_title": "Microsoft Patches Critical ASP.NET Flaw (9.8) Enabling Unauthenticated RCE via One HTTP Request",
+  "published": "2026-12-09T06:42:54+00:00",
+  "created": "2026-12-09T12:51:22+00:00"
+}

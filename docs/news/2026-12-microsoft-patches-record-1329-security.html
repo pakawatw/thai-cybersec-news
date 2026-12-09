@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft แพตช์ทิ้งท้ายปี 1,329 ช่องโหว่ มี 2 จุดถูกโจมตีจริงแล้ว | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Microsoft ออกอัปเดตความปลอดภัยประจำเดือนธันวาคม 2026 แก้ช่องโหว่ถึง 1,329 รายการ ในจำนวนนี้มี 2 จุดที่แฮกเกอร์ใช้โจมตีจริงแล้ว คือใน Azure API Management และ Exchange Server ทั้งยังมีช่องโหว่ร้ายแรงใน IIS และ ASP.NET ที่ผู้ดูแลเว็บเซิร์ฟเวอร์ต้องรีบแก้">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Microsoft แพตช์ทิ้งท้ายปี 1,329 ช่องโหว่ มี 2 จุดถูกโจมตีจริงแล้ว">
+<meta property="og:description" content="Microsoft ออกอัปเดตความปลอดภัยประจำเดือนธันวาคม 2026 แก้ช่องโหว่ถึง 1,329 รายการ ในจำนวนนี้มี 2 จุดที่แฮกเกอร์ใช้โจมตีจริงแล้ว คือใน Azure API Management และ Exchange Server ทั้งยังมีช่องโหว่ร้ายแรงใน IIS และ ASP.NET ที่ผู้ดูแลเว็บเซิร์ฟเวอร์ต้องรีบแก้">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-microsoft-patches-record-1329-security.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-microsoft-patches-record-1329-security.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">9 ธ.ค. 2569</span>
+    <span class="tag">Patch Tuesday</span><span class="tag">Microsoft</span><span class="tag">Zero-day</span><span class="tag">ช่องโหว่</span>
+  </div>
+  <h1>Microsoft แพตช์ทิ้งท้ายปี 1,329 ช่องโหว่ มี 2 จุดถูกโจมตีจริงแล้ว</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Microsoft ออกอัปเดตความปลอดภัยประจำเดือนธันวาคม 2026 แก้ช่องโหว่ถึง 1,329 รายการ ในจำนวนนี้มี 2 จุดที่แฮกเกอร์ใช้โจมตีจริงแล้ว คือใน Azure API Management และ Exchange Server ทั้งยังมีช่องโหว่ร้ายแรงใน IIS และ ASP.NET ที่ผู้ดูแลเว็บเซิร์ฟเวอร์ต้องรีบแก้</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-microsoft-patches-record-1329-security.png" alt="Microsoft แพตช์ทิ้งท้ายปี 1,329 ช่องโหว่ มี 2 จุดถูกโจมตีจริงแล้ว" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Microsoft ปิดท้ายปี 2026 ด้วยการแก้ช่องโหว่ 1,329 รายการ มากที่สุดเป็นประวัติการณ์ตามรายงานต้นทาง ส่วนใหญ่อยู่ใน Windows (811 รายการ) รองลงมาคือ Office, SQL Server, เครื่องมือนักพัฒนา และ SharePoint เมื่อรวมช่องโหว่ของซอฟต์แวร์บริษัทอื่นที่มากับอัปเดตด้วย จะมีทั้งหมด 1,526 รายการ</p><p>มี 2 ช่องโหว่ที่ถูกโจมตีจริงแล้ว ตัวแรกคือ CVE-2026-139934 (CVSS 9.8) ใน Azure API Management ที่ทำให้คนนอกยกระดับสิทธิ์ผ่านเครือข่ายได้ ตัวที่สองคือ CVE-2026-145693 (CVSS 9.3) ใน Exchange Server เป็นช่องโหว่ XSS ที่ให้แฮกเกอร์ปลอมตัวได้ ทั้งสองถูกใส่ในรายการ KEV ของ CISA หน่วยงานความมั่นคงไซเบอร์สหรัฐฯ แล้ว</p><p>อีกสองจุดถูกเปิดเผยรายละเอียดต่อสาธารณะก่อนแพตช์ คือช่องโหว่ใน Windows Narrator (โปรแกรมอ่านหน้าจอ) ที่คนซึ่งจับเครื่องได้อาจใช้ข้ามหน้าจอล็อกได้ และช่องโหว่ใน Microsoft Entra Connect Sync ที่เปิดทาง &#39;Syncjacking&#39; คือใช้การซิงก์บัญชีระหว่างเซิร์ฟเวอร์ในองค์กรกับคลาวด์ เพื่อยึดบัญชีผู้ดูแลบน Entra ID</p><p>รอบนี้ยังมีช่องโหว่ใหญ่สำหรับเว็บเซิร์ฟเวอร์ คือ NemesIIS (CVE-2026-142748, CVSS 9.8) ใน ASP.NET แบบดั้งเดิมที่โจมตีได้ด้วยคำขอเว็บครั้งเดียว และ IIS2Bleed (CVE-2026-145705) ใน HTTP.sys ที่ทำให้หน่วยความจำของเซิร์ฟเวอร์รั่วไหล ปีนี้ Microsoft แก้ช่องโหว่ไปเกือบ 6,500 รายการ ซึ่งผู้เชี่ยวชาญมองว่าส่วนหนึ่งมาจาก AI ที่ช่วยค้นหาช่องโหว่ได้มากขึ้น</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Splashtop สรุปว่ารอบนี้มีช่องโหว่ระดับ Critical 105 รายการ รวมถึง 38 รายการใน Hyper-V ระบบเครื่องเสมือนของ Windows ที่อาจกระทบทุก VM บนเครื่องเดียวกัน และช่องโหว่รันโค้ดใน Exchange, SharePoint, Excel และ Visio</p><p>สำหรับ Exchange (CVE-2026-145693) Splashtop ระบุว่าช่องโหว่นี้กระทบ Exchange Server SE ที่ติดตั้งในองค์กร ไม่กระทบ Exchange Online และอัปเดต Exchange เดือนธันวาคมยังไม่ได้แก้จุดนี้โดยตรง ผู้ดูแลต้องเปิดใช้มาตรการลดความเสี่ยง (mitigation) ของ Microsoft ไปก่อน ส่วน Azure API Management นั้น Microsoft แก้ฝั่งบริการให้แล้วตั้งแต่ 19 พฤศจิกายน แต่รหัสลับที่อาจถูกขโมยไปก่อนหน้ายังใช้ได้ ลูกค้าจึงควรเปลี่ยนรหัสลับทั้งหมด</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ใช้ Windows ทั้งเครื่องส่วนตัวและเครื่องในองค์กร</li><li>องค์กรที่ใช้ Exchange Server ติดตั้งเอง, SharePoint, SQL Server หรือ Hyper-V</li><li>ลูกค้า Azure API Management และองค์กรที่ใช้ Entra Connect Sync</li><li>ผู้ดูแลเว็บเซิร์ฟเวอร์ IIS ที่รัน ASP.NET</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ผู้ใช้ทั่วไป: เปิด Windows Update ติดตั้งอัปเดตล่าสุดแล้วรีสตาร์ตเครื่อง และอัปเดต Office ด้วย</li><li>องค์กร: ตรวจว่า Exchange SE ทุกเครื่องเปิด mitigation แล้ว และติดตั้งอัปเดต Exchange เดือนธันวาคม</li><li>ลูกค้า Azure API Management: เปลี่ยนรหัสลับและคีย์ที่เกี่ยวข้องทั้งหมด</li><li>เร่งแพตช์ IIS/ASP.NET (.NET Framework), Hyper-V, SharePoint และอัปเดต Entra Connect Sync</li><li>ทดสอบอัปเดตกับเครื่องบางส่วนก่อนกระจายทั้งองค์กร</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Patch Tuesday</dt><dd>วันที่ Microsoft ออกอัปเดตความปลอดภัยประจำเดือน คือวันอังคารที่สองของเดือน</dd><dt>Zero-day</dt><dd>ช่องโหว่ที่ถูกโจมตีหรือเปิดเผยก่อนผู้ผลิตจะออกแพตช์แก้</dd><dt>XSS (Cross-site scripting)</dt><dd>การแทรกสคริปต์อันตรายลงในหน้าเว็บ ให้ไปทำงานในเบราว์เซอร์ของเหยื่อ</dd><dt>KEV</dt><dd>รายชื่อช่องโหว่ที่ CISA ยืนยันว่าถูกโจมตีจริงแล้ว</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html" rel="noopener" target="_blank">Microsoft Patches Record 1,329 Security Flaws as Hackers Actively Exploit Two of Them</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.splashtop.com/blog/patch-tuesday-december-2026" rel="noopener" target="_blank">Splashtop: December 2026 Patch Tuesday: Exchange and Azure zero-days</a> <span class="src">splashtop.com</span></li><li><a href="https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/" rel="noopener" target="_blank">BleepingComputer: Microsoft December 2026 Patch Tuesday fixes 1,541 flaws, four zero days</a> <span class="src">bleepingcomputer.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
