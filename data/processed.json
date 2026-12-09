@@ -602,6 +602,26 @@
       "status": "done",
       "slug": "2026-12-anthropic-bans-use-of-claude-ai-to",
       "at": "2026-12-09T06:47:45+00:00"
+    },
+    "https://thehackernews.com/2026/12/ivanti-sap-and-watchguard-patch.html": {
+      "status": "queued",
+      "slug": "2026-12-ivanti-sap-and-watchguard-patch",
+      "at": "2026-12-09T11:04:12+00:00"
+    },
+    "https://thehackernews.com/2026/12/microsoft-patches-record-1329-security.html": {
+      "status": "queued",
+      "slug": "2026-12-microsoft-patches-record-1329-security",
+      "at": "2026-12-09T11:04:12+00:00"
+    },
+    "https://thehackernews.com/2026/12/critical-microsoft-aspnet-flaw-enables.html": {
+      "status": "queued",
+      "slug": "2026-12-critical-microsoft-aspnet-flaw-enables",
+      "at": "2026-12-09T11:04:12+00:00"
+    },
+    "https://thehackernews.com/2026/12/iis2bleed-researchers-turn-75-rated.html": {
+      "status": "queued",
+      "slug": "2026-12-iis2bleed-researchers-turn-75-rated",
+      "at": "2026-12-09T11:04:12+00:00"
     }
   }
 }
