@@ -473,5 +473,30 @@
     "status": "awaiting_approval",
     "issue": 95,
     "at": "2026-12-10T06:48:43+00:00"
+  },
+  "2026-12-f5-warns-of-two-actively-exploited": {
+    "status": "awaiting_approval",
+    "issue": 96,
+    "at": "2026-12-10T12:50:36+00:00"
+  },
+  "2026-12-attackers-target-ivanti-itsm-just-one": {
+    "status": "awaiting_approval",
+    "issue": 97,
+    "at": "2026-12-10T12:50:37+00:00"
+  },
+  "2026-12-apache-patches-critical-http2-flaw-that": {
+    "status": "awaiting_approval",
+    "issue": 98,
+    "at": "2026-12-10T12:50:37+00:00"
+  },
+  "2026-12-hackers-turn-opencode-ai-coding-agent": {
+    "status": "awaiting_approval",
+    "issue": 99,
+    "at": "2026-12-10T12:50:38+00:00"
+  },
+  "2026-12-the-hackers-toolkit-is-already-on-your": {
+    "status": "awaiting_approval",
+    "issue": 100,
+    "at": "2026-12-10T12:50:38+00:00"
   }
 }
