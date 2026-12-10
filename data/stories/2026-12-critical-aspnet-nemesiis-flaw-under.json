@@ -1,0 +1,79 @@
+{
+  "title_th": "ช่องโหว่ NemesIIS ใน ASP.NET ถูกโจมตีหนัก กระทบเซิร์ฟเวอร์หลายพันเครื่อง",
+  "summary_th": "ช่องโหว่ร้ายแรง CVE-2026-142748 หรือ NemesIIS ใน ASP.NET บนเซิร์ฟเวอร์ IIS ของ Windows ถูกคนร้ายหลายกลุ่มโจมตีทันทีหลังรายละเอียดเผยแพร่ คนร้ายเจาะเซิร์ฟเวอร์ได้โดยไม่ต้องล็อกอิน แล้วฝัง web shell ขโมยกุญแจ และติดตั้งมัลแวร์ ผู้ดูแลระบบควรอัปเดตแพตช์ของ Microsoft และตรวจหาร่องรอยการถูกเจาะทันที",
+  "severity": "critical",
+  "tags": [
+    "ช่องโหว่",
+    "Windows Server",
+    "ASP.NET",
+    "ถูกโจมตีจริง"
+  ],
+  "what_happened": [
+    "Microsoft ออกแพตช์ประจำเดือนธันวาคม 2026 เพื่อปิดช่องโหว่ CVE-2026-142748 (คะแนน CVSS 9.8 จากเต็ม 10) ที่นักวิจัย Adam Kues จาก Searchlight Cyber ค้นพบ ช่องโหว่นี้อยู่ใน ASP.NET Framework ที่ทำงานบนเว็บเซิร์ฟเวอร์ IIS ของ Microsoft และได้ชื่อเล่นว่า NemesIIS",
+    "คนร้ายแค่ส่งคำขอเว็บที่ปลอมขึ้นมาไปยังเว็บแอป ASP.NET ที่มีช่องโหว่ ก็รันคำสั่งบนเซิร์ฟเวอร์ได้โดยไม่ต้องล็อกอิน ตาม Acronis ระบุ Windows Server ทุกรุ่นตั้งแต่ 2012 ถึง 2025 ที่เปิด IIS กับ ASP.NET บน .NET Framework 3.5 หรือ 4.x ได้รับผลกระทบ รวมถึงเครื่องที่ไม่มีใครจำได้ว่าเคยติดตั้งเว็บแอปไว้ เช่น Domain Controller หรือไฟล์เซิร์ฟเวอร์",
+    "หลังรายละเอียดและโค้ดทดลองเจาะ (PoC) เผยแพร่ออกมา การโจมตีก็เกิดขึ้นเป็นวงกว้างจากคนร้ายหลายกลุ่มในหลายสิบประเทศ Huntress รายงานว่าถึงบ่ายวันที่ 10 ธันวาคม มีเซิร์ฟเวอร์ถูกเจาะแล้ว 3,004 เครื่องใน 2,724 องค์กร",
+    "หลังเจาะเข้าไปได้ คนร้ายขโมย ASP.NET machine key (กุญแจที่ทำให้กลับเข้าเครื่องได้อีก แม้แพตช์แล้ว) ฝัง web shell ติดตั้งโปรแกรมขุดคริปโต XMRig โทรจันควบคุมเครื่องระยะไกล เครื่องมือ Cobalt Strike และพยายามปล่อยแรนซัมแวร์ Mallox บางกลุ่มยังดูเหมือนใช้ AI ช่วยโจมตีแบบอัตโนมัติ"
+  ],
+  "extra_details": [
+    "Huntress อธิบายว่าการโจมตีส่วนใหญ่ในช่วงแรกเป็นการสำรวจเครื่อง เช่น รันคำสั่ง whoami และ ipconfig แต่บางรายก็ถูกฝัง web shell และขโมย machine key ไปแล้ว web shell ที่วางไว้บนดิสก์จะยังอยู่แม้แพตช์และรีสตาร์ท IIS แล้ว Huntress ยังแนะนำให้ลงแพตช์รวมประจำเดือนธันวาคมด้วย เพื่อปิดช่องโหว่อีกตัวชื่อ iis2bleed (CVE-2026-145705) ที่อาจทำให้ machine key รั่วได้",
+    "Huntress ระบุว่า Searchlight Cyber แจ้ง Microsoft เมื่อ 2 ธันวาคม แพตช์ออก 8 ธันวาคม และการโจมตีเริ่มตั้งแต่ 9 ธันวาคม ส่วน CISA ของสหรัฐฯ ได้เพิ่มช่องโหว่นี้เข้ารายการช่องโหว่ที่ถูกโจมตีจริง (KEV) แล้ว ช่องโหว่นี้กระทบเฉพาะ ASP.NET แบบดั้งเดิมบน .NET Framework ส่วน ASP.NET Core ไม่ได้รับผลกระทบ"
+  ],
+  "who_affected": [
+    "องค์กรที่ใช้ Windows Server 2012 ถึง 2025 และเปิด IIS กับ ASP.NET บน .NET Framework 3.5 หรือ 4.x",
+    "เซิร์ฟเวอร์ที่เปิดให้เข้าถึงจากอินเทอร์เน็ต เช่น เว็บไซต์ พอร์ทัลรายงาน ระบบบัญชี และ Remote Desktop Gateway",
+    "เครื่องที่เปิด IIS ไว้โดยไม่รู้ตัว เช่น Domain Controller หรือไฟล์เซิร์ฟเวอร์",
+    "ผู้ใช้ทั่วไปไม่ได้รับผลโดยตรง แต่ข้อมูลอาจรั่วถ้าบริการที่ใช้อยู่ถูกเจาะ"
+  ],
+  "what_to_do": [
+    "ลงแพตช์ .NET Framework ของ Microsoft วันที่ 8 ธันวาคม 2026 แล้วรีบูตเครื่อง โดยเริ่มจากเซิร์ฟเวอร์ที่เปิดสู่อินเทอร์เน็ตก่อน",
+    "ถ้ายังแพตช์ไม่ได้ ให้จำกัดการเข้าถึงจากอินเทอร์เน็ต ตั้งกฎ WAF บล็อกรูปแบบการโจมตีที่รู้จัก หรือปิดบริการ IIS ที่ไม่ได้ใช้",
+    "ตรวจหาร่องรอยการถูกเจาะ เช่น ไฟล์ .aspx แปลกๆ บัญชีผู้ดูแลที่ขึ้นต้นด้วย svc_iis และโปรเซส w3wp.exe ที่เรียก cmd.exe หรือ PowerShell",
+    "ถ้าสงสัยว่าถูกเจาะ ให้แยกเครื่องออก เปลี่ยน machine key และรหัสผ่านบัญชีบริการทั้งหมด เพราะแพตช์อย่างเดียวไม่ได้ไล่คนร้ายออก",
+    "ผู้ใช้ทั่วไป: เปลี่ยนรหัสผ่านถ้าได้รับแจ้งว่าบริการที่ใช้ถูกเจาะ และระวังอีเมลหลอกที่อ้างเหตุการณ์นี้"
+  ],
+  "glossary": [
+    {
+      "term": "IIS",
+      "meaning": "โปรแกรมเว็บเซิร์ฟเวอร์ของ Microsoft ที่ใช้เปิดเว็บไซต์และเว็บแอปบน Windows Server"
+    },
+    {
+      "term": "Web Shell",
+      "meaning": "ไฟล์ที่คนร้ายแอบวางบนเว็บเซิร์ฟเวอร์ เพื่อสั่งงานเครื่องผ่านเว็บได้ตลอด"
+    },
+    {
+      "term": "Machine Key",
+      "meaning": "กุญแจลับของเว็บแอป ASP.NET ถ้าถูกขโมย คนร้ายอาจกลับเข้ามาได้อีกแม้แพตช์แล้ว"
+    }
+  ],
+  "card_lines": [
+    "NemesIIS ถูกโจมตีหนัก",
+    "เซิร์ฟเวอร์ ASP.NET",
+    "โดนเจาะหลายพันเครื่อง"
+  ],
+  "fb_caption": "🚨 ช่องโหว่ NemesIIS ใน ASP.NET กำลังถูกโจมตีหนัก!\n\n💥 คนร้ายเจาะ Windows Server ที่เปิด IIS ได้โดยไม่ต้องล็อกอิน (CVSS 9.8)\n🔑 ขโมย machine key ฝัง web shell และมัลแวร์ ถูกเจาะแล้วกว่า 3,000 เครื่อง\n✅ ลงแพตช์ .NET Framework ของ Microsoft แล้วรีบูตทันที และตรวจหาร่องรอยการถูกเจาะ",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "ช่องโหว่",
+    "Microsoft",
+    "WindowsServer"
+  ],
+  "references": [
+    {
+      "title": "Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET (Huntress)",
+      "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+    },
+    {
+      "title": "CrowdStrike Responds to Mass Opportunistic Exploitation of NemesIIS (CrowdStrike)",
+      "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/"
+    },
+    {
+      "title": "NemesIIS (CVE-2026-142748) FAQ: IIS and ASP.NET RCE (Tenable)",
+      "url": "https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework"
+    }
+  ],
+  "slug": "2026-12-critical-aspnet-nemesiis-flaw-under",
+  "source_url": "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html",
+  "source_title": "Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts",
+  "published": "2026-12-10T14:00:57+00:00",
+  "created": "2026-12-10T18:50:19+00:00"
+}

@@ -689,34 +689,34 @@
       "at": "2026-12-10T12:50:09+00:00"
     },
     "https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-critical-aspnet-nemesiis-flaw-under",
-      "at": "2026-12-10T16:45:06+00:00"
+      "at": "2026-12-10T18:50:19+00:00"
     },
     "https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-two-new-linux-tcpip-bugs-give-low",
-      "at": "2026-12-10T18:47:03+00:00"
+      "at": "2026-12-10T18:50:19+00:00"
     },
     "https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-python-library-with-238-million-monthly",
-      "at": "2026-12-10T18:47:03+00:00"
+      "at": "2026-12-10T18:50:19+00:00"
     },
     "https://thehackernews.com/2026/12/threatsday-nvidia-zero-click-rce-linux.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-threatsday-nvidia-zero-click-rce-linux",
-      "at": "2026-12-10T18:47:04+00:00"
+      "at": "2026-12-10T18:50:19+00:00"
     },
     "https://thehackernews.com/2026/12/palo-alto-networks-warns-of-exploited.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-palo-alto-networks-warns-of-exploited",
-      "at": "2026-12-10T18:47:04+00:00"
+      "at": "2026-12-10T18:50:19+00:00"
     },
     "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-critical-fortinet-flaw-allowing",
-      "at": "2026-12-10T18:47:04+00:00"
+      "at": "2026-12-10T18:50:19+00:00"
     }
   }
 }

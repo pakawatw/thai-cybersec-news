@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ไลบรารี Python ยอดนิยม orjson มีช่องโหว่ร้ายแรง ยังไม่มีแพตช์ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Trail of Bits และ OpenAI เปิดเผยช่องโหว่ 5 ตัวใน orjson ไลบรารีอ่านเขียน JSON ของ Python ที่มียอดดาวน์โหลดกว่า 238 ล้านครั้งต่อเดือน บางตัวอาจทำให้คนร้ายรันโค้ดหรือหลอกให้แอปอ่านข้อมูลผิดได้ ผู้ดูแลโปรเจกต์ยังไม่แก้ไข นักวิจัยจึงแนะนำให้เปลี่ยนไปใช้ไลบรารีอื่น">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ไลบรารี Python ยอดนิยม orjson มีช่องโหว่ร้ายแรง ยังไม่มีแพตช์">
+<meta property="og:description" content="Trail of Bits และ OpenAI เปิดเผยช่องโหว่ 5 ตัวใน orjson ไลบรารีอ่านเขียน JSON ของ Python ที่มียอดดาวน์โหลดกว่า 238 ล้านครั้งต่อเดือน บางตัวอาจทำให้คนร้ายรันโค้ดหรือหลอกให้แอปอ่านข้อมูลผิดได้ ผู้ดูแลโปรเจกต์ยังไม่แก้ไข นักวิจัยจึงแนะนำให้เปลี่ยนไปใช้ไลบรารีอื่น">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-python-library-with-238-million-monthly.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-python-library-with-238-million-monthly.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">11 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Python</span><span class="tag">Supply Chain</span><span class="tag">นักพัฒนา</span>
+  </div>
+  <h1>ไลบรารี Python ยอดนิยม orjson มีช่องโหว่ร้ายแรง ยังไม่มีแพตช์</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Trail of Bits และ OpenAI เปิดเผยช่องโหว่ 5 ตัวใน orjson ไลบรารีอ่านเขียน JSON ของ Python ที่มียอดดาวน์โหลดกว่า 238 ล้านครั้งต่อเดือน บางตัวอาจทำให้คนร้ายรันโค้ดหรือหลอกให้แอปอ่านข้อมูลผิดได้ ผู้ดูแลโปรเจกต์ยังไม่แก้ไข นักวิจัยจึงแนะนำให้เปลี่ยนไปใช้ไลบรารีอื่น</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-python-library-with-238-million-monthly.png" alt="ไลบรารี Python ยอดนิยม orjson มีช่องโหว่ร้ายแรง ยังไม่มีแพตช์" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>orjson เป็นไลบรารีสำหรับอ่านและเขียนข้อมูล JSON ใน Python ที่นิยมมาก มีแพ็กเกจกว่า 3,000 ตัวพึ่งพาโดยตรง และอีกราว 17,000 ตัวพึ่งพาทางอ้อม ล่าสุด Trail of Bits และ OpenAI พบช่องโหว่ 5 ตัวที่ยังไม่มีเวอร์ชันแก้ไข</p><p>ช่องโหว่ CVE-2026-111182 เกิดจากระบบแคชชื่อฟิลด์ที่ใช้ค่าแฮชแบบอ่อน คนร้ายจึงทำให้แอปอ่านข้อมูลผิดได้ ในการทดลอง token ล็อกอิน (JWT) ที่ลายเซ็นถูกต้อง ถูกอ่านเป็นผู้ใช้ทั่วไปใน json ปกติของ Python แต่ถูกอ่านเป็นผู้ดูแลระบบใน orjson และคำขอหนึ่งยังทำให้คำขอของผู้ใช้คนอื่นถูกอ่านผิดตามไปด้วย</p><p>อีก 3 ตัวเป็นช่องโหว่ล้นหน่วยความจำ (heap buffer overflow) ตอนแปลงข้อมูลเป็น JSON ผลมีตั้งแต่โปรแกรมล่ม ข้อมูลของคำขออื่นรั่ว ไปจนถึงรันโค้ดของคนร้าย ส่วนตัวที่ 5 อาจทำให้โปรแกรมล่มหรือข้อมูลรั่ว ถ้าแอปส่งข้อมูลที่ถูกคืนหน่วยความจำแล้วเข้าไป</p><p>นักวิจัยแจ้งผู้ดูแล orjson ตั้งแต่ 6 สิงหาคม แต่ได้คำตอบเพียงครั้งเดียวที่ไม่ยืนยันปัญหา ศูนย์ CERT/CC ก็แจ้งแยกแต่ไม่ได้รับคำตอบ ระหว่างนั้นยังมีเวอร์ชันใหม่ออกมาสองครั้งโดยไม่ได้แก้ไข ยังไม่มีรายงานว่ามีการโจมตีจริง</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>บล็อกของ Trail of Bits ระบุว่าทั้งสองทีมพบช่องโหว่แยกกันโดยใช้โมเดล AI GPT-5.6, GPT-6 และ GPT-6 Cyber และแนะนำให้ตรวจว่ามี orjson ติดมากับแพ็กเกจอื่นหรือไม่ด้วยคำสั่งอย่าง uv tree --frozen --invert --package orjson หรือ pip show orjson</p><p>Trail of Bits ทำ meteorjson ซึ่งเป็นสำเนาของ orjson 3.13 ที่แก้ช่องโหว่เหล่านี้แล้ว ใช้ได้ชั่วคราวโดยเปลี่ยน import และติดตั้ง meteorjson แทน บริษัทสัญญาว่าจะแก้ช่องโหว่ให้ถึง 31 พฤษภาคม 2027 เท่านั้น จึงควรวางแผนย้ายไปใช้ไลบรารีอื่นอย่างถาวร</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>แอปและบริการ Python ที่ใช้ orjson อ่านหรือเขียน JSON จากข้อมูลที่คนนอกควบคุมได้ เช่น API และเว็บแอป</li><li>orjson รุ่น 2.0.10 ถึง 3.13.0 (ช่องโหว่แต่ละตัวกระทบช่วงเวอร์ชันต่างกัน และการลดเวอร์ชันไม่ช่วย)</li><li>โปรเจกต์ที่ได้ orjson ติดมาทางอ้อมจากแพ็กเกจอื่น</li><li>ผู้ใช้ทั่วไปไม่ต้องทำอะไร แต่บริการที่ใช้อยู่อาจได้รับผลกระทบ</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ค้นหา orjson ในไฟล์ dependency, lockfile และ container image รวมถึงที่ติดมาทางอ้อม</li><li>ย้ายการอ่านเขียน JSON ที่มาจากข้อมูลภายนอกไปใช้ json ของ Python หรือ pydantic_core แล้วทดสอบให้ดี เพราะพฤติกรรมต่างกัน</li><li>ถ้าย้ายทันทีไม่ได้ ให้ใช้ meteorjson ชั่วคราว และวางแผนย้ายให้เสร็จก่อนสิ้นเดือนพฤษภาคม 2027</li><li>ระหว่างนี้ตรวจข้อมูลก่อนแปลงเป็น JSON ให้เข้มงวด จำกัดความลึกของข้อมูลซ้อนไม่เกิน 200 ชั้น และรันด้วยสิทธิ์ต่ำที่สุด</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>ไลบรารี (Library)</dt><dd>ชุดโค้ดสำเร็จรูปที่นักพัฒนานำมาใช้ในโปรแกรมของตัวเอง</dd><dt>JSON</dt><dd>รูปแบบข้อมูลยอดนิยมที่เว็บและแอปใช้รับส่งข้อมูลกัน</dd><dt>JWT</dt><dd>token ที่ใช้ยืนยันตัวตนหลังล็อกอิน มีลายเซ็นกันการปลอมแปลง</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/python-library-with-238-million-monthly.html" rel="noopener" target="_blank">Python Library With 238 Million Monthly Downloads Has Unpatched Code Execution Flaws</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/" rel="noopener" target="_blank">Unpatched critical vulnerabilities in orjson (Trail of Bits)</a> <span class="src">blog.trailofbits.com</span></li><li><a href="https://www.cve.org/CVERecord?id=CVE-2026-111182" rel="noopener" target="_blank">CVE Record: CVE-2026-111182 (CVE.org)</a> <span class="src">cve.org</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

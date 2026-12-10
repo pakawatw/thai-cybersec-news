@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ช่องโหว่ NemesIIS ใน ASP.NET ถูกโจมตีหนัก กระทบเซิร์ฟเวอร์หลายพันเครื่อง | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="ช่องโหว่ร้ายแรง CVE-2026-142748 หรือ NemesIIS ใน ASP.NET บนเซิร์ฟเวอร์ IIS ของ Windows ถูกคนร้ายหลายกลุ่มโจมตีทันทีหลังรายละเอียดเผยแพร่ คนร้ายเจาะเซิร์ฟเวอร์ได้โดยไม่ต้องล็อกอิน แล้วฝัง web shell ขโมยกุญแจ และติดตั้งมัลแวร์ ผู้ดูแลระบบควรอัปเดตแพตช์ของ Microsoft และตรวจหาร่องรอยการถูกเจาะทันที">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ช่องโหว่ NemesIIS ใน ASP.NET ถูกโจมตีหนัก กระทบเซิร์ฟเวอร์หลายพันเครื่อง">
+<meta property="og:description" content="ช่องโหว่ร้ายแรง CVE-2026-142748 หรือ NemesIIS ใน ASP.NET บนเซิร์ฟเวอร์ IIS ของ Windows ถูกคนร้ายหลายกลุ่มโจมตีทันทีหลังรายละเอียดเผยแพร่ คนร้ายเจาะเซิร์ฟเวอร์ได้โดยไม่ต้องล็อกอิน แล้วฝัง web shell ขโมยกุญแจ และติดตั้งมัลแวร์ ผู้ดูแลระบบควรอัปเดตแพตช์ของ Microsoft และตรวจหาร่องรอยการถูกเจาะทันที">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-critical-aspnet-nemesiis-flaw-under.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-critical-aspnet-nemesiis-flaw-under.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">10 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Windows Server</span><span class="tag">ASP.NET</span><span class="tag">ถูกโจมตีจริง</span>
+  </div>
+  <h1>ช่องโหว่ NemesIIS ใน ASP.NET ถูกโจมตีหนัก กระทบเซิร์ฟเวอร์หลายพันเครื่อง</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>ช่องโหว่ร้ายแรง CVE-2026-142748 หรือ NemesIIS ใน ASP.NET บนเซิร์ฟเวอร์ IIS ของ Windows ถูกคนร้ายหลายกลุ่มโจมตีทันทีหลังรายละเอียดเผยแพร่ คนร้ายเจาะเซิร์ฟเวอร์ได้โดยไม่ต้องล็อกอิน แล้วฝัง web shell ขโมยกุญแจ และติดตั้งมัลแวร์ ผู้ดูแลระบบควรอัปเดตแพตช์ของ Microsoft และตรวจหาร่องรอยการถูกเจาะทันที</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-critical-aspnet-nemesiis-flaw-under.png" alt="ช่องโหว่ NemesIIS ใน ASP.NET ถูกโจมตีหนัก กระทบเซิร์ฟเวอร์หลายพันเครื่อง" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Microsoft ออกแพตช์ประจำเดือนธันวาคม 2026 เพื่อปิดช่องโหว่ CVE-2026-142748 (คะแนน CVSS 9.8 จากเต็ม 10) ที่นักวิจัย Adam Kues จาก Searchlight Cyber ค้นพบ ช่องโหว่นี้อยู่ใน ASP.NET Framework ที่ทำงานบนเว็บเซิร์ฟเวอร์ IIS ของ Microsoft และได้ชื่อเล่นว่า NemesIIS</p><p>คนร้ายแค่ส่งคำขอเว็บที่ปลอมขึ้นมาไปยังเว็บแอป ASP.NET ที่มีช่องโหว่ ก็รันคำสั่งบนเซิร์ฟเวอร์ได้โดยไม่ต้องล็อกอิน ตาม Acronis ระบุ Windows Server ทุกรุ่นตั้งแต่ 2012 ถึง 2025 ที่เปิด IIS กับ ASP.NET บน .NET Framework 3.5 หรือ 4.x ได้รับผลกระทบ รวมถึงเครื่องที่ไม่มีใครจำได้ว่าเคยติดตั้งเว็บแอปไว้ เช่น Domain Controller หรือไฟล์เซิร์ฟเวอร์</p><p>หลังรายละเอียดและโค้ดทดลองเจาะ (PoC) เผยแพร่ออกมา การโจมตีก็เกิดขึ้นเป็นวงกว้างจากคนร้ายหลายกลุ่มในหลายสิบประเทศ Huntress รายงานว่าถึงบ่ายวันที่ 10 ธันวาคม มีเซิร์ฟเวอร์ถูกเจาะแล้ว 3,004 เครื่องใน 2,724 องค์กร</p><p>หลังเจาะเข้าไปได้ คนร้ายขโมย ASP.NET machine key (กุญแจที่ทำให้กลับเข้าเครื่องได้อีก แม้แพตช์แล้ว) ฝัง web shell ติดตั้งโปรแกรมขุดคริปโต XMRig โทรจันควบคุมเครื่องระยะไกล เครื่องมือ Cobalt Strike และพยายามปล่อยแรนซัมแวร์ Mallox บางกลุ่มยังดูเหมือนใช้ AI ช่วยโจมตีแบบอัตโนมัติ</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Huntress อธิบายว่าการโจมตีส่วนใหญ่ในช่วงแรกเป็นการสำรวจเครื่อง เช่น รันคำสั่ง whoami และ ipconfig แต่บางรายก็ถูกฝัง web shell และขโมย machine key ไปแล้ว web shell ที่วางไว้บนดิสก์จะยังอยู่แม้แพตช์และรีสตาร์ท IIS แล้ว Huntress ยังแนะนำให้ลงแพตช์รวมประจำเดือนธันวาคมด้วย เพื่อปิดช่องโหว่อีกตัวชื่อ iis2bleed (CVE-2026-145705) ที่อาจทำให้ machine key รั่วได้</p><p>Huntress ระบุว่า Searchlight Cyber แจ้ง Microsoft เมื่อ 2 ธันวาคม แพตช์ออก 8 ธันวาคม และการโจมตีเริ่มตั้งแต่ 9 ธันวาคม ส่วน CISA ของสหรัฐฯ ได้เพิ่มช่องโหว่นี้เข้ารายการช่องโหว่ที่ถูกโจมตีจริง (KEV) แล้ว ช่องโหว่นี้กระทบเฉพาะ ASP.NET แบบดั้งเดิมบน .NET Framework ส่วน ASP.NET Core ไม่ได้รับผลกระทบ</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ใช้ Windows Server 2012 ถึง 2025 และเปิด IIS กับ ASP.NET บน .NET Framework 3.5 หรือ 4.x</li><li>เซิร์ฟเวอร์ที่เปิดให้เข้าถึงจากอินเทอร์เน็ต เช่น เว็บไซต์ พอร์ทัลรายงาน ระบบบัญชี และ Remote Desktop Gateway</li><li>เครื่องที่เปิด IIS ไว้โดยไม่รู้ตัว เช่น Domain Controller หรือไฟล์เซิร์ฟเวอร์</li><li>ผู้ใช้ทั่วไปไม่ได้รับผลโดยตรง แต่ข้อมูลอาจรั่วถ้าบริการที่ใช้อยู่ถูกเจาะ</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ลงแพตช์ .NET Framework ของ Microsoft วันที่ 8 ธันวาคม 2026 แล้วรีบูตเครื่อง โดยเริ่มจากเซิร์ฟเวอร์ที่เปิดสู่อินเทอร์เน็ตก่อน</li><li>ถ้ายังแพตช์ไม่ได้ ให้จำกัดการเข้าถึงจากอินเทอร์เน็ต ตั้งกฎ WAF บล็อกรูปแบบการโจมตีที่รู้จัก หรือปิดบริการ IIS ที่ไม่ได้ใช้</li><li>ตรวจหาร่องรอยการถูกเจาะ เช่น ไฟล์ .aspx แปลกๆ บัญชีผู้ดูแลที่ขึ้นต้นด้วย svc_iis และโปรเซส w3wp.exe ที่เรียก cmd.exe หรือ PowerShell</li><li>ถ้าสงสัยว่าถูกเจาะ ให้แยกเครื่องออก เปลี่ยน machine key และรหัสผ่านบัญชีบริการทั้งหมด เพราะแพตช์อย่างเดียวไม่ได้ไล่คนร้ายออก</li><li>ผู้ใช้ทั่วไป: เปลี่ยนรหัสผ่านถ้าได้รับแจ้งว่าบริการที่ใช้ถูกเจาะ และระวังอีเมลหลอกที่อ้างเหตุการณ์นี้</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>IIS</dt><dd>โปรแกรมเว็บเซิร์ฟเวอร์ของ Microsoft ที่ใช้เปิดเว็บไซต์และเว็บแอปบน Windows Server</dd><dt>Web Shell</dt><dd>ไฟล์ที่คนร้ายแอบวางบนเว็บเซิร์ฟเวอร์ เพื่อสั่งงานเครื่องผ่านเว็บได้ตลอด</dd><dt>Machine Key</dt><dd>กุญแจลับของเว็บแอป ASP.NET ถ้าถูกขโมย คนร้ายอาจกลับเข้ามาได้อีกแม้แพตช์แล้ว</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/critical-aspnet-nemesiis-flaw-under.html" rel="noopener" target="_blank">Critical ASP.NET NemesIIS Flaw Under Mass Exploitation, Impacting Over 2,200 Hosts</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet" rel="noopener" target="_blank">Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET (Huntress)</a> <span class="src">huntress.com</span></li><li><a href="https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/" rel="noopener" target="_blank">CrowdStrike Responds to Mass Opportunistic Exploitation of NemesIIS (CrowdStrike)</a> <span class="src">crowdstrike.com</span></li><li><a href="https://www.tenable.com/blog/cve-2026-142748-nemesiis-faq-remote-code-execution-in-microsoft-iis-asp-net-framework" rel="noopener" target="_blank">NemesIIS (CVE-2026-142748) FAQ: IIS and ASP.NET RCE (Tenable)</a> <span class="src">tenable.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

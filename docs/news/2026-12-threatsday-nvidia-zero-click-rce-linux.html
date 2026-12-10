@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สรุปข่าวไซเบอร์: ช่องโหว่ NVIDIA, มัลแวร์ Linux กลับมา, ตัวปิดแอนตี้ไวรัส | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="สรุปข่าวไซเบอร์ประจำสัปดาห์ ทั้งช่องโหว่ร้ายแรงใน NVIDIA CUDA-Quantum ที่เจาะได้โดยไม่ต้องคลิก มัลแวร์ Linux ชื่อ Mélofée ที่กลับมาพร้อมความสามารถซ่อนตัว แก๊งแรนซัมแวร์ที่ใช้ไดรเวอร์มีลายเซ็นของ Microsoft ปิดโปรแกรมป้องกัน และมัลแวร์ที่ใช้ AI ช่วยตัดสินใจโจมตี">
+<meta property="og:type" content="article">
+<meta property="og:title" content="สรุปข่าวไซเบอร์: ช่องโหว่ NVIDIA, มัลแวร์ Linux กลับมา, ตัวปิดแอนตี้ไวรัส">
+<meta property="og:description" content="สรุปข่าวไซเบอร์ประจำสัปดาห์ ทั้งช่องโหว่ร้ายแรงใน NVIDIA CUDA-Quantum ที่เจาะได้โดยไม่ต้องคลิก มัลแวร์ Linux ชื่อ Mélofée ที่กลับมาพร้อมความสามารถซ่อนตัว แก๊งแรนซัมแวร์ที่ใช้ไดรเวอร์มีลายเซ็นของ Microsoft ปิดโปรแกรมป้องกัน และมัลแวร์ที่ใช้ AI ช่วยตัดสินใจโจมตี">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-threatsday-nvidia-zero-click-rce-linux.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-threatsday-nvidia-zero-click-rce-linux.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">11 ธ.ค. 2569</span>
+    <span class="tag">สรุปข่าว</span><span class="tag">ช่องโหว่</span><span class="tag">มัลแวร์</span><span class="tag">Ransomware</span>
+  </div>
+  <h1>สรุปข่าวไซเบอร์: ช่องโหว่ NVIDIA, มัลแวร์ Linux กลับมา, ตัวปิดแอนตี้ไวรัส</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>สรุปข่าวไซเบอร์ประจำสัปดาห์ ทั้งช่องโหว่ร้ายแรงใน NVIDIA CUDA-Quantum ที่เจาะได้โดยไม่ต้องคลิก มัลแวร์ Linux ชื่อ Mélofée ที่กลับมาพร้อมความสามารถซ่อนตัว แก๊งแรนซัมแวร์ที่ใช้ไดรเวอร์มีลายเซ็นของ Microsoft ปิดโปรแกรมป้องกัน และมัลแวร์ที่ใช้ AI ช่วยตัดสินใจโจมตี</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-threatsday-nvidia-zero-click-rce-linux.png" alt="สรุปข่าวไซเบอร์: ช่องโหว่ NVIDIA, มัลแวร์ Linux กลับมา, ตัวปิดแอนตี้ไวรัส" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>NVIDIA แก้ช่องโหว่ CVE-2026-24224 (คะแนน CVSS 9.8) ใน CUDA-Quantum ซึ่งตั้งชื่อว่า QuantumRift คนร้ายที่เชื่อมต่อผ่านเครือข่ายส่งโค้ดเข้าไปรันคำสั่งบนเครื่องได้ โดยไม่ต้องล็อกอินและไม่ต้องให้ใครคลิก นอกจากนี้ Huntress ยังพบคนร้ายใช้บัญชีผู้ดูแล Drupal ฝัง web shell แล้วตั้งหน้าเว็บปลอมขโมยรหัส Microsoft 365 บนโดเมนจริงของเหยื่อเอง</p><p>มัลแวร์ Linux ชื่อ Mélofée กลับมาในรุ่นใหม่ที่แบ่งเป็นโมดูลและซ่อนตัวด้วย kernel rootkit มีความเชื่อมโยงกับกลุ่มแฮกเกอร์จีนอย่าง FamousSparrow ส่วนโปรแกรมอ่าน PDF ชื่อ QuartzLine ที่แพร่ผ่านโฆษณา Google ก็แอบฝัง backdoor และเปลี่ยนเครื่องมือค้นหาของ Chrome</p><p>Symantec รายงานว่าแก๊งแรนซัมแวร์ Emperador ใช้เครื่องมือ SystemKiller ที่โหลดไดรเวอร์ซึ่งมีลายเซ็นของ Microsoft เพื่อปิดโปรแกรมความปลอดภัยจากผู้ผลิตกว่า 30 ราย ขณะที่ Nestlé ยืนยันว่ามีผู้เข้าถึงข้อมูลบางส่วนของพนักงาน ผู้บริโภค และคู่ค้าโดยไม่ได้รับอนุญาต หลังมีแก๊งแรนซัมแวร์สองกลุ่มอ้างว่าเจาะได้</p><p>ด้าน AI มีมัลแวร์ที่ใช้โมเดลภาษา (LLM) ช่วยตัดสินใจว่าจะขโมยข้อมูลหรือโจมตีอะไร เช่น Neural Override และมัลแวร์ขโมยกระเป๋าคริปโตเขียนด้วย Rust ขณะที่สถาบัน AISI ของอังกฤษพบว่าโมเดลแบบเปิด Kimi K3.1 Pro โจมตีเครือข่ายจำลองได้ใกล้เคียงโมเดลชั้นนำ นอกจากนี้ยังมีการโจมตีผ่านอัปเดตซอฟต์แวร์ของ DEUTZ ที่ส่งมัลแวร์ขโมยรหัสชื่อ ZZStealer</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>SecurityOnline รายงานว่า NVIDIA แก้ช่องโหว่รวม 19 ตัวในรอบนี้ ครอบคลุม CUDA-Quantum, NemoClaw, Isaac Lab และ NeMo Automodel ช่องโหว่ใน CUDA-Quantum กระทบทุกรุ่นจนถึง 0.14.2 และยังไม่มีรายงานการโจมตีจริง</p><p>CyberScoop รายงานว่า SystemKiller ทำงานในระดับ kernel เพื่อปิดโปรแกรมป้องกันก่อนเข้ารหัสไฟล์ เทคนิคนี้เรียกว่า BYOVD คือนำไดรเวอร์ที่มีลายเซ็นถูกต้องแต่มีช่องโหว่มาใช้ ทำให้ระบบยอมโหลดโดยไม่สงสัย</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>นักวิจัยและองค์กรที่ใช้ NVIDIA CUDA-Quantum และซอฟต์แวร์ AI อื่นของ NVIDIA</li><li>เซิร์ฟเวอร์ Linux ที่อาจถูกฝังมัลแวร์ซ่อนตัว</li><li>องค์กรที่ใช้ Windows ซึ่งเป็นเป้าของแก๊งแรนซัมแวร์และมัลแวร์ขโมยข้อมูล</li><li>ผู้ใช้ทั่วไปที่ดาวน์โหลดโปรแกรมจากโฆษณาหรือถือกระเป๋าคริปโต</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต CUDA-Quantum และซอฟต์แวร์ NVIDIA ตามประกาศความปลอดภัยของ NVIDIA และอย่าเปิดบริการ REST ให้คนนอกเข้าถึง</li><li>องค์กร: เปิดใช้รายการบล็อกไดรเวอร์ที่มีช่องโหว่ของ Microsoft และเฝ้าระวังการปิดโปรแกรมความปลอดภัยโดยไม่มีเหตุผล</li><li>ใช้การยืนยันตัวตนหลายขั้นตอน (MFA) กับบัญชีผู้ดูแลเว็บไซต์และ Microsoft 365</li><li>ผู้ใช้ทั่วไป: ดาวน์โหลดโปรแกรมจากเว็บทางการเท่านั้น ไม่ใช่จากโฆษณา และระวังคนที่อ้างเป็นฝ่ายไอทีทักมาใน Teams</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Zero-click</dt><dd>การโจมตีที่เหยื่อไม่ต้องคลิกหรือทำอะไรเลยก็โดนเจาะได้</dd><dt>BYOVD</dt><dd>เทคนิคที่คนร้ายนำไดรเวอร์ถูกกฎหมายแต่มีช่องโหว่มาใช้ เพื่อได้สิทธิ์ระดับลึกของระบบ</dd><dt>Rootkit</dt><dd>มัลแวร์ที่ซ่อนตัวลึกในระบบ ทำให้ตรวจจับได้ยาก</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/threatsday-nvidia-zero-click-rce-linux.html" rel="noopener" target="_blank">ThreatsDay: NVIDIA Zero-Click RCE, Linux Backdoor Returns, Antivirus-Killing Driver + 18 More Stories</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://securityonline.info/nvidia-ai-software-vulnerabilities-cve-2026-24224/" rel="noopener" target="_blank">NVIDIA Fixes 19 Flaws, CUDA-Quantum CVE-2026-24224 (SecurityOnline)</a> <span class="src">securityonline.info</span></li><li><a href="https://www.cve.org/CVERecord?id=CVE-2026-24224" rel="noopener" target="_blank">CVE Record: CVE-2026-24224 (CVE.org)</a> <span class="src">cve.org</span></li><li><a href="https://cyberscoop.com/systemkiller-byovd-tool-emperador-ransomware-symantec/" rel="noopener" target="_blank">Emerging ransomware gang uses custom tool to take out security software (CyberScoop)</a> <span class="src">cyberscoop.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

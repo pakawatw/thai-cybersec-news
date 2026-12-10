@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>พบช่องโหว่ใหม่ 2 ตัวใน Linux ให้ผู้ใช้ธรรมดายกระดับเป็น root ได้ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="นักวิจัยเปิดเผยช่องโหว่ 2 ตัวในส่วนเครือข่าย TCP/IP ของ Linux kernel ที่ให้ผู้ใช้สิทธิ์ต่ำบนเครื่องยกระดับตัวเองเป็น root ได้ และมีโค้ดทดลองเจาะเผยแพร่แล้ว ผู้ดูแลระบบควรอัปเดต kernel และรีบูต โดยเฉพาะเซิร์ฟเวอร์ที่มีหลายผู้ใช้และเครื่องที่รัน container">
+<meta property="og:type" content="article">
+<meta property="og:title" content="พบช่องโหว่ใหม่ 2 ตัวใน Linux ให้ผู้ใช้ธรรมดายกระดับเป็น root ได้">
+<meta property="og:description" content="นักวิจัยเปิดเผยช่องโหว่ 2 ตัวในส่วนเครือข่าย TCP/IP ของ Linux kernel ที่ให้ผู้ใช้สิทธิ์ต่ำบนเครื่องยกระดับตัวเองเป็น root ได้ และมีโค้ดทดลองเจาะเผยแพร่แล้ว ผู้ดูแลระบบควรอัปเดต kernel และรีบูต โดยเฉพาะเซิร์ฟเวอร์ที่มีหลายผู้ใช้และเครื่องที่รัน container">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-two-new-linux-tcpip-bugs-give-low.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-two-new-linux-tcpip-bugs-give-low.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">10 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Linux</span><span class="tag">ยกระดับสิทธิ์</span>
+  </div>
+  <h1>พบช่องโหว่ใหม่ 2 ตัวใน Linux ให้ผู้ใช้ธรรมดายกระดับเป็น root ได้</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>นักวิจัยเปิดเผยช่องโหว่ 2 ตัวในส่วนเครือข่าย TCP/IP ของ Linux kernel ที่ให้ผู้ใช้สิทธิ์ต่ำบนเครื่องยกระดับตัวเองเป็น root ได้ และมีโค้ดทดลองเจาะเผยแพร่แล้ว ผู้ดูแลระบบควรอัปเดต kernel และรีบูต โดยเฉพาะเซิร์ฟเวอร์ที่มีหลายผู้ใช้และเครื่องที่รัน container</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-two-new-linux-tcpip-bugs-give-low.png" alt="พบช่องโหว่ใหม่ 2 ตัวใน Linux ให้ผู้ใช้ธรรมดายกระดับเป็น root ได้" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>นักวิจัย Hyunwoo Kim เปิดเผยช่องโหว่ CVE-2026-143204 และ CVE-2026-143466 (คะแนน CVSS 7.8 ทั้งคู่) ในโค้ด TCP/IP ของ Linux kernel ภายใต้ชื่อ Use-After-Rebirth ช่องโหว่ทำให้ผู้ใช้ธรรมดาบนเครื่องได้สิทธิ์ root ซึ่งเป็นสิทธิ์สูงสุด</p><p>ต้นเหตุคือ socket (ช่องทางที่โปรแกรมใช้รับส่งข้อมูลเครือข่าย) ยังจำสถานะเก่าไว้หลังเปลี่ยนบทบาท ทำให้ระบบไปใช้หน่วยความจำที่คืนไปแล้ว (use-after-free) การโจมตีนี้ไม่ต้องใช้ user namespace ซึ่งผู้ดูแลมักปิดไว้เพื่อป้องกัน จึงใช้วิธีนั้นป้องกันไม่ได้</p><p>นักวิจัยเผยแพร่โค้ดเจาะที่ได้ root บน Ubuntu 26.04 และบอกว่าใช้หนีออกจาก container ได้ รวมทั้งทำให้แอปธรรมดาได้ root บน Samsung Galaxy S26 Ultra ที่ใช้ One UI 9.5 beta แต่ผลเหล่านี้ยังไม่มีใครยืนยันแยก และโค้ดของ Android ยังไม่เปิดเผย</p><p>Linux kernel ออกแพตช์แล้ว Debian ออกอัปเดตแล้ว (Debian 12 รุ่น 6.1.194-1 และ Debian 13 รุ่น 6.12.121-1) แต่ Ubuntu ยังไม่มีแพ็กเกจแก้ไขในตอนที่ข่าวเผยแพร่ Red Hat ประเมินความรุนแรงเพียงปานกลาง และยังไม่พบการโจมตีจริง</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>โพสต์ของนักวิจัยในรายชื่ออีเมล oss-security อธิบายว่าช่องโหว่แรกเกิดเมื่อ TCP socket ถูกสลับระหว่างบทบาทรอรับการเชื่อมต่อกับบทบาทเชื่อมต่อออก ส่วนช่องโหว่ที่สองเกิดจากการแปลง socket IPv6 เป็น IPv4 ด้วยตัวเลือก IPV6_ADDRFORM</p><p>แพตช์ทั้งสองเปลี่ยนพฤติกรรมของ kernel ต่อโปรแกรม โดยบล็อกการสลับบทบาทของ socket แบบเดิม และตัดตัวเลือก IPV6_ADDRFORM ออก โปรแกรมเก่าที่พึ่งพาสิ่งเหล่านี้จึงต้องแก้ไข รายละเอียดทางเทคนิคและโค้ดอยู่ใน GitHub ของนักวิจัย</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>เซิร์ฟเวอร์และเครื่อง Linux ที่ยังไม่อัปเดต kernel โดยเฉพาะเครื่องที่มีหลายผู้ใช้</li><li>เครื่องที่รัน container และระบบ CI ที่รันโค้ดที่ไม่น่าไว้ใจ</li><li>ผู้ที่ยังใช้ kernel สาย 5.10 และ 5.15 ที่หมดระยะซัพพอร์ตแล้ว</li><li>ผู้ใช้ Android บางรุ่นที่อาจได้รับผลถ้าติดตั้งแอปอันตราย (ยังไม่ยืนยันแยก)</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต kernel เป็นรุ่นที่แก้ทั้งสองช่องโหว่ แล้วรีบูตและตรวจว่าเครื่องใช้ kernel ใหม่จริง</li><li>ให้ความสำคัญกับเซิร์ฟเวอร์หลายผู้ใช้ เครื่องที่รัน container และ CI ก่อน</li><li>ผู้ที่ใช้ kernel 5.10 หรือ 5.15 ควรย้ายไปสายที่ยังซัพพอร์ต หรือ kernel ของผู้ผลิตที่ backport แพตช์แล้ว</li><li>ผู้ใช้ Android: อัปเดตเครื่องเมื่อมีแพตช์ และติดตั้งแอปจากแหล่งที่เชื่อถือได้เท่านั้น</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Kernel</dt><dd>แกนกลางของระบบปฏิบัติการที่ควบคุมหน่วยความจำ ฮาร์ดแวร์ และเครือข่าย</dd><dt>Root</dt><dd>บัญชีที่มีสิทธิ์สูงสุดบน Linux ทำได้ทุกอย่างบนเครื่อง</dd><dt>Use-After-Free</dt><dd>บั๊กที่โปรแกรมไปใช้หน่วยความจำที่คืนไปแล้ว คนร้ายอาจใช้ควบคุมระบบได้</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/two-new-linux-tcpip-bugs-give-low.html" rel="noopener" target="_blank">Two New Linux TCP/IP Bugs Give a Low-Privilege Account Root Without a User Namespace</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.openwall.com/lists/oss-security/2026/12/09/12" rel="noopener" target="_blank">Use-After-Rebirth: A Past-Life LPE Bug Class in TCP/IP (oss-security)</a> <span class="src">openwall.com</span></li><li><a href="https://github.com/V4bel/UAR" rel="noopener" target="_blank">V4bel/UAR technical write-up (GitHub)</a> <span class="src">github.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

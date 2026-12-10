@@ -1,0 +1,73 @@
+{
+  "title_th": "Fortinet เตือนช่องโหว่ร้ายแรงใน FortiManager ถูกโจมตีจริงแล้ว",
+  "summary_th": "Fortinet เปิดเผยว่าช่องโหว่ CVE-2026-147577 ใน FortiManager และ FortiAnalyzer ถูกคนร้ายโจมตีจริงแล้ว ช่องโหว่นี้ให้คนร้ายข้ามการล็อกอินและสั่งรันคำสั่งบนอุปกรณ์ได้ องค์กรที่ใช้อุปกรณ์เหล่านี้ควรอัปเดตเวอร์ชันและตรวจหาร่องรอยทันที",
+  "severity": "critical",
+  "tags": [
+    "ช่องโหว่",
+    "Fortinet",
+    "ถูกโจมตีจริง"
+  ],
+  "what_happened": [
+    "Fortinet แจ้งว่าช่องโหว่ CVE-2026-147577 (คะแนน CVSS 9.6) ถูกนำไปโจมตีจริงแล้ว ช่องโหว่อยู่ในหน้าจัดการของ FortiManager และ FortiAnalyzer ซึ่งเป็นระบบที่องค์กรใช้ควบคุมและเก็บ log ของอุปกรณ์ Fortinet ทั้งหมด",
+    "ปัญหาคือระบบตรวจสอบตัวตนผิดพลาด ทำให้คนร้ายที่ไม่ได้ล็อกอินส่งคำขอ HTTP หรือ HTTPS ที่ปลอมขึ้นมา แล้วรันโค้ดหรือคำสั่งบนอุปกรณ์ได้",
+    "Fortinet เปิดเผยหมายเลข IP ของคนร้าย 4 รายการ และบอกว่าสัญญาณของการถูกเจาะคือไฟล์ชื่อ /tmp/a_auth_keys.bak ผู้ดูแลตรวจได้ด้วยคำสั่ง diagnose system filesystem list tmp",
+    "CISA ของสหรัฐฯ เพิ่มช่องโหว่นี้เข้ารายการ KEV และสั่งหน่วยงานรัฐบาลกลางให้แพตช์ภายใน 13 ธันวาคม 2026 นอกจากนี้ Fortinet ยังแก้ช่องโหว่ร้ายแรงอีกตัว CVE-2026-149137 (CVSS 9.8) ในผลิตภัณฑ์กลุ่มเดียวกัน และ CVE-2026-142383 (CVSS 9.8) ใน FortiWeb"
+  ],
+  "extra_details": [
+    "BleepingComputer รายงานว่าทีมความปลอดภัยของ Fortinet เป็นผู้พบช่องโหว่นี้เอง และ Fortinet ยืนยันการโจมตีบน FortiManager แต่ยังไม่บอกว่า FortiAnalyzer ถูกโจมตีด้วยหรือไม่ รวมถึงยังไม่ตอบว่าการโจมตีเริ่มเมื่อไหร่และกว้างแค่ไหน",
+    "Help Net Security รายงานว่าในช่วงเดียวกัน Fortinet, F5 และ Palo Alto Networks ต่างยืนยันว่าผลิตภัณฑ์ของตนถูกโจมตีจริง แสดงว่าอุปกรณ์ด้านเครือข่ายและความปลอดภัยยังเป็นเป้าหมายหลักของคนร้าย"
+  ],
+  "who_affected": [
+    "FortiManager และ FortiAnalyzer รุ่น 8.0.1 ถึง 8.0.2 และ 7.6.8",
+    "FortiManager Cloud และ FortiAnalyzer Cloud รุ่นเดียวกัน",
+    "องค์กรที่เปิดหน้าจัดการของอุปกรณ์เหล่านี้ให้เข้าถึงจากอินเทอร์เน็ต",
+    "ผู้ใช้ทั่วไปไม่ได้รับผลโดยตรง"
+  ],
+  "what_to_do": [
+    "อัปเดตเป็นรุ่น 8.0.3 ขึ้นไป หรือ 7.6.9 ขึ้นไป ตามสายเวอร์ชันที่ใช้อยู่",
+    "ถ้ายังอัปเดตไม่ได้ ให้ตั้ง trusted hosts สำหรับผู้ดูแลทุกคน เพิ่ม local-in policy ให้เข้าได้เฉพาะ IP ของผู้ดูแล หรือปิดหน้าจัดการผ่าน HTTP/HTTPS",
+    "ตรวจหาไฟล์ /tmp/a_auth_keys.bak และตรวจ log หาการเชื่อมต่อจาก IP ที่ Fortinet ประกาศ",
+    "ถ้าพบร่องรอย ให้ถือว่าอุปกรณ์ถูกเจาะ แจ้งทีมรับมือเหตุการณ์ และเปลี่ยนรหัสผ่านบัญชีผู้ดูแลทั้งหมด"
+  ],
+  "glossary": [
+    {
+      "term": "FortiManager",
+      "meaning": "ระบบกลางสำหรับตั้งค่าและควบคุมไฟร์วอลล์ Fortinet หลายเครื่องพร้อมกัน"
+    },
+    {
+      "term": "Authentication Bypass",
+      "meaning": "ช่องโหว่ที่ทำให้คนร้ายข้ามขั้นตอนล็อกอินได้ โดยไม่ต้องรู้รหัสผ่าน"
+    },
+    {
+      "term": "KEV",
+      "meaning": "รายการช่องโหว่ที่ CISA ยืนยันว่าถูกโจมตีจริงแล้ว ควรแก้ไขเป็นอันดับแรก"
+    }
+  ],
+  "card_lines": [
+    "Fortinet เตือน",
+    "FortiManager",
+    "ถูกโจมตีจริงแล้ว"
+  ],
+  "fb_caption": "⚠️ ใช้ FortiManager หรือ FortiAnalyzer อยู่หรือเปล่า? รีบอัปเดตด่วน!\n\n🔓 ช่องโหว่ CVE-2026-147577 ให้คนร้ายข้ามการล็อกอินและสั่งคำสั่งบนอุปกรณ์ได้\n🎯 Fortinet ยืนยันว่าถูกโจมตีจริงแล้ว\n✅ อัปเดตเป็น 8.0.3 หรือ 7.6.9 ขึ้นไป และตรวจหาไฟล์ /tmp/a_auth_keys.bak",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "Fortinet",
+    "ช่องโหว่",
+    "ความปลอดภัยองค์กร"
+  ],
+  "references": [
+    {
+      "title": "Fortinet warns of critical FortiManager flaw exploited in attacks (BleepingComputer)",
+      "url": "https://www.bleepingcomputer.com/news/security/fortinet-warns-of-critical-fortimanager-flaw-exploited-in-attacks/"
+    },
+    {
+      "title": "Fortinet, F5 and Palo Alto Networks confirm attacks on their products (Help Net Security)",
+      "url": "https://helpnetsecurity.com/2026/12/10/fortinet-f5-palo-alto-attacks-confirmed"
+    }
+  ],
+  "slug": "2026-12-critical-fortinet-flaw-allowing",
+  "source_url": "https://thehackernews.com/2026/12/critical-fortinet-flaw-allowing.html",
+  "source_title": "Critical Fortinet Flaw Allowing Unauthenticated Code Execution Under Active Exploitation",
+  "published": "2026-12-10T18:44:25+00:00",
+  "created": "2026-12-10T18:50:19+00:00"
+}
