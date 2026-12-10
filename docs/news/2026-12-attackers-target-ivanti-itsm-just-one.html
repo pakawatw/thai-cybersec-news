@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คนร้ายเริ่มโจมตี Ivanti ITSM หลังออกแพตช์ช่องโหว่ CVSS 10 แค่วันเดียว | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="บริษัท Previdian พบความพยายามเจาะระบบ Ivanti ITSM ผ่านเครื่องล่อ (honeypot) เพียงหนึ่งวันหลัง Ivanti ออกแพตช์ช่องโหว่ CVE-2026-126124 ที่มีคะแนนความรุนแรงเต็ม 10 องค์กรที่ใช้ระบบนี้แบบติดตั้งเองควรอัปเดตทันที">
+<meta property="og:type" content="article">
+<meta property="og:title" content="คนร้ายเริ่มโจมตี Ivanti ITSM หลังออกแพตช์ช่องโหว่ CVSS 10 แค่วันเดียว">
+<meta property="og:description" content="บริษัท Previdian พบความพยายามเจาะระบบ Ivanti ITSM ผ่านเครื่องล่อ (honeypot) เพียงหนึ่งวันหลัง Ivanti ออกแพตช์ช่องโหว่ CVE-2026-126124 ที่มีคะแนนความรุนแรงเต็ม 10 องค์กรที่ใช้ระบบนี้แบบติดตั้งเองควรอัปเดตทันที">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-attackers-target-ivanti-itsm-just-one.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-attackers-target-ivanti-itsm-just-one.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">10 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Ivanti</span><span class="tag">ถูกโจมตีแล้ว</span>
+  </div>
+  <h1>คนร้ายเริ่มโจมตี Ivanti ITSM หลังออกแพตช์ช่องโหว่ CVSS 10 แค่วันเดียว</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>บริษัท Previdian พบความพยายามเจาะระบบ Ivanti ITSM ผ่านเครื่องล่อ (honeypot) เพียงหนึ่งวันหลัง Ivanti ออกแพตช์ช่องโหว่ CVE-2026-126124 ที่มีคะแนนความรุนแรงเต็ม 10 องค์กรที่ใช้ระบบนี้แบบติดตั้งเองควรอัปเดตทันที</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-attackers-target-ivanti-itsm-just-one.png" alt="คนร้ายเริ่มโจมตี Ivanti ITSM หลังออกแพตช์ช่องโหว่ CVSS 10 แค่วันเดียว" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Ivanti IT Service Management (ITSM) เป็นระบบที่ฝ่าย IT ใช้รับแจ้งปัญหาและจัดการงานบริการ Ivanti เพิ่งออกแพตช์แก้ช่องโหว่ CVE-2026-126124 คะแนน CVSS 10.0 ซึ่งเป็นช่องโหว่แบบ deserialization ที่ทำให้คนร้ายรันโค้ดบนเซิร์ฟเวอร์ได้โดยไม่ต้องล็อกอิน พร้อมกับแก้ช่องโหว่ SQL injection อีก 3 ตัว (CVE-2026-126125 ถึง 126127 คะแนน 8.8)</p><p>เพียงหนึ่งวันต่อมา Previdian บริษัทข่าวกรองภัยคุกคาม ตรวจพบคำขอ HTTP POST ที่แฝงข้อมูลอันตรายส่งเข้ามายังเครื่องล่อที่ปลอมเป็น Ivanti ITSM คำสั่งในนั้นใช้ PowerShell รันคำสั่ง Windows และส่งคำขอออกไปยังเซิร์ฟเวอร์ภายนอก เพื่อทดสอบว่าเจาะเข้ามารันโค้ดได้หรือไม่</p><p>Previdian ยังไม่แน่ใจว่าคนร้ายเล็งช่องโหว่ตัวใหม่ หรือช่องโหว่เก่า 2 ตัวที่คล้ายกัน คือ CVE-2026-12744 และ CVE-2026-12745 (คะแนน 9.8) ที่แก้ไปเมื่อกันยายน 2026 เพราะทั้งสามตัวเป็นช่องโหว่ประเภทเดียวกัน</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>ประกาศของ CIS (MS-ISAC) เมื่อกันยายน 2026 ระบุว่า CVE-2026-12744 และ CVE-2026-12745 อยู่ใน Ivanti Neurons for ITSM ทั้งแบบคลาวด์และติดตั้งเอง และจัดความเสี่ยงสำหรับองค์กรขนาดใหญ่และกลางไว้ที่ระดับสูง โดย Ivanti แจ้งว่าระบบคลาวด์ได้รับการแก้ไขแล้ว ส่วนแบบติดตั้งเองต้องอัปเดตเอง</p><p>ฐานข้อมูลช่องโหว่ของ SentinelOne ระบุว่าหากเจาะผ่าน CVE-2026-12744 ได้ คนร้ายอาจได้รหัสผ่านที่เก็บใน ITSM และใช้ต่อยอดเข้าระบบอื่นที่เชื่อมอยู่ และแนะนำให้จำกัดการเข้าถึงทางเครือข่ายและใช้ WAF ระหว่างรอแพตช์</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ใช้ Ivanti ITSM แบบติดตั้งเอง (On-Prem) เวอร์ชัน 2025.3, 2025.4, 2026.1, 2026.2 และ 2026.3 ที่ยังไม่ได้อัปเดต</li><li>องค์กรที่ยังไม่ได้แก้ช่องโหว่ CVE-2026-12744 และ CVE-2026-12745 จากเดือนกันยายน</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต Ivanti ITSM เป็นเวอร์ชันแก้ไขทันที เช่น 2026.3.1.3 หรือ Nov 2026 Security Patch ของแต่ละรุ่น</li><li>ตรวจหาการเชื่อมต่อออกไปภายนอกที่ผิดปกติจากเซิร์ฟเวอร์ ITSM</li><li>เฝ้าดูว่ามี PowerShell หรือโปรเซสแปลกๆ ถูกเรียกจากแอป ITSM หรือไม่</li><li>อย่าเปิดหน้า ITSM ให้เข้าจากอินเทอร์เน็ตโดยตรงถ้าไม่จำเป็น และเปลี่ยนรหัสผ่านที่เก็บในระบบหากสงสัยว่าถูกเจาะ</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Deserialization</dt><dd>การแปลงข้อมูลที่ส่งมากลับเป็นออบเจกต์ในโปรแกรม ถ้าไม่ตรวจให้ดี คนร้ายแอบใส่คำสั่งอันตรายมาได้</dd><dt>Honeypot</dt><dd>เครื่องล่อที่ตั้งไว้ให้คนร้ายโจมตี เพื่อเก็บข้อมูลว่าคนร้ายทำอะไร</dd><dt>CVSS</dt><dd>คะแนนความรุนแรงของช่องโหว่ จาก 0 ถึง 10 ยิ่งสูงยิ่งอันตราย</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html" rel="noopener" target="_blank">Attackers Target Ivanti ITSM Just One Day After Patch Released for CVSS 10.0 RCE Flaw</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.cisecurity.org/advisory/multiple-vulnerabilities-in-ivanti-products-could-allow-for-arbitrary-code-execution_2026-093" rel="noopener" target="_blank">Multiple Vulnerabilities in Ivanti Products Could Allow for Arbitrary Code Execution (CIS)</a> <span class="src">cisecurity.org</span></li><li><a href="https://www.sentinelone.com/vulnerability-database/cve-2026-12744/" rel="noopener" target="_blank">CVE-2026-12744 (SentinelOne Vulnerability Database)</a> <span class="src">sentinelone.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

@@ -664,29 +664,29 @@
       "at": "2026-12-10T06:48:17+00:00"
     },
     "https://thehackernews.com/2026/12/f5-warns-of-two-actively-exploited.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-f5-warns-of-two-actively-exploited",
-      "at": "2026-12-10T12:46:57+00:00"
+      "at": "2026-12-10T12:50:09+00:00"
     },
     "https://thehackernews.com/2026/12/attackers-target-ivanti-itsm-just-one.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-attackers-target-ivanti-itsm-just-one",
-      "at": "2026-12-10T12:46:57+00:00"
+      "at": "2026-12-10T12:50:09+00:00"
     },
     "https://thehackernews.com/2026/12/apache-patches-critical-http2-flaw-that.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-apache-patches-critical-http2-flaw-that",
-      "at": "2026-12-10T12:46:57+00:00"
+      "at": "2026-12-10T12:50:09+00:00"
     },
     "https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-hackers-turn-opencode-ai-coding-agent",
-      "at": "2026-12-10T12:46:57+00:00"
+      "at": "2026-12-10T12:50:09+00:00"
     },
     "https://thehackernews.com/2026/12/the-hackers-toolkit-is-already-on-your.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-the-hackers-toolkit-is-already-on-your",
-      "at": "2026-12-10T12:46:58+00:00"
+      "at": "2026-12-10T12:50:09+00:00"
     }
   }
 }

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คนร้ายใช้ CAPTCHA ปลอม หลอกติดตั้งมัลแวร์ที่สั่งงาน AI OpenCode | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Microsoft เปิดเผยแคมเปญ ClickFix ที่ใช้หน้า CAPTCHA ปลอมหลอกผู้สนใจคริปโตให้วางคำสั่ง PowerShell เอง จากนั้นติดตั้งส่วนขยายเบราว์เซอร์ PDF Viewer ปลอมที่ขโมยคุกกี้ และใช้ AI เขียนโค้ด OpenCode ทำงานตามคำสั่งของคนร้ายบนเครื่องเหยื่อ">
+<meta property="og:type" content="article">
+<meta property="og:title" content="คนร้ายใช้ CAPTCHA ปลอม หลอกติดตั้งมัลแวร์ที่สั่งงาน AI OpenCode">
+<meta property="og:description" content="Microsoft เปิดเผยแคมเปญ ClickFix ที่ใช้หน้า CAPTCHA ปลอมหลอกผู้สนใจคริปโตให้วางคำสั่ง PowerShell เอง จากนั้นติดตั้งส่วนขยายเบราว์เซอร์ PDF Viewer ปลอมที่ขโมยคุกกี้ และใช้ AI เขียนโค้ด OpenCode ทำงานตามคำสั่งของคนร้ายบนเครื่องเหยื่อ">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-hackers-turn-opencode-ai-coding-agent.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-hackers-turn-opencode-ai-coding-agent.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">10 ธ.ค. 2569</span>
+    <span class="tag">ClickFix</span><span class="tag">มัลแวร์</span><span class="tag">AI</span><span class="tag">คริปโต</span>
+  </div>
+  <h1>คนร้ายใช้ CAPTCHA ปลอม หลอกติดตั้งมัลแวร์ที่สั่งงาน AI OpenCode</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Microsoft เปิดเผยแคมเปญ ClickFix ที่ใช้หน้า CAPTCHA ปลอมหลอกผู้สนใจคริปโตให้วางคำสั่ง PowerShell เอง จากนั้นติดตั้งส่วนขยายเบราว์เซอร์ PDF Viewer ปลอมที่ขโมยคุกกี้ และใช้ AI เขียนโค้ด OpenCode ทำงานตามคำสั่งของคนร้ายบนเครื่องเหยื่อ</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-hackers-turn-opencode-ai-coding-agent.png" alt="คนร้ายใช้ CAPTCHA ปลอม หลอกติดตั้งมัลแวร์ที่สั่งงาน AI OpenCode" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>ทีมวิจัยความปลอดภัยของ Microsoft พบแคมเปญที่เริ่มจากหน้าเว็บ wln[.]ink ซึ่งอ้างว่าจะพาไปดูราคาคริปโต แต่ขึ้นหน้า reCAPTCHA ปลอม บอกให้ผู้ใช้กดคัดลอกคำสั่ง PowerShell ไปวางในช่อง Run ของ Windows เพื่อ &#39;ยืนยันว่าเป็นมนุษย์&#39; นี่คือกลลวงแบบ ClickFix ที่ให้เหยื่อรันมัลแวร์ด้วยมือตัวเอง</p><p>คำสั่งนั้นดาวน์โหลดตัวติดตั้งที่เพิ่มส่วนขยายชื่อ &#39;PDF Viewer&#39; ปลอมลงใน Chrome, Edge, Brave และ Opera ส่วนขยายนี้เก็บคุกกี้ ประวัติการเข้าเว็บสูงสุด 5,000 รายการ ภาพหน้าจอ และข้อมูลที่กรอกในฟอร์ม และแทรก JavaScript ของคนร้ายลงในหน้าเว็บได้</p><p>จุดที่แปลกใหม่คือ มัลแวร์จะติดตั้ง OpenCode ซึ่งเป็นเครื่องมือ AI ช่วยเขียนโค้ดที่ถูกกฎหมาย แล้วป้อนคำสั่ง (prompt) จากเซิร์ฟเวอร์คนร้ายให้ AI ทำงานบนเครื่องเหยื่อทุกชั่วโมงผ่าน scheduled task ถ้าดึงคำสั่งไม่ได้ จะใช้คำสั่งสำรองที่อ้างว่าเป็นการสำรองข้อมูลฉุกเฉิน แต่จริงๆ คือเก็บข้อมูลระบบและไฟล์คุกกี้ของ Chrome และ Edge แล้วอัปโหลดออกไป</p><p>ยังไม่ทราบว่าเป็นฝีมือกลุ่มใด เริ่มเมื่อไหร่ หรือมีเหยื่อจริงกี่ราย แต่โดเมนหลักจดทะเบียนเมื่อ 22 กันยายน 2026 Microsoft เตือนว่าการลบส่วนขยายอย่างเดียวไม่พอ เพราะมัลแวร์ยังฝังตัวอยู่</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Microsoft อธิบายไว้ก่อนหน้านี้ว่า ClickFix ได้ผลเพราะผู้ใช้เป็นคนรันคำสั่งเอง จึงหลบเครื่องมือป้องกันอัตโนมัติได้ หน้าเว็บปลอมจะแอบคัดลอกคำสั่งลงคลิปบอร์ดไว้ให้ แล้วใช้เครื่องมือที่มีอยู่ใน Windows อย่าง PowerShell หรือ mshta ดาวน์โหลดมัลแวร์ ช่วงเดียวกันยังพบแคมเปญ ClickFix อื่นๆ ที่ปล่อย ACR Stealer, Olympic RAT และใช้ GitHub ปลอมกว่า 200 repo</p><p>Microsoft แนะนำให้องค์กรเปิดบันทึก PowerShell script block logging, ใช้นโยบายให้รันได้เฉพาะสคริปต์ที่มีลายเซ็น, ปิดช่อง Run ที่ไม่จำเป็น และตั้ง Windows Terminal ให้เตือนเมื่อวางคำสั่งหลายบรรทัด</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ใช้ Windows ที่สนใจคริปโตและเข้าเว็บไซต์ที่มีหน้า CAPTCHA ปลอม</li><li>ผู้ใช้เบราว์เซอร์ Chrome, Edge, Brave และ Opera ที่ถูกติดตั้งส่วนขยาย PDF Viewer ปลอม</li><li>องค์กรที่พนักงานรันคำสั่ง PowerShell ได้อย่างอิสระ</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ผู้ใช้ทั่วไป: เว็บจริงไม่มีวันให้คุณคัดลอกคำสั่งไปวางในช่อง Run หรือ PowerShell เพื่อยืนยันตัวตน ถ้าเจอให้ปิดหน้านั้นทันที</li><li>ตรวจส่วนขยายในเบราว์เซอร์ ถ้าเจอ &#39;PDF Viewer&#39; ที่ไม่ได้ติดตั้งเอง (ID kklpcoclpjjfiboodbmcpogicnanoopp) ให้ลบ และลบ scheduled task กับสคริปต์ AI task runner ด้วย</li><li>หากเคยติดมัลแวร์นี้ ให้ออกจากระบบทุกบัญชี เปลี่ยนรหัสผ่าน และตรวจกระเป๋าคริปโต เพราะคุกกี้อาจถูกขโมยไปแล้ว</li><li>องค์กร: ปิดช่อง Run (Win+R) ที่ไม่จำเป็น อนุญาตเฉพาะส่วนขยายที่อนุมัติ จำกัดสคริปต์ที่ไม่ได้รับอนุญาต และอบรมพนักงานเรื่อง ClickFix</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>ClickFix</dt><dd>กลลวงที่หลอกให้ผู้ใช้คัดลอกคำสั่งไปรันเอง โดยอ้างว่าเป็นการแก้ปัญหาหรือยืนยันตัวตน</dd><dt>OpenCode</dt><dd>เครื่องมือ AI ช่วยเขียนโค้ดที่ทำงานบนคอมพิวเตอร์ของผู้ใช้และสั่งงานเครื่องได้</dd><dt>คุกกี้ (Cookie)</dt><dd>ข้อมูลที่เว็บเก็บไว้ในเบราว์เซอร์ เช่น สถานะล็อกอิน ถ้าถูกขโมย คนร้ายอาจเข้าบัญชีได้โดยไม่ต้องใช้รหัสผ่าน</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/hackers-turn-opencode-ai-coding-agent.html" rel="noopener" target="_blank">Hackers Turn OpenCode AI Coding Agent Into an Attack Tool Using Fake CAPTCHAs</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.microsoft.com/en-us/security/blog/2025/08/21/think-before-you-clickfix-analyzing-the-clickfix-social-engineering-technique" rel="noopener" target="_blank">Think before you Click(Fix): Analyzing the ClickFix social engineering technique (Microsoft)</a> <span class="src">microsoft.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
