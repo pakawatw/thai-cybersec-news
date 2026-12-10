@@ -659,9 +659,9 @@
       "at": "2026-12-09T18:49:43+00:00"
     },
     "https://thehackernews.com/2026/12/hackers-exploit-cisco-secure-email.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-hackers-exploit-cisco-secure-email",
-      "at": "2026-12-10T06:47:04+00:00"
+      "at": "2026-12-10T06:48:17+00:00"
     }
   }
 }
