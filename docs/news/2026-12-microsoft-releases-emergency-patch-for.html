@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft ออกแพตช์ฉุกเฉิน อุดช่องโหว่ IIS ที่ถูกโจมตีจริงแล้ว | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Microsoft ออกอัปเดตนอกรอบเพื่อแก้ช่องโหว่ CVE-2026-105519 ในเว็บเซิร์ฟเวอร์ IIS ซึ่งมีคนร้ายนำไปใช้โจมตีจริงแล้ว ช่องโหว่นี้อาจทำให้ผู้โจมตีข้ามการล็อกอิน เข้าถึงข้อมูลลับ หรือรันโค้ดบนเซิร์ฟเวอร์ได้ ผู้ดูแลระบบควรติดตั้งอัปเดตและรีสตาร์ตเครื่องโดยเร็ว">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Microsoft ออกแพตช์ฉุกเฉิน อุดช่องโหว่ IIS ที่ถูกโจมตีจริงแล้ว">
+<meta property="og:description" content="Microsoft ออกอัปเดตนอกรอบเพื่อแก้ช่องโหว่ CVE-2026-105519 ในเว็บเซิร์ฟเวอร์ IIS ซึ่งมีคนร้ายนำไปใช้โจมตีจริงแล้ว ช่องโหว่นี้อาจทำให้ผู้โจมตีข้ามการล็อกอิน เข้าถึงข้อมูลลับ หรือรันโค้ดบนเซิร์ฟเวอร์ได้ ผู้ดูแลระบบควรติดตั้งอัปเดตและรีสตาร์ตเครื่องโดยเร็ว">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-microsoft-releases-emergency-patch-for.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-microsoft-releases-emergency-patch-for.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">11 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Microsoft</span><span class="tag">IIS</span><span class="tag">Zero-day</span>
+  </div>
+  <h1>Microsoft ออกแพตช์ฉุกเฉิน อุดช่องโหว่ IIS ที่ถูกโจมตีจริงแล้ว</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Microsoft ออกอัปเดตนอกรอบเพื่อแก้ช่องโหว่ CVE-2026-105519 ในเว็บเซิร์ฟเวอร์ IIS ซึ่งมีคนร้ายนำไปใช้โจมตีจริงแล้ว ช่องโหว่นี้อาจทำให้ผู้โจมตีข้ามการล็อกอิน เข้าถึงข้อมูลลับ หรือรันโค้ดบนเซิร์ฟเวอร์ได้ ผู้ดูแลระบบควรติดตั้งอัปเดตและรีสตาร์ตเครื่องโดยเร็ว</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-microsoft-releases-emergency-patch-for.png" alt="Microsoft ออกแพตช์ฉุกเฉิน อุดช่องโหว่ IIS ที่ถูกโจมตีจริงแล้ว" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Microsoft ออกอัปเดตความปลอดภัยแบบนอกรอบ (out-of-band) หรือไม่รอรอบอัปเดตประจำเดือน เพื่อแก้ช่องโหว่ร้ายแรงใน Internet Information Services (IIS) ซึ่งเป็นโปรแกรมเว็บเซิร์ฟเวอร์ของ Windows ช่องโหว่นี้มีรหัส CVE-2026-105519 คะแนนความรุนแรง CVSS 8.1 และ Microsoft ยืนยันว่ามีการนำไปใช้โจมตีจริงแล้ว</p><p>ปัญหาเกิดจาก IIS ตีความเส้นทาง (path) ของไฟล์หรือหน้าเว็บที่เขียนต่างกัน ว่าเป็นที่เดียวกันได้ ผู้โจมตีจึงส่งคำขอที่ปรับแต่งมาเป็นพิเศษเข้าไป โดยไม่ต้องล็อกอินและไม่ต้องให้ใครคลิกอะไร แล้วหลบการจำกัดสิทธิ์ของแอปได้</p><p>ผลกระทบขึ้นกับการตั้งค่าของแต่ละแอป ตั้งแต่ข้ามการจำกัดการเข้าถึง เปิดเผยข้อมูลสำคัญ เข้าถึงฟังก์ชันที่ควรถูกป้องกัน ทำให้ระบบล่ม ไปจนถึงรันโค้ดจากระยะไกล แต่แอปที่เสี่ยงต้องใช้ ASP.NET Forms authentication ร่วมกับการจำกัดสิทธิ์ผ่านไฟล์ตั้งค่า ซึ่งไม่ได้มีในทุกระบบ</p><p>หน่วยงาน CISA ของสหรัฐฯ ได้เพิ่มช่องโหว่นี้เข้าในรายการช่องโหว่ที่ถูกโจมตีจริง (KEV) และสั่งให้หน่วยงานรัฐบาลกลางแก้ไขภายในวันที่ 13 ธันวาคม 2026 ข้อมูลจาก Censys ระบุว่ามีเครื่องที่ใช้ IIS ราว 2 ล้านเครื่อง และราว 72,000 เครื่องมีหน้าล็อกอินที่ดูคล้าย Forms authentication แม้จะไม่ได้แปลว่าทุกเครื่องมีช่องโหว่</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>นี่เป็นแพตช์ IIS ครั้งที่สองในสองวัน ก่อนหน้านี้ Microsoft เพิ่งแก้ช่องโหว่ NemesIIS (CVE-2026-142748, CVSS 9.8) ผ่านอัปเดต .NET Framework ซึ่งกำลังถูกโจมตีเป็นวงกว้าง Huntress พบเซิร์ฟเวอร์ได้รับผลกระทบแล้วกว่า 3,247 เครื่อง ทั้งสองช่องโหว่ต้องแก้แยกกัน การลงแพตช์ตัวหนึ่งไม่ได้ปิดอีกตัว</p><p>อัปเดตใหม่ครอบคลุม Windows Server 2016 ถึง 2025 และ Windows 10 กับ 11 แต่ไม่มีอัปเดตสำหรับ Windows Server 2012 และ 2012 R2 อัปเดตนี้ยังรวมแพตช์ประจำเดือนธันวาคม เช่น ช่องโหว่ iis2bleed (CVE-2026-145705) ที่อาจทำให้ machine key ของ ASP.NET รั่วไหล</p><p>สำหรับแอปที่อยู่หลัง Azure Front Door ทาง Microsoft มีกฎ WAF ชั่วคราวให้ใช้ระหว่างรอ แต่ย้ำว่าใช้แทนการอัปเดตไม่ได้ และมีรายงานว่ามีโค้ดทดสอบการโจมตี (proof-of-concept) เผยแพร่บน GitHub แล้ว แม้ยังไม่ได้รับการยืนยัน</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ใช้ Windows Server และเปิดเว็บผ่าน IIS โดยเฉพาะที่เปิดให้เข้าถึงจากอินเทอร์เน็ต</li><li>เว็บแอปที่ใช้ ASP.NET Forms authentication และจำกัดสิทธิ์ผ่านไฟล์ตั้งค่า</li><li>ระบบที่ยังใช้ Windows Server 2012/2012 R2 ซึ่งไม่มีแพตช์ให้</li><li>ผู้ใช้ทั่วไปที่ใช้บริการเว็บขององค์กรเหล่านี้ อาจได้รับผลกระทบทางอ้อมหากข้อมูลรั่วไหล</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ติดตั้งอัปเดตนอกรอบของ Microsoft สำหรับ Windows รุ่นที่ใช้ และรีสตาร์ตเครื่องให้เรียบร้อย จากนั้นตรวจว่าอัปเดตติดตั้งสำเร็จ</li><li>เริ่มจากเซิร์ฟเวอร์ IIS ที่เปิดสู่อินเทอร์เน็ตและเครื่องที่รันแอปสำคัญของธุรกิจก่อน</li><li>ติดตั้งอัปเดต .NET Framework ล่าสุดด้วย เพื่อปิดช่องโหว่ NemesIIS ซึ่งต้องแก้แยกกัน</li><li>ถ้าสงสัยว่าเครื่องถูกเจาะ ให้ตรวจว่า ASP.NET machine key หรือข้อมูลลับอื่นรั่วหรือไม่ และเปลี่ยนคีย์ตามคำแนะนำของ Microsoft รวมถึงตรวจหาร่องรอยผู้บุกรุก เพราะการเปลี่ยนคีย์อย่างเดียวไม่ไล่ผู้บุกรุกออก</li><li>ถ้ายังใช้ Windows Server 2012/2012 R2 ควรวางแผนย้ายไปรุ่นที่ยังได้รับการดูแล และจำกัดการเข้าถึงจากภายนอกไว้ก่อน</li><li>ผู้ใช้ทั่วไป: ตั้งรหัสผ่านไม่ซ้ำกันในแต่ละเว็บ และเปิดการยืนยันตัวตนสองขั้นตอน (2FA) เผื่อข้อมูลบัญชีรั่ว</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>IIS</dt><dd>โปรแกรมเว็บเซิร์ฟเวอร์ของ Microsoft ที่ใช้เปิดเว็บไซต์และเว็บแอปบน Windows</dd><dt>Out-of-band update</dt><dd>อัปเดตฉุกเฉินที่ออกนอกรอบปกติ เพราะปัญหาร้ายแรงจนรอไม่ได้</dd><dt>Forms authentication</dt><dd>วิธีล็อกอินผ่านหน้าเว็บแบบกรอกชื่อผู้ใช้และรหัสผ่านใน ASP.NET</dd><dt>Machine key</dt><dd>กุญแจลับที่เว็บ ASP.NET ใช้เข้ารหัสและยืนยันข้อมูล ถ้ารั่ว คนร้ายอาจปลอมข้อมูลเพื่อเข้าระบบได้</dd><dt>KEV</dt><dd>รายการช่องโหว่ที่ CISA ยืนยันว่าถูกโจมตีจริง และควรรีบแก้ก่อน</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html" rel="noopener" target="_blank">Microsoft Releases Emergency Patch for Another Actively Exploited IIS Remote Code Execution Flaw</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.itnews.com.au/news/microsoft-rushes-out-second-iis-fix-for-another-exploited-bug-631049" rel="noopener" target="_blank">Microsoft rushes out second IIS fix for another exploited bug - iTnews</a> <span class="src">itnews.com.au</span></li><li><a href="https://securityboulevard.com/2026/12/cve-2026-105519-frequently-asked-questions-about-microsoft-iis-zero-day-vulnerability-patched-out-of-band/" rel="noopener" target="_blank">CVE-2026-105519: Frequently asked questions about Microsoft IIS zero-day vulnerability patched out of band</a> <span class="src">securityboulevard.com</span></li><li><a href="https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519" rel="noopener" target="_blank">Customer guidance for the out-of-band IIS security update CVE-2026-105519 (Microsoft MSRC)</a> <span class="src">microsoft.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
