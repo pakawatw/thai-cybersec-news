@@ -747,6 +747,26 @@
       "status": "done",
       "slug": "2026-12-sharepoint-0-day-exploited-2-months-pre",
       "at": "2026-12-11T12:50:49+00:00"
+    },
+    "https://thehackernews.com/2026/12/github-confirms-enterprise-customer.html": {
+      "status": "queued",
+      "slug": "2026-12-github-confirms-enterprise-customer",
+      "at": "2026-12-11T18:47:15+00:00"
+    },
+    "https://thehackernews.com/2026/12/inside-pentera-apps-how-ai-agent.html": {
+      "status": "queued",
+      "slug": "2026-12-inside-pentera-apps-how-ai-agent",
+      "at": "2026-12-11T18:47:15+00:00"
+    },
+    "https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html": {
+      "status": "queued",
+      "slug": "2026-12-hackers-begin-probing-microsoft",
+      "at": "2026-12-11T18:47:15+00:00"
+    },
+    "https://thehackernews.com/2026/12/hackers-exploit-critical-vite-flaw-to.html": {
+      "status": "queued",
+      "slug": "2026-12-hackers-exploit-critical-vite-flaw-to",
+      "at": "2026-12-11T18:47:15+00:00"
     }
   }
 }
