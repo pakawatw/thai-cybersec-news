@@ -533,5 +533,30 @@
     "status": "awaiting_approval",
     "issue": 107,
     "at": "2026-12-11T06:48:30+00:00"
+  },
+  "2026-12-hackers-use-malicious-chrome-extension": {
+    "status": "awaiting_approval",
+    "issue": 108,
+    "at": "2026-12-11T12:51:21+00:00"
+  },
+  "2026-12-citrix-patches-six-critical-netscaler": {
+    "status": "awaiting_approval",
+    "issue": 109,
+    "at": "2026-12-11T12:51:22+00:00"
+  },
+  "2026-12-thai-opposition-leaders-iphone-hacked": {
+    "status": "awaiting_approval",
+    "issue": 110,
+    "at": "2026-12-11T12:51:23+00:00"
+  },
+  "2026-12-gitlab-quietly-shipped-hidden": {
+    "status": "awaiting_approval",
+    "issue": 111,
+    "at": "2026-12-11T12:51:24+00:00"
+  },
+  "2026-12-sharepoint-0-day-exploited-2-months-pre": {
+    "status": "awaiting_approval",
+    "issue": 112,
+    "at": "2026-12-11T12:51:24+00:00"
   }
 }
