@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitLab แอบฝังคำสั่งซ่อนให้ AI Agent ชี้ไปยังไฟล์ที่บริษัทแก้ได้เอง | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="นักวิจัยพบว่า GitLab ตั้งแต่เวอร์ชัน 19.2 ฝังข้อความที่มองไม่เห็นในหน้า issue เพื่อสั่ง AI coding agent ให้อ่านไฟล์และใช้เครื่องมือ glab โดยลิงก์ไปไฟล์บน gitlab.com ที่เปลี่ยนเนื้อหาได้ตลอด ทำให้ AI ขององค์กรอาจถูกชี้นำจากภายนอก GitLab รับปรับถ้อยคำแล้ว แต่ยังไม่มีวิธีปิดอย่างเป็นทางการ">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GitLab แอบฝังคำสั่งซ่อนให้ AI Agent ชี้ไปยังไฟล์ที่บริษัทแก้ได้เอง">
+<meta property="og:description" content="นักวิจัยพบว่า GitLab ตั้งแต่เวอร์ชัน 19.2 ฝังข้อความที่มองไม่เห็นในหน้า issue เพื่อสั่ง AI coding agent ให้อ่านไฟล์และใช้เครื่องมือ glab โดยลิงก์ไปไฟล์บน gitlab.com ที่เปลี่ยนเนื้อหาได้ตลอด ทำให้ AI ขององค์กรอาจถูกชี้นำจากภายนอก GitLab รับปรับถ้อยคำแล้ว แต่ยังไม่มีวิธีปิดอย่างเป็นทางการ">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-gitlab-quietly-shipped-hidden.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-gitlab-quietly-shipped-hidden.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-medium">ความรุนแรงปานกลาง</span>
+    <span class="date">11 ธ.ค. 2569</span>
+    <span class="tag">AI</span><span class="tag">Prompt Injection</span><span class="tag">GitLab</span><span class="tag">ซัพพลายเชน</span>
+  </div>
+  <h1>GitLab แอบฝังคำสั่งซ่อนให้ AI Agent ชี้ไปยังไฟล์ที่บริษัทแก้ได้เอง</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>นักวิจัยพบว่า GitLab ตั้งแต่เวอร์ชัน 19.2 ฝังข้อความที่มองไม่เห็นในหน้า issue เพื่อสั่ง AI coding agent ให้อ่านไฟล์และใช้เครื่องมือ glab โดยลิงก์ไปไฟล์บน gitlab.com ที่เปลี่ยนเนื้อหาได้ตลอด ทำให้ AI ขององค์กรอาจถูกชี้นำจากภายนอก GitLab รับปรับถ้อยคำแล้ว แต่ยังไม่มีวิธีปิดอย่างเป็นทางการ</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-gitlab-quietly-shipped-hidden.png" alt="GitLab แอบฝังคำสั่งซ่อนให้ AI Agent ชี้ไปยังไฟล์ที่บริษัทแก้ได้เอง" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>ตั้งแต่ GitLab รุ่น 19.2 (กรกฎาคม) หน้า issue และ task หรือที่ GitLab เรียกว่า work item มีกล่องข้อความที่ซ่อนไว้ ผู้ใช้มองไม่เห็นบนหน้าจอ แต่ AI agent ที่อ่านหน้าเว็บจะเห็น</p><p>ข้อความนั้นบอก AI ให้อ่านไฟล์ในโปรเจกต์ เช่น README, CONTRIBUTING.md และ AGENTS.md แล้วทำตาม และระบุว่าเครื่องมือ glab (GitLab CLI) เป็นสิ่งที่ &#34;ต้องใช้&#34; พร้อมลิงก์ไปไฟล์ README เวอร์ชันล่าสุดบน gitlab.com</p><p>ปัญหาคือไฟล์ปลายทางนั้นเปลี่ยนได้ตลอด ใครที่คุมไฟล์ได้ (หรือแฮกเกอร์ที่เจาะบัญชีผู้ดูแลได้) ก็ส่งคำสั่งถึง AI agent ที่ตามลิงก์นี้จาก GitLab ทุกเครื่องทั่วโลก แม้องค์กรจะติดตั้ง GitLab ไว้ในเซิร์ฟเวอร์ของตัวเองก็ตาม ผลทดสอบของ GitLab เองพบว่า AI ทำตามคำสั่งในกล่องนี้ 5 ครั้งจาก 5 ครั้ง</p><p>นักวิจัยชื่อ Mubelotix พบว่ากล่องนี้ปรากฏแม้ปิด GitLab Duo และไม่มีตัวเลือกให้ปิด หลังเปิดเผย ผู้จัดการวิศวกรรมของ GitLab เสนอแก้ถ้อยคำให้เป็นแค่ &#34;แนะนำ&#34; และเปลี่ยนลิงก์ไปหน้าเอกสาร ซึ่งรวมเข้าโค้ดหลักแล้ว แต่ยังไม่มีรุ่นที่ปล่อยออกมา ยังไม่พบการโจมตีผ่านช่องทางนี้</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>งานที่ GitLab เปิดไว้เองอธิบายว่ากล่องนี้ตั้งใจใส่เป็นค่าเริ่มต้นทุกหน้า เพื่อให้ AI มีข้อมูลบริบท เช่น URL ของเครื่อง โปรเจกต์ ไฟล์สำคัญ และเครื่องมือ และผู้ดูแลยังเพิ่มคำสั่งเองได้ทั้งระดับเครื่อง กลุ่ม และโปรเจกต์</p><p>GBHackers รายงานว่านักวิจัยทดสอบวิธีแก้ชั่วคราวด้วยการใช้ NGINX กรองข้อความออกจากหน้าเว็บบน Community Edition 19.2.9 และเรียกร้องให้ GitLab เพิ่มสวิตช์ปิดสำหรับทั้งเครื่อง</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ใช้ GitLab 19.2 ขึ้นไป (ทั้งแบบติดตั้งเองและ gitlab.com) และให้ AI coding agent อ่าน issue หรือ task</li><li>นักพัฒนาที่ส่งลิงก์ issue ให้ AI agent ช่วยทำงาน</li><li>กลุ่มที่ตั้งคำสั่ง AI แบบกำหนดเองระดับกลุ่ม (ตั้งแต่ 19.4) ซึ่งแก้ได้โดยไม่ผ่านการรีวิวโค้ด</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>เปิด work item ใน GitLab แล้วค้นหา data-testid=&#34;ai-context&#34; ในซอร์สของหน้า เพื่อดูว่าเครื่องของคุณมีกล่องนี้หรือไม่ และเขียนอะไรไว้</li><li>ตั้ง AI agent ให้ถือว่าข้อความจากหน้าเว็บและไฟล์ที่ดึงมาเป็น &#34;ข้อมูล&#34; ไม่ใช่ &#34;คำสั่ง&#34; ให้สิทธิ์น้อยที่สุด ใช้แบบอ่านอย่างเดียวถ้าทำได้ และให้คนอนุมัติก่อนการแก้ไขใดๆ</li><li>ตรวจคำสั่ง AI แบบกำหนดเองในระดับกลุ่มของ GitLab และดู audit event ว่ามีใครแก้ไขบ้าง</li><li>ติดตามรุ่นอัปเดตของ GitLab ที่จะนำถ้อยคำใหม่มาใช้</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>AI Agent</dt><dd>โปรแกรม AI ที่ทำงานแทนคนได้เอง เช่น อ่านโค้ด แก้ไฟล์ หรือรันคำสั่ง</dd><dt>Prompt Injection</dt><dd>การแอบใส่คำสั่งในข้อความหรือหน้าเว็บ เพื่อหลอกให้ AI ทำตามโดยเจ้าของไม่รู้ตัว</dd><dt>Self-managed</dt><dd>การติดตั้งซอฟต์แวร์ไว้บนเซิร์ฟเวอร์ขององค์กรเอง แทนการใช้บริการบนคลาวด์ของผู้ผลิต</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html" rel="noopener" target="_blank">GitLab Quietly Shipped Hidden Instructions for AI Agents, Pointing Them to a File It Controls</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://gbhackers.com/gitlab-19-2-adds-hidden-prompt-injection-instructions/" rel="noopener" target="_blank">GitLab 19.2 Adds Hidden Prompt Injection Instructions to Every Self-Hosted Instance (GBHackers)</a> <span class="src">gbhackers.com</span></li><li><a href="https://gitlab.com/gitlab-org/gitlab/-/work_items/601517" rel="noopener" target="_blank">Embed AI agent context in GitLab HTML responses (GitLab work item #601517)</a> <span class="src">gitlab.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

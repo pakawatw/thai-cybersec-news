@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Citrix ออกแพตช์อุด 6 ช่องโหว่ร้ายแรงใน NetScaler เสี่ยงถูกยึดเครื่อง | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Citrix ออกอัปเดตแก้ช่องโหว่ระดับร้ายแรง (Critical) 6 รายการในอุปกรณ์ NetScaler ADC, Gateway, SVM และ Console บางช่องโหว่อาจทำให้แฮกเกอร์สั่งรันโค้ดจากระยะไกลหรือข้ามการยืนยันตัวตนได้ ตอนนี้ยังไม่พบการโจมตีจริง แต่ NetScaler เป็นเป้าหมายยอดนิยมของแฮกเกอร์ จึงควรอัปเดตโดยเร็ว">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Citrix ออกแพตช์อุด 6 ช่องโหว่ร้ายแรงใน NetScaler เสี่ยงถูกยึดเครื่อง">
+<meta property="og:description" content="Citrix ออกอัปเดตแก้ช่องโหว่ระดับร้ายแรง (Critical) 6 รายการในอุปกรณ์ NetScaler ADC, Gateway, SVM และ Console บางช่องโหว่อาจทำให้แฮกเกอร์สั่งรันโค้ดจากระยะไกลหรือข้ามการยืนยันตัวตนได้ ตอนนี้ยังไม่พบการโจมตีจริง แต่ NetScaler เป็นเป้าหมายยอดนิยมของแฮกเกอร์ จึงควรอัปเดตโดยเร็ว">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-citrix-patches-six-critical-netscaler.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-citrix-patches-six-critical-netscaler.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">11 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Citrix</span><span class="tag">NetScaler</span><span class="tag">แพตช์</span>
+  </div>
+  <h1>Citrix ออกแพตช์อุด 6 ช่องโหว่ร้ายแรงใน NetScaler เสี่ยงถูกยึดเครื่อง</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Citrix ออกอัปเดตแก้ช่องโหว่ระดับร้ายแรง (Critical) 6 รายการในอุปกรณ์ NetScaler ADC, Gateway, SVM และ Console บางช่องโหว่อาจทำให้แฮกเกอร์สั่งรันโค้ดจากระยะไกลหรือข้ามการยืนยันตัวตนได้ ตอนนี้ยังไม่พบการโจมตีจริง แต่ NetScaler เป็นเป้าหมายยอดนิยมของแฮกเกอร์ จึงควรอัปเดตโดยเร็ว</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-citrix-patches-six-critical-netscaler.png" alt="Citrix ออกแพตช์อุด 6 ช่องโหว่ร้ายแรงใน NetScaler เสี่ยงถูกยึดเครื่อง" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Citrix ออกอัปเดตความปลอดภัยสำหรับ NetScaler ADC, NetScaler Gateway และ NetScaler Console ที่ลูกค้าติดตั้งดูแลเอง อุปกรณ์เหล่านี้มักตั้งอยู่หน้าเครือข่ายองค์กร ใช้ให้พนักงานเชื่อมต่อจากภายนอก (VPN) และกระจายโหลดเว็บ</p><p>ช่องโหว่ร้ายแรงที่สุดคือ CVE-2026-141110 (คะแนน CVSS 9.4) ที่ทำให้คนร้ายซึ่งไม่ต้องล็อกอินข้ามการยืนยันตัวตนบน NetScaler SVM ได้ ถ้าเข้าถึง IP สำหรับจัดการเครื่องได้ ส่วน CVE-2026-141111, CVE-2026-141112 และ CVE-2026-141113 (คะแนน 9.3) เป็นปัญหาหน่วยความจำล้นที่อาจทำให้เครื่องล่ม หรือถูกสั่งรันโค้ดจากระยะไกล ขึ้นกับว่าเปิดใช้ฟีเจอร์อย่าง Gateway, Load Balancing หรือ NAT ไว้หรือไม่</p><p>ฝั่ง NetScaler Console มีอีก 2 ช่องโหว่ คือ CVE-2026-141122 (หน่วยความจำล้น อาจรันโค้ดได้) และ CVE-2026-141123 (ผู้ใช้สิทธิ์ต่ำยกระดับเป็น root ได้) คะแนน 9.4 ทั้งคู่ แก้แล้วใน Console 14.1-74.36 ขึ้นไป</p><p>Citrix บอกว่าครั้งนี้ใช้ AI ช่วยวิเคราะห์โค้ดจนพบช่องโหว่เหล่านี้ และยังไม่พบว่ามีการโจมตีจริง</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>บริษัทความปลอดภัย Beazley Security สรุปว่าประกาศเดือนธันวาคม 2026 นี้มีช่องโหว่รวม 12 รายการใน NetScaler ADC, Gateway และ SVM โดย 8 รายการถูกโจมตีได้จากระยะไกลโดยไม่ต้องล็อกอิน และยังไม่มีโค้ดโจมตีเผยแพร่สาธารณะ</p><p>Beazley แนะนำให้อัปเดตแม้ระบบจะไม่ได้เปิดฟีเจอร์ที่เข้าเงื่อนไข หากยังอัปเดตไม่ได้ ให้จำกัดการเข้าถึงหน้าจัดการ (NSIP) เฉพาะเครือข่ายที่เชื่อถือได้ ปิด virtual server ที่ไม่ใช้ และส่ง log ไปยัง SIEM เพื่อจับอาการเครื่องล่มหรือสลับเครื่องผิดปกติ ส่วนบริการคลาวด์ที่ Citrix ดูแลเองอัปเดตให้แล้ว</p><p>ก่อนหน้านี้ในเดือนพฤศจิกายน Citrix เพิ่งออกแพตช์ NetScaler อีกชุดใหญ่ถึง 28 ช่องโหว่ ผู้ดูแลจึงควรตรวจว่าอัปเดตครบทั้งสองรอบ</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ติดตั้ง NetScaler ADC, NetScaler Gateway หรือ NetScaler SVM เวอร์ชัน 13.1 และ 14.1 ที่ยังไม่อัปเดต</li><li>องค์กรที่ใช้ NetScaler Console หรือ Console Agent ต่ำกว่า 14.1-74.36</li><li>พนักงานที่ทำงานจากบ้านผ่าน VPN ของ Citrix อาจได้รับผลกระทบทางอ้อมหากเครื่องขององค์กรถูกเจาะ</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต NetScaler ADC/Gateway เป็น 14.1-73.64 หรือ 13.1-64.43 ขึ้นไป (รุ่น FIPS: 14.1-73.64 FIPS, รุ่น 13.1-FIPS/NDcPP: 13.1-37.296 ขึ้นไป)</li><li>อัปเดต NetScaler SVM เป็น 14.1-73.64 หรือ 13.1-64.43 ขึ้นไป และ NetScaler Console เป็น 14.1-74.36 ขึ้นไป</li><li>ถ้ายังอัปเดตไม่ได้ทันที ให้ปิดไม่ให้หน้าจัดการเครื่องเข้าถึงได้จากอินเทอร์เน็ต และปิดฟีเจอร์ที่ไม่ได้ใช้</li><li>ผู้ใช้ทั่วไป: ไม่ต้องทำอะไรเอง แต่ถ้าฝ่ายไอทีแจ้งให้ล็อกอิน VPN ใหม่หรือเปลี่ยนรหัสผ่าน ควรทำตาม</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>NetScaler</dt><dd>อุปกรณ์เครือข่ายของ Citrix ที่องค์กรใช้กระจายโหลดเว็บ และเป็นประตู VPN ให้พนักงานเข้าระบบจากภายนอก</dd><dt>RCE (Remote Code Execution)</dt><dd>ช่องโหว่ที่ทำให้แฮกเกอร์สั่งรันคำสั่งบนเครื่องเหยื่อจากระยะไกลได้ เท่ากับยึดเครื่องได้</dd><dt>CVSS</dt><dd>คะแนนความรุนแรงของช่องโหว่ จาก 0 ถึง 10 ยิ่งสูงยิ่งอันตราย</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html" rel="noopener" target="_blank">Citrix Patches Six Critical NetScaler Flaws That Could Allow RCE and Authentication Bypass</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://beazley.security/alerts-advisories/critical-vulnerabilities-in-citrix-products-december-2026-netscaler-security-bulletin" rel="noopener" target="_blank">Critical Vulnerabilities in Citrix Products: December 2026 NetScaler Security Bulletin (Beazley Security)</a> <span class="src">beazley.security</span></li><li><a href="https://support.citrix.com/external/article/CTX697305" rel="noopener" target="_blank">Citrix NetScaler ADC and Citrix NetScaler Gateway Security Bulletin, November 2026 (Citrix)</a> <span class="src">support.citrix.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

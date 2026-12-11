@@ -724,29 +724,29 @@
       "at": "2026-12-11T06:48:08+00:00"
     },
     "https://thehackernews.com/2026/12/hackers-use-malicious-chrome-extension.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-hackers-use-malicious-chrome-extension",
-      "at": "2026-12-11T08:27:22+00:00"
+      "at": "2026-12-11T12:50:48+00:00"
     },
     "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-citrix-patches-six-critical-netscaler",
-      "at": "2026-12-11T08:27:23+00:00"
+      "at": "2026-12-11T12:50:48+00:00"
     },
     "https://thehackernews.com/2026/12/thai-opposition-leaders-iphone-hacked.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-thai-opposition-leaders-iphone-hacked",
-      "at": "2026-12-11T08:27:23+00:00"
+      "at": "2026-12-11T12:50:49+00:00"
     },
     "https://thehackernews.com/2026/12/gitlab-quietly-shipped-hidden.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-gitlab-quietly-shipped-hidden",
-      "at": "2026-12-11T12:47:11+00:00"
+      "at": "2026-12-11T12:50:48+00:00"
     },
     "https://thehackernews.com/2026/12/sharepoint-0-day-exploited-2-months-pre.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-sharepoint-0-day-exploited-2-months-pre",
-      "at": "2026-12-11T12:47:11+00:00"
+      "at": "2026-12-11T12:50:49+00:00"
     }
   }
 }

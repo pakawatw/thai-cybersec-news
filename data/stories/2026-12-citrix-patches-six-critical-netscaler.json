@@ -1,0 +1,74 @@
+{
+  "title_th": "Citrix ออกแพตช์อุด 6 ช่องโหว่ร้ายแรงใน NetScaler เสี่ยงถูกยึดเครื่อง",
+  "summary_th": "Citrix ออกอัปเดตแก้ช่องโหว่ระดับร้ายแรง (Critical) 6 รายการในอุปกรณ์ NetScaler ADC, Gateway, SVM และ Console บางช่องโหว่อาจทำให้แฮกเกอร์สั่งรันโค้ดจากระยะไกลหรือข้ามการยืนยันตัวตนได้ ตอนนี้ยังไม่พบการโจมตีจริง แต่ NetScaler เป็นเป้าหมายยอดนิยมของแฮกเกอร์ จึงควรอัปเดตโดยเร็ว",
+  "severity": "critical",
+  "tags": [
+    "ช่องโหว่",
+    "Citrix",
+    "NetScaler",
+    "แพตช์"
+  ],
+  "what_happened": [
+    "Citrix ออกอัปเดตความปลอดภัยสำหรับ NetScaler ADC, NetScaler Gateway และ NetScaler Console ที่ลูกค้าติดตั้งดูแลเอง อุปกรณ์เหล่านี้มักตั้งอยู่หน้าเครือข่ายองค์กร ใช้ให้พนักงานเชื่อมต่อจากภายนอก (VPN) และกระจายโหลดเว็บ",
+    "ช่องโหว่ร้ายแรงที่สุดคือ CVE-2026-141110 (คะแนน CVSS 9.4) ที่ทำให้คนร้ายซึ่งไม่ต้องล็อกอินข้ามการยืนยันตัวตนบน NetScaler SVM ได้ ถ้าเข้าถึง IP สำหรับจัดการเครื่องได้ ส่วน CVE-2026-141111, CVE-2026-141112 และ CVE-2026-141113 (คะแนน 9.3) เป็นปัญหาหน่วยความจำล้นที่อาจทำให้เครื่องล่ม หรือถูกสั่งรันโค้ดจากระยะไกล ขึ้นกับว่าเปิดใช้ฟีเจอร์อย่าง Gateway, Load Balancing หรือ NAT ไว้หรือไม่",
+    "ฝั่ง NetScaler Console มีอีก 2 ช่องโหว่ คือ CVE-2026-141122 (หน่วยความจำล้น อาจรันโค้ดได้) และ CVE-2026-141123 (ผู้ใช้สิทธิ์ต่ำยกระดับเป็น root ได้) คะแนน 9.4 ทั้งคู่ แก้แล้วใน Console 14.1-74.36 ขึ้นไป",
+    "Citrix บอกว่าครั้งนี้ใช้ AI ช่วยวิเคราะห์โค้ดจนพบช่องโหว่เหล่านี้ และยังไม่พบว่ามีการโจมตีจริง"
+  ],
+  "extra_details": [
+    "บริษัทความปลอดภัย Beazley Security สรุปว่าประกาศเดือนธันวาคม 2026 นี้มีช่องโหว่รวม 12 รายการใน NetScaler ADC, Gateway และ SVM โดย 8 รายการถูกโจมตีได้จากระยะไกลโดยไม่ต้องล็อกอิน และยังไม่มีโค้ดโจมตีเผยแพร่สาธารณะ",
+    "Beazley แนะนำให้อัปเดตแม้ระบบจะไม่ได้เปิดฟีเจอร์ที่เข้าเงื่อนไข หากยังอัปเดตไม่ได้ ให้จำกัดการเข้าถึงหน้าจัดการ (NSIP) เฉพาะเครือข่ายที่เชื่อถือได้ ปิด virtual server ที่ไม่ใช้ และส่ง log ไปยัง SIEM เพื่อจับอาการเครื่องล่มหรือสลับเครื่องผิดปกติ ส่วนบริการคลาวด์ที่ Citrix ดูแลเองอัปเดตให้แล้ว",
+    "ก่อนหน้านี้ในเดือนพฤศจิกายน Citrix เพิ่งออกแพตช์ NetScaler อีกชุดใหญ่ถึง 28 ช่องโหว่ ผู้ดูแลจึงควรตรวจว่าอัปเดตครบทั้งสองรอบ"
+  ],
+  "who_affected": [
+    "องค์กรที่ติดตั้ง NetScaler ADC, NetScaler Gateway หรือ NetScaler SVM เวอร์ชัน 13.1 และ 14.1 ที่ยังไม่อัปเดต",
+    "องค์กรที่ใช้ NetScaler Console หรือ Console Agent ต่ำกว่า 14.1-74.36",
+    "พนักงานที่ทำงานจากบ้านผ่าน VPN ของ Citrix อาจได้รับผลกระทบทางอ้อมหากเครื่องขององค์กรถูกเจาะ"
+  ],
+  "what_to_do": [
+    "อัปเดต NetScaler ADC/Gateway เป็น 14.1-73.64 หรือ 13.1-64.43 ขึ้นไป (รุ่น FIPS: 14.1-73.64 FIPS, รุ่น 13.1-FIPS/NDcPP: 13.1-37.296 ขึ้นไป)",
+    "อัปเดต NetScaler SVM เป็น 14.1-73.64 หรือ 13.1-64.43 ขึ้นไป และ NetScaler Console เป็น 14.1-74.36 ขึ้นไป",
+    "ถ้ายังอัปเดตไม่ได้ทันที ให้ปิดไม่ให้หน้าจัดการเครื่องเข้าถึงได้จากอินเทอร์เน็ต และปิดฟีเจอร์ที่ไม่ได้ใช้",
+    "ผู้ใช้ทั่วไป: ไม่ต้องทำอะไรเอง แต่ถ้าฝ่ายไอทีแจ้งให้ล็อกอิน VPN ใหม่หรือเปลี่ยนรหัสผ่าน ควรทำตาม"
+  ],
+  "glossary": [
+    {
+      "term": "NetScaler",
+      "meaning": "อุปกรณ์เครือข่ายของ Citrix ที่องค์กรใช้กระจายโหลดเว็บ และเป็นประตู VPN ให้พนักงานเข้าระบบจากภายนอก"
+    },
+    {
+      "term": "RCE (Remote Code Execution)",
+      "meaning": "ช่องโหว่ที่ทำให้แฮกเกอร์สั่งรันคำสั่งบนเครื่องเหยื่อจากระยะไกลได้ เท่ากับยึดเครื่องได้"
+    },
+    {
+      "term": "CVSS",
+      "meaning": "คะแนนความรุนแรงของช่องโหว่ จาก 0 ถึง 10 ยิ่งสูงยิ่งอันตราย"
+    }
+  ],
+  "card_lines": [
+    "Citrix อุด 6 ช่องโหว่",
+    "ร้ายแรงใน NetScaler",
+    "เสี่ยงถูกยึดเครื่อง"
+  ],
+  "fb_caption": "🚨 องค์กรที่ใช้ Citrix NetScaler รีบอัปเดตด่วน!\n\n🔓 Citrix แก้ 6 ช่องโหว่ระดับร้ายแรง คะแนนสูงถึง 9.4/10 บางตัวทำให้แฮกเกอร์ข้ามการล็อกอินหรือสั่งรันโค้ดจากระยะไกลได้\n🤖 Citrix ใช้ AI ช่วยตรวจโค้ดจนพบช่องโหว่ชุดนี้\n✅ ยังไม่พบการโจมตีจริง แต่ NetScaler เป็นเป้าโปรดของแฮกเกอร์ อัปเดตก่อนจะสาย",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "Citrix",
+    "NetScaler",
+    "ช่องโหว่"
+  ],
+  "references": [
+    {
+      "title": "Critical Vulnerabilities in Citrix Products: December 2026 NetScaler Security Bulletin (Beazley Security)",
+      "url": "https://beazley.security/alerts-advisories/critical-vulnerabilities-in-citrix-products-december-2026-netscaler-security-bulletin"
+    },
+    {
+      "title": "Citrix NetScaler ADC and Citrix NetScaler Gateway Security Bulletin, November 2026 (Citrix)",
+      "url": "https://support.citrix.com/external/article/CTX697305"
+    }
+  ],
+  "slug": "2026-12-citrix-patches-six-critical-netscaler",
+  "source_url": "https://thehackernews.com/2026/12/citrix-patches-six-critical-netscaler.html",
+  "source_title": "Citrix Patches Six Critical NetScaler Flaws That Could Allow RCE and Authentication Bypass",
+  "published": "2026-12-11T07:06:30+00:00",
+  "created": "2026-12-11T12:50:48+00:00"
+}
