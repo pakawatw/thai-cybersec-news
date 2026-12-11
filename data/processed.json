@@ -717,6 +717,11 @@
       "status": "done",
       "slug": "2026-12-critical-fortinet-flaw-allowing",
       "at": "2026-12-10T18:50:19+00:00"
+    },
+    "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html": {
+      "status": "queued",
+      "slug": "2026-12-microsoft-releases-emergency-patch-for",
+      "at": "2026-12-11T06:47:03+00:00"
     }
   }
 }
