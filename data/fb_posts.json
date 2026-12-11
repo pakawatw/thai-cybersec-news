@@ -558,5 +558,25 @@
     "status": "awaiting_approval",
     "issue": 112,
     "at": "2026-12-11T12:51:24+00:00"
+  },
+  "2026-12-github-confirms-enterprise-customer": {
+    "status": "awaiting_approval",
+    "issue": 113,
+    "at": "2026-12-11T18:50:14+00:00"
+  },
+  "2026-12-inside-pentera-apps-how-ai-agent": {
+    "status": "awaiting_approval",
+    "issue": 114,
+    "at": "2026-12-11T18:50:15+00:00"
+  },
+  "2026-12-hackers-begin-probing-microsoft": {
+    "status": "awaiting_approval",
+    "issue": 115,
+    "at": "2026-12-11T18:50:16+00:00"
+  },
+  "2026-12-hackers-exploit-critical-vite-flaw-to": {
+    "status": "awaiting_approval",
+    "issue": 116,
+    "at": "2026-12-11T18:50:17+00:00"
   }
 }
