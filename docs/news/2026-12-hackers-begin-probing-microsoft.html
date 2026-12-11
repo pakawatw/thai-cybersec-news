@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แฮกเกอร์เริ่มสแกนหาช่องโหว่ IIS2Bleed ขณะที่ NemesIIS เจาะเซิร์ฟเวอร์แล้วกว่า 3,200 เครื่อง | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="มีการตรวจพบแฮกเกอร์เริ่มสแกนหาเซิร์ฟเวอร์ Windows ที่มีช่องโหว่ IIS2Bleed (CVE-2026-145705) ซึ่งอาจทำให้กุญแจลับของเว็บหลุดและนำไปสู่การยึดเครื่องได้ ขณะเดียวกันช่องโหว่ NemesIIS ใน ASP.NET ถูกใช้โจมตีจริงแล้วกว่า 3,200 เซิร์ฟเวอร์ ผู้ดูแลควรติดตั้งอัปเดตเดือนธันวาคมของ Microsoft โดยด่วน">
+<meta property="og:type" content="article">
+<meta property="og:title" content="แฮกเกอร์เริ่มสแกนหาช่องโหว่ IIS2Bleed ขณะที่ NemesIIS เจาะเซิร์ฟเวอร์แล้วกว่า 3,200 เครื่อง">
+<meta property="og:description" content="มีการตรวจพบแฮกเกอร์เริ่มสแกนหาเซิร์ฟเวอร์ Windows ที่มีช่องโหว่ IIS2Bleed (CVE-2026-145705) ซึ่งอาจทำให้กุญแจลับของเว็บหลุดและนำไปสู่การยึดเครื่องได้ ขณะเดียวกันช่องโหว่ NemesIIS ใน ASP.NET ถูกใช้โจมตีจริงแล้วกว่า 3,200 เซิร์ฟเวอร์ ผู้ดูแลควรติดตั้งอัปเดตเดือนธันวาคมของ Microsoft โดยด่วน">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-hackers-begin-probing-microsoft.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-hackers-begin-probing-microsoft.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">11 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Microsoft</span><span class="tag">IIS</span><span class="tag">ถูกโจมตีจริง</span>
+  </div>
+  <h1>แฮกเกอร์เริ่มสแกนหาช่องโหว่ IIS2Bleed ขณะที่ NemesIIS เจาะเซิร์ฟเวอร์แล้วกว่า 3,200 เครื่อง</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>มีการตรวจพบแฮกเกอร์เริ่มสแกนหาเซิร์ฟเวอร์ Windows ที่มีช่องโหว่ IIS2Bleed (CVE-2026-145705) ซึ่งอาจทำให้กุญแจลับของเว็บหลุดและนำไปสู่การยึดเครื่องได้ ขณะเดียวกันช่องโหว่ NemesIIS ใน ASP.NET ถูกใช้โจมตีจริงแล้วกว่า 3,200 เซิร์ฟเวอร์ ผู้ดูแลควรติดตั้งอัปเดตเดือนธันวาคมของ Microsoft โดยด่วน</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-hackers-begin-probing-microsoft.png" alt="แฮกเกอร์เริ่มสแกนหาช่องโหว่ IIS2Bleed ขณะที่ NemesIIS เจาะเซิร์ฟเวอร์แล้วกว่า 3,200 เครื่อง" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>บริษัทข่าวกรองภัยคุกคาม Previdian ตรวจพบความพยายามโจมตีช่องโหว่ IIS2Bleed (CVE-2026-145705, คะแนน CVSS 7.5) บนเซิร์ฟเวอร์ล่อ (honeypot) ของตน รวม 61 ครั้งจาก 7 IP ในหลายประเทศ เช่น จีน เยอรมนี อินเดีย เกาหลีใต้ และสหรัฐฯ ยังไม่ยืนยันว่ามีการเจาะสำเร็จ แต่แสดงว่าคนร้ายเริ่มสนใจแล้ว</p><p>IIS2Bleed เป็นช่องโหว่ใน HTTP.sys ซึ่งเป็นไดรเวอร์ของ Windows ที่รับคำขอเว็บให้ IIS คนร้ายส่งคำขอโดยไม่ต้องล็อกอิน แล้วอ่านข้อมูลในหน่วยความจำเกินขอบเขต จนได้ไฟล์ web.config ซึ่งอาจมี machineKey ของ ASP.NET อยู่ ถ้าได้กุญแจนี้ไป คนร้ายสั่งรันคำสั่งบนเซิร์ฟเวอร์ได้ Microsoft แก้ไขแล้วในอัปเดต Patch Tuesday เดือนธันวาคม 2026</p><p>การโจมตีให้ได้ผลต้องเข้าเงื่อนไขหลายข้อ เช่น เปิดใช้ HTTP/2 หรือ HTTP/3 (HTTP/2 เปิดเป็นค่าเริ่มต้นสำหรับเว็บ HTTPS บน IIS 10) และ web.config ต้องเก็บ machineKey ไว้แบบระบุชัด ส่วนเว็บที่ใช้ ASP.NET Core ไม่อยู่ในเส้นทางนี้</p><p>ที่น่ากังวลกว่าคือช่องโหว่ NemesIIS (CVE-2026-142748, คะแนน 9.8) ใน ASP.NET ซึ่งถูกโจมตีจริงแล้วเกือบ 24,000 ครั้ง Huntress รายงานว่าตั้งแต่ 9 ธันวาคม มีเซิร์ฟเวอร์ถูกเจาะแล้ว 3,247 เครื่องในราว 2,945 องค์กร นอกจากนี้ช่องโหว่ IIS อีกตัว (CVE-2026-105519, คะแนน 8.1) ก็ถูกโจมตีจริงเช่นกัน</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>BleepingComputer รายงานว่า IIS2Bleed ถูกค้นพบโดยนักวิจัย Pietro Foroni จาก HWG Sababa และแจ้ง Microsoft เมื่อ 21 พฤศจิกายน มีการยืนยันว่ากระทบ Windows Server 2022, Windows Server 2025 และ Windows 11 24H2 ส่วน HTTP/1.1 ไม่ได้รับผลกระทบ ถ้ายังแพตช์ไม่ได้ ให้ปิด HTTP/2 และ HTTP/3 ใน HTTP.sys ชั่วคราว และสามารถตรวจ log ของ IIS ว่ามี HTTP 404 ตามด้วย 206 จากเครื่องเดียวกันหรือไม่</p><p>CERT-EU เตือนว่าต้องติดตั้งทั้งอัปเดต .NET Framework และอัปเดต Windows ประจำเดือนธันวาคม แล้วรีสตาร์ต เพราะติดตั้งอย่างเดียวยังไม่พ้นความเสี่ยง NemesIIS กระทบ .NET Framework 3.5 และ 4.6.2 ถึง 4.8.1 บน Windows 10, 11 และ Windows Server 2016 ถึง 2025 ซึ่งรวมถึงเซิร์ฟเวอร์ที่รัน Exchange และ SharePoint ด้วย ส่วนเซิร์ฟเวอร์รุ่นเก่าอย่าง Windows Server 2012 ไม่มีแพตช์ให้</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่มีเว็บเซิร์ฟเวอร์ Windows IIS เปิดให้เข้าจากอินเทอร์เน็ต</li><li>เว็บที่ใช้ ASP.NET Framework รวมถึง Exchange Server และ SharePoint Server</li><li>เซิร์ฟเวอร์ Windows รุ่นเก่าที่หมดการสนับสนุน เช่น Windows Server 2012</li><li>ผู้ใช้ทั่วไปไม่ได้รับผลกระทบโดยตรง แต่ข้อมูลอาจหลุดได้หากเว็บที่ใช้บริการถูกเจาะ</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ติดตั้งอัปเดต Windows และ .NET Framework เดือนธันวาคม 2026 ให้ครบ แล้วรีสตาร์ต เริ่มจากเซิร์ฟเวอร์ที่เปิดสู่อินเทอร์เน็ตก่อน</li><li>ถ้ายังแพตช์ไม่ได้ ให้ปิด HTTP/2 และ HTTP/3 ใน HTTP.sys ชั่วคราว (ต้องรีบูต และอาจกระทบบริการอย่าง gRPC)</li><li>ตรวจหาร่องรอยการถูกเจาะ เช่น web shell ไฟล์ใหม่ที่ไม่รู้จัก หรือโปรเซสแปลกที่เกิดจาก w3wp.exe</li><li>หลังแพตช์ ให้เปลี่ยน machineKey และรหัสผ่านอื่นใน web.config เพราะการแพตช์ไม่ได้ทำให้กุญแจที่ถูกขโมยไปแล้วใช้ไม่ได้</li><li>แยกหรือเลิกใช้เซิร์ฟเวอร์ IIS บนระบบปฏิบัติการที่หมดการสนับสนุน</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>IIS</dt><dd>โปรแกรมเว็บเซิร์ฟเวอร์ของ Microsoft ที่ใช้เปิดเว็บไซต์บน Windows</dd><dt>machineKey</dt><dd>กุญแจลับที่ ASP.NET ใช้ปกป้องข้อมูลของเว็บ ถ้าหลุด คนร้ายปลอมข้อมูลจนสั่งรันคำสั่งบนเซิร์ฟเวอร์ได้</dd><dt>Out-of-bounds read</dt><dd>ข้อผิดพลาดที่ทำให้โปรแกรมอ่านหน่วยความจำเกินพื้นที่ที่ควรอ่าน จนข้อมูลลับหลุดออกมา</dd><dt>Honeypot</dt><dd>เซิร์ฟเวอร์ล่อที่ตั้งไว้เพื่อดูว่าแฮกเกอร์กำลังโจมตีอะไร</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/hackers-begin-probing-microsoft.html" rel="noopener" target="_blank">Hackers Begin Probing Microsoft IIS2Bleed Flaw as NemesIIS Attacks Hit Over 3,200 Servers</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce" rel="noopener" target="_blank">BleepingComputer: Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE</a> <span class="src">bleepingcomputer.com</span></li><li><a href="https://www.lovguiden.dk/en/det-offentlige/cert-eu-cybersikkerhedstjeneste/2026-12-09-critical-microsoft-iis-and-net-framework-flaws-already-being-exploited" rel="noopener" target="_blank">CERT-EU: Critical Microsoft IIS and .NET Framework flaws already being exploited</a> <span class="src">lovguiden.dk</span></li><li><a href="https://orca.security/resources/blog/iis2bleed-windows-http-sys-flaw-chains-memory-leak-into-unauthenticated-rce-on-iis-servers/" rel="noopener" target="_blank">Orca Security: IIS2Bleed Windows HTTP.sys flaw chains memory leak into unauthenticated RCE</a> <span class="src">orca.security</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
