@@ -767,6 +767,21 @@
       "status": "done",
       "slug": "2026-12-hackers-exploit-critical-vite-flaw-to",
       "at": "2026-12-11T18:49:37+00:00"
+    },
+    "https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html": {
+      "status": "queued",
+      "slug": "2026-12-microsoft-details-shadowwraith-windows",
+      "at": "2026-12-12T12:47:06+00:00"
+    },
+    "https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html": {
+      "status": "queued",
+      "slug": "2026-12-nemesiis-hackers-use-artex-ai-to-hunt",
+      "at": "2026-12-12T12:47:06+00:00"
+    },
+    "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html": {
+      "status": "queued",
+      "slug": "2026-12-hashicorp-confirms-hcp-terraform-breach",
+      "at": "2026-12-12T12:47:06+00:00"
     }
   }
 }
