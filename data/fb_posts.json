@@ -593,5 +593,10 @@
     "status": "awaiting_approval",
     "issue": 119,
     "at": "2026-12-12T12:49:24+00:00"
+  },
+  "2026-12-ledger-urges-affected-users-to-move": {
+    "status": "awaiting_approval",
+    "issue": 120,
+    "at": "2026-12-12T18:48:30+00:00"
   }
 }
