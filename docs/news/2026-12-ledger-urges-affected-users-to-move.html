@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger เตือนผู้ใช้ย้ายเงินคริปโต หลังพบช่องโหว่เสี่ยงคีย์ลับรั่ว | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Ledger ผู้ผลิตกระเป๋าเงินคริปโตแบบฮาร์ดแวร์ ยืนยันว่ามีข้อบกพร่องในการเซ็นธุรกรรม ที่อาจทำให้คนร้ายคำนวณคีย์ลับ (private key) ได้ ถ้าคีย์นั้นเซ็นธุรกรรมมากพอ ปัญหานี้กระทบบัญชี Bitcoin แบบ Taproot ที่เคยส่งเงินด้วยแอปเวอร์ชันเก่า และแอปอื่นอีก 7 ตัว ผู้ใช้ที่เสี่ยงควรอัปเดตก่อน แล้วค่อยย้ายเงินไปบัญชีใหม่">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ledger เตือนผู้ใช้ย้ายเงินคริปโต หลังพบช่องโหว่เสี่ยงคีย์ลับรั่ว">
+<meta property="og:description" content="Ledger ผู้ผลิตกระเป๋าเงินคริปโตแบบฮาร์ดแวร์ ยืนยันว่ามีข้อบกพร่องในการเซ็นธุรกรรม ที่อาจทำให้คนร้ายคำนวณคีย์ลับ (private key) ได้ ถ้าคีย์นั้นเซ็นธุรกรรมมากพอ ปัญหานี้กระทบบัญชี Bitcoin แบบ Taproot ที่เคยส่งเงินด้วยแอปเวอร์ชันเก่า และแอปอื่นอีก 7 ตัว ผู้ใช้ที่เสี่ยงควรอัปเดตก่อน แล้วค่อยย้ายเงินไปบัญชีใหม่">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-ledger-urges-affected-users-to-move.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-ledger-urges-affected-users-to-move.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">12 ธ.ค. 2569</span>
+    <span class="tag">คริปโต</span><span class="tag">ช่องโหว่</span><span class="tag">Ledger</span><span class="tag">Bitcoin</span>
+  </div>
+  <h1>Ledger เตือนผู้ใช้ย้ายเงินคริปโต หลังพบช่องโหว่เสี่ยงคีย์ลับรั่ว</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Ledger ผู้ผลิตกระเป๋าเงินคริปโตแบบฮาร์ดแวร์ ยืนยันว่ามีข้อบกพร่องในการเซ็นธุรกรรม ที่อาจทำให้คนร้ายคำนวณคีย์ลับ (private key) ได้ ถ้าคีย์นั้นเซ็นธุรกรรมมากพอ ปัญหานี้กระทบบัญชี Bitcoin แบบ Taproot ที่เคยส่งเงินด้วยแอปเวอร์ชันเก่า และแอปอื่นอีก 7 ตัว ผู้ใช้ที่เสี่ยงควรอัปเดตก่อน แล้วค่อยย้ายเงินไปบัญชีใหม่</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-ledger-urges-affected-users-to-move.png" alt="Ledger เตือนผู้ใช้ย้ายเงินคริปโต หลังพบช่องโหว่เสี่ยงคีย์ลับรั่ว" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Ledger บริษัทผู้ผลิตอุปกรณ์เก็บคริปโตแบบฮาร์ดแวร์ ประกาศว่าพบข้อบกพร่องในชุดเครื่องมือพัฒนา (SDK) ที่แอปบนอุปกรณ์ใช้ตอนเซ็นธุรกรรม ทุกครั้งที่เซ็น ระบบต้องสุ่มตัวเลขลับใช้ครั้งเดียว แต่ SDK แปลงค่าสุ่มจากชิปออกมาไม่สม่ำเสมอ ทำให้ตัวเลขมีความเอนเอียงเล็กน้อย</p><p>ความเอนเอียงนี้ดูเล็ก แต่ถ้าคีย์เดียวกันเซ็นธุรกรรมหลายครั้งพอ คนร้ายสามารถนำลายเซ็นที่เปิดเผยอยู่บนบล็อกเชนมาคำนวณย้อนหาคีย์ลับได้ Ledger ระบุว่าตัวสร้างเลขสุ่มของชิป Secure Element ไม่ใช่ต้นเหตุ ปัญหาอยู่ที่ขั้นตอนแปลงค่าใน SDK</p><p>ฝั่ง Bitcoin ความเสี่ยงจำกัดอยู่ที่บัญชี Taproot (ที่อยู่ขึ้นต้นด้วย bc1p) ที่เคยส่งเงินด้วยแอป Bitcoin เวอร์ชันก่อน 2.6.0 นอกจากนี้ยังมีแอปอื่นอีก 7 ตัวที่ได้รับผลกระทบ ได้แก่ Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi และ Solar ส่วนวลีกู้คืน (recovery phrase) 24 คำไม่ได้รับผลกระทบ</p><p>เรื่องนี้เป็นที่รู้จักหลัง Robert Clarke ผู้ร่วมก่อตั้ง Satflow โพสต์เตือนบน X ว่าเขาช่วยคนหลายรายที่ที่อยู่ Taproot ถูกดูดเงินจนหมด ขณะที่บัญชีอื่นภายใต้วลีกู้คืนเดียวกันไม่ถูกแตะ Ledger ยืนยันปัญหาประมาณ 11 ชั่วโมงหลังคำเตือนนั้น และพบธุรกรรมราว 1 BTC ที่เข้าข่ายอาจถูกโจมตี</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Decrypt รายงานว่าแอป Bitcoin เวอร์ชัน 2.6.0 ออกเมื่อวันที่ 12 พฤศจิกายน และเปลี่ยนวิธีสร้างตัวเลขใช้ครั้งเดียวของลายเซ็น Taproot แล้ว Ledger บอกว่าการแก้ไขนั้นเป็นการเสริมความปลอดภัยทั่วไป ไม่ได้ทำเพื่อตอบสนองการโจมตี แต่บัญชีที่เคยเซ็นด้วยเวอร์ชันเก่ามาก่อนยังเสี่ยงอยู่ เพราะลายเซ็นเก่ายังอยู่บนบล็อกเชน</p><p>Galaxy Research ประเมินว่ามี Bitcoin ราว 1,211 BTC ในที่อยู่ Taproot ประมาณ 52,000 ที่อยู่ ที่อาจเสี่ยง ตามรายงานของ DailyCoin ตัวเลขนี้เป็นเพดานความเสี่ยง ไม่ใช่ความเสียหายจริง เพราะบล็อกเชนไม่บอกว่าที่อยู่ไหนใช้อุปกรณ์ Ledger ส่วนบริษัทวิเคราะห์ข้อมูล Bitquery นับได้ว่ามีที่อยู่ Taproot ถูกดูดเงินอีกกว่า 400 ที่อยู่หลังคำเตือน โดยตัวเลขจากแต่ละแหล่งใช้วิธีนับต่างกันและอาจซ้ำซ้อนกัน</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ใช้ Ledger ที่มีบัญชี Bitcoin แบบ Taproot (bc1p) และเคยส่งเงินออกด้วยแอป Bitcoin เวอร์ชันก่อน 2.6.0</li><li>ผู้ใช้แอป Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi และ Solar บนอุปกรณ์ Ledger โดยเฉพาะที่เซ็นธุรกรรมจากที่อยู่เดิมหลายครั้ง</li><li>ไม่กระทบบัญชี Native SegWit (bc1q), Nested SegWit, Legacy และบัญชี Taproot ที่เคยรับเงินอย่างเดียว</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดตก่อนเสมอ: เปิด Ledger Wallet แล้วอัปเดตแอป Bitcoin เป็นเวอร์ชัน 2.6.0 (อัปเดต Ledger OS ก่อนถ้าระบบขอ)</li><li>หลังอัปเดตแล้วจึงย้ายเงินจากบัญชี Taproot ที่เสี่ยง ทางที่ดีที่สุดคือย้ายไปวลีกู้คืนชุดใหม่ที่สร้างบนอุปกรณ์ที่อัปเดตแล้ว หรืออย่างน้อยย้ายไปบัญชีอื่นหรือที่อยู่ bc1q การย้ายไปที่อยู่ถัดไปในบัญชี Taproot เดิมไม่พอ</li><li>ผู้ใช้ Nano S ควรย้ายเงิน Taproot ไปบัญชี Native SegWit (bc1q) ทันที ตั้งค่าธรรมเนียมให้สูงพอให้ยืนยันเร็ว และเลิกใช้ Taproot บนบัญชีเดิม</li><li>ถ้ามี Ordinals, inscriptions หรือ Runes ให้ย้ายสินทรัพย์เหล่านั้นไปวลีกู้คืนใหม่ด้วยกระเป๋าที่รองรับ Ordinals ก่อน แล้วค่อยย้าย Bitcoin ส่วนที่เหลือ เพื่อไม่ให้สูญหาย</li><li>ผู้ใช้แอปอีก 7 ตัว: อัปเดต Ledger OS ผ่าน Ledger Wallet ติดตั้งแอปใหม่ให้เป็นเวอร์ชันล่าสุด และถ้าเคยเซ็นหลายครั้งจากที่อยู่เดียวกัน ให้ย้ายเงินไปบัญชีใหม่ที่สร้างหลังอัปเดต</li><li>ตรวจที่อยู่ปลายทางบนหน้าจออุปกรณ์ทุกครั้ง และระวังมิจฉาชีพ Ledger ไม่เคยส่งข้อความหรือลิงก์อัปเดตมาทางแชต และไม่เคยขอวลีกู้คืน 24 คำ</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Private key</dt><dd>รหัสลับที่ใช้ยืนยันว่าเราเป็นเจ้าของเงินคริปโต ใครได้ไปก็โอนเงินออกได้</dd><dt>Taproot</dt><dd>รูปแบบที่อยู่ Bitcoin แบบใหม่ ที่อยู่จะขึ้นต้นด้วย bc1p</dd><dt>Hardware wallet</dt><dd>อุปกรณ์เล็ก ๆ คล้ายแฟลชไดรฟ์ ใช้เก็บคีย์ลับคริปโตแบบออฟไลน์</dd><dt>SDK</dt><dd>ชุดโค้ดกลางที่นักพัฒนาใช้ร่วมกันในการสร้างแอป</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html" rel="noopener" target="_blank">Ledger Urges Affected Users to Move Funds as Signing Flaw Risks Private Keys in 8 Crypto Apps</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://decrypt.co/384994/ledger-users-urged-to-move-taproot-bitcoin-after-researcher-flags-key-exposure-flaw" rel="noopener" target="_blank">Ledger Confirms Taproot Flaw in Older Bitcoin App, Urges Users to Move Funds Today - Decrypt</a> <span class="src">decrypt.co</span></li><li><a href="https://dailycoin.com/ledger-taproot-flaw-1211-btc-52000-addresses" rel="noopener" target="_blank">Ledger Taproot Flaw May Expose 1,211 BTC Across 52,000 Addresses - DailyCoin</a> <span class="src">dailycoin.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
