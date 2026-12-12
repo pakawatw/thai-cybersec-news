@@ -578,5 +578,20 @@
     "status": "awaiting_approval",
     "issue": 116,
     "at": "2026-12-11T18:50:17+00:00"
+  },
+  "2026-12-microsoft-details-shadowwraith-windows": {
+    "status": "awaiting_approval",
+    "issue": 117,
+    "at": "2026-12-12T12:49:22+00:00"
+  },
+  "2026-12-nemesiis-hackers-use-artex-ai-to-hunt": {
+    "status": "awaiting_approval",
+    "issue": 118,
+    "at": "2026-12-12T12:49:23+00:00"
+  },
+  "2026-12-hashicorp-confirms-hcp-terraform-breach": {
+    "status": "awaiting_approval",
+    "issue": 119,
+    "at": "2026-12-12T12:49:24+00:00"
   }
 }
