@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft เผยแบ็กดอร์ ShadowWraith ของกลุ่มที่เชื่อว่าเป็น Turla | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Microsoft เปิดเผยมัลแวร์แบ็กดอร์ ShadowWraith บน Windows ที่รับโค้ด C# จากแฮกเกอร์มาคอมไพล์และรันในหน่วยความจำ ทำให้เปลี่ยนพฤติกรรมได้หลังติดเครื่องแล้ว ผู้ใช้คือกลุ่ม Storm-2453 ที่คาดว่าเป็นส่วนหนึ่งของกลุ่มจารกรรมรัสเซีย Turla และเล็งหน่วยงานรัฐและกลาโหม">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Microsoft เผยแบ็กดอร์ ShadowWraith ของกลุ่มที่เชื่อว่าเป็น Turla">
+<meta property="og:description" content="Microsoft เปิดเผยมัลแวร์แบ็กดอร์ ShadowWraith บน Windows ที่รับโค้ด C# จากแฮกเกอร์มาคอมไพล์และรันในหน่วยความจำ ทำให้เปลี่ยนพฤติกรรมได้หลังติดเครื่องแล้ว ผู้ใช้คือกลุ่ม Storm-2453 ที่คาดว่าเป็นส่วนหนึ่งของกลุ่มจารกรรมรัสเซีย Turla และเล็งหน่วยงานรัฐและกลาโหม">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-microsoft-details-shadowwraith-windows.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-microsoft-details-shadowwraith-windows.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-medium">ความรุนแรงปานกลาง</span>
+    <span class="date">12 ธ.ค. 2569</span>
+    <span class="tag">มัลแวร์</span><span class="tag">APT</span><span class="tag">จารกรรมไซเบอร์</span><span class="tag">Windows</span>
+  </div>
+  <h1>Microsoft เผยแบ็กดอร์ ShadowWraith ของกลุ่มที่เชื่อว่าเป็น Turla</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Microsoft เปิดเผยมัลแวร์แบ็กดอร์ ShadowWraith บน Windows ที่รับโค้ด C# จากแฮกเกอร์มาคอมไพล์และรันในหน่วยความจำ ทำให้เปลี่ยนพฤติกรรมได้หลังติดเครื่องแล้ว ผู้ใช้คือกลุ่ม Storm-2453 ที่คาดว่าเป็นส่วนหนึ่งของกลุ่มจารกรรมรัสเซีย Turla และเล็งหน่วยงานรัฐและกลาโหม</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-microsoft-details-shadowwraith-windows.png" alt="Microsoft เผยแบ็กดอร์ ShadowWraith ของกลุ่มที่เชื่อว่าเป็น Turla" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>ทีมข่าวกรองภัยคุกคามของ Microsoft รายงานแบ็กดอร์ชื่อ ShadowWraith ที่ทำงานบน Windows จุดเด่นคือแฮกเกอร์ส่งซอร์สโค้ด C# มาให้ แล้วมัลแวร์คอมไพล์และรันในหน่วยความจำ (RAM) ทันที ความสามารถของมันจึงไม่ได้ถูกกำหนดไว้ในไฟล์ แต่เปลี่ยนได้ตลอดหลังติดเครื่อง</p><p>แฮกเกอร์เลือกได้ว่าจะรันโค้ดครั้งเดียว หรือเก็บไว้เป็นโมดูลในหน่วยความจำเพื่อใช้ซ้ำ ยังสั่งเปลี่ยนเซิร์ฟเวอร์ควบคุม หยุดการทำงาน หรือลบตัวเองพร้อมร่องรอยออกจากเครื่องได้ด้วย</p><p>Microsoft เรียกผู้ใช้มัลแวร์นี้ว่า Storm-2453 และประเมินด้วยความมั่นใจปานกลางว่าเป็นกลุ่มย่อยของ Secret Blizzard หรือที่นักวิจัยอื่นเรียกว่า Turla กลุ่มนี้เล็งเครือข่ายในเอเชีย ตะวันออกกลาง และยูเครน เป้าหมายหลักคือกระทรวงต่างประเทศ สถานทูต หน่วยงานรัฐ และกลาโหม เพื่อขโมยเอกสารและอีเมล</p><p>มัลแวร์ปกป้องการสื่อสารกับเซิร์ฟเวอร์อย่างหนา ทุกข้อความเข้ารหัสด้วยกุญแจ AES ใหม่ทุกครั้ง ห่อด้วย RSA และเซ็นรับรอง แล้วปิดบังอีกชั้นก่อนส่ง ทำให้ตรวจจับจากทราฟฟิกได้ยาก รายงานยังไม่บอกว่ามัลแวร์เข้าเครื่องได้อย่างไรหรือมีเหยื่อกี่ราย</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Microsoft เคยเผยแพร่รายงานเรื่องมัลแวร์ Kazuar ของกลุ่มเดียวกันเมื่อ 14 พฤษภาคม ซึ่งอธิบายว่ากลุ่มนี้พัฒนา Kazuar ให้กลายเป็นบอตเน็ตแบบโมดูล รายงานใหม่ระบุว่ากลุ่มย่อย Kazuar เล็งยุโรป เอเชีย และอเมริกาใต้</p><p>Google Threat Intelligence Group เคยเปิดเผยเครื่องมือ STOCKSTAY ซึ่ง Microsoft เรียกว่า FrostyStash โดยแยกงานเป็น 3 โปรแกรม ได้แก่ส่วนเชื่อมต่อเครือข่าย ส่วนเก็บไฟล์และจับภาพหน้าจอ และส่วนกลางที่ส่งงานผ่านฐานข้อมูล SQLite ในเครื่อง Google ประเมินว่าเริ่มพัฒนาตั้งแต่ธันวาคม 2022</p><p>Microsoft ยังปล่อยเครื่องมือถอดการปิดบังโค้ด (deobfuscator) สำหรับไลบรารี FrostyMorph บน GitHub เพื่อช่วยนักวิเคราะห์ โดยแนะนำให้รันใน sandbox เท่านั้น</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>กระทรวงต่างประเทศ สถานทูต และหน่วยงานรัฐ</li><li>หน่วยงานและบริษัทด้านกลาโหม</li><li>องค์กรในเอเชีย ตะวันออกกลาง และยูเครน</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>องค์กรที่ใช้ Microsoft Defender ตรวจหาการแจ้งเตือน Backdoor:Win64/ShadowWraith.A!dha, Backdoor:MSIL/ShadowWraith.B!dha และ &#34;Secret Blizzard actor activity detected&#34;</li><li>ไม่มีแพตช์ให้ติดตั้ง เพราะไม่ใช่ช่องโหว่ ให้เน้นการล่าภัยคุกคาม (threat hunting) และตรวจจับพฤติกรรมผิดปกติแทน</li><li>ตั้งไฟร์วอลล์บล็อกหรือจำกัดการเชื่อมต่อ RDP ขาออกไปยังเครือข่ายสาธารณะ</li><li>หน่วยงานรัฐและกลาโหมควรระวังอีเมลและไฟล์แนบแปลก ๆ และรายงานความผิดปกติให้ทีมไอทีทันที</li><li>ผู้ใช้ทั่วไปความเสี่ยงต่ำ แต่ควรอัปเดต Windows และเปิดโปรแกรมป้องกันไวรัสไว้เสมอ</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Backdoor (แบ็กดอร์)</dt><dd>มัลแวร์ที่เปิดทางลับให้แฮกเกอร์เข้ามาควบคุมเครื่องจากระยะไกล</dd><dt>In-memory</dt><dd>การรันโค้ดในหน่วยความจำ RAM โดยไม่เขียนไฟล์ลงดิสก์ ทำให้ตรวจเจอยากขึ้น</dd><dt>Turla</dt><dd>กลุ่มแฮกเกอร์จารกรรมที่สหรัฐฯ ระบุว่าเชื่อมโยงกับหน่วยงานความมั่นคง FSB ของรัสเซีย</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/microsoft-details-shadowwraith-windows.html" rel="noopener" target="_blank">Microsoft Details ShadowWraith Windows Backdoor That Compiles and Runs C# in Memory</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://microsoft.com/en-us/security/blog/2026/05/14/kazuar-anatomy-of-a-nation-state-botnet" rel="noopener" target="_blank">Kazuar: Anatomy of a nation-state botnet (Microsoft Security Blog)</a> <span class="src">microsoft.com</span></li><li><a href="https://cloud.google.com/blog/topics/threat-intelligence/stockstay-turla-intelligence-gathering" rel="noopener" target="_blank">STOCKSTAY: Turla intelligence gathering (Google Threat Intelligence)</a> <span class="src">cloud.google.com</span></li><li><a href="https://attack.mitre.org/groups/G0010/" rel="noopener" target="_blank">Turla, Group G0010 (MITRE ATT&amp;CK)</a> <span class="src">attack.mitre.org</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

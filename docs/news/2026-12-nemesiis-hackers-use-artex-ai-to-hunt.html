@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แฮกเกอร์ใช้ AI ARTEX เจาะช่องโหว่ NemesIIS หากุญแจ ASP.NET | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Microsoft พบแฮกเกอร์ใช้เฟรมเวิร์กโจมตีด้วย AI ชื่อ ARTEX ค้นหากุญแจ machine key และรหัสผ่านฐานข้อมูลบนเซิร์ฟเวอร์ IIS ที่ถูกเจาะผ่านช่องโหว่ NemesIIS กุญแจที่ถูกขโมยทำให้แฮกเกอร์กลับมาได้แม้แพตช์แล้ว จึงต้องเปลี่ยนกุญแจด้วย">
+<meta property="og:type" content="article">
+<meta property="og:title" content="แฮกเกอร์ใช้ AI ARTEX เจาะช่องโหว่ NemesIIS หากุญแจ ASP.NET">
+<meta property="og:description" content="Microsoft พบแฮกเกอร์ใช้เฟรมเวิร์กโจมตีด้วย AI ชื่อ ARTEX ค้นหากุญแจ machine key และรหัสผ่านฐานข้อมูลบนเซิร์ฟเวอร์ IIS ที่ถูกเจาะผ่านช่องโหว่ NemesIIS กุญแจที่ถูกขโมยทำให้แฮกเกอร์กลับมาได้แม้แพตช์แล้ว จึงต้องเปลี่ยนกุญแจด้วย">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-nemesiis-hackers-use-artex-ai-to-hunt.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-nemesiis-hackers-use-artex-ai-to-hunt.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">12 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">AI</span><span class="tag">Windows Server</span><span class="tag">Zero-day</span>
+  </div>
+  <h1>แฮกเกอร์ใช้ AI ARTEX เจาะช่องโหว่ NemesIIS หากุญแจ ASP.NET</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Microsoft พบแฮกเกอร์ใช้เฟรมเวิร์กโจมตีด้วย AI ชื่อ ARTEX ค้นหากุญแจ machine key และรหัสผ่านฐานข้อมูลบนเซิร์ฟเวอร์ IIS ที่ถูกเจาะผ่านช่องโหว่ NemesIIS กุญแจที่ถูกขโมยทำให้แฮกเกอร์กลับมาได้แม้แพตช์แล้ว จึงต้องเปลี่ยนกุญแจด้วย</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-nemesiis-hackers-use-artex-ai-to-hunt.png" alt="แฮกเกอร์ใช้ AI ARTEX เจาะช่องโหว่ NemesIIS หากุญแจ ASP.NET" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>NemesIIS (CVE-2026-142748) เป็นช่องโหว่ร้ายแรงใน ASP.NET แบบดั้งเดิมบน .NET Framework ที่รันบนเว็บเซิร์ฟเวอร์ IIS ใครก็ตามที่เข้าถึงเซิร์ฟเวอร์ได้สามารถสั่งรันโค้ดได้ด้วยคำขอเว็บเพียงครั้งเดียว กระทบ Exchange Server, SharePoint Server และแอปที่สร้างด้วย ASP.NET แต่ไม่กระทบ ASP.NET Core หรือ .NET 5 ขึ้นไป</p><p>Microsoft ออกแพตช์วันอังคาร และการโจมตีจำนวนมากเริ่มภายในราว 1 วัน ล่าสุด Microsoft พบว่าการโจมตีหลายครั้งใช้ ARTEX ซึ่งเป็นเฟรมเวิร์กที่ให้ AI agent หลายตัวช่วยกันโจมตีอัตโนมัติ บนเซิร์ฟเวอร์หนึ่ง คำสั่งแรกเกิดขึ้นเพียงประมาณ 1 วินาทีหลังเจาะสำเร็จ แล้วค้นหาต่อเนื่องอีก 21 นาที</p><p>AI agent ค้นหา machine key, รหัสผ่านฐานข้อมูล, token ของ HashiCorp Vault และ connection string พยายามวาง web shell และใช้เครื่องมือยกระดับสิทธิ์อย่าง GodPotato บางส่วนถูกระบบป้องกันบล็อกไว้</p><p>Huntress นับได้ 3,374 เซิร์ฟเวอร์ในราว 3,051 องค์กรที่ถูกโจมตีแล้ว แม้การเจาะใหม่ลดลงราว 98% แต่อันตรายตอนนี้คือเครื่องที่ถูกเจาะไปแล้ว เพราะแฮกเกอร์กลับมาที่เครื่องที่แพตช์แต่ไม่ได้ทำความสะอาด และเครื่องที่ยังไม่แพตช์ถูกโจมตีซ้ำภายใน 5 ถึง 15 นาทีหลังออนไลน์</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Huntress ระบุว่าช่องโหว่นี้ถูกรายงานให้ Microsoft เมื่อ 2 ธันวาคม แพตช์ออก 8 ธันวาคม และการโจมตีเริ่ม 9 ธันวาคม ส่วนใหญ่เป็นการทดสอบว่ารันคำสั่งได้ แต่บางเครื่องถูกวาง web shell ขุดคริปโตด้วย XMRig ติดตั้ง NukeRAT หรือขโมยกุญแจคลาวด์</p><p>Sophos อธิบายว่า machine key ใช้เซ็นและเข้ารหัส ViewState และคุกกี้ล็อกอิน หากแฮกเกอร์ได้กุญแจไป จะปลอมข้อมูลเพื่อรันโค้ดบนเซิร์ฟเวอร์ได้โดยไม่ต้องใช้ช่องโหว่อีก และการแพตช์ไม่ได้เปลี่ยนกุญแจให้</p><p>Huntress แนะนำเพิ่มให้ติดตั้งอัปเดตรวมประจำเดือนธันวาคมที่แก้ช่องโหว่ iis2bleed (CVE-2026-145705) ซึ่งอาจทำให้ machine key รั่ว และปิดบริการ IIS บนเซิร์ฟเวอร์ที่ไม่ได้ใช้งานเว็บ</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ใช้เว็บเซิร์ฟเวอร์ IIS กับ ASP.NET บน .NET Framework ที่เปิดสู่อินเทอร์เน็ต</li><li>ผู้ใช้ Exchange Server และ SharePoint Server แบบติดตั้งเอง</li><li>เซิร์ฟเวอร์ Windows Server 2012 และ 2012 R2 ที่ไม่มีแพตช์ให้</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ติดตั้งอัปเดต .NET Framework สำหรับ CVE-2026-142748 และอัปเดตฉุกเฉินของ Windows สำหรับ CVE-2026-105519 จากนั้นรีบูตเครื่อง (แค่รีสตาร์ต IIS ไม่พอ)</li><li>ตรวจเซิร์ฟเวอร์ที่เปิดสู่อินเทอร์เน็ตและเคยไม่ได้แพตช์ หา web shell, process ลูกแปลก ๆ ของ w3wp.exe, บัญชีแอดมินแปลก ๆ, WinRM/RDP ที่ถูกเปิด และ scheduled task ที่ไม่รู้จัก</li><li>ถ้าสงสัยว่าถูกเจาะ ให้เปลี่ยน machine key ใหม่ ใน web farm ให้ใช้กุญแจชุดเดียวกันทุกเครื่อง</li><li>เปลี่ยนรหัสลับอื่นที่อาจรั่ว เช่น รหัสฐานข้อมูล, token ของ Vault และ connection string ในไฟล์ตั้งค่า</li><li>ถ้ายังแพตช์ไม่ได้ ให้จำกัดการเข้าถึง ใช้ WAF และปิด legacy path handling ส่วน Windows Server 2012/2012 R2 ควรถอดออกจากอินเทอร์เน็ตและวางแผนอัปเกรด</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Machine key</dt><dd>กุญแจลับของเว็บ ASP.NET ใช้เซ็นและเข้ารหัสข้อมูลล็อกอิน ถ้าถูกขโมย แฮกเกอร์ปลอมข้อมูลได้</dd><dt>Agentic AI framework</dt><dd>ระบบที่ให้ AI หลายตัวแบ่งงานกันทำอัตโนมัติ ในข่าวนี้ใช้ทำการโจมตี</dd><dt>Web shell</dt><dd>ไฟล์ที่แฮกเกอร์แอบวางบนเว็บเซิร์ฟเวอร์เพื่อสั่งงานเครื่องจากระยะไกล</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/nemesiis-hackers-use-artex-ai-to-hunt.html" rel="noopener" target="_blank">NemesIIS Hackers Use ARTEX AI to Hunt for ASP.NET Keys That Could Preserve Post-Patch Access</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.sophos.com/blog/nemesiis-exploitation-targets-asp-net-machine-keys" rel="noopener" target="_blank">NemesIIS exploitation targets ASP.NET machine keys (Sophos)</a> <span class="src">sophos.com</span></li><li><a href="https://huntress.com/blog/nemesiis-exploitation-iis-aspnet" rel="noopener" target="_blank">Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET (Huntress)</a> <span class="src">huntress.com</span></li><li><a href="https://bleepingcomputer.com/news/security/critical-nemesiis-microsoft-flaw-now-widely-exploited-in-attacks" rel="noopener" target="_blank">Critical NemesIIS Microsoft flaw now widely exploited in attacks (BleepingComputer)</a> <span class="src">bleepingcomputer.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

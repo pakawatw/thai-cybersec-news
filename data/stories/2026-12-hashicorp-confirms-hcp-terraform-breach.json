@@ -1,0 +1,78 @@
+{
+  "title_th": "HashiCorp ยืนยัน HCP Terraform ถูกเจาะ ลูกค้าบางรายได้รับผลกระทบ",
+  "summary_th": "HashiCorp บริษัทในเครือ IBM ยืนยันว่าการบุกรุกระบบ HCP Terraform กระทบลูกค้า \"กลุ่มเล็ก ๆ\" และได้แจ้งลูกค้าเหล่านั้นโดยตรงแล้ว บริการยังปิดอยู่ตั้งแต่วันพุธโดยยังไม่มีกำหนดเปิด ลูกค้าควรเตรียมพร้อมเปลี่ยนรหัสลับที่เก็บไว้ในระบบ",
+  "severity": "high",
+  "tags": [
+    "ข้อมูลรั่วไหล",
+    "Cloud",
+    "Supply Chain"
+  ],
+  "what_happened": [
+    "HCP Terraform คือบริการ Terraform แบบออนไลน์ของ HashiCorp (ชื่อเดิม Terraform Cloud) ที่องค์กรใช้สั่งสร้างและจัดการระบบคลาวด์อัตโนมัติ บริษัทพบผู้ไม่ได้รับอนุญาตเข้าถึงระบบนี้ จึงปิดบริการตั้งแต่วันพุธเพื่อหยุดการโจมตีและเพิ่มความปลอดภัยก่อนเปิดใหม่",
+    "ล่าสุด HashiCorp อัปเดตประกาศความปลอดภัยว่ามีลูกค้า \"กลุ่มเล็ก ๆ\" ได้รับผลกระทบ และแจ้งลูกค้าเหล่านั้นโดยตรงแล้ว แต่ไม่ได้บอกว่าข้อมูลใดถูกเข้าถึง ทั้งที่ระบบนี้อาจเก็บข้อมูลสำคัญ เช่น ไฟล์ state, ตัวแปร, รหัสเข้าใช้คลาวด์ และ token ของผู้ใช้และองค์กร",
+    "หน้าสถานะยังระบุว่าบริการล่มทั้งหมด รวมถึงบริการ HCP Waypoint ด้วย ส่วนซอฟต์แวร์ที่ลูกค้าติดตั้งเอง เช่น Vault, Terraform, Packer, Boundary, Consul และ Nomad แบบ self-managed ไม่ได้รับผลกระทบ",
+    "ก่อนหน้านี้ไม่กี่วัน ระบบ CI (ระบบสร้างซอฟต์แวร์อัตโนมัติ) ของ HashiCorp ก็ถูกโจมตี โดยบัญชีอัตโนมัติ 2 บัญชีถูกใช้ใส่โค้ดขโมยรหัสลับลงใน 12 repository บน GitHub บริษัทยังไม่ได้บอกว่าสองเหตุการณ์นี้เกี่ยวข้องกันหรือไม่"
+  ],
+  "extra_details": [
+    "BleepingComputer รายงานว่า HashiCorp ตรวจพบความผิดปกติในระบบ CI ครั้งแรกเมื่อ 5 ธันวาคม และ Aikido พบว่ามีรหัสลับถูกขโมยจากอย่างน้อย 6 repository รวมถึงของ Vault, Packer และ Terraform provider ของ AWS, Google Cloud และ Azure",
+    "HashiCorp ระบุว่าตรวจไม่พบว่ากุญแจเซ็นซอฟต์แวร์ (Signore1) ถูกขโมย และไม่พบการเซ็นซอฟต์แวร์โดยไม่ได้รับอนุญาตระหว่าง 4 ถึง 8 ธันวาคม ซอฟต์แวร์ที่เผยแพร่ไปแล้วจึงยังเชื่อถือได้",
+    "Aikido แนะนำให้ลูกค้าเตรียมรายการรหัสลับและ token ทั้งหมดไว้ล่วงหน้า เพื่อให้เปลี่ยนได้ทันทีหาก HashiCorp ยืนยันว่ารหัสลับของลูกค้าถูกขโมย"
+  ],
+  "who_affected": [
+    "ลูกค้า HCP Terraform กลุ่มเล็ก ๆ ที่ได้รับแจ้งจาก HashiCorp โดยตรง",
+    "ผู้ใช้ HCP Terraform และ HCP Waypoint ทุกรายที่ใช้งานบริการไม่ได้ระหว่างที่ปิดระบบ",
+    "องค์กรที่เก็บรหัสเข้าใช้คลาวด์ไว้ใน HCP Terraform"
+  ],
+  "what_to_do": [
+    "ตรวจดูอีเมลว่าได้รับแจ้งจาก HashiCorp ว่าได้รับผลกระทบหรือไม่",
+    "ตรวจ log การใช้งานหาความผิดปกติและตัวบ่งชี้การโจมตี (IOC) ตามประกาศของบริษัท",
+    "ทำรายการรหัสลับใน workspace variables, variable sets และไฟล์ state รวมถึง token ที่ใช้อยู่ เพื่อพร้อมเปลี่ยนทันที",
+    "ตรวจ audit log ของระบบคลาวด์ หาการกระทำที่ไม่ตรงกับงานที่องค์กรสั่งเอง",
+    "ล็อกเวอร์ชัน Terraform provider ด้วย lock file ดาวน์โหลดจาก Terraform Registry เท่านั้น และพักการอัปเกรดอัตโนมัติไว้ก่อน"
+  ],
+  "glossary": [
+    {
+      "term": "Terraform",
+      "meaning": "เครื่องมือที่ใช้เขียนโค้ดเพื่อสร้างและจัดการเซิร์ฟเวอร์และระบบคลาวด์แบบอัตโนมัติ"
+    },
+    {
+      "term": "State file",
+      "meaning": "ไฟล์ที่ Terraform ใช้จำว่าระบบตอนนี้มีอะไรบ้าง บางครั้งมีรหัสผ่านหรือรหัสลับปนอยู่"
+    },
+    {
+      "term": "CI",
+      "meaning": "ระบบที่สร้างและทดสอบซอฟต์แวร์อัตโนมัติทุกครั้งที่มีการแก้โค้ด"
+    }
+  ],
+  "card_lines": [
+    "HashiCorp ยืนยัน",
+    "HCP Terraform ถูกเจาะ",
+    "ลูกค้าบางรายโดนด้วย"
+  ],
+  "fb_caption": "⚠️ HashiCorp ยืนยัน HCP Terraform ถูกเจาะ และมีลูกค้าบางรายได้รับผลกระทบแล้ว\n\n☁️ บริการปิดตั้งแต่วันพุธ ยังไม่มีกำหนดเปิด\n🔑 ระบบนี้อาจเก็บรหัสเข้าใช้คลาวด์และ token สำคัญ\n🛠️ ลูกค้าควรเตรียมรายการรหัสลับให้พร้อมเปลี่ยน และตรวจ log ทันที",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "HashiCorp",
+    "Terraform",
+    "CloudSecurity"
+  ],
+  "references": [
+    {
+      "title": "HashiCorp confirms Terraform cloud breach, suspends services (BleepingComputer)",
+      "url": "https://bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services"
+    },
+    {
+      "title": "HCP Terraform unauthorized access (Aikido)",
+      "url": "https://aikido.dev/blog/hcp-terraform-unauthorized-access"
+    },
+    {
+      "title": "HCP Terraform breached, HashiCorp suspends service (Help Net Security)",
+      "url": "https://www.helpnetsecurity.com/2026/12/10/hashicorp-hcp-terraform-breach-service-suspended/"
+    }
+  ],
+  "slug": "2026-12-hashicorp-confirms-hcp-terraform-breach",
+  "source_url": "https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html",
+  "source_title": "HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline",
+  "published": "2026-12-12T10:53:27+00:00",
+  "created": "2026-12-12T12:48:52+00:00"
+}

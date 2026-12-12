@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HashiCorp ยืนยัน HCP Terraform ถูกเจาะ ลูกค้าบางรายได้รับผลกระทบ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="HashiCorp บริษัทในเครือ IBM ยืนยันว่าการบุกรุกระบบ HCP Terraform กระทบลูกค้า &#34;กลุ่มเล็ก ๆ&#34; และได้แจ้งลูกค้าเหล่านั้นโดยตรงแล้ว บริการยังปิดอยู่ตั้งแต่วันพุธโดยยังไม่มีกำหนดเปิด ลูกค้าควรเตรียมพร้อมเปลี่ยนรหัสลับที่เก็บไว้ในระบบ">
+<meta property="og:type" content="article">
+<meta property="og:title" content="HashiCorp ยืนยัน HCP Terraform ถูกเจาะ ลูกค้าบางรายได้รับผลกระทบ">
+<meta property="og:description" content="HashiCorp บริษัทในเครือ IBM ยืนยันว่าการบุกรุกระบบ HCP Terraform กระทบลูกค้า &#34;กลุ่มเล็ก ๆ&#34; และได้แจ้งลูกค้าเหล่านั้นโดยตรงแล้ว บริการยังปิดอยู่ตั้งแต่วันพุธโดยยังไม่มีกำหนดเปิด ลูกค้าควรเตรียมพร้อมเปลี่ยนรหัสลับที่เก็บไว้ในระบบ">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-hashicorp-confirms-hcp-terraform-breach.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-hashicorp-confirms-hcp-terraform-breach.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">12 ธ.ค. 2569</span>
+    <span class="tag">ข้อมูลรั่วไหล</span><span class="tag">Cloud</span><span class="tag">Supply Chain</span>
+  </div>
+  <h1>HashiCorp ยืนยัน HCP Terraform ถูกเจาะ ลูกค้าบางรายได้รับผลกระทบ</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>HashiCorp บริษัทในเครือ IBM ยืนยันว่าการบุกรุกระบบ HCP Terraform กระทบลูกค้า &#34;กลุ่มเล็ก ๆ&#34; และได้แจ้งลูกค้าเหล่านั้นโดยตรงแล้ว บริการยังปิดอยู่ตั้งแต่วันพุธโดยยังไม่มีกำหนดเปิด ลูกค้าควรเตรียมพร้อมเปลี่ยนรหัสลับที่เก็บไว้ในระบบ</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-hashicorp-confirms-hcp-terraform-breach.png" alt="HashiCorp ยืนยัน HCP Terraform ถูกเจาะ ลูกค้าบางรายได้รับผลกระทบ" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>HCP Terraform คือบริการ Terraform แบบออนไลน์ของ HashiCorp (ชื่อเดิม Terraform Cloud) ที่องค์กรใช้สั่งสร้างและจัดการระบบคลาวด์อัตโนมัติ บริษัทพบผู้ไม่ได้รับอนุญาตเข้าถึงระบบนี้ จึงปิดบริการตั้งแต่วันพุธเพื่อหยุดการโจมตีและเพิ่มความปลอดภัยก่อนเปิดใหม่</p><p>ล่าสุด HashiCorp อัปเดตประกาศความปลอดภัยว่ามีลูกค้า &#34;กลุ่มเล็ก ๆ&#34; ได้รับผลกระทบ และแจ้งลูกค้าเหล่านั้นโดยตรงแล้ว แต่ไม่ได้บอกว่าข้อมูลใดถูกเข้าถึง ทั้งที่ระบบนี้อาจเก็บข้อมูลสำคัญ เช่น ไฟล์ state, ตัวแปร, รหัสเข้าใช้คลาวด์ และ token ของผู้ใช้และองค์กร</p><p>หน้าสถานะยังระบุว่าบริการล่มทั้งหมด รวมถึงบริการ HCP Waypoint ด้วย ส่วนซอฟต์แวร์ที่ลูกค้าติดตั้งเอง เช่น Vault, Terraform, Packer, Boundary, Consul และ Nomad แบบ self-managed ไม่ได้รับผลกระทบ</p><p>ก่อนหน้านี้ไม่กี่วัน ระบบ CI (ระบบสร้างซอฟต์แวร์อัตโนมัติ) ของ HashiCorp ก็ถูกโจมตี โดยบัญชีอัตโนมัติ 2 บัญชีถูกใช้ใส่โค้ดขโมยรหัสลับลงใน 12 repository บน GitHub บริษัทยังไม่ได้บอกว่าสองเหตุการณ์นี้เกี่ยวข้องกันหรือไม่</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>BleepingComputer รายงานว่า HashiCorp ตรวจพบความผิดปกติในระบบ CI ครั้งแรกเมื่อ 5 ธันวาคม และ Aikido พบว่ามีรหัสลับถูกขโมยจากอย่างน้อย 6 repository รวมถึงของ Vault, Packer และ Terraform provider ของ AWS, Google Cloud และ Azure</p><p>HashiCorp ระบุว่าตรวจไม่พบว่ากุญแจเซ็นซอฟต์แวร์ (Signore1) ถูกขโมย และไม่พบการเซ็นซอฟต์แวร์โดยไม่ได้รับอนุญาตระหว่าง 4 ถึง 8 ธันวาคม ซอฟต์แวร์ที่เผยแพร่ไปแล้วจึงยังเชื่อถือได้</p><p>Aikido แนะนำให้ลูกค้าเตรียมรายการรหัสลับและ token ทั้งหมดไว้ล่วงหน้า เพื่อให้เปลี่ยนได้ทันทีหาก HashiCorp ยืนยันว่ารหัสลับของลูกค้าถูกขโมย</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ลูกค้า HCP Terraform กลุ่มเล็ก ๆ ที่ได้รับแจ้งจาก HashiCorp โดยตรง</li><li>ผู้ใช้ HCP Terraform และ HCP Waypoint ทุกรายที่ใช้งานบริการไม่ได้ระหว่างที่ปิดระบบ</li><li>องค์กรที่เก็บรหัสเข้าใช้คลาวด์ไว้ใน HCP Terraform</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ตรวจดูอีเมลว่าได้รับแจ้งจาก HashiCorp ว่าได้รับผลกระทบหรือไม่</li><li>ตรวจ log การใช้งานหาความผิดปกติและตัวบ่งชี้การโจมตี (IOC) ตามประกาศของบริษัท</li><li>ทำรายการรหัสลับใน workspace variables, variable sets และไฟล์ state รวมถึง token ที่ใช้อยู่ เพื่อพร้อมเปลี่ยนทันที</li><li>ตรวจ audit log ของระบบคลาวด์ หาการกระทำที่ไม่ตรงกับงานที่องค์กรสั่งเอง</li><li>ล็อกเวอร์ชัน Terraform provider ด้วย lock file ดาวน์โหลดจาก Terraform Registry เท่านั้น และพักการอัปเกรดอัตโนมัติไว้ก่อน</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Terraform</dt><dd>เครื่องมือที่ใช้เขียนโค้ดเพื่อสร้างและจัดการเซิร์ฟเวอร์และระบบคลาวด์แบบอัตโนมัติ</dd><dt>State file</dt><dd>ไฟล์ที่ Terraform ใช้จำว่าระบบตอนนี้มีอะไรบ้าง บางครั้งมีรหัสผ่านหรือรหัสลับปนอยู่</dd><dt>CI</dt><dd>ระบบที่สร้างและทดสอบซอฟต์แวร์อัตโนมัติทุกครั้งที่มีการแก้โค้ด</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/hashicorp-confirms-hcp-terraform-breach.html" rel="noopener" target="_blank">HashiCorp Confirms HCP Terraform Breach Impacted Customers as Service Remains Offline</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services" rel="noopener" target="_blank">HashiCorp confirms Terraform cloud breach, suspends services (BleepingComputer)</a> <span class="src">bleepingcomputer.com</span></li><li><a href="https://aikido.dev/blog/hcp-terraform-unauthorized-access" rel="noopener" target="_blank">HCP Terraform unauthorized access (Aikido)</a> <span class="src">aikido.dev</span></li><li><a href="https://www.helpnetsecurity.com/2026/12/10/hashicorp-hcp-terraform-breach-service-suspended/" rel="noopener" target="_blank">HCP Terraform breached, HashiCorp suspends service (Help Net Security)</a> <span class="src">helpnetsecurity.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
