@@ -782,6 +782,11 @@
       "status": "done",
       "slug": "2026-12-hashicorp-confirms-hcp-terraform-breach",
       "at": "2026-12-12T12:48:52+00:00"
+    },
+    "https://thehackernews.com/2026/12/ledger-urges-affected-users-to-move.html": {
+      "status": "queued",
+      "slug": "2026-12-ledger-urges-affected-users-to-move",
+      "at": "2026-12-12T17:58:43+00:00"
     }
   }
 }
