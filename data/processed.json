@@ -792,6 +792,36 @@
       "status": "done",
       "slug": "2026-12-china-linked-hackers-use-nepal-tibet",
       "at": "2026-12-13T12:48:15+00:00"
+    },
+    "https://thehackernews.com/2026/12/mitel-issues-revised-micollab-hardening.html": {
+      "status": "queued",
+      "slug": "2026-12-mitel-issues-revised-micollab-hardening",
+      "at": "2026-12-14T12:47:04+00:00"
+    },
+    "https://thehackernews.com/2026/12/attackers-exploit-critical-vite-bug-to.html": {
+      "status": "queued",
+      "slug": "2026-12-attackers-exploit-critical-vite-bug-to",
+      "at": "2026-12-14T12:47:04+00:00"
+    },
+    "https://thehackernews.com/2026/12/india-orders-whatsapp-telegram-and.html": {
+      "status": "queued",
+      "slug": "2026-12-india-orders-whatsapp-telegram-and",
+      "at": "2026-12-14T12:47:04+00:00"
+    },
+    "https://thehackernews.com/2026/12/etherscan-says-attackers-exploited.html": {
+      "status": "queued",
+      "slug": "2026-12-etherscan-says-attackers-exploited",
+      "at": "2026-12-14T12:47:05+00:00"
+    },
+    "https://thehackernews.com/2026/12/malware-found-in-official-mailbird.html": {
+      "status": "queued",
+      "slug": "2026-12-malware-found-in-official-mailbird",
+      "at": "2026-12-14T12:47:05+00:00"
+    },
+    "https://thehackernews.com/2026/12/your-cicd-pipeline-has-production.html": {
+      "status": "queued",
+      "slug": "2026-12-your-cicd-pipeline-has-production",
+      "at": "2026-12-14T12:47:05+00:00"
     }
   }
 }
