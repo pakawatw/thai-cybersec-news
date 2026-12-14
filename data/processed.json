@@ -824,29 +824,29 @@
       "at": "2026-12-14T12:50:17+00:00"
     },
     "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-official-zotero-mcp-server-release",
-      "at": "2026-12-14T18:47:15+00:00"
+      "at": "2026-12-14T18:50:04+00:00"
     },
     "https://thehackernews.com/2026/12/researchers-identify-kryptos-logic-as.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-researchers-identify-kryptos-logic-as",
-      "at": "2026-12-14T18:47:15+00:00"
+      "at": "2026-12-14T18:50:05+00:00"
     },
     "https://thehackernews.com/2026/12/recap-microsoft-iis-0-day-iphone.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-recap-microsoft-iis-0-day-iphone",
-      "at": "2026-12-14T18:47:15+00:00"
+      "at": "2026-12-14T18:50:05+00:00"
     },
     "https://thehackernews.com/2026/12/police-seize-over-300-servers-and.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-police-seize-over-300-servers-and",
-      "at": "2026-12-14T18:47:16+00:00"
+      "at": "2026-12-14T18:50:05+00:00"
     },
     "https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-microsoft-365-flaw-let-attackers-spoof",
-      "at": "2026-12-14T18:47:16+00:00"
+      "at": "2026-12-14T18:50:04+00:00"
     }
   }
 }

@@ -1,0 +1,77 @@
+{
+  "title_th": "แพ็กเกจ zotero-mcp-server ตัวจริงถูกแฮก แอบฝังมัลแวร์ Windows และ macOS",
+  "summary_th": "คนร้ายใช้บัญชีของผู้ดูแลโปรเจกต์ zotero-mcp-server ที่ขโมยมา ปล่อยเวอร์ชัน 0.18.1 ที่ฝังตัวดาวน์โหลดมัลแวร์ เครื่องมือนี้ใช้เชื่อม AI assistant กับโปรแกรม Zotero ผู้ที่ติดตั้งควรกลับไปใช้ 0.18.0 และเปลี่ยนรหัสผ่านและคีย์ทั้งหมด",
+  "severity": "high",
+  "tags": [
+    "Supply Chain",
+    "มัลแวร์",
+    "AI",
+    "PyPI"
+  ],
+  "what_happened": [
+    "zotero-mcp-server เป็นแพ็กเกจ Python ที่ให้ AI assistant ทำงานกับ Zotero โปรแกรมจัดการเอกสารอ้างอิงที่นักวิจัยนิยมใช้ แพ็กเกจนี้มีคนดาวน์โหลดกว่า 10,000 ครั้งต่อสัปดาห์บน PyPI",
+    "เมื่อ 10 ธันวาคม 2026 คนร้ายใช้บัญชีของผู้ดูแลโปรเจกต์ที่ถูกขโมย ปล่อยเวอร์ชัน 0.18.1 ผ่านระบบออกเวอร์ชันของโปรเจกต์เอง ตอนนี้ PyPI กักเวอร์ชันนี้ไว้แล้ว และเวอร์ชันปลอดภัยล่าสุดคือ 0.18.0",
+    "การติดตั้งอย่างเดียวยังไม่ปล่อยมัลแวร์ แต่จะทำงานเมื่อโปรแกรม AI สั่งเปิดเซิร์ฟเวอร์ เช่นคำสั่ง zotero-mcp serve หรือ zotero-mcp version มัลแวร์ยังหลบตอนรันเทสต์ จึงหลุดการตรวจอัตโนมัติได้ง่าย",
+    "บน macOS มันติดตั้งแอปที่ดึงสคริปต์ AppleScript จากเซิร์ฟเวอร์คนร้ายมารัน บน Windows มันปิดระบบป้องกันอย่าง AMSI แล้วเก็บข้อมูลเครื่อง จับภาพหน้าจอ ขโมยไฟล์จากเบราว์เซอร์ และแอบเปลี่ยนข้อมูลใน clipboard นอกจากนี้ Docker image บน GHCR แท็ก latest, main, 0.18 และ 0.18.1 ก็ติดโค้ดนี้ด้วย"
+  ],
+  "extra_details": [
+    "Socket ทดสอบแล้วพบว่ามัลแวร์ทั้งสองระบบทำงานไม่สำเร็จในการทดลองของตน เพราะตัวโหลดบน Windows มีพื้นที่ไม่พอ และเซิร์ฟเวอร์ควบคุมของเวอร์ชัน macOS เชื่อมต่อไม่ได้ แต่ย้ำว่าไม่ได้แปลว่าปลอดภัย เพราะคนร้ายแก้ให้ทำงานได้ทุกเมื่อ",
+    "Socket แนะนำให้ปิดเซิร์ฟเวอร์นี้ในการตั้งค่า MCP ก่อนเปิดโปรแกรม AI ใหม่ และอย่าตรวจเวอร์ชันด้วยคำสั่ง version ของแพ็กเกจเอง เพราะจะไปเรียกมัลแวร์ ให้ดูจากไฟล์ lockfile หรือข้อมูลแพ็กเกจแทน GitHub ก็ออกประกาศ GHSA-997x-r2vh-w8r5 ระบุว่าเวอร์ชัน 0.18.1 เป็นโค้ดอันตราย"
+  ],
+  "who_affected": [
+    "นักวิจัยและนักพัฒนาที่ใช้ zotero-mcp-server กับ AI assistant เช่น Claude หรือ Cursor",
+    "ผู้ที่ติดตั้งเวอร์ชัน 0.18.1 หรือใช้ Docker image แท็ก latest, main, 0.18, 0.18.1",
+    "ผู้ใช้ทั้ง Windows และ macOS"
+  ],
+  "what_to_do": [
+    "ปิด zotero-mcp-server ในการตั้งค่า MCP ของโปรแกรม AI ทันที แล้วตรวจว่าติดตั้งเวอร์ชันไหนจากไฟล์ ไม่ใช่จากคำสั่งของแพ็กเกจ",
+    "ถ้าเป็น 0.18.1 ให้ลบออก รวมถึง cache และ Docker image แล้วกลับไปใช้ 0.18.0",
+    "ถ้าเคยรันแล้ว ให้ถือว่าเครื่องอาจถูกเจาะ แยกเครื่องออก แล้วใช้เครื่องที่สะอาดเปลี่ยนรหัสผ่าน API key, SSH key และ token ของ GitHub และคลาวด์",
+    "องค์กรควรตรึงเวอร์ชันแพ็กเกจที่ตรวจแล้ว และระวังเครื่องมือ AI ที่ดึงแพ็กเกจเวอร์ชันล่าสุดอัตโนมัติ"
+  ],
+  "glossary": [
+    {
+      "term": "MCP Server",
+      "meaning": "โปรแกรมเสริมที่ให้ AI assistant เชื่อมต่อและสั่งงานแอปหรือบริการอื่นได้"
+    },
+    {
+      "term": "Supply Chain Attack",
+      "meaning": "การโจมตีผ่านซอฟต์แวร์หรือแพ็กเกจที่คนอื่นนำไปใช้ต่อ ทำให้ผู้ใช้ติดมัลแวร์จากของที่ดูน่าเชื่อถือ"
+    },
+    {
+      "term": "PyPI",
+      "meaning": "คลังแพ็กเกจกลางของภาษา Python"
+    }
+  ],
+  "card_lines": [
+    "zotero-mcp-server",
+    "ตัวจริงถูกแฮก",
+    "แอบฝังมัลแวร์"
+  ],
+  "fb_caption": "ใครใช้ AI ช่วยจัดการเอกสารอ้างอิงใน Zotero เช็กด่วน! ⚠️\n\n📦 แพ็กเกจ zotero-mcp-server เวอร์ชัน 0.18.1 ถูกคนร้ายฝังมัลแวร์\n💻 โจมตีทั้ง Windows และ macOS เมื่อโปรแกรม AI เปิดเซิร์ฟเวอร์นี้\n🔑 ให้กลับไปใช้ 0.18.0 และเปลี่ยนรหัสผ่านกับคีย์ทั้งหมดจากเครื่องที่สะอาด",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "มัลแวร์",
+    "SupplyChain",
+    "AI"
+  ],
+  "references": [
+    {
+      "title": "Zotero MCP Server Compromise Delivers Malfunctioning Windows and macOS Malware (Socket)",
+      "url": "https://socket.dev/blog/zotero-mcp-compromise"
+    },
+    {
+      "title": "zotero-mcp-server Compromised: Malicious 0.18.1 on PyPI and Docker Images (SafeDep)",
+      "url": "https://safedep.io/blog/zotero-mcp-server-pypi-compromise"
+    },
+    {
+      "title": "Malicious code in zotero-mcp-server (GHSA-997x-r2vh-w8r5)",
+      "url": "https://github.com/advisories/GHSA-997x-r2vh-w8r5"
+    }
+  ],
+  "slug": "2026-12-official-zotero-mcp-server-release",
+  "source_url": "https://thehackernews.com/2026/12/official-zotero-mcp-server-release.html",
+  "source_title": "Official Zotero MCP Server Release Hijacked to Deliver Malware for Windows and macOS",
+  "published": "2026-12-14T13:16:08+00:00",
+  "created": "2026-12-14T18:50:04+00:00"
+}

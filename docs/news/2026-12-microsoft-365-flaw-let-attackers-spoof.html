@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ช่องโหว่ Microsoft 365 ถูกใช้ปลอมอีเมลกว่า 100 แบรนด์ ผ่านการตรวจทุกด่าน | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="นักวิจัยจาก Guardio พบแคมเปญ SoftSeal ที่ใช้ Microsoft 365 ส่งอีเมลปลอมในนามแบรนด์ดังกว่า 100 แบรนด์ เช่น GitHub, Cisco และ Hilton อีเมลเหล่านี้ผ่านการตรวจ SPF, DMARC และ ARC จึงเข้ากล่องจดหมายได้ตรง ๆ Microsoft ออกแพตช์ฉุกเฉินแล้วเมื่อ 6 ธันวาคม 2026">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ช่องโหว่ Microsoft 365 ถูกใช้ปลอมอีเมลกว่า 100 แบรนด์ ผ่านการตรวจทุกด่าน">
+<meta property="og:description" content="นักวิจัยจาก Guardio พบแคมเปญ SoftSeal ที่ใช้ Microsoft 365 ส่งอีเมลปลอมในนามแบรนด์ดังกว่า 100 แบรนด์ เช่น GitHub, Cisco และ Hilton อีเมลเหล่านี้ผ่านการตรวจ SPF, DMARC และ ARC จึงเข้ากล่องจดหมายได้ตรง ๆ Microsoft ออกแพตช์ฉุกเฉินแล้วเมื่อ 6 ธันวาคม 2026">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-microsoft-365-flaw-let-attackers-spoof.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-microsoft-365-flaw-let-attackers-spoof.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">15 ธ.ค. 2569</span>
+    <span class="tag">ฟิชชิง</span><span class="tag">อีเมลปลอม</span><span class="tag">Microsoft 365</span>
+  </div>
+  <h1>ช่องโหว่ Microsoft 365 ถูกใช้ปลอมอีเมลกว่า 100 แบรนด์ ผ่านการตรวจทุกด่าน</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>นักวิจัยจาก Guardio พบแคมเปญ SoftSeal ที่ใช้ Microsoft 365 ส่งอีเมลปลอมในนามแบรนด์ดังกว่า 100 แบรนด์ เช่น GitHub, Cisco และ Hilton อีเมลเหล่านี้ผ่านการตรวจ SPF, DMARC และ ARC จึงเข้ากล่องจดหมายได้ตรง ๆ Microsoft ออกแพตช์ฉุกเฉินแล้วเมื่อ 6 ธันวาคม 2026</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-microsoft-365-flaw-let-attackers-spoof.png" alt="ช่องโหว่ Microsoft 365 ถูกใช้ปลอมอีเมลกว่า 100 แบรนด์ ผ่านการตรวจทุกด่าน" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>ตั้งแต่ตุลาคม 2026 คนร้ายส่งอีเมลปลอมในนามแบรนด์ที่คนไว้ใจกว่า 100 แบรนด์ เช่น GitHub, Cisco, Accenture, Hilton, American Airlines และ UBS คาดว่าส่งไปแล้วหลายสิบล้านฉบับ Guardio ตั้งชื่อแคมเปญนี้ว่า SoftSeal</p><p>ปกติระบบอีเมลจะตรวจว่าผู้ส่งเป็นเจ้าของโดเมนจริงหรือไม่ ด้วยมาตรฐาน SPF, DMARC และ ARC แต่คนร้ายเปิดบัญชี Microsoft 365 ฟรี แล้วเชื่อมเซิร์ฟเวอร์เช่าของตัวเองเข้ามาแบบ inbound connector ที่ Microsoft ออกแบบไว้ให้องค์กรที่มีเซิร์ฟเวอร์อีเมลของตัวเอง</p><p>คนร้ายใส่ข้อมูลปลอมในหัวอีเมลให้ดูเหมือนส่งจาก IP ที่แบรนด์อนุญาต ระบบของ Microsoft จึงรับรองว่าผ่าน แล้วส่งต่อผ่านเซิร์ฟเวอร์ของ Microsoft เอง ปลายทางอย่าง Gmail เห็นว่ามาจากแหล่งที่น่าเชื่อถือ ก็ส่งเข้ากล่องจดหมายหลัก ทั้งที่แบรนด์เหล่านั้นตั้งค่าความปลอดภัยอีเมลไว้ถูกต้องแล้ว</p><p>Guardio แจ้ง Microsoft เมื่อ 9 พฤศจิกายน 2026 และ Microsoft ออกแพตช์นอกรอบให้ Microsoft Defender for Office 365 เมื่อ 6 ธันวาคม พร้อมกฎที่ทำให้อีเมลรูปแบบนี้ตรวจไม่ผ่านทั่วโลก และจัดการ tenant ของคนร้ายแล้ว Microsoft ระบุว่าไม่พบการเข้าถึงกล่องจดหมายหรือข้อมูลของลูกค้า</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Microsoft ออกประกาศ ADV260002 เมื่อ 10 ธันวาคม และบอกว่าลูกค้าไม่ต้องทำอะไรเพิ่ม ทั้งยังเตือนว่าอย่าปิดฟีเจอร์ Enhanced Filtering for Connectors เพราะจะทำให้ระบบอีเมลแบบผสม (hybrid) ที่ใช้งานจริงพัง ตามรายงาน Guardio เห็นอีเมลแบบนี้มากกว่า 50,000 ฉบับในระบบของตัวเอง และกิจกรรมหยุดลงหลังแพตช์</p><p>ผู้เชี่ยวชาญแนะนำให้องค์กรลงลายเซ็น DKIM กับอีเมลขาออกทุกฉบับ ปรับนโยบาย DMARC เป็น quarantine หรือ reject เมื่อพร้อม ตรวจรายงาน DMARC หาแหล่งส่งที่ไม่รู้จัก และระวังการ include บริการอีเมลกลางใน SPF เพราะอาจอนุญาตลูกค้ารายอื่นของบริการนั้นไปด้วย</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ใช้อีเมลทั่วไปที่อาจได้รับอีเมลปลอมที่ดูเหมือนมาจากแบรนด์ดังจริง ๆ</li><li>บริษัทกว่า 100 แบรนด์ที่ถูกแอบอ้างชื่อ</li><li>องค์กรที่ใช้ Microsoft 365 และ Exchange Online</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ผู้ใช้ทั่วไป: อย่าเชื่ออีเมลเพียงเพราะชื่อผู้ส่งดูถูกต้อง ถ้ามีลิงก์ให้ล็อกอินหรือขอข้อมูลส่วนตัว ให้เปิดแอปหรือพิมพ์เว็บไซต์เองแทนการคลิกลิงก์</li><li>องค์กร: ไม่ต้องติดตั้งแพตช์เอง เพราะ Microsoft แก้ที่ฝั่งคลาวด์แล้ว แต่ควรตั้ง DKIM และ DMARC ให้เข้มขึ้น</li><li>ทีมไอทีที่ใช้ Exchange แบบ hybrid ควรตรวจหัวอีเมลที่มี FromEntityHeader: HybridOnPrem จาก tenant ที่ไม่รู้จัก</li><li>อบรมพนักงานให้รู้ว่าอีเมลที่ผ่านการตรวจความปลอดภัยแล้วก็ยังอาจเป็นอีเมลหลอกได้</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>SPF / DMARC</dt><dd>มาตรฐานที่ใช้ตรวจว่าอีเมลถูกส่งมาจากเจ้าของโดเมนจริงหรือไม่</dd><dt>Tenant</dt><dd>พื้นที่บัญชีขององค์กรหนึ่ง ๆ บนบริการคลาวด์อย่าง Microsoft 365</dd><dt>Spoofing</dt><dd>การปลอมตัวเป็นผู้ส่งคนอื่น เช่น ปลอมชื่ออีเมลบริษัทดัง</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/microsoft-365-flaw-let-attackers-spoof.html" rel="noopener" target="_blank">Microsoft 365 Flaw Let Attackers Spoof Over 100 Brands and Bypass Email Authentication</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://thecybersecguru.com/news/softseal-microsoft-365-email-spoofing-spf-dmarc-arc/" rel="noopener" target="_blank">SoftSeal: How a Free Microsoft 365 Tenant Spoofed 101 Brands</a> <span class="src">thecybersecguru.com</span></li><li><a href="https://windowsforum.com/news/microsoft-contains-softseal-email-spoofing-in-microsoft-365-101-brands-impersonated.456872/" rel="noopener" target="_blank">Microsoft Contains SoftSeal Email Spoofing in Microsoft 365</a> <span class="src">windowsforum.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
