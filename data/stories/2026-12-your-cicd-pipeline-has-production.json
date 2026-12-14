@@ -1,0 +1,72 @@
+{
+  "title_th": "ระบบ CI/CD เข้าถึงระบบจริงขององค์กรได้ ใครเป็นคนคุม?",
+  "summary_th": "บทความจาก Keeper Security เตือนว่าระบบ build และ deploy อัตโนมัติ (CI/CD) มักถือกุญแจเข้าระบบจริงขององค์กร ถ้าโค้ดภายนอกในขั้นตอนนั้นถูกแฮก คนร้ายก็ใช้กุญแจนั้นได้ องค์กรจึงควรดูแล pipeline เหมือนบัญชีผู้ดูแลระบบที่มีสิทธิ์สูง",
+  "severity": "medium",
+  "tags": [
+    "CI/CD",
+    "DevSecOps",
+    "องค์กร"
+  ],
+  "what_happened": [
+    "CI/CD คือระบบอัตโนมัติที่คอมไพล์โค้ดและนำขึ้นระบบจริง งาน deploy หนึ่งงานอาจดึงรหัสคลาวด์ สร้าง container image และอัปเดตบริการจริง ถ้าส่วนประกอบจากภายนอกที่รันอยู่ในงานนั้นถูกแฮก คนร้ายก็ใช้รหัสของงานนั้นหรือแก้สิ่งที่จะถูก deploy ได้",
+    "การเก็บรหัสไว้ในระบบจัดการความลับ (secrets manager) ช่วยได้แค่ตอนที่รหัสถูกเก็บไว้ แต่เมื่องานต้องใช้ รหัสต้องอยู่ในรูปที่ใช้ได้ โค้ดอันตรายในงานเดียวกันจึงอ่านได้ การซ่อนรหัสใน log ก็กันไม่ได้ เพราะคนร้ายแค่แปลงรหัสหรือส่งออกไปข้างนอกตรง ๆ",
+    "บทความเสนอให้ถือว่าการแก้ไฟล์ workflow เท่ากับการแก้สิทธิ์เข้าถึง ต้องมีคนรีวิว ตรึง action จากภายนอกไว้กับ commit hash ที่ตรวจแล้ว แยกตัวตนของงาน build, staging และ production ให้สิทธิ์เท่าที่จำเป็น และมีเจ้าของที่รับผิดชอบชัดเจน",
+    "แม้ใช้ OIDC ที่ออก token อายุสั้นแทนรหัสถาวร ก็ยังต้องจำกัดสิทธิ์ให้แคบ และต้องมีแผนรับมือที่ทำได้มากกว่าแค่หยุด workflow เช่น แยกเครื่อง runner เพิกถอนรหัส และตามรอยว่าทำอะไรไปบ้าง"
+  ],
+  "extra_details": [
+    "คู่มือความปลอดภัยของ GitHub Actions แนะนำให้ตรึง action ด้วย commit SHA แบบเต็ม ตั้งสิทธิ์ GITHUB_TOKEN เริ่มต้นเป็นอ่านอย่างเดียว และระวัง trigger อย่าง pull_request_target ที่รันด้วยสิทธิ์สูง ห้ามนำโค้ดจาก pull request ที่ไม่น่าไว้ใจมารันภายใต้ trigger นี้",
+    "GitHub ยังเตือนว่า self-hosted runner อาจไม่สะอาดทุกครั้งที่รัน และแทบไม่ควรใช้กับ repo สาธารณะ เพราะใครก็ fork และเปิด pull request ได้ ส่วน OIDC ช่วยให้ได้รหัสคลาวด์แบบอายุสั้นโดยไม่ต้องเก็บรหัสถาวร"
+  ],
+  "who_affected": [
+    "องค์กรและทีมพัฒนาที่ใช้ GitHub Actions หรือระบบ CI/CD อื่นในการ deploy ขึ้นระบบจริง",
+    "โปรเจกต์ที่ใช้ action หรือ dependency จากภายนอกโดยไม่ตรึงเวอร์ชัน",
+    "ผู้ใช้ทั่วไปไม่ได้รับผลกระทบโดยตรง แต่ถ้า pipeline ของบริษัทถูกเจาะ ข้อมูลลูกค้าอาจหลุดได้"
+  ],
+  "what_to_do": [
+    "ให้มีคนรีวิวทุกครั้งที่แก้ไฟล์ workflow โดยเฉพาะการเพิ่ม action ใหม่ เปลี่ยน trigger หรือเพิ่มสิทธิ์",
+    "ตรึง action จากภายนอกไว้กับ commit SHA แบบเต็ม และมีขั้นตอนอัปเดตอย่างตั้งใจ",
+    "แยกตัวตนและรหัสของ build, staging และ production ให้แต่ละงานดึงได้เฉพาะรหัสที่จำเป็น",
+    "ใช้ OIDC แทนรหัสถาวรเมื่อทำได้ แต่ยังต้องจำกัดสิทธิ์ที่ปลายทาง",
+    "ซ้อมแผนรับมือ: หยุด workflow แยก runner เพิกถอนรหัส และตามรอยการกระทำในระบบจริงได้"
+  ],
+  "glossary": [
+    {
+      "term": "CI/CD",
+      "meaning": "ระบบอัตโนมัติที่ทดสอบ สร้าง และนำโค้ดขึ้นใช้งานจริง"
+    },
+    {
+      "term": "Runner",
+      "meaning": "เครื่องที่ทำงานตามขั้นตอนใน pipeline"
+    },
+    {
+      "term": "OIDC",
+      "meaning": "วิธีให้ระบบขอ token ยืนยันตัวตนแบบอายุสั้น แทนการเก็บรหัสผ่านถาวร"
+    }
+  ],
+  "card_lines": [
+    "CI/CD เข้าระบบจริงได้",
+    "ใครเป็นคนคุม?"
+  ],
+  "fb_caption": "⚙️ ระบบ deploy อัตโนมัติ (CI/CD) ของบริษัทคุณถือกุญแจเข้าระบบจริงอยู่ แล้วใครคุมมันอยู่?\n\n🔓 ถ้า action หรือ dependency จากภายนอกถูกแฮก คนร้ายก็ใช้รหัสของ pipeline ได้\n📌 ตรึง action ด้วย commit SHA รีวิวทุกการแก้ workflow และแยกสิทธิ์ build กับ production\n🧯 ซ้อมแผนเพิกถอนรหัสไว้ เพราะแค่หยุด workflow ไม่พอ",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "DevSecOps",
+    "CICD",
+    "GitHubActions"
+  ],
+  "references": [
+    {
+      "title": "GitHub Docs: Secure use reference for GitHub Actions",
+      "url": "https://docs.github.com/en/actions/reference/security/secure-use"
+    },
+    {
+      "title": "GitHub Well-Architected: Securing GitHub Actions Workflows",
+      "url": "https://wellarchitected.github.com/library/application-security/recommendations/actions-security/"
+    }
+  ],
+  "slug": "2026-12-your-cicd-pipeline-has-production",
+  "source_url": "https://thehackernews.com/2026/12/your-cicd-pipeline-has-production.html",
+  "source_title": "Your CI/CD Pipeline Has Production Access. Who Controls It?",
+  "published": "2026-12-14T11:40:03+00:00",
+  "created": "2026-12-14T12:50:17+00:00"
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ระบบ CI/CD เข้าถึงระบบจริงขององค์กรได้ ใครเป็นคนคุม? | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="บทความจาก Keeper Security เตือนว่าระบบ build และ deploy อัตโนมัติ (CI/CD) มักถือกุญแจเข้าระบบจริงขององค์กร ถ้าโค้ดภายนอกในขั้นตอนนั้นถูกแฮก คนร้ายก็ใช้กุญแจนั้นได้ องค์กรจึงควรดูแล pipeline เหมือนบัญชีผู้ดูแลระบบที่มีสิทธิ์สูง">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ระบบ CI/CD เข้าถึงระบบจริงขององค์กรได้ ใครเป็นคนคุม?">
+<meta property="og:description" content="บทความจาก Keeper Security เตือนว่าระบบ build และ deploy อัตโนมัติ (CI/CD) มักถือกุญแจเข้าระบบจริงขององค์กร ถ้าโค้ดภายนอกในขั้นตอนนั้นถูกแฮก คนร้ายก็ใช้กุญแจนั้นได้ องค์กรจึงควรดูแล pipeline เหมือนบัญชีผู้ดูแลระบบที่มีสิทธิ์สูง">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-your-cicd-pipeline-has-production.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-your-cicd-pipeline-has-production.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-medium">ความรุนแรงปานกลาง</span>
+    <span class="date">14 ธ.ค. 2569</span>
+    <span class="tag">CI/CD</span><span class="tag">DevSecOps</span><span class="tag">องค์กร</span>
+  </div>
+  <h1>ระบบ CI/CD เข้าถึงระบบจริงขององค์กรได้ ใครเป็นคนคุม?</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>บทความจาก Keeper Security เตือนว่าระบบ build และ deploy อัตโนมัติ (CI/CD) มักถือกุญแจเข้าระบบจริงขององค์กร ถ้าโค้ดภายนอกในขั้นตอนนั้นถูกแฮก คนร้ายก็ใช้กุญแจนั้นได้ องค์กรจึงควรดูแล pipeline เหมือนบัญชีผู้ดูแลระบบที่มีสิทธิ์สูง</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-your-cicd-pipeline-has-production.png" alt="ระบบ CI/CD เข้าถึงระบบจริงขององค์กรได้ ใครเป็นคนคุม?" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>CI/CD คือระบบอัตโนมัติที่คอมไพล์โค้ดและนำขึ้นระบบจริง งาน deploy หนึ่งงานอาจดึงรหัสคลาวด์ สร้าง container image และอัปเดตบริการจริง ถ้าส่วนประกอบจากภายนอกที่รันอยู่ในงานนั้นถูกแฮก คนร้ายก็ใช้รหัสของงานนั้นหรือแก้สิ่งที่จะถูก deploy ได้</p><p>การเก็บรหัสไว้ในระบบจัดการความลับ (secrets manager) ช่วยได้แค่ตอนที่รหัสถูกเก็บไว้ แต่เมื่องานต้องใช้ รหัสต้องอยู่ในรูปที่ใช้ได้ โค้ดอันตรายในงานเดียวกันจึงอ่านได้ การซ่อนรหัสใน log ก็กันไม่ได้ เพราะคนร้ายแค่แปลงรหัสหรือส่งออกไปข้างนอกตรง ๆ</p><p>บทความเสนอให้ถือว่าการแก้ไฟล์ workflow เท่ากับการแก้สิทธิ์เข้าถึง ต้องมีคนรีวิว ตรึง action จากภายนอกไว้กับ commit hash ที่ตรวจแล้ว แยกตัวตนของงาน build, staging และ production ให้สิทธิ์เท่าที่จำเป็น และมีเจ้าของที่รับผิดชอบชัดเจน</p><p>แม้ใช้ OIDC ที่ออก token อายุสั้นแทนรหัสถาวร ก็ยังต้องจำกัดสิทธิ์ให้แคบ และต้องมีแผนรับมือที่ทำได้มากกว่าแค่หยุด workflow เช่น แยกเครื่อง runner เพิกถอนรหัส และตามรอยว่าทำอะไรไปบ้าง</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>คู่มือความปลอดภัยของ GitHub Actions แนะนำให้ตรึง action ด้วย commit SHA แบบเต็ม ตั้งสิทธิ์ GITHUB_TOKEN เริ่มต้นเป็นอ่านอย่างเดียว และระวัง trigger อย่าง pull_request_target ที่รันด้วยสิทธิ์สูง ห้ามนำโค้ดจาก pull request ที่ไม่น่าไว้ใจมารันภายใต้ trigger นี้</p><p>GitHub ยังเตือนว่า self-hosted runner อาจไม่สะอาดทุกครั้งที่รัน และแทบไม่ควรใช้กับ repo สาธารณะ เพราะใครก็ fork และเปิด pull request ได้ ส่วน OIDC ช่วยให้ได้รหัสคลาวด์แบบอายุสั้นโดยไม่ต้องเก็บรหัสถาวร</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรและทีมพัฒนาที่ใช้ GitHub Actions หรือระบบ CI/CD อื่นในการ deploy ขึ้นระบบจริง</li><li>โปรเจกต์ที่ใช้ action หรือ dependency จากภายนอกโดยไม่ตรึงเวอร์ชัน</li><li>ผู้ใช้ทั่วไปไม่ได้รับผลกระทบโดยตรง แต่ถ้า pipeline ของบริษัทถูกเจาะ ข้อมูลลูกค้าอาจหลุดได้</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ให้มีคนรีวิวทุกครั้งที่แก้ไฟล์ workflow โดยเฉพาะการเพิ่ม action ใหม่ เปลี่ยน trigger หรือเพิ่มสิทธิ์</li><li>ตรึง action จากภายนอกไว้กับ commit SHA แบบเต็ม และมีขั้นตอนอัปเดตอย่างตั้งใจ</li><li>แยกตัวตนและรหัสของ build, staging และ production ให้แต่ละงานดึงได้เฉพาะรหัสที่จำเป็น</li><li>ใช้ OIDC แทนรหัสถาวรเมื่อทำได้ แต่ยังต้องจำกัดสิทธิ์ที่ปลายทาง</li><li>ซ้อมแผนรับมือ: หยุด workflow แยก runner เพิกถอนรหัส และตามรอยการกระทำในระบบจริงได้</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>CI/CD</dt><dd>ระบบอัตโนมัติที่ทดสอบ สร้าง และนำโค้ดขึ้นใช้งานจริง</dd><dt>Runner</dt><dd>เครื่องที่ทำงานตามขั้นตอนใน pipeline</dd><dt>OIDC</dt><dd>วิธีให้ระบบขอ token ยืนยันตัวตนแบบอายุสั้น แทนการเก็บรหัสผ่านถาวร</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/your-cicd-pipeline-has-production.html" rel="noopener" target="_blank">Your CI/CD Pipeline Has Production Access. Who Controls It?</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://docs.github.com/en/actions/reference/security/secure-use" rel="noopener" target="_blank">GitHub Docs: Secure use reference for GitHub Actions</a> <span class="src">docs.github.com</span></li><li><a href="https://wellarchitected.github.com/library/application-security/recommendations/actions-security/" rel="noopener" target="_blank">GitHub Well-Architected: Securing GitHub Actions Workflows</a> <span class="src">wellarchitected.github.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
