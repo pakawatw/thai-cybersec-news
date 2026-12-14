@@ -603,5 +603,35 @@
     "status": "awaiting_approval",
     "issue": 121,
     "at": "2026-12-13T12:48:39+00:00"
+  },
+  "2026-12-mitel-issues-revised-micollab-hardening": {
+    "status": "awaiting_approval",
+    "issue": 122,
+    "at": "2026-12-14T12:50:40+00:00"
+  },
+  "2026-12-attackers-exploit-critical-vite-bug-to": {
+    "status": "awaiting_approval",
+    "issue": 123,
+    "at": "2026-12-14T12:50:41+00:00"
+  },
+  "2026-12-india-orders-whatsapp-telegram-and": {
+    "status": "awaiting_approval",
+    "issue": 124,
+    "at": "2026-12-14T12:50:41+00:00"
+  },
+  "2026-12-etherscan-says-attackers-exploited": {
+    "status": "awaiting_approval",
+    "issue": 125,
+    "at": "2026-12-14T12:50:42+00:00"
+  },
+  "2026-12-malware-found-in-official-mailbird": {
+    "status": "awaiting_approval",
+    "issue": 126,
+    "at": "2026-12-14T12:50:43+00:00"
+  },
+  "2026-12-your-cicd-pipeline-has-production": {
+    "status": "awaiting_approval",
+    "issue": 127,
+    "at": "2026-12-14T12:50:43+00:00"
   }
 }
