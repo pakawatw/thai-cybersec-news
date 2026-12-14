@@ -633,5 +633,30 @@
     "status": "awaiting_approval",
     "issue": 127,
     "at": "2026-12-14T12:50:43+00:00"
+  },
+  "2026-12-official-zotero-mcp-server-release": {
+    "status": "awaiting_approval",
+    "issue": 128,
+    "at": "2026-12-14T18:50:35+00:00"
+  },
+  "2026-12-researchers-identify-kryptos-logic-as": {
+    "status": "awaiting_approval",
+    "issue": 129,
+    "at": "2026-12-14T18:50:36+00:00"
+  },
+  "2026-12-recap-microsoft-iis-0-day-iphone": {
+    "status": "awaiting_approval",
+    "issue": 130,
+    "at": "2026-12-14T18:50:36+00:00"
+  },
+  "2026-12-police-seize-over-300-servers-and": {
+    "status": "awaiting_approval",
+    "issue": 131,
+    "at": "2026-12-14T18:50:37+00:00"
+  },
+  "2026-12-microsoft-365-flaw-let-attackers-spoof": {
+    "status": "awaiting_approval",
+    "issue": 132,
+    "at": "2026-12-14T18:50:38+00:00"
   }
 }
