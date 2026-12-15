@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>พนักงานทั่วไปเขียนแอปด้วย AI ได้ แต่รหัสลับองค์กรอาจรั่ว | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="บทความจาก GitGuardian เตือนว่าเครื่องมือ AI ทำให้พนักงานฝ่ายการเงินหรือการตลาดสร้างแอปเองได้ในไม่กี่นาที แต่คนเหล่านี้มักวางรหัส API หรือรหัสผ่านลงในแชต AI ตรง ๆ ทำให้รหัสลับไปโผล่ในโค้ดและ log องค์กรจึงควรใส่ &#34;ราวกั้น&#34; อัตโนมัติ แทนการหวังให้ทุกคนจำกฎได้">
+<meta property="og:type" content="article">
+<meta property="og:title" content="พนักงานทั่วไปเขียนแอปด้วย AI ได้ แต่รหัสลับองค์กรอาจรั่ว">
+<meta property="og:description" content="บทความจาก GitGuardian เตือนว่าเครื่องมือ AI ทำให้พนักงานฝ่ายการเงินหรือการตลาดสร้างแอปเองได้ในไม่กี่นาที แต่คนเหล่านี้มักวางรหัส API หรือรหัสผ่านลงในแชต AI ตรง ๆ ทำให้รหัสลับไปโผล่ในโค้ดและ log องค์กรจึงควรใส่ &#34;ราวกั้น&#34; อัตโนมัติ แทนการหวังให้ทุกคนจำกฎได้">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-citizen-developer-security-why-every.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-citizen-developer-security-why-every.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-low">ความรุนแรงต่ำ</span>
+    <span class="date">15 ธ.ค. 2569</span>
+    <span class="tag">AI</span><span class="tag">รหัสลับรั่ว</span><span class="tag">องค์กร</span>
+  </div>
+  <h1>พนักงานทั่วไปเขียนแอปด้วย AI ได้ แต่รหัสลับองค์กรอาจรั่ว</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>บทความจาก GitGuardian เตือนว่าเครื่องมือ AI ทำให้พนักงานฝ่ายการเงินหรือการตลาดสร้างแอปเองได้ในไม่กี่นาที แต่คนเหล่านี้มักวางรหัส API หรือรหัสผ่านลงในแชต AI ตรง ๆ ทำให้รหัสลับไปโผล่ในโค้ดและ log องค์กรจึงควรใส่ &#34;ราวกั้น&#34; อัตโนมัติ แทนการหวังให้ทุกคนจำกฎได้</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-citizen-developer-security-why-every.png" alt="พนักงานทั่วไปเขียนแอปด้วย AI ได้ แต่รหัสลับองค์กรอาจรั่ว" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>ทุกวันนี้ระบบต่าง ๆ เชื่อมกันด้วย &#34;รหัสลับ&#34; เช่น API key, token และรหัสผ่าน ถ้ารหัสเหล่านี้หลุด คนร้ายก็เข้าระบบได้ และการตามเปลี่ยนรหัสภายหลังทำยาก เพราะไม่รู้ว่าระบบไหนจะพังบ้าง</p><p>GitGuardian ระบุว่าปี 2025 พบรหัสลับใหม่ที่ฝังในโค้ดบน GitHub สาธารณะถึง 28.6 ล้านรายการ เพิ่มขึ้น 34% และรหัสที่ยังใช้งานได้ซึ่งพบในปี 2022 กว่า 64% ยังไม่ถูกปิดจนถึงมกราคม 2026</p><p>ปัญหาใหม่คือผู้ช่วยเขียนโค้ด AI ทำให้พนักงานที่ไม่ใช่โปรแกรมเมอร์สร้างแอปเองได้ พวกเขามักวางรหัสลับลงในแชตกับ AI แล้ว AI อาจใส่รหัสนั้นลงในโค้ด ไฟล์ตั้งค่า หรือ log ทำให้รหัสกระจายไปหลายที่โดยไม่รู้ตัว</p><p>บทความแนะนำให้ป้องกันตั้งแต่ต้น โดยให้ทุกคนใช้ที่เก็บรหัสที่องค์กรอนุมัติ และใช้ &#34;hook&#34; ที่คอยตรวจคำสั่งและผลลัพธ์ของ AI เพื่อบล็อกรหัสลับก่อนส่งไปถึงโมเดล บทความนี้เป็นเนื้อหาจากผู้ขายเครื่องมือ จึงมีการแนะนำผลิตภัณฑ์ของตัวเองด้วย</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>เอกสารของ GitGuardian อธิบายว่า AI Hooks ตรวจได้ 3 จุด คือ ตอนส่งข้อความหา AI, ก่อน AI รันคำสั่งหรืออ่านไฟล์ และหลังได้ผลลัพธ์ ถ้าเจอรหัสลับในข้อความหรือคำสั่ง จะบล็อกก่อนถึงโมเดล รองรับเครื่องมือหลายตัว เช่น Claude Code, Cursor, VS Code, Copilot CLI และ Codex</p><p>ถ้ารหัสลับไปโผล่ในผลลัพธ์ของเครื่องมือแล้ว บางโปรแกรมจะซ่อนไม่ให้ AI เห็น แต่บางโปรแกรมทำได้แค่แจ้งเตือน ซึ่งกรณีนั้นควรถือว่ารหัสหลุดแล้วและเปลี่ยนใหม่ทันที</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ให้พนักงานใช้ผู้ช่วย AI สร้างแอปหรือระบบอัตโนมัติเอง</li><li>พนักงานนอกฝ่ายไอทีที่ต้องใช้ API key หรือรหัสเชื่อมต่อระบบ</li><li>ทีมความปลอดภัยที่ดูแลเครื่องของนักพัฒนา</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อย่าวาง API key หรือรหัสผ่านจริงลงในแชตกับ AI</li><li>เก็บรหัสลับในโปรแกรมจัดการรหัสผ่านหรือ secrets manager ขององค์กร แล้วให้แอปดึงไปใช้ แทนการฝังไว้ในโค้ด</li><li>องค์กรควรติดตั้งเครื่องมือสแกนรหัสลับทั้งในโค้ด, Git และในเครื่องมือ AI ผ่านระบบจัดการเครื่อง (MDM)</li><li>สอนพนักงานทุกฝ่ายที่ใช้ AI เขียนโค้ด เรื่องการจัดการรหัสลับขั้นพื้นฐาน</li><li>ถ้ารหัสลับเคยหลุดไปในแชต, log หรือโค้ด ให้เปลี่ยนรหัสนั้นทันที</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Citizen developer</dt><dd>พนักงานที่ไม่ใช่โปรแกรมเมอร์ แต่สร้างแอปหรือระบบอัตโนมัติเองด้วยเครื่องมือง่าย ๆ หรือ AI</dd><dt>API key</dt><dd>รหัสลับที่ให้โปรแกรมเข้าใช้บริการอื่นได้ เหมือนกุญแจบ้าน</dd><dt>Secrets manager</dt><dd>ระบบเก็บรหัสลับอย่างปลอดภัย ให้โปรแกรมดึงไปใช้โดยไม่ต้องเขียนรหัสไว้ในโค้ด</dd><dt>Hook</dt><dd>จุดตรวจอัตโนมัติที่ทำงานทุกครั้งก่อนหรือหลัง AI ทำงาน</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/citizen-developer-security-why-every.html" rel="noopener" target="_blank">Citizen Developer Security: Why Every Developer Needs Guardrails as the Credential Layer Expands</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://docs.gitguardian.com/endpoint-protection/ai-hooks" rel="noopener" target="_blank">GitGuardian Docs: Prevent leaks with AI Hooks</a> <span class="src">docs.gitguardian.com</span></li><li><a href="https://www.helpnetsecurity.com/2026/04/15/product-showcase-gitguardian-ggshield-ai-hook/" rel="noopener" target="_blank">Help Net Security: Stop secrets from leaking through AI coding tools with GitGuardian</a> <span class="src">helpnetsecurity.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

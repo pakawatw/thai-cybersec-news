@@ -849,19 +849,19 @@
       "at": "2026-12-14T18:50:04+00:00"
     },
     "https://thehackernews.com/2026/12/19-malicious-firefox-extensions-target.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-19-malicious-firefox-extensions-target",
-      "at": "2026-12-15T11:20:38+00:00"
+      "at": "2026-12-15T12:49:18+00:00"
     },
     "https://thehackernews.com/2026/12/self-spreading-worm-exploits-critical.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-self-spreading-worm-exploits-critical",
-      "at": "2026-12-15T11:20:38+00:00"
+      "at": "2026-12-15T12:49:18+00:00"
     },
     "https://thehackernews.com/2026/12/citizen-developer-security-why-every.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-citizen-developer-security-why-every",
-      "at": "2026-12-15T12:47:14+00:00"
+      "at": "2026-12-15T12:49:18+00:00"
     }
   }
 }
