@@ -658,5 +658,20 @@
     "status": "awaiting_approval",
     "issue": 132,
     "at": "2026-12-14T18:50:38+00:00"
+  },
+  "2026-12-19-malicious-firefox-extensions-target": {
+    "status": "awaiting_approval",
+    "issue": 133,
+    "at": "2026-12-15T12:49:45+00:00"
+  },
+  "2026-12-self-spreading-worm-exploits-critical": {
+    "status": "awaiting_approval",
+    "issue": 134,
+    "at": "2026-12-15T12:49:45+00:00"
+  },
+  "2026-12-citizen-developer-security-why-every": {
+    "status": "awaiting_approval",
+    "issue": 135,
+    "at": "2026-12-15T12:49:46+00:00"
   }
 }
