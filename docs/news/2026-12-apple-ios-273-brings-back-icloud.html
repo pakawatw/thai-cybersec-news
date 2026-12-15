@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iOS 27.3 ทำบั๊กเก่ากลับมา iCloud Private Relay หลุด IP จริงของผู้ใช้ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Apple ปล่อย iOS 27.3 แต่นักวิจัยพบว่าบั๊กที่ทำให้ iCloud Private Relay เผย IP จริงของเครื่องผ่าน WebTransport กลับมาอีกครั้ง ทั้งที่เคยแก้ไปแล้วเมื่อเดือนสิงหาคม ระหว่างรอแพตช์ ผู้ที่ต้องการความเป็นส่วนตัวสูงสามารถเปิด Lockdown Mode เพื่อปิด WebTransport ได้">
+<meta property="og:type" content="article">
+<meta property="og:title" content="iOS 27.3 ทำบั๊กเก่ากลับมา iCloud Private Relay หลุด IP จริงของผู้ใช้">
+<meta property="og:description" content="Apple ปล่อย iOS 27.3 แต่นักวิจัยพบว่าบั๊กที่ทำให้ iCloud Private Relay เผย IP จริงของเครื่องผ่าน WebTransport กลับมาอีกครั้ง ทั้งที่เคยแก้ไปแล้วเมื่อเดือนสิงหาคม ระหว่างรอแพตช์ ผู้ที่ต้องการความเป็นส่วนตัวสูงสามารถเปิด Lockdown Mode เพื่อปิด WebTransport ได้">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-apple-ios-273-brings-back-icloud.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-apple-ios-273-brings-back-icloud.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-medium">ความรุนแรงปานกลาง</span>
+    <span class="date">15 ธ.ค. 2569</span>
+    <span class="tag">Apple</span><span class="tag">ความเป็นส่วนตัว</span><span class="tag">iPhone</span>
+  </div>
+  <h1>iOS 27.3 ทำบั๊กเก่ากลับมา iCloud Private Relay หลุด IP จริงของผู้ใช้</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Apple ปล่อย iOS 27.3 แต่นักวิจัยพบว่าบั๊กที่ทำให้ iCloud Private Relay เผย IP จริงของเครื่องผ่าน WebTransport กลับมาอีกครั้ง ทั้งที่เคยแก้ไปแล้วเมื่อเดือนสิงหาคม ระหว่างรอแพตช์ ผู้ที่ต้องการความเป็นส่วนตัวสูงสามารถเปิด Lockdown Mode เพื่อปิด WebTransport ได้</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-apple-ios-273-brings-back-icloud.png" alt="iOS 27.3 ทำบั๊กเก่ากลับมา iCloud Private Relay หลุด IP จริงของผู้ใช้" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Apple ปล่อย iOS 27.3 พร้อมแพตช์ความปลอดภัยหลายรายการและฟีเจอร์ใหม่ แต่การอัปเดตนี้ทำให้บั๊กเก่ากลับมา คือ iCloud Private Relay อาจเผยเลข IP จริงของเครื่องให้เว็บไซต์เห็น ผ่านเทคโนโลยีชื่อ WebTransport</p><p>iCloud Private Relay เป็นฟีเจอร์ในแพ็กเกจ iCloud+ ที่ส่งการใช้งานเว็บผ่านตัวกลาง 2 ชั้น เพื่อไม่ให้ใครรู้ทั้ง IP ของเราและเว็บที่เราเข้าพร้อมกัน แม้แต่ Apple เอง</p><p>นักวิจัย Talal Haj Bakry และ Tommy Mysk เคยรายงานเมื่อเดือนสิงหาคมว่ามี 3 วิธีที่ทำให้ IP หลุด ได้แก่ DNS prefetching, WebAuthn และ WebTransport Apple แก้ไปแล้วใน iOS 26.6.1 (CVE-2026-65352) และยังปลอดภัยจนถึง iOS 27.2.1</p><p>นักวิจัยเห็นว่า iOS 27.3 มีการเปลี่ยนแปลง WebTransport ใน WebKit ครั้งใหญ่ และสันนิษฐานว่าโค้ดที่เคยใช้แก้บั๊กอาจไม่ได้ถูกรวมเข้าไปในโค้ดชุดใหม่ ทำให้ปัญหากลับมา</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>MacRumors อธิบายว่าเว็บไซต์ที่ไม่ประสงค์ดีสามารถแอบดึง IP ได้โดยผู้ใช้ไม่เห็นอะไรผิดปกติ และย้ำว่า Private Relay ไม่ใช่ VPN เต็มรูปแบบ มันปกป้องเฉพาะการใช้งานใน Safari นักวิจัยยังทำเว็บทดสอบ leaks.psylo.app ไว้ให้ตรวจว่า IP หลุดหรือไม่</p><p>Malwarebytes ระบุว่าปัญหาเกิดใน WebKit ซึ่งเป็นเอนจินที่เบราว์เซอร์ทุกตัวบน iPhone ต้องใช้ จึงกระทบแอปเบราว์เซอร์อื่นที่พึ่งการตั้งค่า proxy ของ WebKit ด้วย เช่น Onion Browser และ Psylo ส่วน VPN ที่ส่งข้อมูลทั้งเครื่องผ่านอุโมงค์ระดับระบบจะไม่โดนปัญหานี้</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ใช้ iPhone และ iPad ที่อัปเดตเป็น iOS 27.3 และเปิด iCloud Private Relay</li><li>คนที่ใช้เบราว์เซอร์เพื่อความเป็นส่วนตัวบน iOS ที่อาศัย WebKit เช่น เบราว์เซอร์ Tor</li><li>นักข่าว นักกิจกรรม หรือคนที่ต้องการซ่อนตำแหน่งจากเว็บไซต์</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ถ้าต้องการความเป็นส่วนตัวสูง ให้เปิด Lockdown Mode ที่ Settings &gt; Privacy &amp; Security ซึ่งจะปิด WebTransport จนกว่า Apple จะออกแพตช์</li><li>ใช้ VPN ที่น่าเชื่อถือแทนหรือร่วมกับ Private Relay สำหรับงานที่ต้องซ่อน IP จริง ๆ</li><li>ทดสอบด้วยเว็บของนักวิจัยว่า IP ของเราหลุดหรือไม่</li><li>ติดตามและติดตั้ง iOS รุ่นถัดไปทันทีที่ Apple ปล่อยแพตช์</li><li>ผู้ใช้ทั่วไปไม่ต้องตกใจ IP ที่หลุดบอกตำแหน่งได้คร่าว ๆ ไม่ได้ทำให้ถูกแฮกเครื่อง</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>IP address</dt><dd>เลขประจำการเชื่อมต่ออินเทอร์เน็ต ใช้ระบุผู้ให้บริการและตำแหน่งโดยประมาณได้</dd><dt>iCloud Private Relay</dt><dd>บริการของ Apple ที่ช่วยซ่อน IP จริงเวลาเข้าเว็บด้วย Safari</dd><dt>WebTransport</dt><dd>เทคโนโลยีใหม่ให้เว็บรับส่งข้อมูลกับเซิร์ฟเวอร์ได้เร็ว</dd><dt>Lockdown Mode</dt><dd>โหมดป้องกันสูงสุดของ Apple ที่ปิดฟีเจอร์เสี่ยงหลายอย่าง</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html" rel="noopener" target="_blank">Apple iOS 27.3 Brings Back iCloud Private Relay Bug Exposing Real IP Addresses</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.macrumors.com/2026/08/05/icloud-private-relay-ip-address-leak/" rel="noopener" target="_blank">MacRumors: iCloud Private Relay IP address leak</a> <span class="src">macrumors.com</span></li><li><a href="https://www.malwarebytes.com/?p=448447" rel="noopener" target="_blank">Malwarebytes: Apple WebKit vulnerabilities reveal your IP address, despite Private Relay</a> <span class="src">malwarebytes.com</span></li><li><a href="https://www.privacyguides.org/news/2026/08/05/apples-private-relay-leaks-your-real-ip-address-in-safari/" rel="noopener" target="_blank">Privacy Guides: Apple&#39;s Private Relay Leaks Your Real IP Address in Safari</a> <span class="src">privacyguides.org</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

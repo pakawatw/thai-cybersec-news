@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>โปรเจกต์ Bex ถูกฝังโค้ด แอบเทความลับระบบลง log สาธารณะบน GitHub | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="ผู้โจมตีใช้ตัวตนของผู้ดูแลโปรเจกต์โอเพนซอร์ส Bex ส่งโค้ดอันตรายเข้า main โดยตรง เพื่อดึงรหัสผ่านและคีย์ของระบบจริง แล้วพิมพ์ออกมาใน log ของ GitHub Actions ที่ใครก็เปิดดูได้ วิธีนี้ไม่ต้องส่งข้อมูลออกนอกระบบเลย และหลบระบบปิดบังความลับของ GitHub ได้">
+<meta property="og:type" content="article">
+<meta property="og:title" content="โปรเจกต์ Bex ถูกฝังโค้ด แอบเทความลับระบบลง log สาธารณะบน GitHub">
+<meta property="og:description" content="ผู้โจมตีใช้ตัวตนของผู้ดูแลโปรเจกต์โอเพนซอร์ส Bex ส่งโค้ดอันตรายเข้า main โดยตรง เพื่อดึงรหัสผ่านและคีย์ของระบบจริง แล้วพิมพ์ออกมาใน log ของ GitHub Actions ที่ใครก็เปิดดูได้ วิธีนี้ไม่ต้องส่งข้อมูลออกนอกระบบเลย และหลบระบบปิดบังความลับของ GitHub ได้">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-bex-supply-chain-attack-dumps.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-bex-supply-chain-attack-dumps.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">15 ธ.ค. 2569</span>
+    <span class="tag">Supply Chain</span><span class="tag">GitHub</span><span class="tag">รหัสผ่านรั่ว</span>
+  </div>
+  <h1>โปรเจกต์ Bex ถูกฝังโค้ด แอบเทความลับระบบลง log สาธารณะบน GitHub</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>ผู้โจมตีใช้ตัวตนของผู้ดูแลโปรเจกต์โอเพนซอร์ส Bex ส่งโค้ดอันตรายเข้า main โดยตรง เพื่อดึงรหัสผ่านและคีย์ของระบบจริง แล้วพิมพ์ออกมาใน log ของ GitHub Actions ที่ใครก็เปิดดูได้ วิธีนี้ไม่ต้องส่งข้อมูลออกนอกระบบเลย และหลบระบบปิดบังความลับของ GitHub ได้</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-bex-supply-chain-attack-dumps.png" alt="โปรเจกต์ Bex ถูกฝังโค้ด แอบเทความลับระบบลง log สาธารณะบน GitHub" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Bex เป็นแพลตฟอร์มโอเพนซอร์สสำหรับ deploy แอปบนเซิร์ฟเวอร์ของตัวเอง มีราว 2,000 ดาวบน GitHub นักวิจัยจาก Socket และ StepSecurity พบว่ามีคนส่งโค้ดอันตรายเข้า repository bex-co/bex โดยใช้ชื่อ Git ของผู้ดูแลโปรเจกต์ และส่งตรงเข้า main โดยไม่ผ่านการรีวิว</p><p>การโจมตีมี 3 ขั้นในเวลาราว 2 ชั่วโมงครึ่ง ขั้นแรกส่งข้อมูลสภาพแวดล้อมและไฟล์ kubeconfig ของระบบจริงไปยังเซิร์ฟเวอร์ภายนอก ขั้นที่สองเปลี่ยนวิธี ไม่ส่งข้อมูลออกเลย แต่พิมพ์ความลับที่เข้ารหัสไว้ลงใน log การ build ซึ่งเปิดเป็นสาธารณะ พร้อมแก้ตัวกรอง log ของโปรเจกต์ให้ปล่อยข้อมูลผ่าน</p><p>ขั้นที่สามใช้ตัวตนของ GitHub App ขององค์กรสร้าง branch ชั่วคราวที่มี workflow ดึงความลับ แต่ขั้นนี้น่าจะล้มเหลว เพราะ GitHub ไม่มีการรัน workflow เหล่านั้นเลย และโปรเจกต์จำกัดความลับของระบบจริงไว้ใน environment ที่มีการป้องกัน</p><p>GitHub จะปิดบังความลับก็ต่อเมื่อค่าเดิมเป๊ะ ๆ ปรากฏใน log แต่ผู้โจมตีพิมพ์ออกมาแบบแปลงรูป เช่น เลขฐานสิบหกหรือกลับด้านตัวอักษร จึงหลบการปิดบังได้และถอดกลับได้ง่าย</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>StepSecurity ระบุว่าการโจมตีเกิดวันที่ 15 ธันวาคม 2026 ตั้งแต่ราว 09:26 ถึง 11:48 UTC ความลับที่ตกเป็นเป้ามีทั้ง token ของ Hetzner Cloud, SSH key, kubeconfig, Kubernetes Secrets ในหลาย namespace, คีย์ root และ unseal ของที่เก็บความลับ, คีย์ถอดรหัสแบ็กอัป และ API key ของผู้ให้บริการโมเดล AI</p><p>ตอนที่ StepSecurity เขียนรายงาน โค้ดขั้นที่สองยังอยู่บน main และ log ที่มีความลับยังเปิดเป็นสาธารณะ ผู้โจมตียังพยายามทำแบบเดียวกันกับ repository อีกตัวขององค์กรคือ bex-co/beancount-io</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ทีมงานและระบบจริงของโปรเจกต์ Bex ซึ่งต้องถือว่าความลับที่เกี่ยวข้องรั่วไปแล้ว</li><li>ผู้ที่ fork หรือใช้โค้ด Bex รุ่นที่มีคอมมิตอันตราย</li><li>ทุกโปรเจกต์ที่เป็น public repository และรัน CI ที่เข้าถึงความลับของระบบจริง</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ถ้าใช้ Bex ให้ตรวจคอมมิตล่าสุดและอย่า deploy โค้ดจาก main จนกว่าผู้ดูแลจะยืนยันว่าสะอาด</li><li>ค้นหา log ของ CI ว่ามีคำว่า EXFILB64:: หรือข้อความ Base64 ยาว ๆ ที่อธิบายไม่ได้หรือไม่</li><li>เปลี่ยนความลับทั้งหมดที่ workflow เข้าถึงได้ทันทีถ้าสงสัย และลบ log ที่มีข้อมูลรั่ว</li><li>บังคับให้การเปลี่ยนแปลงเข้า main ต้องผ่าน pull request และรีวิว และแยกความลับของระบบจริงไว้ใน protected environment</li><li>ตั้งการแจ้งเตือนเมื่อมี branch ชั่วคราวเพิ่มไฟล์ workflow หรือมีการแก้โค้ดที่ทำหน้าที่ปิดบัง log</li><li>จำไว้ว่า log ของ repository สาธารณะก็เป็นข้อมูลสาธารณะเช่นกัน</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Supply chain attack</dt><dd>การโจมตีผ่านซอฟต์แวร์หรือเครื่องมือที่คนอื่นนำไปใช้ต่อ ทำให้ความเสียหายลามไปหลายที่</dd><dt>GitHub Actions</dt><dd>ระบบของ GitHub ที่รันงานอัตโนมัติ เช่น build และ deploy โค้ด</dd><dt>kubeconfig</dt><dd>ไฟล์ที่เก็บข้อมูลและสิทธิ์สำหรับควบคุมระบบ Kubernetes</dd><dt>Secret</dt><dd>รหัสผ่าน คีย์ หรือ token ที่ระบบใช้ยืนยันตัวตน ต้องเก็บเป็นความลับ</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html" rel="noopener" target="_blank">Bex Supply Chain Attack Dumps Production Secrets Into Public GitHub Actions Logs</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.stepsecurity.io/blog/bex-co-bex-compromise" rel="noopener" target="_blank">StepSecurity: bex-co/bex Compromised: CI Secrets Exfiltrated Through Public GitHub Actions Logs</a> <span class="src">stepsecurity.io</span></li><li><a href="https://socket.dev/blog/bex-compromise" rel="noopener" target="_blank">Socket: Bex Supply Chain Attack Exfiltrates Cloud and Kubernetes Credentials Through Public GitHub Actions Logs</a> <span class="src">socket.dev</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

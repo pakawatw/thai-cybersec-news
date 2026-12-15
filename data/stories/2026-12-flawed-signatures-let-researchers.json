@@ -1,0 +1,82 @@
+{
+  "title_th": "นักวิจัยกู้กุญแจ Bitcoin Taproot ได้ 678 ดอก เพราะลายเซ็นมีจุดบกพร่อง",
+  "summary_th": "นักวิจัยในเยอรมนีพบว่าซอฟต์แวร์เซ็นธุรกรรมบางตัวสร้างค่า nonce ที่มีรูปแบบตายตัว ทำให้คำนวณกุญแจส่วนตัว Bitcoin Taproot ได้ 678 ดอก ซึ่งเคยถือเงินราว 103 BTC ในช่วงเดียวกัน Ledger ก็ออกแพตช์แก้ปัญหาคล้ายกัน ผู้ใช้ Ledger ที่เคยส่ง Bitcoin จากบัญชี Taproot ควรอัปเดตแอปและย้ายเงินทันที",
+  "severity": "high",
+  "tags": [
+    "คริปโต",
+    "Bitcoin",
+    "Ledger",
+    "ช่องโหว่"
+  ],
+  "what_happened": [
+    "นักวิจัย 6 คนจาก Fraunhofer SIT, Ruhr University Bochum และสถาบันอื่นในเยอรมนี ตรวจลายเซ็น Bitcoin แบบ Taproot เกือบ 310 ล้านรายการ และพบว่ากุญแจ 678 ดอกมีลายเซ็นที่ค่า nonce มี 6 บิตท้ายเป็นศูนย์เสมอ ใช้ลายเซ็นเพียงราว 52 รายการก็คำนวณกุญแจส่วนตัวกลับมาได้",
+    "กุญแจเหล่านี้ถือเงินราว 102.83 BTC ในเดือนสิงหาคม นักวิจัยไม่ได้ใช้กุญแจ และไม่เปิดเผยกุญแจหรือที่อยู่กระเป๋า แต่ก็เตือนเจ้าของส่วนใหญ่ไม่ได้ เพราะกระเป๋าคริปโตไม่บอกว่าใครเป็นเจ้าของ",
+    "ในช่วงเดียวกัน Ledger ผู้ผลิตกระเป๋าฮาร์ดแวร์ออกแพตช์แก้ปัญหาที่ทำให้คำนวณกุญแจ Taproot จากลายเซ็นได้ สาเหตุคือฟังก์ชันสุ่มเลข cx_bn_rng() ใน Ledger OS คืนค่าที่ 6 บิตท้ายเป็นแบบตายตัว และบางแอปนำไปใช้เป็น nonce ตรง ๆ ยังไม่มีการยืนยันว่ากุญแจ 678 ดอกมาจากอุปกรณ์ Ledger หรือไม่",
+    "งานวิจัยรวมตรวจลายเซ็นเกือบ 10,700 ล้านรายการจาก 7 แหล่ง กู้กุญแจได้ 410,566 ดอก ส่วนใหญ่เป็นกุญแจว่างบน Cardano แต่กุญแจ Taproot 678 ดอกถือเงินถึง 98% ของทั้งหมด งานนี้ได้รับการตอบรับในงานประชุม NDSS 2027"
+  ],
+  "extra_details": [
+    "Crypto Briefing รายงานว่าปัญหาของ Ledger กระทบ 8 แอป ได้แก่ Bitcoin, Kaspa, Qtum, Acre, Babylon Vault, Core, Hashi และ Solar โดยชิป Secure Element ไม่ได้เป็นต้นเหตุ Galaxy Research พบที่อยู่ Taproot ราว 22 แห่งที่ถูกถอนเงินออกแล้ว และประเมินว่าเงินราว 1,200 BTC อาจมีความเสี่ยง ตัวเลขนี้เป็นการประเมินความเสี่ยง ไม่ใช่ความเสียหายที่ยืนยันแล้ว",
+    "บัญชี Taproot ที่เคยรับเงินอย่างเดียว รวมถึงที่อยู่แบบ SegWit, nested SegWit และ legacy ไม่ได้รับผลกระทบ และ recovery phrase ยังปลอดภัย Ledger กำลังพิจารณากรณีผู้เสียหายเป็นราย ๆ ไป"
+  ],
+  "who_affected": [
+    "ผู้ใช้ Ledger ที่เคยส่ง Bitcoin จากบัญชี Taproot (ที่อยู่ขึ้นต้นด้วย bc1p) ด้วยแอป Bitcoin รุ่นก่อน 2.6.0",
+    "ผู้ใช้แอป Ledger อีก 7 ตัวที่ระบุในคำเตือนของบริษัท",
+    "เจ้าของกุญแจ Taproot 678 ดอกที่ยังไม่ทราบว่าเป็นใคร เพราะนักวิจัยไม่เปิดเผยชื่อซอฟต์แวร์"
+  ],
+  "what_to_do": [
+    "ผู้ใช้ Ledger ให้อัปเดตแอป Bitcoin เป็นรุ่น 2.6.0 ขึ้นไปก่อน แล้วย้ายเงินจากบัญชี Taproot ที่เคยส่งเงินออกทันที",
+    "ย้ายไปยัง recovery phrase ใหม่ หรืออย่างน้อยไปยังบัญชี Bitcoin อื่นหรือที่อยู่ bc1q การสร้างที่อยู่ใหม่ในบัญชี Taproot เดิมไม่พอ",
+    "ถ้ามี Ordinals, Inscriptions หรือ Runes ให้ย้ายด้วยกระเป๋าที่รองรับก่อน เพื่อไม่ให้สูญหายถาวร",
+    "การอัปเดตอย่างเดียวไม่ช่วยเงินในที่อยู่ที่เคยเซ็นไปแล้ว เพราะลายเซ็นเก่ายังอยู่บนบล็อกเชน",
+    "ระวังมิจฉาชีพที่อ้างเป็น Ledger ติดต่อมาขอ recovery phrase ห้ามให้ใครเด็ดขาด"
+  ],
+  "glossary": [
+    {
+      "term": "Private key",
+      "meaning": "กุญแจส่วนตัวที่ใช้สั่งย้ายเงินคริปโต ใครมีก็ย้ายเงินได้"
+    },
+    {
+      "term": "Nonce",
+      "meaning": "ตัวเลขลับที่ใช้ครั้งเดียวตอนเซ็นธุรกรรม ต้องสุ่มจริง ๆ ห้ามมีรูปแบบ"
+    },
+    {
+      "term": "Taproot",
+      "meaning": "รูปแบบที่อยู่และลายเซ็นแบบใหม่ของ Bitcoin ที่อยู่ขึ้นต้นด้วย bc1p"
+    },
+    {
+      "term": "Hardware wallet",
+      "meaning": "อุปกรณ์เก็บกุญแจคริปโตแบบออฟไลน์ เช่น Ledger"
+    }
+  ],
+  "card_lines": [
+    "กุญแจ Bitcoin 678 ดอก",
+    "ถูกกู้ได้เพราะ",
+    "ลายเซ็นบกพร่อง"
+  ],
+  "fb_caption": "₿ ใครใช้ Ledger กับ Bitcoin Taproot อ่านด่วน! ลายเซ็นที่บกพร่องทำให้คำนวณกุญแจส่วนตัวได้\n\n🔬 นักวิจัยเยอรมันกู้กุญแจ Taproot ได้ 678 ดอก ที่เคยถือเงินราว 103 BTC\n🧮 ต้นเหตุคือค่า nonce มีรูปแบบตายตัว Ledger เพิ่งแก้ปัญหาคล้ายกันในแอป Bitcoin 2.6.0\n💸 ถ้าเคยส่งเงินจากที่อยู่ bc1p ให้อัปเดตแอปแล้วย้ายเงินไปที่อยู่ใหม่ทันที",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "Bitcoin",
+    "Ledger",
+    "คริปโต"
+  ],
+  "references": [
+    {
+      "title": "Crypto Briefing: Ledger says private key flaw in eight apps drained some Bitcoin Taproot accounts",
+      "url": "https://cryptobriefing.com/ledger-private-key-flaw-taproot-accounts"
+    },
+    {
+      "title": "Crypto Briefing: Ledger Bitcoin app update changes how Taproot nonces are generated",
+      "url": "https://cryptobriefing.com/ledger-update-taproot-nonce-generation/"
+    },
+    {
+      "title": "Corgea: Ledger SDK nonce bias and Taproot key recovery",
+      "url": "https://corgea.com/research/ledger-sdk-nonce-bias-taproot-key-recovery-december-2026"
+    }
+  ],
+  "slug": "2026-12-flawed-signatures-let-researchers",
+  "source_url": "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html",
+  "source_title": "Flawed Signatures Let Researchers Recover 678 Bitcoin Taproot Private Keys That Held 103 BTC",
+  "published": "2026-12-15T16:10:25+00:00",
+  "created": "2026-12-15T18:50:07+00:00"
+}

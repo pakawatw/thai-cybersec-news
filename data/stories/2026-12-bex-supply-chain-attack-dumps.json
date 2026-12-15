@@ -1,0 +1,78 @@
+{
+  "title_th": "โปรเจกต์ Bex ถูกฝังโค้ด แอบเทความลับระบบลง log สาธารณะบน GitHub",
+  "summary_th": "ผู้โจมตีใช้ตัวตนของผู้ดูแลโปรเจกต์โอเพนซอร์ส Bex ส่งโค้ดอันตรายเข้า main โดยตรง เพื่อดึงรหัสผ่านและคีย์ของระบบจริง แล้วพิมพ์ออกมาใน log ของ GitHub Actions ที่ใครก็เปิดดูได้ วิธีนี้ไม่ต้องส่งข้อมูลออกนอกระบบเลย และหลบระบบปิดบังความลับของ GitHub ได้",
+  "severity": "high",
+  "tags": [
+    "Supply Chain",
+    "GitHub",
+    "รหัสผ่านรั่ว"
+  ],
+  "what_happened": [
+    "Bex เป็นแพลตฟอร์มโอเพนซอร์สสำหรับ deploy แอปบนเซิร์ฟเวอร์ของตัวเอง มีราว 2,000 ดาวบน GitHub นักวิจัยจาก Socket และ StepSecurity พบว่ามีคนส่งโค้ดอันตรายเข้า repository bex-co/bex โดยใช้ชื่อ Git ของผู้ดูแลโปรเจกต์ และส่งตรงเข้า main โดยไม่ผ่านการรีวิว",
+    "การโจมตีมี 3 ขั้นในเวลาราว 2 ชั่วโมงครึ่ง ขั้นแรกส่งข้อมูลสภาพแวดล้อมและไฟล์ kubeconfig ของระบบจริงไปยังเซิร์ฟเวอร์ภายนอก ขั้นที่สองเปลี่ยนวิธี ไม่ส่งข้อมูลออกเลย แต่พิมพ์ความลับที่เข้ารหัสไว้ลงใน log การ build ซึ่งเปิดเป็นสาธารณะ พร้อมแก้ตัวกรอง log ของโปรเจกต์ให้ปล่อยข้อมูลผ่าน",
+    "ขั้นที่สามใช้ตัวตนของ GitHub App ขององค์กรสร้าง branch ชั่วคราวที่มี workflow ดึงความลับ แต่ขั้นนี้น่าจะล้มเหลว เพราะ GitHub ไม่มีการรัน workflow เหล่านั้นเลย และโปรเจกต์จำกัดความลับของระบบจริงไว้ใน environment ที่มีการป้องกัน",
+    "GitHub จะปิดบังความลับก็ต่อเมื่อค่าเดิมเป๊ะ ๆ ปรากฏใน log แต่ผู้โจมตีพิมพ์ออกมาแบบแปลงรูป เช่น เลขฐานสิบหกหรือกลับด้านตัวอักษร จึงหลบการปิดบังได้และถอดกลับได้ง่าย"
+  ],
+  "extra_details": [
+    "StepSecurity ระบุว่าการโจมตีเกิดวันที่ 15 ธันวาคม 2026 ตั้งแต่ราว 09:26 ถึง 11:48 UTC ความลับที่ตกเป็นเป้ามีทั้ง token ของ Hetzner Cloud, SSH key, kubeconfig, Kubernetes Secrets ในหลาย namespace, คีย์ root และ unseal ของที่เก็บความลับ, คีย์ถอดรหัสแบ็กอัป และ API key ของผู้ให้บริการโมเดล AI",
+    "ตอนที่ StepSecurity เขียนรายงาน โค้ดขั้นที่สองยังอยู่บน main และ log ที่มีความลับยังเปิดเป็นสาธารณะ ผู้โจมตียังพยายามทำแบบเดียวกันกับ repository อีกตัวขององค์กรคือ bex-co/beancount-io"
+  ],
+  "who_affected": [
+    "ทีมงานและระบบจริงของโปรเจกต์ Bex ซึ่งต้องถือว่าความลับที่เกี่ยวข้องรั่วไปแล้ว",
+    "ผู้ที่ fork หรือใช้โค้ด Bex รุ่นที่มีคอมมิตอันตราย",
+    "ทุกโปรเจกต์ที่เป็น public repository และรัน CI ที่เข้าถึงความลับของระบบจริง"
+  ],
+  "what_to_do": [
+    "ถ้าใช้ Bex ให้ตรวจคอมมิตล่าสุดและอย่า deploy โค้ดจาก main จนกว่าผู้ดูแลจะยืนยันว่าสะอาด",
+    "ค้นหา log ของ CI ว่ามีคำว่า EXFILB64:: หรือข้อความ Base64 ยาว ๆ ที่อธิบายไม่ได้หรือไม่",
+    "เปลี่ยนความลับทั้งหมดที่ workflow เข้าถึงได้ทันทีถ้าสงสัย และลบ log ที่มีข้อมูลรั่ว",
+    "บังคับให้การเปลี่ยนแปลงเข้า main ต้องผ่าน pull request และรีวิว และแยกความลับของระบบจริงไว้ใน protected environment",
+    "ตั้งการแจ้งเตือนเมื่อมี branch ชั่วคราวเพิ่มไฟล์ workflow หรือมีการแก้โค้ดที่ทำหน้าที่ปิดบัง log",
+    "จำไว้ว่า log ของ repository สาธารณะก็เป็นข้อมูลสาธารณะเช่นกัน"
+  ],
+  "glossary": [
+    {
+      "term": "Supply chain attack",
+      "meaning": "การโจมตีผ่านซอฟต์แวร์หรือเครื่องมือที่คนอื่นนำไปใช้ต่อ ทำให้ความเสียหายลามไปหลายที่"
+    },
+    {
+      "term": "GitHub Actions",
+      "meaning": "ระบบของ GitHub ที่รันงานอัตโนมัติ เช่น build และ deploy โค้ด"
+    },
+    {
+      "term": "kubeconfig",
+      "meaning": "ไฟล์ที่เก็บข้อมูลและสิทธิ์สำหรับควบคุมระบบ Kubernetes"
+    },
+    {
+      "term": "Secret",
+      "meaning": "รหัสผ่าน คีย์ หรือ token ที่ระบบใช้ยืนยันตัวตน ต้องเก็บเป็นความลับ"
+    }
+  ],
+  "card_lines": [
+    "โปรเจกต์ Bex โดนฝังโค้ด",
+    "เทความลับระบบลง",
+    "log สาธารณะ GitHub"
+  ],
+  "fb_caption": "⚠️ เทคนิคใหม่ขโมยความลับ! แฮกเกอร์ใช้ log สาธารณะของ GitHub เป็นช่องทางรั่วไหล\n\n🧩 โปรเจกต์โอเพนซอร์ส Bex ถูกส่งโค้ดอันตรายเข้า main โดยไม่ผ่านรีวิว\n🔑 รหัสผ่าน คีย์ และ kubeconfig ถูกพิมพ์ลง build log แบบแปลงรูป หลบระบบปิดบังของ GitHub\n🛠️ นักพัฒนาควรเช็ก log หา EXFILB64:: และเปลี่ยนความลับที่ CI เข้าถึงได้",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "SupplyChain",
+    "GitHub",
+    "DevSecOps"
+  ],
+  "references": [
+    {
+      "title": "StepSecurity: bex-co/bex Compromised: CI Secrets Exfiltrated Through Public GitHub Actions Logs",
+      "url": "https://www.stepsecurity.io/blog/bex-co-bex-compromise"
+    },
+    {
+      "title": "Socket: Bex Supply Chain Attack Exfiltrates Cloud and Kubernetes Credentials Through Public GitHub Actions Logs",
+      "url": "https://socket.dev/blog/bex-compromise"
+    }
+  ],
+  "slug": "2026-12-bex-supply-chain-attack-dumps",
+  "source_url": "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html",
+  "source_title": "Bex Supply Chain Attack Dumps Production Secrets Into Public GitHub Actions Logs",
+  "published": "2026-12-15T16:22:43+00:00",
+  "created": "2026-12-15T18:50:07+00:00"
+}

@@ -1,0 +1,81 @@
+{
+  "title_th": "iOS 27.3 ทำบั๊กเก่ากลับมา iCloud Private Relay หลุด IP จริงของผู้ใช้",
+  "summary_th": "Apple ปล่อย iOS 27.3 แต่นักวิจัยพบว่าบั๊กที่ทำให้ iCloud Private Relay เผย IP จริงของเครื่องผ่าน WebTransport กลับมาอีกครั้ง ทั้งที่เคยแก้ไปแล้วเมื่อเดือนสิงหาคม ระหว่างรอแพตช์ ผู้ที่ต้องการความเป็นส่วนตัวสูงสามารถเปิด Lockdown Mode เพื่อปิด WebTransport ได้",
+  "severity": "medium",
+  "tags": [
+    "Apple",
+    "ความเป็นส่วนตัว",
+    "iPhone"
+  ],
+  "what_happened": [
+    "Apple ปล่อย iOS 27.3 พร้อมแพตช์ความปลอดภัยหลายรายการและฟีเจอร์ใหม่ แต่การอัปเดตนี้ทำให้บั๊กเก่ากลับมา คือ iCloud Private Relay อาจเผยเลข IP จริงของเครื่องให้เว็บไซต์เห็น ผ่านเทคโนโลยีชื่อ WebTransport",
+    "iCloud Private Relay เป็นฟีเจอร์ในแพ็กเกจ iCloud+ ที่ส่งการใช้งานเว็บผ่านตัวกลาง 2 ชั้น เพื่อไม่ให้ใครรู้ทั้ง IP ของเราและเว็บที่เราเข้าพร้อมกัน แม้แต่ Apple เอง",
+    "นักวิจัย Talal Haj Bakry และ Tommy Mysk เคยรายงานเมื่อเดือนสิงหาคมว่ามี 3 วิธีที่ทำให้ IP หลุด ได้แก่ DNS prefetching, WebAuthn และ WebTransport Apple แก้ไปแล้วใน iOS 26.6.1 (CVE-2026-65352) และยังปลอดภัยจนถึง iOS 27.2.1",
+    "นักวิจัยเห็นว่า iOS 27.3 มีการเปลี่ยนแปลง WebTransport ใน WebKit ครั้งใหญ่ และสันนิษฐานว่าโค้ดที่เคยใช้แก้บั๊กอาจไม่ได้ถูกรวมเข้าไปในโค้ดชุดใหม่ ทำให้ปัญหากลับมา"
+  ],
+  "extra_details": [
+    "MacRumors อธิบายว่าเว็บไซต์ที่ไม่ประสงค์ดีสามารถแอบดึง IP ได้โดยผู้ใช้ไม่เห็นอะไรผิดปกติ และย้ำว่า Private Relay ไม่ใช่ VPN เต็มรูปแบบ มันปกป้องเฉพาะการใช้งานใน Safari นักวิจัยยังทำเว็บทดสอบ leaks.psylo.app ไว้ให้ตรวจว่า IP หลุดหรือไม่",
+    "Malwarebytes ระบุว่าปัญหาเกิดใน WebKit ซึ่งเป็นเอนจินที่เบราว์เซอร์ทุกตัวบน iPhone ต้องใช้ จึงกระทบแอปเบราว์เซอร์อื่นที่พึ่งการตั้งค่า proxy ของ WebKit ด้วย เช่น Onion Browser และ Psylo ส่วน VPN ที่ส่งข้อมูลทั้งเครื่องผ่านอุโมงค์ระดับระบบจะไม่โดนปัญหานี้"
+  ],
+  "who_affected": [
+    "ผู้ใช้ iPhone และ iPad ที่อัปเดตเป็น iOS 27.3 และเปิด iCloud Private Relay",
+    "คนที่ใช้เบราว์เซอร์เพื่อความเป็นส่วนตัวบน iOS ที่อาศัย WebKit เช่น เบราว์เซอร์ Tor",
+    "นักข่าว นักกิจกรรม หรือคนที่ต้องการซ่อนตำแหน่งจากเว็บไซต์"
+  ],
+  "what_to_do": [
+    "ถ้าต้องการความเป็นส่วนตัวสูง ให้เปิด Lockdown Mode ที่ Settings > Privacy & Security ซึ่งจะปิด WebTransport จนกว่า Apple จะออกแพตช์",
+    "ใช้ VPN ที่น่าเชื่อถือแทนหรือร่วมกับ Private Relay สำหรับงานที่ต้องซ่อน IP จริง ๆ",
+    "ทดสอบด้วยเว็บของนักวิจัยว่า IP ของเราหลุดหรือไม่",
+    "ติดตามและติดตั้ง iOS รุ่นถัดไปทันทีที่ Apple ปล่อยแพตช์",
+    "ผู้ใช้ทั่วไปไม่ต้องตกใจ IP ที่หลุดบอกตำแหน่งได้คร่าว ๆ ไม่ได้ทำให้ถูกแฮกเครื่อง"
+  ],
+  "glossary": [
+    {
+      "term": "IP address",
+      "meaning": "เลขประจำการเชื่อมต่ออินเทอร์เน็ต ใช้ระบุผู้ให้บริการและตำแหน่งโดยประมาณได้"
+    },
+    {
+      "term": "iCloud Private Relay",
+      "meaning": "บริการของ Apple ที่ช่วยซ่อน IP จริงเวลาเข้าเว็บด้วย Safari"
+    },
+    {
+      "term": "WebTransport",
+      "meaning": "เทคโนโลยีใหม่ให้เว็บรับส่งข้อมูลกับเซิร์ฟเวอร์ได้เร็ว"
+    },
+    {
+      "term": "Lockdown Mode",
+      "meaning": "โหมดป้องกันสูงสุดของ Apple ที่ปิดฟีเจอร์เสี่ยงหลายอย่าง"
+    }
+  ],
+  "card_lines": [
+    "iOS 27.3 ทำบั๊กเก่า",
+    "กลับมา Private Relay",
+    "หลุด IP จริง"
+  ],
+  "fb_caption": "📱 อัปเดต iOS 27.3 แล้วต้องรู้! บั๊กเก่าที่ทำให้ iCloud Private Relay หลุด IP จริงกลับมาอีกครั้ง\n\n🔁 เคยแก้แล้วเมื่อสิงหาคม แต่กลับมาผ่าน WebTransport ใน iOS 27.3\n🌐 เว็บไซต์อาจเห็น IP จริงและตำแหน่งคร่าว ๆ ของเรา แม้เปิด Private Relay\n🛡️ ระหว่างรอแพตช์ เปิด Lockdown Mode หรือใช้ VPN ช่วยได้",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "iPhone",
+    "Apple",
+    "ความเป็นส่วนตัว"
+  ],
+  "references": [
+    {
+      "title": "MacRumors: iCloud Private Relay IP address leak",
+      "url": "https://www.macrumors.com/2026/08/05/icloud-private-relay-ip-address-leak/"
+    },
+    {
+      "title": "Malwarebytes: Apple WebKit vulnerabilities reveal your IP address, despite Private Relay",
+      "url": "https://www.malwarebytes.com/?p=448447"
+    },
+    {
+      "title": "Privacy Guides: Apple's Private Relay Leaks Your Real IP Address in Safari",
+      "url": "https://www.privacyguides.org/news/2026/08/05/apples-private-relay-leaks-your-real-ip-address-in-safari/"
+    }
+  ],
+  "slug": "2026-12-apple-ios-273-brings-back-icloud",
+  "source_url": "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html",
+  "source_title": "Apple iOS 27.3 Brings Back iCloud Private Relay Bug Exposing Real IP Addresses",
+  "published": "2026-12-15T14:27:17+00:00",
+  "created": "2026-12-15T18:50:07+00:00"
+}
