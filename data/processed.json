@@ -862,6 +862,31 @@
       "status": "done",
       "slug": "2026-12-citizen-developer-security-why-every",
       "at": "2026-12-15T12:49:18+00:00"
+    },
+    "https://thehackernews.com/2026/12/suspected-ai-agent-exploits-critical.html": {
+      "status": "queued",
+      "slug": "2026-12-suspected-ai-agent-exploits-critical",
+      "at": "2026-12-15T18:47:22+00:00"
+    },
+    "https://thehackernews.com/2026/12/2026-cyber-threat-trends-no-soc-can.html": {
+      "status": "queued",
+      "slug": "2026-12-2026-cyber-threat-trends-no-soc-can",
+      "at": "2026-12-15T18:47:22+00:00"
+    },
+    "https://thehackernews.com/2026/12/apple-ios-273-brings-back-icloud.html": {
+      "status": "queued",
+      "slug": "2026-12-apple-ios-273-brings-back-icloud",
+      "at": "2026-12-15T18:47:22+00:00"
+    },
+    "https://thehackernews.com/2026/12/flawed-signatures-let-researchers.html": {
+      "status": "queued",
+      "slug": "2026-12-flawed-signatures-let-researchers",
+      "at": "2026-12-15T18:47:22+00:00"
+    },
+    "https://thehackernews.com/2026/12/bex-supply-chain-attack-dumps.html": {
+      "status": "queued",
+      "slug": "2026-12-bex-supply-chain-attack-dumps",
+      "at": "2026-12-15T18:47:22+00:00"
     }
   }
 }
