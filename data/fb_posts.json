@@ -673,5 +673,30 @@
     "status": "awaiting_approval",
     "issue": 135,
     "at": "2026-12-15T12:49:46+00:00"
+  },
+  "2026-12-suspected-ai-agent-exploits-critical": {
+    "status": "awaiting_approval",
+    "issue": 136,
+    "at": "2026-12-15T18:50:34+00:00"
+  },
+  "2026-12-2026-cyber-threat-trends-no-soc-can": {
+    "status": "awaiting_approval",
+    "issue": 137,
+    "at": "2026-12-15T18:50:35+00:00"
+  },
+  "2026-12-apple-ios-273-brings-back-icloud": {
+    "status": "awaiting_approval",
+    "issue": 138,
+    "at": "2026-12-15T18:50:35+00:00"
+  },
+  "2026-12-flawed-signatures-let-researchers": {
+    "status": "awaiting_approval",
+    "issue": 139,
+    "at": "2026-12-15T18:50:36+00:00"
+  },
+  "2026-12-bex-supply-chain-attack-dumps": {
+    "status": "awaiting_approval",
+    "issue": 140,
+    "at": "2026-12-15T18:50:37+00:00"
   }
 }
