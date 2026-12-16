@@ -917,6 +917,16 @@
       "status": "done",
       "slug": "2026-12-rebuild-planet",
       "at": "2026-12-16T12:50:45+00:00"
+    },
+    "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html": {
+      "status": "queued",
+      "slug": "2026-12-two-redis-engineers-github-accounts",
+      "at": "2026-12-16T17:01:28+00:00"
+    },
+    "https://thehackernews.com/2026/12/new-pendlock-rust-backdoor-runs-only-on.html": {
+      "status": "queued",
+      "slug": "2026-12-new-pendlock-rust-backdoor-runs-only-on",
+      "at": "2026-12-16T17:01:28+00:00"
     }
   }
 }
