@@ -889,34 +889,34 @@
       "at": "2026-12-15T18:50:07+00:00"
     },
     "https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-cisa-flags-critical-vmware-vcenter-and",
-      "at": "2026-12-16T12:47:11+00:00"
+      "at": "2026-12-16T12:50:45+00:00"
     },
     "https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-24-year-old-oracle24shell-database-flaw",
-      "at": "2026-12-16T12:47:11+00:00"
+      "at": "2026-12-16T12:50:45+00:00"
     },
     "https://thehackernews.com/2026/12/new-randreaper-uefi-wiper-targets.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-new-randreaper-uefi-wiper-targets",
-      "at": "2026-12-16T12:47:12+00:00"
+      "at": "2026-12-16T12:50:45+00:00"
     },
     "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-sap-netweaver.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-hackers-exploit-cvss-100-sap-netweaver",
-      "at": "2026-12-16T12:47:12+00:00"
+      "at": "2026-12-16T12:50:45+00:00"
     },
     "https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-gitlab-patches-critical-exiftool-flaw",
-      "at": "2026-12-16T12:47:12+00:00"
+      "at": "2026-12-16T12:50:45+00:00"
     },
     "https://thehackernews.com/2026/12/rebuild-planet.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-rebuild-planet",
-      "at": "2026-12-16T12:47:12+00:00"
+      "at": "2026-12-16T12:50:45+00:00"
     }
   }
 }

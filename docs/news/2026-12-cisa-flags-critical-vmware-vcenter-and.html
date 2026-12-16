@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CISA เตือน ช่องโหว่ร้ายแรงใน VMware vCenter และ ONLYOFFICE ถูกโจมตีจริงแล้ว | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="CISA เพิ่มช่องโหว่ 2 ตัวใน VMware vCenter และ ONLYOFFICE Workspace เข้ารายการช่องโหว่ที่ถูกโจมตีจริง ทั้งคู่คะแนน 9.8 และคนร้ายใช้ได้โดยไม่ต้องล็อกอิน มีแพตช์ออกมาตั้งแต่พฤศจิกายน 2026 แล้ว ผู้ดูแลระบบควรอัปเดตทันที">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CISA เตือน ช่องโหว่ร้ายแรงใน VMware vCenter และ ONLYOFFICE ถูกโจมตีจริงแล้ว">
+<meta property="og:description" content="CISA เพิ่มช่องโหว่ 2 ตัวใน VMware vCenter และ ONLYOFFICE Workspace เข้ารายการช่องโหว่ที่ถูกโจมตีจริง ทั้งคู่คะแนน 9.8 และคนร้ายใช้ได้โดยไม่ต้องล็อกอิน มีแพตช์ออกมาตั้งแต่พฤศจิกายน 2026 แล้ว ผู้ดูแลระบบควรอัปเดตทันที">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-cisa-flags-critical-vmware-vcenter-and.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-cisa-flags-critical-vmware-vcenter-and.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">16 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">VMware</span><span class="tag">ONLYOFFICE</span><span class="tag">ถูกโจมตีจริง</span>
+  </div>
+  <h1>CISA เตือน ช่องโหว่ร้ายแรงใน VMware vCenter และ ONLYOFFICE ถูกโจมตีจริงแล้ว</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>CISA เพิ่มช่องโหว่ 2 ตัวใน VMware vCenter และ ONLYOFFICE Workspace เข้ารายการช่องโหว่ที่ถูกโจมตีจริง ทั้งคู่คะแนน 9.8 และคนร้ายใช้ได้โดยไม่ต้องล็อกอิน มีแพตช์ออกมาตั้งแต่พฤศจิกายน 2026 แล้ว ผู้ดูแลระบบควรอัปเดตทันที</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-cisa-flags-critical-vmware-vcenter-and.png" alt="CISA เตือน ช่องโหว่ร้ายแรงใน VMware vCenter และ ONLYOFFICE ถูกโจมตีจริงแล้ว" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>หน่วยงานความมั่นคงไซเบอร์ของสหรัฐฯ (CISA) เพิ่มช่องโหว่ 2 ตัวเข้ารายการ KEV ซึ่งเป็นรายการช่องโหว่ที่มีหลักฐานว่าถูกใช้โจมตีจริง ตัวแรกคือ CVE-2026-123903 ใน VMware vCenter ส่วนที่เรียกว่า Directory Service (vmdir) คนร้ายที่เข้าถึงบริการนี้ทางเครือข่ายสามารถข้ามการยืนยันตัวตน สร้างบัญชีผู้ดูแล และดึงข้อมูลการล็อกอิน (SSO) ได้</p><p>บริษัท Hive Pro รายงานว่าพบคนร้ายที่ใช้ AI ช่วยโจมตี เจาะ vCenter 8.0.0 ที่เปิดออกอินเทอร์เน็ตในญี่ปุ่นห้าวันหลังช่องโหว่ถูกเปิดเผย ภายใน 69 วินาทีคนร้ายสร้างบัญชีผู้ดูแลปลอมชื่อ Service Monitor ดึงข้อมูลในไดเรกทอรีกว่า 1,500 รายการ และขโมยกุญแจลับที่ใช้เซ็น SAML token ซึ่งทำให้ปลอมตัวเป็นผู้ใช้คนไหนก็ได้ แม้จะแพตช์หรือเปลี่ยนรหัสผ่านแล้ว จนกว่าจะเปลี่ยนใบรับรอง</p><p>ตัวที่สองคือ CVE-2026-142119 ใน ONLYOFFICE Workspace ที่รันบน Linux ด้วย Mono ไฟล์ตั้งค่าที่มากับโปรแกรมปิดการตรวจลายเซ็นข้อมูล ViewState ไว้ .NET ของ Microsoft จะบังคับตรวจอยู่ดี แต่ Mono ทำตามค่าที่ตั้งไว้ คนร้ายจึงส่งข้อมูลที่ปั้นมาไปที่หน้า /Auth.aspx แล้วสั่งคำสั่งบนเครื่องได้</p><p>Barricade Cyber Solutions พบช่องโหว่นี้ระหว่างสืบสวนการเจาะระบบจริงเมื่อต้นตุลาคม 2026 ก่อนจะมีแพตช์ (zero-day) คนร้ายวาง web shell คัดลอกไฟล์ตั้งค่า และติดตั้งโปรแกรม reverse_ssh เพื่อคุมเครื่องจากระยะไกล หน่วยงานรัฐบาลกลางสหรัฐฯ ต้องแพตช์ให้เสร็จภายใน 18 ธันวาคม 2026</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Rapid7 ระบุว่าช่องโหว่ vCenter ถูกแก้ในประกาศ VMSA-2026-0011 เมื่อ 24 พฤศจิกายน 2026 รุ่นที่แก้แล้วได้แก่ vCenter 8.0 U3m, VCF/vSphere Foundation 9.1.2 และ 9.0.2.0300 และ VCF 5.2.5 ส่วน vCenter 7.0 ต้องติดต่อ Broadcom ไม่มีวิธีแก้ชั่วคราว และใช้ Quick Patch ไม่ได้ Rapid7 ทดสอบแล้วว่าโค้ดสาธิตที่เผยแพร่สาธารณะใช้งานได้จริง</p><p>สำหรับ ONLYOFFICE รุ่นที่ได้รับผลกระทบคือ 1.0 ถึง 12.8.0 ที่รันบน Mono และแก้แล้วในรุ่น 12.9.0 มีโค้ดโจมตีสาธารณะและเทมเพลตสแกนของ Nuclei แล้ว</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ใช้ VMware vCenter 7.0, 8.0 หรือ VMware Cloud Foundation ที่ยังไม่แพตช์ โดยเฉพาะเครื่องที่เปิดออกอินเทอร์เน็ต</li><li>องค์กรที่ติดตั้ง ONLYOFFICE Workspace / Community Server ก่อนรุ่น 12.9.0 บน Linux หรือ Docker image ทางการ</li><li>ผู้ใช้ทั่วไปไม่ได้รับผลโดยตรง แต่ถ้าระบบของที่ทำงานถูกเจาะ ไฟล์และเอกสารอาจรั่วได้</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต vCenter ตามประกาศ VMSA-2026-0011 ทันที เช่น 8.0 U3m และอย่าเปิด vCenter ออกอินเทอร์เน็ต</li><li>ถ้า vCenter เคยเปิดออกนอก ให้ตรวจหาบัญชีแปลก ๆ อย่าง svcmon ในกลุ่ม Administrators และพิจารณาเปลี่ยนใบรับรองที่ใช้เซ็น SAML</li><li>อัปเดต ONLYOFFICE เป็น 12.9.0 ขึ้นไป ถ้ายังทำไม่ได้ ให้ตั้ง enableViewStateMac=&#34;true&#34; ใน WebStudio/Web.config และเพิ่ม machineKey ที่สุ่มใหม่ แล้วรีสตาร์ตบริการ</li><li>ตรวจหา POST จำนวนมากไปที่ /Auth.aspx ไฟล์ .aspx หรือ .ashx แปลก ๆ ใต้ /var/www/onlyoffice/ และการเชื่อมต่อออกไปยัง IP ที่ไม่รู้จัก</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>KEV</dt><dd>รายการช่องโหว่ที่ CISA ยืนยันว่าถูกใช้โจมตีจริงแล้ว</dd><dt>vCenter</dt><dd>ระบบศูนย์กลางที่ใช้คุมเครื่องเสมือน (VM) ทั้งหมดในองค์กร</dd><dt>Golden SAML</dt><dd>เทคนิคที่ใช้กุญแจลับที่ขโมยมาปลอมบัตรผ่านเข้าระบบเป็นใครก็ได้ ข้ามทั้งรหัสผ่านและ MFA</dd><dt>Web shell</dt><dd>ไฟล์ที่คนร้ายแอบวางบนเว็บเซิร์ฟเวอร์เพื่อสั่งงานเครื่องผ่านเว็บ</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/cisa-flags-critical-vmware-vcenter-and.html" rel="noopener" target="_blank">CISA Flags Critical VMware vCenter and ONLYOFFICE Flaws Exploited in Real-World Attacks</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://rapid7.com/blog/post/etr-cve-2026-123903-critical-vmware-directory-service-authentication-bypass-affects-vcenter" rel="noopener" target="_blank">Rapid7: CVE-2026-123903: Critical VMware Directory Service Authentication Bypass Affects vCenter</a> <span class="src">rapid7.com</span></li><li><a href="https://securityonline.info/cve-watchtower/cve-2026-142119/" rel="noopener" target="_blank">SecurityOnline: CVE-2026-142119: OnlyOffice Workspace RCE</a> <span class="src">securityonline.info</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

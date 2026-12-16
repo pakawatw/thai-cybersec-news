@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>มัลแวร์ RandReaper ลบข้อมูลตั้งแต่ก่อนเปิด Windows โจมตีบริษัทอิสราเอล | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="ESET พบมัลแวร์ทำลายข้อมูลตัวใหม่ชื่อ RandReaper ที่ทำงานตั้งแต่ขั้นตอนบูตเครื่องก่อนระบบปฏิบัติการโหลด ถูกใช้โจมตีบริษัทในอิสราเอลที่เกี่ยวข้องกับอุตสาหกรรมกลาโหม กลุ่มผู้โจมตีน่าจะฝักใฝ่อิหร่าน การเปิด Secure Boot ช่วยกันการโจมตีนี้ได้">
+<meta property="og:type" content="article">
+<meta property="og:title" content="มัลแวร์ RandReaper ลบข้อมูลตั้งแต่ก่อนเปิด Windows โจมตีบริษัทอิสราเอล">
+<meta property="og:description" content="ESET พบมัลแวร์ทำลายข้อมูลตัวใหม่ชื่อ RandReaper ที่ทำงานตั้งแต่ขั้นตอนบูตเครื่องก่อนระบบปฏิบัติการโหลด ถูกใช้โจมตีบริษัทในอิสราเอลที่เกี่ยวข้องกับอุตสาหกรรมกลาโหม กลุ่มผู้โจมตีน่าจะฝักใฝ่อิหร่าน การเปิด Secure Boot ช่วยกันการโจมตีนี้ได้">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-new-randreaper-uefi-wiper-targets.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-new-randreaper-uefi-wiper-targets.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">16 ธ.ค. 2569</span>
+    <span class="tag">มัลแวร์</span><span class="tag">Wiper</span><span class="tag">UEFI</span><span class="tag">อิหร่าน</span>
+  </div>
+  <h1>มัลแวร์ RandReaper ลบข้อมูลตั้งแต่ก่อนเปิด Windows โจมตีบริษัทอิสราเอล</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>ESET พบมัลแวร์ทำลายข้อมูลตัวใหม่ชื่อ RandReaper ที่ทำงานตั้งแต่ขั้นตอนบูตเครื่องก่อนระบบปฏิบัติการโหลด ถูกใช้โจมตีบริษัทในอิสราเอลที่เกี่ยวข้องกับอุตสาหกรรมกลาโหม กลุ่มผู้โจมตีน่าจะฝักใฝ่อิหร่าน การเปิด Secure Boot ช่วยกันการโจมตีนี้ได้</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-new-randreaper-uefi-wiper-targets.png" alt="มัลแวร์ RandReaper ลบข้อมูลตั้งแต่ก่อนเปิด Windows โจมตีบริษัทอิสราเอล" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>ESET บริษัทความปลอดภัยจากสโลวาเกีย พบการโจมตีบริษัทก่อสร้างและผลิตอุปกรณ์ในอิสราเอลที่มีความเชื่อมโยงกับอุตสาหกรรมกลาโหม เมื่อปลายมีนาคม 2026 ESET ตั้งชื่อกลุ่มผู้โจมตีว่า Rusty Boots และสงสัยว่าฝักใฝ่อิหร่าน แม้จะยังโยงกับกลุ่มที่รู้จักไม่ได้</p><p>อาวุธหลักคือ RandReaper มัลแวร์ประเภท wiper ที่เขียนด้วยภาษา Rust และทำงานในขั้นตอน UEFI ซึ่งเป็นช่วงบูตเครื่องก่อน Windows จะโหลด มันเขียนทับทุกไดรฟ์ในเครื่องด้วยข้อมูลสุ่มจนกู้ไฟล์เดิมไม่ได้</p><p>ตัวติดตั้งจะเช็กก่อนว่าเครื่องเป็น UEFI หรือ BIOS แบบเก่า ถ้าเป็นแบบเก่า จะเขียนทับดิสก์ด้วยเลขศูนย์และแก้ MBR ให้ขึ้นข้อความหลังรีบูต ไม่ว่าการติดตั้งจะสำเร็จหรือไม่ จะเปลี่ยนวอลเปเปอร์เป็นข้อความภาษาฮีบรูว่า เราไม่ได้ตั้งใจจะฆ่าคุณ ห้ามเข้าพื้นที่นี้จนกว่าจะมีประกาศ</p><p>มัลแวร์นี้ไม่มีลายเซ็นดิจิทัล จึงควรถูก UEFI Secure Boot บล็อก และไม่พบหลักฐานว่าคนร้ายข้าม Secure Boot ได้ ESET มองว่าเป็นปฏิบัติการที่ไม่ซับซ้อน คนร้ายไม่ได้ทดสอบตัวติดตั้งให้ดี แต่ก็ยังอาจทำลายข้อมูลได้สำเร็จถ้าเงื่อนไขเอื้อ</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>บล็อกของ ESET อธิบายว่าตัวติดตั้งชื่อ Outlook_Installer.exe พยายามเขียนทับไฟล์บูตอย่าง bootx64.efi และ bootmgfw.efi ในพาร์ทิชันระบบ EFI แต่มีบั๊กจนหาพาร์ทิชันไม่เจอ คนร้ายจึงน่าจะคัดลอกไฟล์ด้วยมือ ESET ตรวจจับได้ในชื่อ EFI/Diskcoder.RandReaper.A และ Win64/Diskcoder.RandReaper.A</p><p>The Record รายงานว่าบริษัทเหยื่อไม่ใช่ผู้รับเหมาหลักของกองทัพ แต่ดูเหมือนให้การสนับสนุนปฏิบัติการทางทหารทางอ้อม และนักวิจัยยังไม่รู้ว่าคนร้ายเข้ามาในเครือข่ายได้อย่างไร หรือ wiper ทำงานสำเร็จบนเครื่องใดบ้าง</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>บริษัทในอิสราเอลที่เกี่ยวข้องกับอุตสาหกรรมกลาโหม</li><li>องค์กรที่ปิด Secure Boot หรือยังใช้เครื่องที่บูตแบบ BIOS รุ่นเก่า</li><li>ผู้ใช้ทั่วไปมีความเสี่ยงต่ำ แต่ควรเปิด Secure Boot ไว้เสมอ</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>เปิด UEFI Secure Boot ในทุกเครื่องที่ทำได้ เครื่องที่มากับ Windows 10/11 มักเปิดไว้แล้ว อย่าปิดเอง</li><li>อัปเดตเฟิร์มแวร์ (BIOS/UEFI) ตามที่ผู้ผลิตออก</li><li>ปลดระวางเครื่องที่ผู้ผลิตเลิกสนับสนุนแล้ว</li><li>เฝ้าระวังการเปลี่ยนแปลงไฟล์ในพาร์ทิชันระบบ EFI และขั้นตอนบูต</li><li>สำรองข้อมูลสำคัญแบบออฟไลน์ เพราะ wiper ลบข้อมูลถาวร</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Wiper</dt><dd>มัลแวร์ที่ตั้งใจลบหรือทำลายข้อมูล ไม่ได้เรียกค่าไถ่</dd><dt>UEFI</dt><dd>เฟิร์มแวร์ที่ทำงานตอนเปิดเครื่อง ก่อนระบบปฏิบัติการโหลด</dd><dt>Secure Boot</dt><dd>ระบบที่ยอมให้บูตเฉพาะโปรแกรมที่มีลายเซ็นที่เชื่อถือได้</dd><dt>MBR</dt><dd>ส่วนแรกของดิสก์ที่บอกเครื่องแบบเก่าว่าจะบูตอย่างไร</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/new-randreaper-uefi-wiper-targets.html" rel="noopener" target="_blank">New RandReaper UEFI Wiper Targets Israeli Defense-Linked Firm to Destroy Disk Data</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.eset.com/blog/en/research/randreaper-uefi-wiper-targets-israeli-company/" rel="noopener" target="_blank">ESET: RandReaper: UEFI wiper targets an Israeli company</a> <span class="src">eset.com</span></li><li><a href="https://therecord.media/hackers-target-israeli-company-with-military-ties-iran" rel="noopener" target="_blank">The Record: Hackers target Israeli company with military ties in destructive cyberattack</a> <span class="src">therecord.media</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

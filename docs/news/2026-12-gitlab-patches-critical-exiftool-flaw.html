@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitLab แพตช์ช่องโหว่ร้ายแรงใน ExifTool รูปภาพปลอมรันโค้ดได้ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="GitLab ออกอัปเดตแก้ช่องโหว่ CVE-2026-151084 ในไลบรารี ExifTool ที่ใช้อ่านข้อมูลในไฟล์รูป รูปที่ถูกปั้นมาอาจทำให้เซิร์ฟเวอร์รันโค้ด Perl ของคนร้ายได้ ผู้ดูแล GitLab ที่ติดตั้งเองควรอัปเดตเป็น 19.6.4, 19.5.11 หรือ 19.4.13 โดยเร็ว">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GitLab แพตช์ช่องโหว่ร้ายแรงใน ExifTool รูปภาพปลอมรันโค้ดได้">
+<meta property="og:description" content="GitLab ออกอัปเดตแก้ช่องโหว่ CVE-2026-151084 ในไลบรารี ExifTool ที่ใช้อ่านข้อมูลในไฟล์รูป รูปที่ถูกปั้นมาอาจทำให้เซิร์ฟเวอร์รันโค้ด Perl ของคนร้ายได้ ผู้ดูแล GitLab ที่ติดตั้งเองควรอัปเดตเป็น 19.6.4, 19.5.11 หรือ 19.4.13 โดยเร็ว">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-gitlab-patches-critical-exiftool-flaw.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-gitlab-patches-critical-exiftool-flaw.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">16 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">GitLab</span><span class="tag">ExifTool</span>
+  </div>
+  <h1>GitLab แพตช์ช่องโหว่ร้ายแรงใน ExifTool รูปภาพปลอมรันโค้ดได้</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>GitLab ออกอัปเดตแก้ช่องโหว่ CVE-2026-151084 ในไลบรารี ExifTool ที่ใช้อ่านข้อมูลในไฟล์รูป รูปที่ถูกปั้นมาอาจทำให้เซิร์ฟเวอร์รันโค้ด Perl ของคนร้ายได้ ผู้ดูแล GitLab ที่ติดตั้งเองควรอัปเดตเป็น 19.6.4, 19.5.11 หรือ 19.4.13 โดยเร็ว</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-gitlab-patches-critical-exiftool-flaw.png" alt="GitLab แพตช์ช่องโหว่ร้ายแรงใน ExifTool รูปภาพปลอมรันโค้ดได้" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>GitLab ออกอัปเดตความปลอดภัยทั้งรุ่น Community Edition (CE) และ Enterprise Edition (EE) เพื่อแก้ช่องโหว่ร้ายแรงในไลบรารี Image::ExifTool ซึ่งเป็นเครื่องมืออ่านและแก้ข้อมูลแฝงในไฟล์รูป (metadata)</p><p>ช่องโหว่ CVE-2026-151084 อยู่ใน ExifTool รุ่น 13.20 จนถึงก่อน 13.68 เมื่อคัดลอกข้อมูลแฝงจากรูปหนึ่งไปอีกรูป ExifTool จะประมวลผลโค้ด Perl ที่ซ่อนอยู่ในข้อมูล JSON ในรูปที่ถูกปั้นมา GitLab ใช้ ExifTool ลบข้อมูลแฝงออกจากรูปที่ผู้ใช้อัปโหลด จึงอาจถูกใช้รันโค้ดบนเซิร์ฟเวอร์ได้ในบางเงื่อนไข</p><p>GitLab รุ่นที่ได้รับผลกระทบคือ 18.7.0 ถึงก่อน 19.4.13, 19.5 ถึงก่อน 19.5.11 และ 19.6 ถึงก่อน 19.6.4 GitLab.com แก้ไขแล้ว ส่วนแพ็กเกจ Linux และ container image ทางการก็มี ExifTool ที่แก้แล้ว</p><p>GitLab ยังออกกฎตรวจจับให้ลูกค้าที่ติดตั้งเอง โดยให้เฝ้าดู log ของ Workhorse ว่ามี ExifTool ที่ล้มเหลวด้วย Perl runtime error ขณะลบข้อมูลแฝงจากรูป JPEG หรือ TIFF ที่อัปโหลดหรือไม่</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>SecurityOnline อธิบายว่านี่เป็นช่องโหว่แบบ eval injection ข้อมูล JSON อันตรายอาจถูกซ่อนไว้ในแท็ก EXIF หมายเลข 0x9999 (XiaomiSettings) ของไฟล์ JPEG และคำสั่ง exiftool -tagsFromFile เปิดตัวเลือกที่เสี่ยงไว้เป็นค่าเริ่มต้น โค้ดของคนร้ายจึงรันด้วยสิทธิ์ของผู้ที่สั่งคัดลอกแท็ก</p><p>ช่องโหว่นี้ถูกเปิดเผยในรายชื่ออีเมล oss-security เมื่อ 13 ธันวาคม 2026 ขณะนี้ยังไม่มีรายงานการโจมตีจริงหรือโค้ดสาธิตสาธารณะ และยังไม่อยู่ในรายการ KEV ของ CISA</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ติดตั้ง GitLab CE/EE เอง ในรุ่น 18.7.0 ขึ้นไปที่ยังไม่อัปเดต</li><li>GitLab ที่คอมไพล์เองซึ่งใช้ ExifTool รุ่น 13.20 ถึง 13.67</li><li>ระบบหรือสคริปต์อื่นที่ใช้ ExifTool คัดลอกข้อมูลแฝงจากรูปที่ไม่น่าไว้ใจ</li><li>ผู้ใช้ GitLab.com ไม่ต้องทำอะไร เพราะแก้ไขแล้ว</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต GitLab เป็น 19.6.4, 19.5.11 หรือ 19.4.13 ตามสายรุ่นที่ใช้โดยเร็ว</li><li>ถ้าคอมไพล์ GitLab เอง ให้ตรวจว่าเครื่องใช้ ExifTool 13.68 ขึ้นไป</li><li>เปิดการตรวจจับใน log ของ Workhorse ตามคำแนะนำของ GitLab เพื่อหาร่องรอยการโจมตี</li><li>ถ้าใช้ ExifTool ในระบบอื่น เช่น เว็บที่รับอัปโหลดรูป ให้อัปเดตเป็น 13.68 ขึ้นไปด้วย</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>ExifTool</dt><dd>โปรแกรมยอดนิยมสำหรับอ่านและแก้ข้อมูลแฝงในไฟล์รูป เช่น วันที่ถ่ายหรือรุ่นกล้อง</dd><dt>Metadata</dt><dd>ข้อมูลแฝงที่ติดมากับไฟล์ ไม่ได้แสดงในตัวรูปโดยตรง</dd><dt>Eval injection</dt><dd>การที่โปรแกรมเอาข้อมูลจากภายนอกไปรันเป็นโค้ด ทำให้คนร้ายแทรกคำสั่งได้</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/gitlab-patches-critical-exiftool-flaw.html" rel="noopener" target="_blank">GitLab Patches Critical ExifTool Flaw That Could Enable Code Execution via Crafted Images</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://securityonline.info/gitlab-exiftool-vulnerability-cve-2026-151084/" rel="noopener" target="_blank">SecurityOnline: CVE-2026-151084: GitLab ExifTool RCE Fixed in 19.6.4</a> <span class="src">securityonline.info</span></li><li><a href="https://vuldb.com/vuln/457274" rel="noopener" target="_blank">VulDB: CVE-2026-151084 ExifTool code injection</a> <span class="src">vuldb.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

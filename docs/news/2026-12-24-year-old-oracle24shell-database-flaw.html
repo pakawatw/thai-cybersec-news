@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oracle24Shell: ช่องโหว่ 24 ปีใน Oracle Database สั่งเครื่องได้โดยไม่ต้องล็อกอิน | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Oracle ออกแพตช์ปิดช่องโหว่ร้ายแรง CVE-2026-127507 ที่ชื่อ Oracle24Shell คนร้ายที่เข้าถึงฐานข้อมูลทางเครือข่ายได้ สามารถสั่งคำสั่งบนเซิร์ฟเวอร์ได้โดยไม่ต้องมีบัญชี ช่องโหว่นี้อยู่ในระบบมาตั้งแต่ปี 2002 ยังไม่พบการโจมตีจริง แต่ควรอัปเดตโดยเร็ว">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Oracle24Shell: ช่องโหว่ 24 ปีใน Oracle Database สั่งเครื่องได้โดยไม่ต้องล็อกอิน">
+<meta property="og:description" content="Oracle ออกแพตช์ปิดช่องโหว่ร้ายแรง CVE-2026-127507 ที่ชื่อ Oracle24Shell คนร้ายที่เข้าถึงฐานข้อมูลทางเครือข่ายได้ สามารถสั่งคำสั่งบนเซิร์ฟเวอร์ได้โดยไม่ต้องมีบัญชี ช่องโหว่นี้อยู่ในระบบมาตั้งแต่ปี 2002 ยังไม่พบการโจมตีจริง แต่ควรอัปเดตโดยเร็ว">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-24-year-old-oracle24shell-database-flaw.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-24-year-old-oracle24shell-database-flaw.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">16 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Oracle</span><span class="tag">ฐานข้อมูล</span>
+  </div>
+  <h1>Oracle24Shell: ช่องโหว่ 24 ปีใน Oracle Database สั่งเครื่องได้โดยไม่ต้องล็อกอิน</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Oracle ออกแพตช์ปิดช่องโหว่ร้ายแรง CVE-2026-127507 ที่ชื่อ Oracle24Shell คนร้ายที่เข้าถึงฐานข้อมูลทางเครือข่ายได้ สามารถสั่งคำสั่งบนเซิร์ฟเวอร์ได้โดยไม่ต้องมีบัญชี ช่องโหว่นี้อยู่ในระบบมาตั้งแต่ปี 2002 ยังไม่พบการโจมตีจริง แต่ควรอัปเดตโดยเร็ว</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-24-year-old-oracle24shell-database-flaw.png" alt="Oracle24Shell: ช่องโหว่ 24 ปีใน Oracle Database สั่งเครื่องได้โดยไม่ต้องล็อกอิน" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>บริษัทความปลอดภัย Xint พบช่องโหว่ใน Oracle Database และตั้งชื่อว่า Oracle24Shell (CVE-2026-127507) Oracle ให้คะแนนความร้ายแรง 9.8 จาก 10 และออกแพตช์แล้วในรอบอัปเดตประจำเดือนธันวาคม 2026</p><p>ปัญหาอยู่ในส่วนที่ชื่อ XML DB ซึ่งเป็นส่วนในตัวของฐานข้อมูลที่รับคำขอแบบเว็บ ส่วนนี้อ่านข้อมูลล็อกอินที่ส่งมาก่อนจะตรวจสอบ ถ้าส่งข้อมูลผิดรูปแบบเข้าไป ระบบจะคำนวณความยาวผิดจนเขียนข้อมูลลงหน่วยความจำนอกพื้นที่ที่จองไว้ นักวิจัยแสดงให้เห็นว่าใช้จุดนี้สั่งคำสั่งบนเครื่องได้ในฐานะบัญชี oracle ที่รันฐานข้อมูล</p><p>คนร้ายต้องการแค่การเข้าถึงฐานข้อมูลทางเครือข่ายและชื่อฐานข้อมูล ซึ่งในรุ่น Free มีค่าตั้งต้นที่เดาได้ แม้คำแนะนำของ Oracle จะระบุว่าโจมตีผ่าน HTTPS แต่นักวิจัยเข้าถึงโค้ดเดียวกันได้ผ่านพอร์ตปกติของฐานข้อมูล TCP 1521 ด้วย เซิร์ฟเวอร์ที่ไม่ได้เปิดพอร์ตเว็บจึงยังเสี่ยง</p><p>Xint บอกว่าข้อผิดพลาดนี้มีมาตั้งแต่ Oracle Database 9.2.0.1 ที่ออกในปี 2002 จึงเป็นที่มาของชื่อ 24Shell ผู้ค้นพบคือ Taisic Yun ระหว่างเตรียมตัวแข่ง Pwn2Own ขณะนี้ยังไม่พบการโจมตีจริง และ Xint เผยแพร่แค่บทวิเคราะห์กับวิดีโอสาธิต ไม่ได้ปล่อยโค้ดโจมตี</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Tenable สรุปว่ารุ่นที่ได้รับผลกระทบคือ 19.3 ถึง 19.32, 21.3 ถึง 21.24 และ 23.4.0 ถึง 23.26.3 รุ่นที่แก้แล้วคือ 19.33 ขึ้นไป และ 23.26.4 ขึ้นไป ส่วน 21c ให้ใช้แพตช์เดือนธันวาคม 2026 ช่องโหว่นี้ยังไม่อยู่ในรายการช่องโหว่ที่ถูกโจมตีจริง (KEV) ของ CISA แต่มีคลังโค้ดบน GitHub ที่อ้างว่ามีโค้ดโจมตี ซึ่ง Tenable ยังไม่ได้ยืนยัน</p><p>Tenable ยังเตือนว่าการสแกนหาเว็บเซิร์ฟเวอร์สาธารณะอาจตกหล่นฐานข้อมูลที่เสี่ยง และแนะนำให้ตรวจ patch ID ที่ติดตั้งจริงในแต่ละ Oracle home แทนการดูเลขเวอร์ชันอย่างเดียว</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ใช้ Oracle Database 19c, 21c หรือ 23ai ในรุ่นที่ยังไม่ได้แพตช์</li><li>ระบบที่ยังใช้ Oracle รุ่นเก่าที่หมดการสนับสนุน ซึ่งจะไม่ได้รับแพตช์</li><li>ฐานข้อมูลที่เปิดพอร์ต 1521 ให้เครื่องจำนวนมากหรืออินเทอร์เน็ตเข้าถึงได้</li><li>ผู้ใช้ทั่วไปไม่ต้องทำอะไรเอง แต่ข้อมูลของคุณอาจอยู่ในฐานข้อมูลขององค์กรที่ใช้ Oracle</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต 19c เป็น 19.33 ขึ้นไป, 23ai เป็น 23.26.4 ขึ้นไป และติดตั้งแพตช์เดือนธันวาคม 2026 สำหรับ 21c ตามคู่มือของ Oracle</li><li>ตรวจ patch ID ที่ติดตั้งจริง อย่าดูแค่เลขเวอร์ชันที่แสดง</li><li>ระหว่างรอแพตช์ จำกัดให้เฉพาะเครื่องที่เชื่อถือได้เข้าพอร์ต 1521 และปิดเส้นทาง HTTP ของ XML DB ถ้าไม่มีแอปใช้</li><li>อย่าพึ่ง WAF อย่างเดียว เพราะอาจมองไม่เห็นทราฟฟิกที่ยิงตรงเข้าพอร์ตฐานข้อมูล</li><li>ดู log ของ listener และ log โปรเซสบนเครื่อง เพราะ log การล็อกอินของฐานข้อมูลจะไม่บันทึกการโจมตีนี้</li><li>ถ้ายังใช้รุ่นที่หมดการสนับสนุน ให้วางแผนอัปเกรด เพราะจะไม่มีแพตช์ให้</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>XML DB</dt><dd>ส่วนในตัวของ Oracle Database ที่รับคำขอแบบเว็บและจัดการข้อมูล XML</dd><dt>Listener</dt><dd>โปรแกรมที่รอรับการเชื่อมต่อเข้าฐานข้อมูล ปกติอยู่ที่พอร์ต 1521</dd><dt>RCE</dt><dd>การที่คนร้ายสั่งคำสั่งบนเครื่องของเหยื่อได้จากระยะไกล</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/24-year-old-oracle24shell-database-flaw.html" rel="noopener" target="_blank">24-Year-Old Oracle24Shell Database Flaw Lets Attackers Run Server Commands Without a Login</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://xint.io/blog/oracle24shell-remote-code-execution" rel="noopener" target="_blank">Xint: Oracle24Shell: A 24-Year-Old Pre-Authentication RCE in Oracle Database&#39;s Default Configuration</a> <span class="src">xint.io</span></li><li><a href="https://www.tenable.com/blog/oracle24shell-cve-2026-127507-frequently-asked-questions-about-remote-code-execution" rel="noopener" target="_blank">Tenable: Oracle24Shell (CVE-2026-127507) Frequently Asked Questions</a> <span class="src">tenable.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
