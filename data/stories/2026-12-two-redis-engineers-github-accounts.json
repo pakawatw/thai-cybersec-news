@@ -1,0 +1,73 @@
+{
+  "title_th": "บัญชี GitHub วิศวกร Redis ถูกยึด คนร้ายเล็งกุญแจเซ็นแพ็กเกจ Linux",
+  "summary_th": "คนร้ายใช้บัญชี GitHub ของวิศวกร Redis 2 คน ดัน workflow ที่ดูดรหัสลับเข้าไปใน 9 repository และบางส่วนเข้าถึงกุญแจที่ใช้เซ็นแพ็กเกจ Linux ของ Redis ได้ ยังไม่พบแพ็กเกจปลอม แต่ผู้เชี่ยวชาญแนะนำให้หยุดอัปเกรดอัตโนมัติไว้ก่อน",
+  "severity": "high",
+  "tags": [
+    "Supply Chain",
+    "GitHub Actions",
+    "Redis"
+  ],
+  "what_happened": [
+    "เมื่อวันที่ 14 ธันวาคม คนร้ายเข้าใช้บัญชี GitHub ของวิศวกร Redis 2 คน แล้วส่งโค้ดเข้าไปใน 9 repository ของ Redis ภายในประมาณ 15 นาที รวม 27 commit โดยครั้งแรกเป็นการทดลอง และอีก 26 ครั้งเป็น workflow ที่สั่งให้ดึงรหัสลับ (secret) ทั้งหมดที่ระบบ build มองเห็นออกมา",
+    "รหัสลับถูกแปลงเป็นเลขฐานสิบหก (hex) แล้วพิมพ์ลง log สาธารณะ เพื่อหลบระบบปิดบังรหัสของ GitHub หรือไม่ก็เขียนกลับเข้าไปใน repository เอง ยังไม่พบว่ามีการส่งข้อมูลออกไปยังเซิร์ฟเวอร์ภายนอก",
+    "จุดที่น่ากังวลที่สุดอยู่ที่เครื่องมือทดสอบโหลดชื่อ memtier_benchmark ซึ่งมีงานเซ็นแพ็กเกจที่ใช้กุญแจของ packages.redis.io และไม่ได้จำกัดว่า branch ไหนหรือใครเรียกใช้ได้ workflow ของคนร้าย 2 ตัวจึงพยายามเรียกใช้กุญแจนี้",
+    "ตอนนี้ยังไม่รู้ว่าคนร้ายได้รหัสลับไปจริงหรือไม่ และยังไม่รู้ว่าบัญชีถูกยึดได้อย่างไร Redis ยังไม่ได้ออกแถลงการณ์"
+  ],
+  "extra_details": [
+    "StepSecurity ระบุรายชื่อ repository ที่ถูกโจมตี เช่น RediSearch, RedisJSON, RedisTimeSeries, jsonpath_rs, redis/docs และ memtier_benchmark โดยรหัสลับที่อาจหลุดรวมถึงกุญแจ AWS, กุญแจ GitHub App, API key ของ Redis Cloud, token ของ PyPI และข้อมูลเข้าระบบ Docker Hub",
+    "บัญชีที่สองยังสร้างและลบ branch ใน Terraform provider ของ Redis Cloud และมีการ push tag ที่ทำให้เกิดรุ่น 2.21.0 ขึ้นมา Aikido ตรวจรุ่นนี้แล้วพบว่าการเปลี่ยนแปลงเป็นเรื่องปกติ",
+    "นี่เป็นเหตุการณ์ลักษณะนี้ครั้งที่ 3 กับผู้ผลิตรายใหญ่ในเดือนนี้ ก่อนหน้านี้ HashiCorp ก็ถูกใช้บัญชีอัตโนมัติดันโค้ดขโมยรหัสลับเข้า 12 repository"
+  ],
+  "who_affected": [
+    "องค์กรที่ติดตั้ง Redis จาก packages.redis.io บน Debian หรือ Ubuntu",
+    "ผู้ใช้ container image ทางการของ Redis โดยเฉพาะรุ่น 8.2, 8.4, 8.6 และ 8.8",
+    "ทีมที่ใช้ Terraform provider ของ Redis Cloud หรือไลบรารีอย่าง jsonpath_rs"
+  ],
+  "what_to_do": [
+    "หยุดการอัปเกรด Redis อัตโนมัติไว้ก่อน และล็อกเวอร์ชันแพ็กเกจ image และ Terraform provider ให้เป็นรุ่นที่ออกก่อนวันที่ 14 ธันวาคม",
+    "ล็อกด้วย checksum หรือ digest ไม่ใช่แค่เลขเวอร์ชัน หรือติดตั้งจาก mirror ของตัวเอง",
+    "เฝ้าดูว่า fingerprint ของกุญแจเซ็นแพ็กเกจ Redis เปลี่ยนหรือไม่ ถ้ามีกุญแจใหม่ ให้ตรวจสอบผ่านช่องทางอื่นด้วย",
+    "สำหรับทีมพัฒนาทั่วไป: ตั้งกฎ branch และผู้อนุมัติให้ environment ที่เก็บรหัสสำหรับเผยแพร่ซอฟต์แวร์ และใช้ OIDC แทนรหัสลับถาวรเมื่อทำได้"
+  ],
+  "glossary": [
+    {
+      "term": "GitHub Actions",
+      "meaning": "ระบบของ GitHub ที่รันงาน build และทดสอบโค้ดให้อัตโนมัติ"
+    },
+    {
+      "term": "Secret",
+      "meaning": "รหัสผ่านหรือกุญแจที่ระบบอัตโนมัติใช้เข้าบริการต่าง ๆ"
+    },
+    {
+      "term": "Signing key",
+      "meaning": "กุญแจที่ใช้รับรองว่าซอฟต์แวร์มาจากผู้ผลิตจริงและไม่ถูกแก้ไข"
+    }
+  ],
+  "card_lines": [
+    "บัญชี GitHub Redis",
+    "ถูกยึด เล็งกุญแจ",
+    "เซ็นแพ็กเกจ Linux"
+  ],
+  "fb_caption": "🚨 คนร้ายยึดบัญชี GitHub ของวิศวกร Redis 2 คน แล้วดันโค้ดขโมยรหัสลับเข้า 9 repository ภายใน 15 นาที\n\n🔑 บางส่วนเข้าถึงงานที่ใช้กุญแจเซ็นแพ็กเกจ Linux ของ Redis ได้\n🧐 ยังไม่พบแพ็กเกจปลอม และ Redis ยังไม่ออกแถลงการณ์\n📌 แนะนำหยุดอัปเกรดอัตโนมัติ และล็อกเวอร์ชันที่ออกก่อน 14 ธ.ค.",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "Redis",
+    "SupplyChain",
+    "GitHubActions"
+  ],
+  "references": [
+    {
+      "title": "StepSecurity: Redis CI Compromise: Secret-Dumping Workflows Pushed From Two Engineer Accounts",
+      "url": "https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline"
+    },
+    {
+      "title": "CSA: Redis CI Compromise: Signing Keys Within Reach of Benchmark Jobs",
+      "url": "https://labs.cloudsecurityalliance.org/research/csa-research-note-redis-ci-signing-key-exposure-20261216-csa/"
+    }
+  ],
+  "slug": "2026-12-two-redis-engineers-github-accounts",
+  "source_url": "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html",
+  "source_title": "Two Redis Engineers' GitHub Accounts Hijacked in Attack Targeting Linux Package-Signing Key",
+  "published": "2026-12-16T12:54:08+00:00",
+  "created": "2026-12-16T18:49:48+00:00"
+}

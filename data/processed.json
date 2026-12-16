@@ -919,24 +919,24 @@
       "at": "2026-12-16T12:50:45+00:00"
     },
     "https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-two-redis-engineers-github-accounts",
-      "at": "2026-12-16T17:01:28+00:00"
+      "at": "2026-12-16T18:49:48+00:00"
     },
     "https://thehackernews.com/2026/12/new-pendlock-rust-backdoor-runs-only-on.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-new-pendlock-rust-backdoor-runs-only-on",
-      "at": "2026-12-16T17:01:28+00:00"
+      "at": "2026-12-16T18:49:48+00:00"
     },
     "https://thehackernews.com/2026/12/hackers-breach-julia-programming.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-hackers-breach-julia-programming",
-      "at": "2026-12-16T18:47:28+00:00"
+      "at": "2026-12-16T18:49:48+00:00"
     },
     "https://thehackernews.com/2026/12/germany-sends-security-alerts-to.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-germany-sends-security-alerts-to",
-      "at": "2026-12-16T18:47:28+00:00"
+      "at": "2026-12-16T18:49:48+00:00"
     }
   }
 }

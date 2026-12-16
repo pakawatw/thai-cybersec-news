@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แฮกเกอร์เจาะระบบ CI ของภาษา Julia ขโมยกุญแจ AWS และ token PyPI | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="ทีมดูแลภาษาโปรแกรม Julia เปิดเผยว่าคนร้ายขโมยรหัสลับจากระบบ build อัตโนมัติ ทั้งกุญแจ AWS 4 ชุดและ token PyPI 2 ชุด ทุกอย่างถูกเพิกถอนแล้วและยังไม่พบซอฟต์แวร์ถูกแก้ไข ผู้ใช้ทั่วไปไม่ต้องทำอะไร แต่ Julia รุ่นเก่าอาจเปิดไม่ผ่านการตรวจลายเซ็น">
+<meta property="og:type" content="article">
+<meta property="og:title" content="แฮกเกอร์เจาะระบบ CI ของภาษา Julia ขโมยกุญแจ AWS และ token PyPI">
+<meta property="og:description" content="ทีมดูแลภาษาโปรแกรม Julia เปิดเผยว่าคนร้ายขโมยรหัสลับจากระบบ build อัตโนมัติ ทั้งกุญแจ AWS 4 ชุดและ token PyPI 2 ชุด ทุกอย่างถูกเพิกถอนแล้วและยังไม่พบซอฟต์แวร์ถูกแก้ไข ผู้ใช้ทั่วไปไม่ต้องทำอะไร แต่ Julia รุ่นเก่าอาจเปิดไม่ผ่านการตรวจลายเซ็น">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-hackers-breach-julia-programming.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-hackers-breach-julia-programming.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-medium">ความรุนแรงปานกลาง</span>
+    <span class="date">16 ธ.ค. 2569</span>
+    <span class="tag">Supply Chain</span><span class="tag">รหัสลับรั่ว</span><span class="tag">Julia</span>
+  </div>
+  <h1>แฮกเกอร์เจาะระบบ CI ของภาษา Julia ขโมยกุญแจ AWS และ token PyPI</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>ทีมดูแลภาษาโปรแกรม Julia เปิดเผยว่าคนร้ายขโมยรหัสลับจากระบบ build อัตโนมัติ ทั้งกุญแจ AWS 4 ชุดและ token PyPI 2 ชุด ทุกอย่างถูกเพิกถอนแล้วและยังไม่พบซอฟต์แวร์ถูกแก้ไข ผู้ใช้ทั่วไปไม่ต้องทำอะไร แต่ Julia รุ่นเก่าอาจเปิดไม่ผ่านการตรวจลายเซ็น</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-hackers-breach-julia-programming.png" alt="แฮกเกอร์เจาะระบบ CI ของภาษา Julia ขโมยกุญแจ AWS และ token PyPI" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>เรื่องเริ่มจากทีมความปลอดภัยของบริษัท turbopuffer แจ้งว่ามีผู้ใช้ IAM จากบัญชี AWS ของโปรเจกต์ Julia พยายามเข้าระบบของพวกเขา ทีม Julia ตรวจสอบแล้วพบว่ามีกุญแจที่ใช้ปิดผนึกรหัสลับของ CI ถูกบันทึกลงใน repository โดยไม่ได้ตั้งใจ</p><p>พอตรวจลึกขึ้นก็เจอปัญหาใหญ่กว่า กุญแจหลักของ CI ซึ่งเคยรั่วไปแล้วในเดือนพฤษภาคม ถูกนำมาใช้ซ้ำกับรหัสลับของทั้ง ecosystem และไปโผล่ใน output ของ repository ทดสอบประสิทธิภาพของ SciML ทีมยอมรับว่า &#34;เข้าใจผิดว่ากุญแจเหล่านี้แยกกัน&#34;</p><p>คนร้ายได้กุญแจ AWS 4 ชุด token PyPI 2 ชุด กุญแจ SSH 1 ชุด และกุญแจ Cloudflare R2 1 ชุด กุญแจ AWS ถูกลองเรียกใช้ 154 ถึง 205 ครั้งต่อกุญแจ ส่วนใหญ่พยายามใช้ AI บน AWS Bedrock แต่เกือบทั้งหมดล้มเหลวเพราะสิทธิ์ถูกจำกัดไว้แคบ</p><p>token PyPI ของแพ็กเกจ enzyme-ad และ enzyme-jax ไม่เคยถูกใช้ และไม่พบไฟล์ที่ถูกแก้ไข แต่ทีมยังตัดความเป็นไปได้ไม่ได้ว่า log ของ package server (มี IP และสถิติการใช้งาน 30 วัน) อาจถูกคัดลอกไป</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>ประกาศของทีม Julia บนเว็บบอร์ดทางการระบุว่าคนร้ายใช้ AI ช่วยโจมตี และเปลี่ยน IP ไปเรื่อย ๆ ผ่านเราเตอร์บ้านที่ถูกแฮก สคริปต์ GitHub Actions ที่ใช้คล้ายกับการโจมตีครั้งก่อนที่ไม่สำเร็จ ทีมจึงเชื่อว่าอาจเป็นคนร้ายกลุ่มเดียวกันหรือใช้เครื่องมือชุดเดียวกัน</p><p>ทีม Julia ยังเพิกถอนกุญแจ GPG และขอให้ Apple เพิกถอนใบรับรองเซ็นโค้ดเดิม พร้อมเรียกร้องให้ผู้ให้บริการรองรับ OIDC และมีช่องทางให้เพิกถอน token ที่ถูกขโมยได้ง่ายขึ้น</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ใช้ Julia รุ่นเก่าที่อาจเจอปัญหาตรวจลายเซ็นไม่ผ่านหรือระบบปฏิบัติการไม่ยอมเปิดโปรแกรม</li><li>ผู้ใช้แพ็กเกจ Python enzyme-ad และ enzyme-jax (ยังไม่พบรุ่นอันตราย)</li><li>ผู้ที่เคยดาวน์โหลดแพ็กเกจจาก package server ของ Julia ในช่วง 30 วันที่ผ่านมา ซึ่ง IP อาจอยู่ใน log</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต Julia เป็นรุ่นล่าสุดที่ยังได้รับการดูแล คือ 1.13.5 หรือ 1.10.14 ซึ่งเซ็นด้วยกุญแจใหม่</li><li>ถ้าตรวจลายเซ็นไฟล์ Julia ให้ใช้กุญแจ GPG ใหม่ตามคู่มือการตรวจสอบของโปรเจกต์</li><li>สำหรับทีมพัฒนา: อย่าใช้กุญแจเดียวกันซ้ำหลายระบบ และเปลี่ยนกุญแจทั้งหมดที่เคยรั่วทันที</li><li>เลิกใช้ token อายุยาว หันไปใช้ OIDC และให้สิทธิ์กุญแจคลาวด์แคบที่สุดเท่าที่ทำได้</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>CI (Continuous Integration)</dt><dd>ระบบอัตโนมัติที่ build และทดสอบโค้ดทุกครั้งที่มีการแก้ไข</dd><dt>PyPI</dt><dd>คลังแพ็กเกจกลางของภาษา Python</dd><dt>IAM</dt><dd>ระบบจัดการผู้ใช้และสิทธิ์บน AWS</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/hackers-breach-julia-programming.html" rel="noopener" target="_blank">Hackers Breach Julia Programming Language CI Systems, Steal AWS Keys and PyPI Tokens</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://discourse.julialang.org/t/security-advisory-no-user-action-required-wide-scale-compromise-of-ci-secrets/143871" rel="noopener" target="_blank">Julia Discourse: Security Advisory: Wide-scale compromise of CI secrets</a> <span class="src">discourse.julialang.org</span></li><li><a href="https://security.julialang.org/advisories/" rel="noopener" target="_blank">Julia Ecosystem Security Advisories</a> <span class="src">security.julialang.org</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

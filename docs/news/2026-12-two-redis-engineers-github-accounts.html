@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>บัญชี GitHub วิศวกร Redis ถูกยึด คนร้ายเล็งกุญแจเซ็นแพ็กเกจ Linux | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="คนร้ายใช้บัญชี GitHub ของวิศวกร Redis 2 คน ดัน workflow ที่ดูดรหัสลับเข้าไปใน 9 repository และบางส่วนเข้าถึงกุญแจที่ใช้เซ็นแพ็กเกจ Linux ของ Redis ได้ ยังไม่พบแพ็กเกจปลอม แต่ผู้เชี่ยวชาญแนะนำให้หยุดอัปเกรดอัตโนมัติไว้ก่อน">
+<meta property="og:type" content="article">
+<meta property="og:title" content="บัญชี GitHub วิศวกร Redis ถูกยึด คนร้ายเล็งกุญแจเซ็นแพ็กเกจ Linux">
+<meta property="og:description" content="คนร้ายใช้บัญชี GitHub ของวิศวกร Redis 2 คน ดัน workflow ที่ดูดรหัสลับเข้าไปใน 9 repository และบางส่วนเข้าถึงกุญแจที่ใช้เซ็นแพ็กเกจ Linux ของ Redis ได้ ยังไม่พบแพ็กเกจปลอม แต่ผู้เชี่ยวชาญแนะนำให้หยุดอัปเกรดอัตโนมัติไว้ก่อน">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-two-redis-engineers-github-accounts.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-two-redis-engineers-github-accounts.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">16 ธ.ค. 2569</span>
+    <span class="tag">Supply Chain</span><span class="tag">GitHub Actions</span><span class="tag">Redis</span>
+  </div>
+  <h1>บัญชี GitHub วิศวกร Redis ถูกยึด คนร้ายเล็งกุญแจเซ็นแพ็กเกจ Linux</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>คนร้ายใช้บัญชี GitHub ของวิศวกร Redis 2 คน ดัน workflow ที่ดูดรหัสลับเข้าไปใน 9 repository และบางส่วนเข้าถึงกุญแจที่ใช้เซ็นแพ็กเกจ Linux ของ Redis ได้ ยังไม่พบแพ็กเกจปลอม แต่ผู้เชี่ยวชาญแนะนำให้หยุดอัปเกรดอัตโนมัติไว้ก่อน</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-two-redis-engineers-github-accounts.png" alt="บัญชี GitHub วิศวกร Redis ถูกยึด คนร้ายเล็งกุญแจเซ็นแพ็กเกจ Linux" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>เมื่อวันที่ 14 ธันวาคม คนร้ายเข้าใช้บัญชี GitHub ของวิศวกร Redis 2 คน แล้วส่งโค้ดเข้าไปใน 9 repository ของ Redis ภายในประมาณ 15 นาที รวม 27 commit โดยครั้งแรกเป็นการทดลอง และอีก 26 ครั้งเป็น workflow ที่สั่งให้ดึงรหัสลับ (secret) ทั้งหมดที่ระบบ build มองเห็นออกมา</p><p>รหัสลับถูกแปลงเป็นเลขฐานสิบหก (hex) แล้วพิมพ์ลง log สาธารณะ เพื่อหลบระบบปิดบังรหัสของ GitHub หรือไม่ก็เขียนกลับเข้าไปใน repository เอง ยังไม่พบว่ามีการส่งข้อมูลออกไปยังเซิร์ฟเวอร์ภายนอก</p><p>จุดที่น่ากังวลที่สุดอยู่ที่เครื่องมือทดสอบโหลดชื่อ memtier_benchmark ซึ่งมีงานเซ็นแพ็กเกจที่ใช้กุญแจของ packages.redis.io และไม่ได้จำกัดว่า branch ไหนหรือใครเรียกใช้ได้ workflow ของคนร้าย 2 ตัวจึงพยายามเรียกใช้กุญแจนี้</p><p>ตอนนี้ยังไม่รู้ว่าคนร้ายได้รหัสลับไปจริงหรือไม่ และยังไม่รู้ว่าบัญชีถูกยึดได้อย่างไร Redis ยังไม่ได้ออกแถลงการณ์</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>StepSecurity ระบุรายชื่อ repository ที่ถูกโจมตี เช่น RediSearch, RedisJSON, RedisTimeSeries, jsonpath_rs, redis/docs และ memtier_benchmark โดยรหัสลับที่อาจหลุดรวมถึงกุญแจ AWS, กุญแจ GitHub App, API key ของ Redis Cloud, token ของ PyPI และข้อมูลเข้าระบบ Docker Hub</p><p>บัญชีที่สองยังสร้างและลบ branch ใน Terraform provider ของ Redis Cloud และมีการ push tag ที่ทำให้เกิดรุ่น 2.21.0 ขึ้นมา Aikido ตรวจรุ่นนี้แล้วพบว่าการเปลี่ยนแปลงเป็นเรื่องปกติ</p><p>นี่เป็นเหตุการณ์ลักษณะนี้ครั้งที่ 3 กับผู้ผลิตรายใหญ่ในเดือนนี้ ก่อนหน้านี้ HashiCorp ก็ถูกใช้บัญชีอัตโนมัติดันโค้ดขโมยรหัสลับเข้า 12 repository</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ติดตั้ง Redis จาก packages.redis.io บน Debian หรือ Ubuntu</li><li>ผู้ใช้ container image ทางการของ Redis โดยเฉพาะรุ่น 8.2, 8.4, 8.6 และ 8.8</li><li>ทีมที่ใช้ Terraform provider ของ Redis Cloud หรือไลบรารีอย่าง jsonpath_rs</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>หยุดการอัปเกรด Redis อัตโนมัติไว้ก่อน และล็อกเวอร์ชันแพ็กเกจ image และ Terraform provider ให้เป็นรุ่นที่ออกก่อนวันที่ 14 ธันวาคม</li><li>ล็อกด้วย checksum หรือ digest ไม่ใช่แค่เลขเวอร์ชัน หรือติดตั้งจาก mirror ของตัวเอง</li><li>เฝ้าดูว่า fingerprint ของกุญแจเซ็นแพ็กเกจ Redis เปลี่ยนหรือไม่ ถ้ามีกุญแจใหม่ ให้ตรวจสอบผ่านช่องทางอื่นด้วย</li><li>สำหรับทีมพัฒนาทั่วไป: ตั้งกฎ branch และผู้อนุมัติให้ environment ที่เก็บรหัสสำหรับเผยแพร่ซอฟต์แวร์ และใช้ OIDC แทนรหัสลับถาวรเมื่อทำได้</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>GitHub Actions</dt><dd>ระบบของ GitHub ที่รันงาน build และทดสอบโค้ดให้อัตโนมัติ</dd><dt>Secret</dt><dd>รหัสผ่านหรือกุญแจที่ระบบอัตโนมัติใช้เข้าบริการต่าง ๆ</dd><dt>Signing key</dt><dd>กุญแจที่ใช้รับรองว่าซอฟต์แวร์มาจากผู้ผลิตจริงและไม่ถูกแก้ไข</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/two-redis-engineers-github-accounts.html" rel="noopener" target="_blank">Two Redis Engineers&#39; GitHub Accounts Hijacked in Attack Targeting Linux Package-Signing Key</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.stepsecurity.io/blog/redis-ci-account-compromise-timeline" rel="noopener" target="_blank">StepSecurity: Redis CI Compromise: Secret-Dumping Workflows Pushed From Two Engineer Accounts</a> <span class="src">stepsecurity.io</span></li><li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-redis-ci-signing-key-exposure-20261216-csa/" rel="noopener" target="_blank">CSA: Redis CI Compromise: Signing Keys Within Reach of Benchmark Jobs</a> <span class="src">labs.cloudsecurityalliance.org</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

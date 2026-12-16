@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pendlock มัลแวร์ Rust ทำงานเฉพาะเครื่องที่คนร้ายอนุมัติ หลบการตรวจจับ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Bitdefender พบ backdoor ใหม่ชื่อ Pendlock เขียนด้วยภาษา Rust ที่จะส่งตัวมัลแวร์หลักให้เฉพาะเครื่องที่คนร้ายกดอนุมัติ และล็อกให้ทำงานได้บนเครื่องนั้นเครื่องเดียว ทำให้ sandbox และการตรวจด้วย hash จับได้ยาก พบแล้วในองค์กรที่อังกฤษและอิตาลี">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Pendlock มัลแวร์ Rust ทำงานเฉพาะเครื่องที่คนร้ายอนุมัติ หลบการตรวจจับ">
+<meta property="og:description" content="Bitdefender พบ backdoor ใหม่ชื่อ Pendlock เขียนด้วยภาษา Rust ที่จะส่งตัวมัลแวร์หลักให้เฉพาะเครื่องที่คนร้ายกดอนุมัติ และล็อกให้ทำงานได้บนเครื่องนั้นเครื่องเดียว ทำให้ sandbox และการตรวจด้วย hash จับได้ยาก พบแล้วในองค์กรที่อังกฤษและอิตาลี">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-new-pendlock-rust-backdoor-runs-only-on.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-new-pendlock-rust-backdoor-runs-only-on.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">16 ธ.ค. 2569</span>
+    <span class="tag">มัลแวร์</span><span class="tag">Backdoor</span><span class="tag">Rust</span>
+  </div>
+  <h1>Pendlock มัลแวร์ Rust ทำงานเฉพาะเครื่องที่คนร้ายอนุมัติ หลบการตรวจจับ</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Bitdefender พบ backdoor ใหม่ชื่อ Pendlock เขียนด้วยภาษา Rust ที่จะส่งตัวมัลแวร์หลักให้เฉพาะเครื่องที่คนร้ายกดอนุมัติ และล็อกให้ทำงานได้บนเครื่องนั้นเครื่องเดียว ทำให้ sandbox และการตรวจด้วย hash จับได้ยาก พบแล้วในองค์กรที่อังกฤษและอิตาลี</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-new-pendlock-rust-backdoor-runs-only-on.png" alt="Pendlock มัลแวร์ Rust ทำงานเฉพาะเครื่องที่คนร้ายอนุมัติ หลบการตรวจจับ" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>นักวิจัยจาก Bitdefender เปิดเผย backdoor ตัวใหม่ชื่อ Pendlock ที่พบในการโจมตีองค์กร 2 แห่งในอังกฤษและอิตาลี เริ่มพบครั้งแรกในเดือนตุลาคม 2026</p><p>วิธีทำงานคือ ตัวโหลดขั้นแรก (stager) จะเก็บข้อมูลเครื่อง เช่น ชื่อเครื่องและโดเมน ส่งไปที่เซิร์ฟเวอร์ แล้วรอสถานะ &#34;pending&#34; จนกว่าคนร้ายจะอนุมัติ ถ้าถูกปฏิเสธก็จะปิดตัวเองเงียบ ๆ ทำให้ sandbox ของนักวิจัยไม่เห็นอะไร</p><p>เมื่ออนุมัติแล้ว เซิร์ฟเวอร์จะสร้างตัวมัลแวร์หลักใหม่ เข้ารหัสด้วยกุญแจใหม่ทุกครั้ง และผูกไว้กับชื่อเครื่องนั้น ถ้าคัดลอกไปรันที่เครื่องอื่นจะปิดตัวทันที เทคนิคนี้เรียกว่า environmental keying</p><p>Pendlock รองรับคำสั่ง 40 แบบ เช่น เปิด shell ควบคุมเครื่อง ขโมยรหัสผ่าน ดักแป้นพิมพ์ จับภาพหน้าจอ และรันโปรแกรมในหน่วยความจำโดยไม่เขียนลงดิสก์</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Infosecurity Magazine รายงานว่า stager จะถามเซิร์ฟเวอร์ทุก 15 ถึง 25 วินาที และในอังกฤษการโจมตีเริ่มจากเซิร์ฟเวอร์สำรองข้อมูล AhsayCBS ภายในเครือข่าย Bitdefender สงสัยว่ามีการใช้ช่องโหว่ แต่ยืนยันไม่ได้ว่าคนร้ายเข้ามาทางไหน</p><p>Pendlock เป็นการเขียนใหม่ด้วย Rust ของ OpsAgent ซึ่ง Kaspersky เชื่อมโยงกับกลุ่มรีดไถชื่อ AuditTeam แต่ Bitdefender ยังไม่พบ ransomware ที่เหยื่อทั้งสองราย และไม่ได้ยืนยันความเชื่อมโยงนี้ด้วยตัวเอง</p><p>Bitdefender แนะนำให้ดูพฤติกรรมของโปรแกรมแทนการดูไฟล์ เพราะ &#34;สิ่งที่คนร้ายเปลี่ยนไม่ได้ในแต่ละเหยื่อคือพฤติกรรม&#34;</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรในยุโรป โดยเฉพาะที่อังกฤษและอิตาลีซึ่งถูกโจมตีแล้ว</li><li>องค์กรที่ใช้ระบบสำรองข้อมูล AhsayCBS และยังไม่ได้อัปเดตแพตช์ CVE-2026-105133 และ CVE-2026-105134</li><li>เครื่อง Windows ในองค์กรที่ใช้ Active Directory</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต AhsayCBS ให้มีแพตช์ CVE-2026-105133 และ CVE-2026-105134</li><li>เฝ้าระวังเซิร์ฟเวอร์สำรองข้อมูลให้เข้มเท่ากับระบบหลักที่มันปกป้อง</li><li>ตั้งระบบ EDR ให้จับพฤติกรรมแปลก ๆ เช่น process ของระบบ (msiexec.exe) ที่ค้างแล้วเชื่อมต่อออกอินเทอร์เน็ต</li><li>จำกัดการเชื่อมต่อขาออกจากเครื่องในองค์กร ให้ออกได้เฉพาะปลายทางที่จำเป็น</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Backdoor</dt><dd>โปรแกรมลับที่เปิดทางให้คนร้ายควบคุมเครื่องจากระยะไกล</dd><dt>Sandbox</dt><dd>สภาพแวดล้อมจำลองที่นักวิจัยใช้รันมัลแวร์อย่างปลอดภัยเพื่อดูพฤติกรรม</dd><dt>Environmental keying</dt><dd>การล็อกให้มัลแวร์ถอดรหัสและทำงานได้เฉพาะบนเครื่องเป้าหมาย</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/new-pendlock-rust-backdoor-runs-only-on.html" rel="noopener" target="_blank">New Pendlock Rust Backdoor Runs Only on Attacker-Approved Computers to Evade Detection</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.infosecurity-magazine.com/news/pendlock-rust-backdoor-attacker/" rel="noopener" target="_blank">Infosecurity Magazine: Pendlock Backdoor Waits for Attacker Sign-Off Before Deploying</a> <span class="src">infosecurity-magazine.com</span></li><li><a href="https://www.scworld.com/brief/new-rust-backdoor-identified-in-targeted-european-cyberattacks" rel="noopener" target="_blank">SC Media: New Rust backdoor identified in targeted European cyberattacks</a> <span class="src">scworld.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
