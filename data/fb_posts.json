@@ -728,5 +728,25 @@
     "status": "awaiting_approval",
     "issue": 146,
     "at": "2026-12-16T12:51:25+00:00"
+  },
+  "2026-12-two-redis-engineers-github-accounts": {
+    "status": "awaiting_approval",
+    "issue": 147,
+    "at": "2026-12-16T18:50:25+00:00"
+  },
+  "2026-12-new-pendlock-rust-backdoor-runs-only-on": {
+    "status": "awaiting_approval",
+    "issue": 148,
+    "at": "2026-12-16T18:50:26+00:00"
+  },
+  "2026-12-hackers-breach-julia-programming": {
+    "status": "awaiting_approval",
+    "issue": 149,
+    "at": "2026-12-16T18:50:26+00:00"
+  },
+  "2026-12-germany-sends-security-alerts-to": {
+    "status": "awaiting_approval",
+    "issue": 150,
+    "at": "2026-12-16T18:50:27+00:00"
   }
 }
