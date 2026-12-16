@@ -698,5 +698,35 @@
     "status": "awaiting_approval",
     "issue": 140,
     "at": "2026-12-15T18:50:37+00:00"
+  },
+  "2026-12-cisa-flags-critical-vmware-vcenter-and": {
+    "status": "awaiting_approval",
+    "issue": 141,
+    "at": "2026-12-16T12:51:22+00:00"
+  },
+  "2026-12-24-year-old-oracle24shell-database-flaw": {
+    "status": "awaiting_approval",
+    "issue": 142,
+    "at": "2026-12-16T12:51:23+00:00"
+  },
+  "2026-12-new-randreaper-uefi-wiper-targets": {
+    "status": "awaiting_approval",
+    "issue": 143,
+    "at": "2026-12-16T12:51:23+00:00"
+  },
+  "2026-12-hackers-exploit-cvss-100-sap-netweaver": {
+    "status": "awaiting_approval",
+    "issue": 144,
+    "at": "2026-12-16T12:51:24+00:00"
+  },
+  "2026-12-gitlab-patches-critical-exiftool-flaw": {
+    "status": "awaiting_approval",
+    "issue": 145,
+    "at": "2026-12-16T12:51:25+00:00"
+  },
+  "2026-12-rebuild-planet": {
+    "status": "awaiting_approval",
+    "issue": 146,
+    "at": "2026-12-16T12:51:25+00:00"
   }
 }
