@@ -763,5 +763,30 @@
     "status": "awaiting_approval",
     "issue": 153,
     "at": "2026-12-17T06:48:32+00:00"
+  },
+  "2026-12-drupal-warns-of-actively-exploited": {
+    "status": "awaiting_approval",
+    "issue": 154,
+    "at": "2026-12-17T12:50:21+00:00"
+  },
+  "2026-12-hackers-breach-us-justice-department": {
+    "status": "awaiting_approval",
+    "issue": 155,
+    "at": "2026-12-17T12:50:22+00:00"
+  },
+  "2026-12-suspected-hack-for-hire-group-targets": {
+    "status": "awaiting_approval",
+    "issue": 156,
+    "at": "2026-12-17T12:50:23+00:00"
+  },
+  "2026-12-hackers-exploit-critical-barracuda-flaw": {
+    "status": "awaiting_approval",
+    "issue": 157,
+    "at": "2026-12-17T12:50:23+00:00"
+  },
+  "2026-12-to-me-my-php-admins-get-ready-for": {
+    "status": "awaiting_approval",
+    "issue": 158,
+    "at": "2026-12-17T12:50:24+00:00"
   }
 }
