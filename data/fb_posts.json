@@ -758,5 +758,10 @@
     "status": "awaiting_approval",
     "issue": 152,
     "at": "2026-12-17T00:49:19+00:00"
+  },
+  "2026-12-hackers-exploit-critical-fortiweb-flaw": {
+    "status": "awaiting_approval",
+    "issue": 153,
+    "at": "2026-12-17T06:48:32+00:00"
   }
 }
