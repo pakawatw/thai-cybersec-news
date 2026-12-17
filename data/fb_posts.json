@@ -748,5 +748,15 @@
     "status": "awaiting_approval",
     "issue": 150,
     "at": "2026-12-16T18:50:27+00:00"
+  },
+  "2026-12-cisco-discloses-actively-exploited-cvss": {
+    "status": "awaiting_approval",
+    "issue": 151,
+    "at": "2026-12-17T00:49:18+00:00"
+  },
+  "2026-12-new-linux-dirty-wrap-exploit-lets": {
+    "status": "awaiting_approval",
+    "issue": 152,
+    "at": "2026-12-17T00:49:19+00:00"
   }
 }
