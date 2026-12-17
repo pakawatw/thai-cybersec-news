@@ -952,6 +952,31 @@
       "status": "done",
       "slug": "2026-12-hackers-exploit-critical-fortiweb-flaw",
       "at": "2026-12-17T06:48:05+00:00"
+    },
+    "https://thehackernews.com/2026/12/drupal-warns-of-actively-exploited.html": {
+      "status": "queued",
+      "slug": "2026-12-drupal-warns-of-actively-exploited",
+      "at": "2026-12-17T12:47:08+00:00"
+    },
+    "https://thehackernews.com/2026/12/hackers-breach-us-justice-department.html": {
+      "status": "queued",
+      "slug": "2026-12-hackers-breach-us-justice-department",
+      "at": "2026-12-17T12:47:09+00:00"
+    },
+    "https://thehackernews.com/2026/12/suspected-hack-for-hire-group-targets.html": {
+      "status": "queued",
+      "slug": "2026-12-suspected-hack-for-hire-group-targets",
+      "at": "2026-12-17T12:47:09+00:00"
+    },
+    "https://thehackernews.com/2026/12/hackers-exploit-critical-barracuda-flaw.html": {
+      "status": "queued",
+      "slug": "2026-12-hackers-exploit-critical-barracuda-flaw",
+      "at": "2026-12-17T12:47:09+00:00"
+    },
+    "https://thehackernews.com/2026/12/to-me-my-php-admins-get-ready-for.html": {
+      "status": "queued",
+      "slug": "2026-12-to-me-my-php-admins-get-ready-for",
+      "at": "2026-12-17T12:47:09+00:00"
     }
   }
 }
