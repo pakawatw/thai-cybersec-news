@@ -788,5 +788,40 @@
     "status": "awaiting_approval",
     "issue": 158,
     "at": "2026-12-17T12:50:24+00:00"
+  },
+  "2026-12-google-agrees-to-record-1-billion-ftc": {
+    "status": "awaiting_approval",
+    "issue": 159,
+    "at": "2026-12-17T18:51:19+00:00"
+  },
+  "2026-12-when-attackers-move-at-machine-speed-7": {
+    "status": "awaiting_approval",
+    "issue": 160,
+    "at": "2026-12-17T18:51:20+00:00"
+  },
+  "2026-12-hackers-abuse-jsdelivr-and-lowes-cdns": {
+    "status": "awaiting_approval",
+    "issue": 161,
+    "at": "2026-12-17T18:51:21+00:00"
+  },
+  "2026-12-candiru-linked-wechat-exploit-enabled": {
+    "status": "awaiting_approval",
+    "issue": 162,
+    "at": "2026-12-17T18:51:21+00:00"
+  },
+  "2026-12-ai-generated-attack-on-bitcoin-and": {
+    "status": "awaiting_approval",
+    "issue": 163,
+    "at": "2026-12-17T18:51:22+00:00"
+  },
+  "2026-12-ai-agents-at-fortune-500-firms-download": {
+    "status": "awaiting_approval",
+    "issue": 164,
+    "at": "2026-12-17T18:51:23+00:00"
+  },
+  "2026-12-php-patches-four-potential-rce-flaws": {
+    "status": "awaiting_approval",
+    "issue": 165,
+    "at": "2026-12-17T18:51:23+00:00"
   }
 }
