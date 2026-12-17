@@ -979,39 +979,39 @@
       "at": "2026-12-17T12:49:49+00:00"
     },
     "https://thehackernews.com/2026/12/google-agrees-to-record-1-billion-ftc.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-google-agrees-to-record-1-billion-ftc",
-      "at": "2026-12-17T18:19:30+00:00"
+      "at": "2026-12-17T18:50:50+00:00"
     },
     "https://thehackernews.com/2026/12/when-attackers-move-at-machine-speed-7.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-when-attackers-move-at-machine-speed-7",
-      "at": "2026-12-17T18:19:30+00:00"
+      "at": "2026-12-17T18:50:50+00:00"
     },
     "https://thehackernews.com/2026/12/hackers-abuse-jsdelivr-and-lowes-cdns.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-hackers-abuse-jsdelivr-and-lowes-cdns",
-      "at": "2026-12-17T18:19:30+00:00"
+      "at": "2026-12-17T18:50:50+00:00"
     },
     "https://thehackernews.com/2026/12/candiru-linked-wechat-exploit-enabled.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-candiru-linked-wechat-exploit-enabled",
-      "at": "2026-12-17T18:19:31+00:00"
+      "at": "2026-12-17T18:50:50+00:00"
     },
     "https://thehackernews.com/2026/12/ai-generated-attack-on-bitcoin-and.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-ai-generated-attack-on-bitcoin-and",
-      "at": "2026-12-17T18:19:31+00:00"
+      "at": "2026-12-17T18:50:50+00:00"
     },
     "https://thehackernews.com/2026/12/ai-agents-at-fortune-500-firms-download.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-ai-agents-at-fortune-500-firms-download",
-      "at": "2026-12-17T18:19:31+00:00"
+      "at": "2026-12-17T18:50:50+00:00"
     },
     "https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-php-patches-four-potential-rce-flaws",
-      "at": "2026-12-17T18:19:31+00:00"
+      "at": "2026-12-17T18:50:50+00:00"
     }
   }
 }
