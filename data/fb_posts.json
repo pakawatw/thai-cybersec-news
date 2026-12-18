@@ -848,5 +848,40 @@
     "status": "awaiting_approval",
     "issue": 170,
     "at": "2026-12-18T06:49:44+00:00"
+  },
+  "2026-12-hackers-exploit-two-more-acronis-backup": {
+    "status": "awaiting_approval",
+    "issue": 171,
+    "at": "2026-12-18T12:51:41+00:00"
+  },
+  "2026-12-1password-hack-began-with-fake-job": {
+    "status": "awaiting_approval",
+    "issue": 172,
+    "at": "2026-12-18T12:51:42+00:00"
+  },
+  "2026-12-cisa-flags-21-flaws-under-active-attack": {
+    "status": "awaiting_approval",
+    "issue": 173,
+    "at": "2026-12-18T12:51:43+00:00"
+  },
+  "2026-12-apache-traffic-server-patches-39": {
+    "status": "awaiting_approval",
+    "issue": 174,
+    "at": "2026-12-18T12:51:43+00:00"
+  },
+  "2026-12-how-to-prove-your-ai-guardrails-stop": {
+    "status": "awaiting_approval",
+    "issue": 175,
+    "at": "2026-12-18T12:51:44+00:00"
+  },
+  "2026-12-suspected-iranian-hackers-use-fake": {
+    "status": "awaiting_approval",
+    "issue": 176,
+    "at": "2026-12-18T12:51:44+00:00"
+  },
+  "2026-12-critical-litellm-proxy-flaws-enable": {
+    "status": "awaiting_approval",
+    "issue": 177,
+    "at": "2026-12-18T12:51:45+00:00"
   }
 }
