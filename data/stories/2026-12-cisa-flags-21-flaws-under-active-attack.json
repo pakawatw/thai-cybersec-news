@@ -1,0 +1,81 @@
+{
+  "title_th": "CISA เตือน 21 ช่องโหว่ถูกโจมตีจริง ทั้ง Barracuda ESG, Drupal และ PingAM",
+  "summary_th": "CISA ของสหรัฐฯ เพิ่มช่องโหว่ที่ถูกใช้โจมตีจริงเข้ารายการ KEV รวม 21 ตัว ตัวเด่นคือ Barracuda ESG ที่เจาะได้โดยไม่ต้องล็อกอิน Drupal และ PingAM บางตัวถูกโจมตีด้วยเครื่องมือ AI และบางตัวเกี่ยวกับสปายแวร์ Predator",
+  "severity": "critical",
+  "tags": [
+    "ช่องโหว่",
+    "CISA KEV",
+    "Barracuda",
+    "Spyware"
+  ],
+  "what_happened": [
+    "CISA หน่วยงานความมั่นคงไซเบอร์ของสหรัฐฯ เพิ่มช่องโหว่ 3 ตัวเข้ารายการ KEV (ช่องโหว่ที่มีหลักฐานว่าถูกโจมตีจริง) ได้แก่ Barracuda Email Security Gateway (ESG), Drupal core และ Ping Identity PingAM",
+    "ร้ายแรงสุดคือ CVE-2026-151754 ใน Barracuda ESG คะแนน 9.2 คนร้ายที่เข้าถึงหน้าเว็บจัดการได้สามารถสั่งรันคำสั่งบนเครื่องได้โดยไม่ต้องล็อกอิน Barracuda พบว่ามีเครื่องจำนวนหนึ่งถูกเจาะจนได้สิทธิ์ root ฝังไฟล์อันตราย และลบ log ทิ้ง",
+    "Drupal มีช่องโหว่ CVE-2026-154269 ในโมดูล JSON:API ที่ทำให้คนนอกดูข้อมูลที่ควรถูกจำกัดได้ ส่วน PingAM มี CVE-2026-133146 (คะแนน 9.5) ที่ให้คนร้ายสมัครชื่อผู้ใช้ซ้ำกับชื่อสงวนแล้วได้สิทธิ์สูงชั่วคราว ในอีกด้าน CISA ถอนช่องโหว่ PingIDM 2 ตัวออกจากรายการเพราะหลักฐานไม่พอ",
+    "อีก 18 ช่องโหว่ที่ถูกเพิ่มก่อนหน้านี้ มีทั้งของ Zyxel, Apache Tomcat, Next.js, F5 BIG-IP และ Veeam ที่ถูกโจมตีโดยเครื่องมือเจาะระบบที่ใช้ AI ตามรายงานของ CSIRT Italia และช่องโหว่ Apple กับ Chrome ที่เชื่อมกับงานสืบสวนเรื่องสปายแวร์ Predator ของบริษัท Intellexa"
+  ],
+  "extra_details": [
+    "ประกาศของ Barracuda ระบุว่า ESG รุ่น 9.2.x ถึง 9.4.x แก้ด้วยแพตช์ BNSF-40690 ซึ่งส่งให้อัตโนมัติกับเครื่องที่เปิด auto-patch ไว้ ส่วนรุ่น 9.1.x และเก่ากว่าจะไม่มีแพตช์ ต้องอัปเกรดเป็น firmware 9.4.0.033 และเตือนว่าแพตช์ไม่ได้ลบไฟล์ที่คนร้ายฝังไว้แล้ว",
+    "ศูนย์ไซเบอร์ของแคนาดาระบุว่า Drupal core ที่ได้รับผลกระทบคือรุ่นก่อน 10.6.24, 11.4.15, 11.5.1 และ 12.0.1 (ประกาศ SA-CORE-2026-020)",
+    "Amnesty International เปิดเผยว่า Kryptos Logic บริษัทความปลอดภัยของสหรัฐฯ เป็นผู้จัดหาโค้ดเจาะช่องโหว่ zero-day ให้ Intellexa ตั้งแต่ปี 2021 ถึง 2024 ซึ่งถูกใช้เล่นงานนักข่าวและนักเคลื่อนไหว ทางบริษัทปฏิเสธว่าไม่ได้ขายเครื่องมือแฮก"
+  ],
+  "who_affected": [
+    "องค์กรที่ใช้ Barracuda Email Security Gateway โดยเฉพาะที่เปิดหน้าเว็บจัดการสู่อินเทอร์เน็ต",
+    "เว็บไซต์ที่ใช้ Drupal และเปิดโมดูล JSON:API หรือ web service อื่น เช่น GraphQL",
+    "องค์กรที่ติดตั้ง PingAM เองแบบค่าเริ่มต้นและเปิดให้สมัครสมาชิกเองได้",
+    "ผู้ใช้ iPhone, Mac และ Chrome ที่ยังไม่อัปเดตระบบ"
+  ],
+  "what_to_do": [
+    "Barracuda ESG: ตรวจว่าติดตั้งแพตช์ BNSF-40690 แล้ว รุ่นเก่ากว่า 9.2 ให้อัปเกรดเป็น 9.4.0.033 จำกัดการเข้าถึงหน้าเว็บจัดการเฉพาะเครือข่ายที่เชื่อถือ และตรวจหาไฟล์แปลกปลอม งานตั้งเวลาที่ไม่รู้จัก หรือ log ที่หายไป",
+    "Drupal: อัปเดต core เป็นรุ่นล่าสุด และอัปเดตโมดูล web service อื่นที่ใช้ด้วย",
+    "PingAM: ใช้การตั้งค่าแบบ hardened และปิดการสมัครสมาชิกเองใน realm หลักถ้าไม่จำเป็น",
+    "ไล่แพตช์ช่องโหว่ทั้ง 21 ตัวที่อยู่ในรายการ KEV เพราะเป็นช่องโหว่ที่ถูกโจมตีจริงแล้ว",
+    "ผู้ใช้ทั่วไป: อัปเดต iOS, macOS และ Chrome ให้เป็นเวอร์ชันล่าสุด"
+  ],
+  "glossary": [
+    {
+      "term": "KEV",
+      "meaning": "Known Exploited Vulnerabilities รายการช่องโหว่ที่ CISA ยืนยันว่าถูกโจมตีจริงแล้ว"
+    },
+    {
+      "term": "Root",
+      "meaning": "สิทธิ์สูงสุดบนเครื่อง ทำอะไรก็ได้ทั้งหมด"
+    },
+    {
+      "term": "Zero-day",
+      "meaning": "ช่องโหว่ที่ผู้ผลิตยังไม่รู้หรือยังไม่มีแพตช์ตอนที่ถูกโจมตี"
+    }
+  ],
+  "card_lines": [
+    "CISA เตือน 21",
+    "ช่องโหว่ถูกโจมตี",
+    "Barracuda, Drupal"
+  ],
+  "fb_caption": "🚨 CISA เตือน 21 ช่องโหว่ที่ถูกแฮกเกอร์ใช้โจมตีจริงแล้ว!\n\n📧 Barracuda Email Gateway ถูกเจาะได้โดยไม่ต้องล็อกอิน คนร้ายได้สิทธิ์ root แล้วลบ log ทิ้ง\n🌐 Drupal และ PingAM ก็โดนด้วย บางช่องโหว่ถูกโจมตีด้วยเครื่องมือ AI\n✅ แอดมินรีบตรวจและแพตช์ด่วน ผู้ใช้ทั่วไปอัปเดต iPhone และ Chrome",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "CISA",
+    "Barracuda",
+    "Drupal",
+    "ช่องโหว่"
+  ],
+  "references": [
+    {
+      "title": "Unauthenticated Command Injection Vulnerability in Barracuda Email Security Gateway (ESG): Updates Available (Barracuda)",
+      "url": "https://trust.barracuda.com/security/cve-2026-151754"
+    },
+    {
+      "title": "Drupal security advisory (AV26-1276) (Canadian Centre for Cyber Security)",
+      "url": "https://www.cyber.gc.ca/en/alerts-advisories/drupal-security-advisory-av26-1276"
+    },
+    {
+      "title": "Amnesty exposes US and UK firms for fuelling spyware supply chains tied to human rights abuses (Amnesty International)",
+      "url": "https://amnesty.org/en/latest/news/2026/12/spyware-supply-chain-abuses"
+    }
+  ],
+  "slug": "2026-12-cisa-flags-21-flaws-under-active-attack",
+  "source_url": "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html",
+  "source_title": "CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal",
+  "published": "2026-12-18T08:56:08+00:00",
+  "created": "2026-12-18T12:51:11+00:00"
+}

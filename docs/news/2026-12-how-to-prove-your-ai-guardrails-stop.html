@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เปิด AI guardrail แล้วยังไม่พอ ต้องทดสอบให้รู้ว่ากันโจมตีจริงได้ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="บทความจาก Picus Security ชี้ว่าหลายองค์กรเปิดระบบป้องกัน AI (guardrail) แล้วถือว่าจบ ทั้งที่ไม่เคยทดสอบกับการโจมตีจริง เสนอให้ทดสอบแบบที่คนร้ายทำ คือเปลี่ยนวิธีถามไปเรื่อยๆ จนกว่าจะหลุด แล้วแก้และทดสอบซ้ำทุกครั้งที่ระบบเปลี่ยน">
+<meta property="og:type" content="article">
+<meta property="og:title" content="เปิด AI guardrail แล้วยังไม่พอ ต้องทดสอบให้รู้ว่ากันโจมตีจริงได้">
+<meta property="og:description" content="บทความจาก Picus Security ชี้ว่าหลายองค์กรเปิดระบบป้องกัน AI (guardrail) แล้วถือว่าจบ ทั้งที่ไม่เคยทดสอบกับการโจมตีจริง เสนอให้ทดสอบแบบที่คนร้ายทำ คือเปลี่ยนวิธีถามไปเรื่อยๆ จนกว่าจะหลุด แล้วแก้และทดสอบซ้ำทุกครั้งที่ระบบเปลี่ยน">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-how-to-prove-your-ai-guardrails-stop.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-how-to-prove-your-ai-guardrails-stop.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-low">ความรุนแรงต่ำ</span>
+    <span class="date">18 ธ.ค. 2569</span>
+    <span class="tag">AI</span><span class="tag">Prompt Injection</span><span class="tag">แนวทางป้องกัน</span>
+  </div>
+  <h1>เปิด AI guardrail แล้วยังไม่พอ ต้องทดสอบให้รู้ว่ากันโจมตีจริงได้</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>บทความจาก Picus Security ชี้ว่าหลายองค์กรเปิดระบบป้องกัน AI (guardrail) แล้วถือว่าจบ ทั้งที่ไม่เคยทดสอบกับการโจมตีจริง เสนอให้ทดสอบแบบที่คนร้ายทำ คือเปลี่ยนวิธีถามไปเรื่อยๆ จนกว่าจะหลุด แล้วแก้และทดสอบซ้ำทุกครั้งที่ระบบเปลี่ยน</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-how-to-prove-your-ai-guardrails-stop.png" alt="เปิด AI guardrail แล้วยังไม่พอ ต้องทดสอบให้รู้ว่ากันโจมตีจริงได้" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>ทีมความปลอดภัยทดสอบไฟร์วอลล์และระบบกรองอีเมลอย่างสม่ำเสมอ แต่ระบบป้องกันรอบแอป AI มักถูกเปิดใช้แล้วรายงานว่าเสร็จ โดยไม่เคยเจอการโจมตีแบบ prompt injection หรือ jailbreak จริงๆ</p><p>ปัญหาคือเมื่อ guardrail พลาด แอป AI ก็ยังตอบกลับตามปกติ ไม่มี error หรือการแจ้งเตือน คำตอบนั้นอาจมีข้อมูลลูกค้า หรือ AI agent อาจลงมือทำสิ่งอันตราย เช่น ปิด MFA หรือรันสคริปต์</p><p>บทความเสนอ 3 ขั้น คือ ทดสอบแบบที่คนร้ายจริงทำ แก้จุดที่หลุด แล้วทดสอบซ้ำทุกครั้งที่เปลี่ยนโมเดล prompt หรือเครื่องมือที่เชื่อมต่อ การแก้ควรทำนอกตัวโมเดล เช่น จำกัดสิ่งที่เครื่องมือของ agent เข้าถึงได้ และตรวจสิทธิ์ก่อนลงมือทุกครั้ง</p><p>ตัวอย่างของ Picus แสดงว่าการโจมตีที่ถูกบล็อกในรอบแรก ผ่านได้ในรอบที่สามเมื่อเปลี่ยนวิธีถาม โดยแกล้งเป็นนักพัฒนาที่ทดสอบระบบตัวเอง จนโมเดลให้วิธีโจมตีฐานข้อมูลออกมา (บทความนี้เป็นเนื้อหาจากผู้สนับสนุน)</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Cloud Security Alliance สรุปว่า OWASP Top 10 สำหรับแอป LLM ปี 2026 ยังให้ prompt injection อยู่อันดับ 1 และดัน excessive agency (ให้ AI มีเครื่องมือและสิทธิ์มากเกินจำเป็น) ขึ้นจากอันดับ 6 เป็นอันดับ 3 สะท้อนว่า AI agent เข้าถึงเครื่องมือมากขึ้น</p><p>รายการใหม่ยังเปลี่ยน System Prompt Leakage เป็น Hidden Context Exposure ซึ่งครอบคลุมการรั่วของข้อมูลเครื่องมือ นโยบาย และกฎในระบบ ไม่ใช่แค่ system prompt</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่มีแชตบอตหรือ AI agent ให้บริการลูกค้าหรือพนักงาน</li><li>ทีมที่เชื่อม AI agent เข้ากับฐานข้อมูล ระบบภายใน หรือเซิร์ฟเวอร์ MCP</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ทดสอบ guardrail ด้วยการโจมตีที่เปลี่ยนรูปแบบไปเรื่อยๆ เช่น สวมบทบาท สมมติสถานการณ์ เข้ารหัสข้อความ หรือเปลี่ยนภาษา ไม่ใช่แค่ชุดคำถามเดิม</li><li>ให้สิทธิ์ AI agent เท่าที่จำเป็น และตรวจสิทธิ์ทุกการกระทำก่อนรัน แทนที่จะปล่อยให้โมเดลตัดสินใจเอง</li><li>ทดสอบซ้ำทุกครั้งที่เปลี่ยนโมเดล system prompt หรือเครื่องมือที่เชื่อมต่อ</li><li>ใช้ OWASP Top 10 for LLM เป็นเช็กลิสต์ความเสี่ยงของแอป AI</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Guardrail</dt><dd>ระบบกรองที่คอยตรวจคำถามและคำตอบของ AI เพื่อกันเนื้อหาหรือการกระทำอันตราย</dd><dt>Prompt Injection</dt><dd>การแทรกข้อความหลอกให้ AI ทำตามคำสั่งคนร้ายแทนคำสั่งเดิมของระบบ</dd><dt>Jailbreak</dt><dd>การหลอกให้ AI ข้ามข้อจำกัดด้านความปลอดภัยที่ถูกฝึกมา</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html" rel="noopener" target="_blank">How to Prove Your AI Guardrails Stop Real Attacks</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://cloudsecurityalliance.org/articles/the-owasp-top-10-for-llm-applications-2026-what-changed-and-why-it-matters" rel="noopener" target="_blank">The OWASP Top 10 for LLM Applications 2026: What Changed and Why It Matters (Cloud Security Alliance)</a> <span class="src">cloudsecurityalliance.org</span></li><li><a href="https://www.picussecurity.com/resource/blog/owasp-llm-top-10-2026-what-every-security-team-should-know" rel="noopener" target="_blank">OWASP LLM Top 10 (2026): What Every Security Team Should Know (Picus Security)</a> <span class="src">picussecurity.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

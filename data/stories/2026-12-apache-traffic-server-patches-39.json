@@ -1,0 +1,71 @@
+{
+  "title_th": "Apache Traffic Server แก้ 39 ช่องโหว่ มี 2 ตัวได้คะแนนเต็ม 10",
+  "summary_th": "Apache ออกอัปเดต Traffic Server แก้ช่องโหว่ 39 ตัว ตัวที่ร้ายแรงทำให้คนร้ายแอบส่งคำขอซ่อนผ่านพร็อกซีไปถึงระบบหลังบ้าน หรือข้ามกฎจำกัดสิทธิ์ตาม IP ได้ ยังไม่พบการโจมตีจริง แต่ควรอัปเดตเป็น 9.2.17 หรือ 10.2.2",
+  "severity": "high",
+  "tags": [
+    "ช่องโหว่",
+    "Apache",
+    "Request Smuggling",
+    "เว็บเซิร์ฟเวอร์"
+  ],
+  "what_happened": [
+    "Apache Software Foundation แก้ช่องโหว่ 39 ตัวใน Apache Traffic Server ซึ่งเป็นพร็อกซีแคชแบบโอเพนซอร์สที่วางอยู่หน้าเว็บไซต์และเครือข่าย CDN ตัวแก้อยู่ในเวอร์ชัน 9.2.17 และ 10.2.2",
+    "ช่องโหว่ 2 ตัวได้คะแนนเต็ม 10 ตามมาตรฐาน CVSS 3.1 ตัวแรก CVE-2026-150577 ทำให้พร็อกซีเข้าใจผิดเมื่อคำขอมีหัว Transfer-Encoding: chunked ซ้ำสองบรรทัด จนคนร้ายแอบซ่อนคำขออื่นเข้าไปได้ (request smuggling) อีกตัว CVE-2026-150543 ทำให้รุ่น 10.2.0 และ 10.2.1 บางการตั้งค่าข้ามกฎจำกัดสิทธิ์ตาม IP",
+    "ช่องโหว่ CVE-2026-150536 (คะแนน 9.3) กระทบทุกรุ่น 9.x และ 10.x เพราะพร็อกซีจำชื่อ header ด้วยค่า hash โดยไม่เทียบชื่อจริง คนร้ายจึงตั้งชื่อปลอมให้ถูกมองเป็น header สำคัญได้",
+    "ข่าวดีคือยังไม่พบการโจมตีจริงหรือโค้ดโจมตีสาธารณะของช่องโหว่ทั้ง 39 ตัว และยังไม่มีตัวใดอยู่ในรายการ KEV ของ CISA"
+  ],
+  "extra_details": [
+    "SecurityOnline สรุปว่ารุ่นที่ได้รับผลกระทบคือ 9.0.0 ถึง 9.2.16, 10.0.0 ถึง 10.1.5 และ 10.2.0 ถึง 10.2.1 นอกจากเรื่อง request smuggling ยังมีช่องโหว่ทำลายหน่วยความจำในฟีเจอร์ OCSP stapling, stale_response, prefetch และ wasm รวมถึงปัญหาตรวจใบรับรอง TLS ขาออก",
+    "ในรอบเดียวกัน Apache ยังออกแพตช์ให้ Apache Jena Fuseki (แก้ใน 6.4.0) และ Apache IoTDB MCP Server (แก้ใน 0.4.0) ด้วย"
+  ],
+  "who_affected": [
+    "ผู้ให้บริการเว็บและ CDN ที่ใช้ Apache Traffic Server รุ่น 9.x ก่อน 9.2.17 และ 10.x ก่อน 10.2.2",
+    "เว็บไซต์และระบบหลังบ้านที่อยู่หลังพร็อกซีนี้ ซึ่งอาจถูกส่งคำขอซ่อนมาถึงโดยไม่ผ่านการตรวจ"
+  ],
+  "what_to_do": [
+    "ผู้ใช้ 9.x อัปเดตเป็น 9.2.17 ส่วนผู้ใช้ 10.1.x และ 10.2.x อัปเดตเป็น 10.2.2",
+    "ถ้ายังอัปเดตไม่ได้ ให้ถอดปลั๊กอินที่ไม่จำเป็นออก และตั้งให้พร็อกซีหน้าบ้านหรือ WAF ปฏิเสธคำขอที่มี Transfer-Encoding หลายบรรทัดหรือมีค่า chunked ซ้ำ",
+    "ตรวจสอบการตั้งค่า proxy.config.acl.subjects ในรุ่น 10.2.x ว่ากฎจำกัด IP ยังทำงานตามที่ตั้งใจ"
+  ],
+  "glossary": [
+    {
+      "term": "Request Smuggling",
+      "meaning": "เทคนิคแอบซ่อนคำขอเว็บเข้าไปในคำขออื่น เพื่อหลบการตรวจของพร็อกซีหรือไฟร์วอลล์"
+    },
+    {
+      "term": "Proxy / CDN",
+      "meaning": "ตัวกลางที่รับคำขอแทนเว็บไซต์ ช่วยกระจายโหลดและเก็บแคชให้เว็บเร็วขึ้น"
+    },
+    {
+      "term": "CVSS",
+      "meaning": "ระบบให้คะแนนความรุนแรงของช่องโหว่ 0 ถึง 10"
+    }
+  ],
+  "card_lines": [
+    "Apache Traffic",
+    "Server แก้ 39",
+    "ช่องโหว่"
+  ],
+  "fb_caption": "🛠️ Apache Traffic Server ออกแพตช์ใหญ่ แก้ 39 ช่องโหว่!\n\n🔟 มี 2 ตัวได้คะแนนเต็ม 10 คนร้ายแอบส่งคำขอซ่อนผ่านพร็อกซี หรือข้ามกฎจำกัด IP ได้\n🟢 ยังไม่พบการโจมตีจริง แต่ไม่ควรรอ\n✅ แอดมินอัปเดตเป็น 9.2.17 หรือ 10.2.2 โดยเร็ว",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "Apache",
+    "ช่องโหว่",
+    "อัปเดตด่วน"
+  ],
+  "references": [
+    {
+      "title": "Apache Patches 42 Flaws Across Traffic Server, Jena, IoTDB (SecurityOnline)",
+      "url": "https://securityonline.info/apache-security-updates-traffic-server-jena-iotdb/"
+    },
+    {
+      "title": "Apache Traffic Server (official site)",
+      "url": "https://trafficserver.apache.org/"
+    }
+  ],
+  "slug": "2026-12-apache-traffic-server-patches-39",
+  "source_url": "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html",
+  "source_title": "Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0",
+  "published": "2026-12-18T11:13:35+00:00",
+  "created": "2026-12-18T12:51:11+00:00"
+}

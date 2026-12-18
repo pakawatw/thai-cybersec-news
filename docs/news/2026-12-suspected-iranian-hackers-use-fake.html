@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แฮกเกอร์ต้องสงสัยจากอิหร่าน ปลอมเว็บ CBS News และ Atlantic Council ฝังแบ็กดอร์ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="นักวิจัยจาก Iru พบแคมเปญจารกรรมที่คาดว่าเชื่อมโยงกับอิหร่าน สร้างเว็บปลอมของ CBS News และ Atlantic Council หลอกผู้เชี่ยวชาญด้านนโยบายให้วางคำสั่งลงเครื่องเอง ทำให้ติดแบ็กดอร์ทั้งบน Mac และ Windows">
+<meta property="og:type" content="article">
+<meta property="og:title" content="แฮกเกอร์ต้องสงสัยจากอิหร่าน ปลอมเว็บ CBS News และ Atlantic Council ฝังแบ็กดอร์">
+<meta property="og:description" content="นักวิจัยจาก Iru พบแคมเปญจารกรรมที่คาดว่าเชื่อมโยงกับอิหร่าน สร้างเว็บปลอมของ CBS News และ Atlantic Council หลอกผู้เชี่ยวชาญด้านนโยบายให้วางคำสั่งลงเครื่องเอง ทำให้ติดแบ็กดอร์ทั้งบน Mac และ Windows">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-suspected-iranian-hackers-use-fake.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-suspected-iranian-hackers-use-fake.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">18 ธ.ค. 2569</span>
+    <span class="tag">APT</span><span class="tag">ClickFix</span><span class="tag">Backdoor</span><span class="tag">macOS</span>
+  </div>
+  <h1>แฮกเกอร์ต้องสงสัยจากอิหร่าน ปลอมเว็บ CBS News และ Atlantic Council ฝังแบ็กดอร์</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>นักวิจัยจาก Iru พบแคมเปญจารกรรมที่คาดว่าเชื่อมโยงกับอิหร่าน สร้างเว็บปลอมของ CBS News และ Atlantic Council หลอกผู้เชี่ยวชาญด้านนโยบายให้วางคำสั่งลงเครื่องเอง ทำให้ติดแบ็กดอร์ทั้งบน Mac และ Windows</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-suspected-iranian-hackers-use-fake.png" alt="แฮกเกอร์ต้องสงสัยจากอิหร่าน ปลอมเว็บ CBS News และ Atlantic Council ฝังแบ็กดอร์" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Iru บริษัทความปลอดภัย พบแคมเปญจารกรรมไซเบอร์ที่เล็งนักวิชาการในสถาบันคลังสมอง (think tank) อดีตเจ้าหน้าที่รัฐ และผู้เชี่ยวชาญที่สื่อมักติดต่อขอความเห็น เริ่มเห็นความเคลื่อนไหวตั้งแต่กรกฎาคม 2026</p><p>คนร้ายสร้างเว็บปลอม เช่น หน้านัดประชุมของ Atlantic Council และโดเมน cbsnews[.]date ที่ทำทีเป็นแบบฟอร์มเชิญแขกรับเชิญ เมื่อเหยื่อเปิดหน้าเว็บ จะเจอหน้าตรวจสอบ Cloudflare ปลอมที่สั่งให้ก๊อปคำสั่งไปวางเอง เทคนิคนี้เรียกว่า ClickFix</p><p>บน Mac คำสั่งจะดาวน์โหลดโปรแกรมชื่อ RandApp ซึ่งติดตั้งแบ็กดอร์ DotNetAgent ที่ปลอมตัวเป็นตัวตรวจอัปเดต บน Windows จะได้แบ็กดอร์อีกตัวชื่อ umpdc.dll ที่รันทุก 5 นาทีผ่านงานตั้งเวลาชื่อ Check System Updates ทั้งสองตัวให้คนร้ายสั่งคำสั่งและรับส่งไฟล์ได้</p><p>ที่คาดว่าเกี่ยวกับอิหร่าน เพราะโดเมนถูกจดไม่กี่วันก่อนสหรัฐฯ และอิสราเอลโจมตีอิหร่าน และเหยื่อเป็นคนที่สื่อตามหาตัวช่วงสงคราม ยังไม่ชัดว่ามีเหยื่อถูกเจาะสำเร็จหรือไม่</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>GBHackers รายงานว่าตอนที่ Iru พบไฟล์ macOS เมื่อ 8 ธันวาคม ไม่มีโปรแกรมแอนติไวรัสบน VirusTotal ตัวไหนจับได้เลยจาก 59 ตัว และ Iru ไม่พบหลักฐานว่า CBS, Atlantic Council หรือ RAND ถูกเจาะ คนร้ายแค่จดโดเมนหน้าตาคล้าย</p><p>Iru แนะนำว่าถ้าพบ DotNetAgent บน Mac ให้ตรวจเครื่อง Windows ของคนเดียวกันด้วย เพราะคนร้ายเตรียมแบ็กดอร์ไว้ทั้งสองระบบ</p><p>ก่อนหน้านี้ Sophos ก็เคยรายงานกลุ่ม Cobalt Illusion ที่ปลอมตัวเป็นพนักงาน Atlantic Council เพื่อหลอกเป้าหมาย แสดงว่าการแอบอ้างสถาบันนี้เป็นกลวิธีที่ใช้ซ้ำ</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>นักวิชาการในสถาบันคลังสมอง อดีตเจ้าหน้าที่รัฐ และผู้เชี่ยวชาญด้านนโยบายต่างประเทศ</li><li>นักข่าวและผู้ที่มักถูกสื่อติดต่อขอสัมภาษณ์</li><li>ผู้ใช้ทั้ง Mac และ Windows</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ถ้าหน้าเว็บนัดประชุม แบบฟอร์มลงทะเบียน หรือหน้ายืนยันว่าไม่ใช่บอท สั่งให้วางคำสั่งใน Terminal หรือช่อง Run ให้ถือว่าเป็นของปลอมทันที</li><li>ตรวจชื่อโดเมนให้ดี เช่น .date หรือ .co ที่ไม่ใช่โดเมนจริงขององค์กร</li><li>ถ้ามีคำเชิญสัมภาษณ์หรือประชุม ให้ยืนยันกับองค์กรนั้นผ่านช่องทางที่รู้จักอยู่แล้ว</li><li>ทีมไอที: บน Mac ตรวจหา LaunchAgent ชื่อ com.updatechecker.myrandapp บน Windows ตรวจหางานตั้งเวลา Check System Updates และไฟล์แปลกใน C:\ProgramData</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>ClickFix</dt><dd>กลหลอกให้ผู้ใช้ก๊อปคำสั่งไปวางและรันเอง โดยอ้างว่าเป็นการยืนยันตัวตนหรือแก้ปัญหา</dd><dt>Backdoor</dt><dd>ประตูหลัง โปรแกรมที่แอบเปิดทางให้คนร้ายควบคุมเครื่องจากระยะไกล</dd><dt>Think Tank</dt><dd>สถาบันคลังสมองที่วิจัยและให้คำแนะนำด้านนโยบาย</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html" rel="noopener" target="_blank">Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://gbhackers.com/fake-cbs-news/" rel="noopener" target="_blank">Fake CBS News and Atlantic Council Pages Use ClickFix to Install Backdoors on Mac and Windows PCs (GBHackers)</a> <span class="src">gbhackers.com</span></li><li><a href="https://www.sophos.com/en-us/blog/cobalt-illusion-masquerades-as-atlantic-council-employee" rel="noopener" target="_blank">COBALT ILLUSION masquerades as Atlantic Council employee (Sophos)</a> <span class="src">sophos.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

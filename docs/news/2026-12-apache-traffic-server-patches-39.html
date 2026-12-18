@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apache Traffic Server แก้ 39 ช่องโหว่ มี 2 ตัวได้คะแนนเต็ม 10 | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Apache ออกอัปเดต Traffic Server แก้ช่องโหว่ 39 ตัว ตัวที่ร้ายแรงทำให้คนร้ายแอบส่งคำขอซ่อนผ่านพร็อกซีไปถึงระบบหลังบ้าน หรือข้ามกฎจำกัดสิทธิ์ตาม IP ได้ ยังไม่พบการโจมตีจริง แต่ควรอัปเดตเป็น 9.2.17 หรือ 10.2.2">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Apache Traffic Server แก้ 39 ช่องโหว่ มี 2 ตัวได้คะแนนเต็ม 10">
+<meta property="og:description" content="Apache ออกอัปเดต Traffic Server แก้ช่องโหว่ 39 ตัว ตัวที่ร้ายแรงทำให้คนร้ายแอบส่งคำขอซ่อนผ่านพร็อกซีไปถึงระบบหลังบ้าน หรือข้ามกฎจำกัดสิทธิ์ตาม IP ได้ ยังไม่พบการโจมตีจริง แต่ควรอัปเดตเป็น 9.2.17 หรือ 10.2.2">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-apache-traffic-server-patches-39.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-apache-traffic-server-patches-39.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">18 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Apache</span><span class="tag">Request Smuggling</span><span class="tag">เว็บเซิร์ฟเวอร์</span>
+  </div>
+  <h1>Apache Traffic Server แก้ 39 ช่องโหว่ มี 2 ตัวได้คะแนนเต็ม 10</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Apache ออกอัปเดต Traffic Server แก้ช่องโหว่ 39 ตัว ตัวที่ร้ายแรงทำให้คนร้ายแอบส่งคำขอซ่อนผ่านพร็อกซีไปถึงระบบหลังบ้าน หรือข้ามกฎจำกัดสิทธิ์ตาม IP ได้ ยังไม่พบการโจมตีจริง แต่ควรอัปเดตเป็น 9.2.17 หรือ 10.2.2</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-apache-traffic-server-patches-39.png" alt="Apache Traffic Server แก้ 39 ช่องโหว่ มี 2 ตัวได้คะแนนเต็ม 10" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Apache Software Foundation แก้ช่องโหว่ 39 ตัวใน Apache Traffic Server ซึ่งเป็นพร็อกซีแคชแบบโอเพนซอร์สที่วางอยู่หน้าเว็บไซต์และเครือข่าย CDN ตัวแก้อยู่ในเวอร์ชัน 9.2.17 และ 10.2.2</p><p>ช่องโหว่ 2 ตัวได้คะแนนเต็ม 10 ตามมาตรฐาน CVSS 3.1 ตัวแรก CVE-2026-150577 ทำให้พร็อกซีเข้าใจผิดเมื่อคำขอมีหัว Transfer-Encoding: chunked ซ้ำสองบรรทัด จนคนร้ายแอบซ่อนคำขออื่นเข้าไปได้ (request smuggling) อีกตัว CVE-2026-150543 ทำให้รุ่น 10.2.0 และ 10.2.1 บางการตั้งค่าข้ามกฎจำกัดสิทธิ์ตาม IP</p><p>ช่องโหว่ CVE-2026-150536 (คะแนน 9.3) กระทบทุกรุ่น 9.x และ 10.x เพราะพร็อกซีจำชื่อ header ด้วยค่า hash โดยไม่เทียบชื่อจริง คนร้ายจึงตั้งชื่อปลอมให้ถูกมองเป็น header สำคัญได้</p><p>ข่าวดีคือยังไม่พบการโจมตีจริงหรือโค้ดโจมตีสาธารณะของช่องโหว่ทั้ง 39 ตัว และยังไม่มีตัวใดอยู่ในรายการ KEV ของ CISA</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>SecurityOnline สรุปว่ารุ่นที่ได้รับผลกระทบคือ 9.0.0 ถึง 9.2.16, 10.0.0 ถึง 10.1.5 และ 10.2.0 ถึง 10.2.1 นอกจากเรื่อง request smuggling ยังมีช่องโหว่ทำลายหน่วยความจำในฟีเจอร์ OCSP stapling, stale_response, prefetch และ wasm รวมถึงปัญหาตรวจใบรับรอง TLS ขาออก</p><p>ในรอบเดียวกัน Apache ยังออกแพตช์ให้ Apache Jena Fuseki (แก้ใน 6.4.0) และ Apache IoTDB MCP Server (แก้ใน 0.4.0) ด้วย</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ให้บริการเว็บและ CDN ที่ใช้ Apache Traffic Server รุ่น 9.x ก่อน 9.2.17 และ 10.x ก่อน 10.2.2</li><li>เว็บไซต์และระบบหลังบ้านที่อยู่หลังพร็อกซีนี้ ซึ่งอาจถูกส่งคำขอซ่อนมาถึงโดยไม่ผ่านการตรวจ</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ผู้ใช้ 9.x อัปเดตเป็น 9.2.17 ส่วนผู้ใช้ 10.1.x และ 10.2.x อัปเดตเป็น 10.2.2</li><li>ถ้ายังอัปเดตไม่ได้ ให้ถอดปลั๊กอินที่ไม่จำเป็นออก และตั้งให้พร็อกซีหน้าบ้านหรือ WAF ปฏิเสธคำขอที่มี Transfer-Encoding หลายบรรทัดหรือมีค่า chunked ซ้ำ</li><li>ตรวจสอบการตั้งค่า proxy.config.acl.subjects ในรุ่น 10.2.x ว่ากฎจำกัด IP ยังทำงานตามที่ตั้งใจ</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Request Smuggling</dt><dd>เทคนิคแอบซ่อนคำขอเว็บเข้าไปในคำขออื่น เพื่อหลบการตรวจของพร็อกซีหรือไฟร์วอลล์</dd><dt>Proxy / CDN</dt><dd>ตัวกลางที่รับคำขอแทนเว็บไซต์ ช่วยกระจายโหลดและเก็บแคชให้เว็บเร็วขึ้น</dd><dt>CVSS</dt><dd>ระบบให้คะแนนความรุนแรงของช่องโหว่ 0 ถึง 10</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html" rel="noopener" target="_blank">Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://securityonline.info/apache-security-updates-traffic-server-jena-iotdb/" rel="noopener" target="_blank">Apache Patches 42 Flaws Across Traffic Server, Jena, IoTDB (SecurityOnline)</a> <span class="src">securityonline.info</span></li><li><a href="https://trafficserver.apache.org/" rel="noopener" target="_blank">Apache Traffic Server (official site)</a> <span class="src">trafficserver.apache.org</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

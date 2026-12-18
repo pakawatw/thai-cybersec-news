@@ -1,0 +1,74 @@
+{
+  "title_th": "แฮกเกอร์ต้องสงสัยจากอิหร่าน ปลอมเว็บ CBS News และ Atlantic Council ฝังแบ็กดอร์",
+  "summary_th": "นักวิจัยจาก Iru พบแคมเปญจารกรรมที่คาดว่าเชื่อมโยงกับอิหร่าน สร้างเว็บปลอมของ CBS News และ Atlantic Council หลอกผู้เชี่ยวชาญด้านนโยบายให้วางคำสั่งลงเครื่องเอง ทำให้ติดแบ็กดอร์ทั้งบน Mac และ Windows",
+  "severity": "high",
+  "tags": [
+    "APT",
+    "ClickFix",
+    "Backdoor",
+    "macOS"
+  ],
+  "what_happened": [
+    "Iru บริษัทความปลอดภัย พบแคมเปญจารกรรมไซเบอร์ที่เล็งนักวิชาการในสถาบันคลังสมอง (think tank) อดีตเจ้าหน้าที่รัฐ และผู้เชี่ยวชาญที่สื่อมักติดต่อขอความเห็น เริ่มเห็นความเคลื่อนไหวตั้งแต่กรกฎาคม 2026",
+    "คนร้ายสร้างเว็บปลอม เช่น หน้านัดประชุมของ Atlantic Council และโดเมน cbsnews[.]date ที่ทำทีเป็นแบบฟอร์มเชิญแขกรับเชิญ เมื่อเหยื่อเปิดหน้าเว็บ จะเจอหน้าตรวจสอบ Cloudflare ปลอมที่สั่งให้ก๊อปคำสั่งไปวางเอง เทคนิคนี้เรียกว่า ClickFix",
+    "บน Mac คำสั่งจะดาวน์โหลดโปรแกรมชื่อ RandApp ซึ่งติดตั้งแบ็กดอร์ DotNetAgent ที่ปลอมตัวเป็นตัวตรวจอัปเดต บน Windows จะได้แบ็กดอร์อีกตัวชื่อ umpdc.dll ที่รันทุก 5 นาทีผ่านงานตั้งเวลาชื่อ Check System Updates ทั้งสองตัวให้คนร้ายสั่งคำสั่งและรับส่งไฟล์ได้",
+    "ที่คาดว่าเกี่ยวกับอิหร่าน เพราะโดเมนถูกจดไม่กี่วันก่อนสหรัฐฯ และอิสราเอลโจมตีอิหร่าน และเหยื่อเป็นคนที่สื่อตามหาตัวช่วงสงคราม ยังไม่ชัดว่ามีเหยื่อถูกเจาะสำเร็จหรือไม่"
+  ],
+  "extra_details": [
+    "GBHackers รายงานว่าตอนที่ Iru พบไฟล์ macOS เมื่อ 8 ธันวาคม ไม่มีโปรแกรมแอนติไวรัสบน VirusTotal ตัวไหนจับได้เลยจาก 59 ตัว และ Iru ไม่พบหลักฐานว่า CBS, Atlantic Council หรือ RAND ถูกเจาะ คนร้ายแค่จดโดเมนหน้าตาคล้าย",
+    "Iru แนะนำว่าถ้าพบ DotNetAgent บน Mac ให้ตรวจเครื่อง Windows ของคนเดียวกันด้วย เพราะคนร้ายเตรียมแบ็กดอร์ไว้ทั้งสองระบบ",
+    "ก่อนหน้านี้ Sophos ก็เคยรายงานกลุ่ม Cobalt Illusion ที่ปลอมตัวเป็นพนักงาน Atlantic Council เพื่อหลอกเป้าหมาย แสดงว่าการแอบอ้างสถาบันนี้เป็นกลวิธีที่ใช้ซ้ำ"
+  ],
+  "who_affected": [
+    "นักวิชาการในสถาบันคลังสมอง อดีตเจ้าหน้าที่รัฐ และผู้เชี่ยวชาญด้านนโยบายต่างประเทศ",
+    "นักข่าวและผู้ที่มักถูกสื่อติดต่อขอสัมภาษณ์",
+    "ผู้ใช้ทั้ง Mac และ Windows"
+  ],
+  "what_to_do": [
+    "ถ้าหน้าเว็บนัดประชุม แบบฟอร์มลงทะเบียน หรือหน้ายืนยันว่าไม่ใช่บอท สั่งให้วางคำสั่งใน Terminal หรือช่อง Run ให้ถือว่าเป็นของปลอมทันที",
+    "ตรวจชื่อโดเมนให้ดี เช่น .date หรือ .co ที่ไม่ใช่โดเมนจริงขององค์กร",
+    "ถ้ามีคำเชิญสัมภาษณ์หรือประชุม ให้ยืนยันกับองค์กรนั้นผ่านช่องทางที่รู้จักอยู่แล้ว",
+    "ทีมไอที: บน Mac ตรวจหา LaunchAgent ชื่อ com.updatechecker.myrandapp บน Windows ตรวจหางานตั้งเวลา Check System Updates และไฟล์แปลกใน C:\\ProgramData"
+  ],
+  "glossary": [
+    {
+      "term": "ClickFix",
+      "meaning": "กลหลอกให้ผู้ใช้ก๊อปคำสั่งไปวางและรันเอง โดยอ้างว่าเป็นการยืนยันตัวตนหรือแก้ปัญหา"
+    },
+    {
+      "term": "Backdoor",
+      "meaning": "ประตูหลัง โปรแกรมที่แอบเปิดทางให้คนร้ายควบคุมเครื่องจากระยะไกล"
+    },
+    {
+      "term": "Think Tank",
+      "meaning": "สถาบันคลังสมองที่วิจัยและให้คำแนะนำด้านนโยบาย"
+    }
+  ],
+  "card_lines": [
+    "แฮกเกอร์อิหร่าน",
+    "ปลอมเว็บ CBS News",
+    "ฝังแบ็กดอร์"
+  ],
+  "fb_caption": "🕵️ ได้คำเชิญสัมภาษณ์จาก CBS News? ระวังเป็นกับดักแฮกเกอร์!\n\n🎭 แฮกเกอร์ต้องสงสัยจากอิหร่านปลอมเว็บ CBS News และ Atlantic Council หลอกผู้เชี่ยวชาญด้านนโยบาย\n📋 หน้าเว็บปลอมสั่งให้ก๊อปคำสั่งไปวางเอง แล้วติดแบ็กดอร์ทั้ง Mac และ Windows\n✅ เว็บไหนสั่งให้วางคำสั่งใน Terminal หรือ Run ถือว่าปลอมทันที",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "ClickFix",
+    "Phishing",
+    "macOS"
+  ],
+  "references": [
+    {
+      "title": "Fake CBS News and Atlantic Council Pages Use ClickFix to Install Backdoors on Mac and Windows PCs (GBHackers)",
+      "url": "https://gbhackers.com/fake-cbs-news/"
+    },
+    {
+      "title": "COBALT ILLUSION masquerades as Atlantic Council employee (Sophos)",
+      "url": "https://www.sophos.com/en-us/blog/cobalt-illusion-masquerades-as-atlantic-council-employee"
+    }
+  ],
+  "slug": "2026-12-suspected-iranian-hackers-use-fake",
+  "source_url": "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html",
+  "source_title": "Suspected Iranian Hackers Use Fake Atlantic Council and CBS News Sites to Deliver Backdoors",
+  "published": "2026-12-18T11:37:38+00:00",
+  "created": "2026-12-18T12:51:12+00:00"
+}

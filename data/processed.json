@@ -1039,39 +1039,39 @@
       "at": "2026-12-18T06:49:13+00:00"
     },
     "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-hackers-exploit-two-more-acronis-backup",
-      "at": "2026-12-18T08:06:09+00:00"
+      "at": "2026-12-18T12:51:12+00:00"
     },
     "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-1password-hack-began-with-fake-job",
-      "at": "2026-12-18T08:06:10+00:00"
+      "at": "2026-12-18T12:51:11+00:00"
     },
     "https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-cisa-flags-21-flaws-under-active-attack",
-      "at": "2026-12-18T12:47:10+00:00"
+      "at": "2026-12-18T12:51:11+00:00"
     },
     "https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-apache-traffic-server-patches-39",
-      "at": "2026-12-18T12:47:10+00:00"
+      "at": "2026-12-18T12:51:11+00:00"
     },
     "https://thehackernews.com/2026/12/how-to-prove-your-ai-guardrails-stop.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-how-to-prove-your-ai-guardrails-stop",
-      "at": "2026-12-18T12:47:10+00:00"
+      "at": "2026-12-18T12:51:12+00:00"
     },
     "https://thehackernews.com/2026/12/suspected-iranian-hackers-use-fake.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-suspected-iranian-hackers-use-fake",
-      "at": "2026-12-18T12:47:10+00:00"
+      "at": "2026-12-18T12:51:12+00:00"
     },
     "https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-critical-litellm-proxy-flaws-enable",
-      "at": "2026-12-18T12:47:10+00:00"
+      "at": "2026-12-18T12:51:12+00:00"
     }
   }
 }

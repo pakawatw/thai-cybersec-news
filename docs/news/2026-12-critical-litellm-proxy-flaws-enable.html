@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ช่องโหว่ร้ายแรงใน LiteLLM เปิดทางยึดสิทธิ์แอดมินและขโมยคีย์ AI | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="LiteLLM เกตเวย์ AI แบบโอเพนซอร์สที่หลายบริษัทใช้เก็บคีย์ของผู้ให้บริการ AI เปิดเผยช่องโหว่ 5 รายการ สองรายการร้ายแรงระดับวิกฤต ทำให้ใครก็ตามที่มีคีย์ใช้งานธรรมดาขโมยคีย์ AI หรือยึดสิทธิ์แอดมินได้ ควรอัปเดตทันที">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ช่องโหว่ร้ายแรงใน LiteLLM เปิดทางยึดสิทธิ์แอดมินและขโมยคีย์ AI">
+<meta property="og:description" content="LiteLLM เกตเวย์ AI แบบโอเพนซอร์สที่หลายบริษัทใช้เก็บคีย์ของผู้ให้บริการ AI เปิดเผยช่องโหว่ 5 รายการ สองรายการร้ายแรงระดับวิกฤต ทำให้ใครก็ตามที่มีคีย์ใช้งานธรรมดาขโมยคีย์ AI หรือยึดสิทธิ์แอดมินได้ ควรอัปเดตทันที">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-critical-litellm-proxy-flaws-enable.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-critical-litellm-proxy-flaws-enable.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">18 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">AI</span><span class="tag">LiteLLM</span><span class="tag">API Key</span>
+  </div>
+  <h1>ช่องโหว่ร้ายแรงใน LiteLLM เปิดทางยึดสิทธิ์แอดมินและขโมยคีย์ AI</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>LiteLLM เกตเวย์ AI แบบโอเพนซอร์สที่หลายบริษัทใช้เก็บคีย์ของผู้ให้บริการ AI เปิดเผยช่องโหว่ 5 รายการ สองรายการร้ายแรงระดับวิกฤต ทำให้ใครก็ตามที่มีคีย์ใช้งานธรรมดาขโมยคีย์ AI หรือยึดสิทธิ์แอดมินได้ ควรอัปเดตทันที</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-critical-litellm-proxy-flaws-enable.png" alt="ช่องโหว่ร้ายแรงใน LiteLLM เปิดทางยึดสิทธิ์แอดมินและขโมยคีย์ AI" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>LiteLLM เป็นตัวกลางระหว่างแอปของบริษัทกับผู้ให้บริการโมเดล AI โดยเก็บคีย์ของผู้ให้บริการไว้ และแจกคีย์ย่อยที่จำกัดสิทธิ์ (virtual key) ให้ผู้ใช้แทน ทีมผู้ดูแลเพิ่งออกประกาศช่องโหว่ 5 รายการ</p><p>ช่องโหว่ร้ายแรงที่สุด (คะแนน 9.9) ทำให้คนที่มี virtual key ใดก็ได้ แม้ใช้ได้แค่โมเดลเดียว สั่งให้ระบบส่งคำขอไปยังที่อยู่ที่ตัวเองเลือก แล้วได้คีย์ของผู้ให้บริการ AI กลับมา รวมถึงอ่านค่าลับในระบบได้ เช่น master key ฐานข้อมูล และรหัสคลาวด์ ต้นเหตุคือระบบอ่านหัว Content-Type ที่เขียนตัวพิมพ์เล็กใหญ่ปนกันผิด จนข้ามการตรวจสิทธิ์</p><p>อีกเส้นทางคือ SQL injection ผ่าน log การใช้งาน ที่ให้คนร้ายสร้างบัญชีแอดมินใหม่ได้ แล้วใช้ฟีเจอร์ guardrail แบบโค้ดกำหนดเองหลุดออกจาก sandbox ไปรันคำสั่งบนเครื่อง ในรุ่นเก่าบางรุ่นเส้นทางนี้ไม่ต้องมีคีย์ด้วยซ้ำ</p><p>อีก 2 รายการระดับสูง ได้แก่ การปลอมยอดใช้จ่ายจนระบบปฏิเสธทุกคำขอ และการใช้เซิร์ฟเวอร์ MCP ที่ตั้งค่าแบบ OAuth อัตโนมัติ เพื่อให้ LiteLLM ส่งคำขอไปยังระบบภายในหรือขอรหัสคลาวด์ ยังไม่มีข้อมูลว่าช่องโหว่ใดถูกโจมตีจริง และยังไม่มีหมายเลข CVE</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>ช่องโหว่ SQL injection ที่ถูกโจมตีจริงเมื่อเดือนเมษายน คือ CVE-2026-42208 ในขั้นตอนตรวจ API key ของ proxy ตามประกาศใน GitHub Advisory Database ซึ่งตอนนั้นถูกใช้โจมตีภายในราว 36 ชั่วโมงหลังเปิดเผย แสดงว่าคนร้ายจับตา LiteLLM อย่างใกล้ชิด</p><p>บล็อกด้านความปลอดภัยของ LiteLLM ระบุว่า Trail of Bits ได้ช่วยตรวจและเสริมความปลอดภัยให้โปรเจกต์ และจะทยอยออกตัวแก้พร้อมประกาศช่องโหว่ในช่วงสัปดาห์ต่อมา ก่อนหน้านั้นในเดือนตุลาคมยังเคยมีเหตุ release v1.107.0 ถูกฝังโค้ดอันตรายด้วย</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ติดตั้ง LiteLLM proxy เองเป็นเกตเวย์ AI รุ่นก่อน 1.108.33, 1.112.9, 1.113.7 และ 1.114.1</li><li>ผู้ที่เพิ่งอัปเดตเป็น 1.114.0 หรือ 1.108.21 / 1.111.1 ซึ่งยังไม่ได้แก้ครบทุกช่องโหว่</li><li>บริษัทที่เก็บคีย์ของ OpenAI, Anthropic หรือผู้ให้บริการ AI อื่นไว้ใน LiteLLM</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต LiteLLM เป็น 1.108.33, 1.112.9, 1.113.7 หรือ 1.114.1 ตามสายที่ใช้อยู่</li><li>ถ้ายังอัปเดตไม่ได้ ให้ปฏิเสธคำขอที่ Content-Type ไม่ใช่ตัวพิมพ์เล็กที่ reverse proxy ด้านหน้า</li><li>ตั้ง disable_spend_logs และ disable_error_logs เป็น true และเลี่ยงการใช้ guardrail แบบ custom_code</li><li>กำหนด endpoint ของเซิร์ฟเวอร์ MCP แบบ OAuth เองแทนการค้นหาอัตโนมัติ และลบเซิร์ฟเวอร์ที่ไม่ได้ดูแลเอง</li><li>หลังอัปเดต ตรวจหาบัญชีแอดมินที่ไม่รู้จัก และพิจารณาเปลี่ยน master key และคีย์ของผู้ให้บริการ AI</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>AI Gateway</dt><dd>ตัวกลางที่รวมการเชื่อมต่อไปยังผู้ให้บริการโมเดล AI หลายเจ้า และคุมสิทธิ์กับค่าใช้จ่าย</dd><dt>API Key</dt><dd>รหัสลับที่ใช้เรียกใช้บริการออนไลน์ ใครได้ไปก็ใช้บริการในนามเจ้าของได้</dd><dt>SQL Injection</dt><dd>การแทรกคำสั่งฐานข้อมูลผ่านข้อมูลที่ส่งเข้าไป เพื่อสั่งฐานข้อมูลทำสิ่งที่ไม่ควรทำ</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html" rel="noopener" target="_blank">Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://github.com/advisories/GHSA-r75f-5x8p-qvmc" rel="noopener" target="_blank">LiteLLM has SQL Injection in Proxy API key verification · CVE-2026-42208 (GitHub Advisory Database)</a> <span class="src">github.com</span></li><li><a href="https://docs.litellm.ai/blog/tags/security" rel="noopener" target="_blank">LiteLLM blog: security posts</a> <span class="src">docs.litellm.ai</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
