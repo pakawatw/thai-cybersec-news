@@ -1072,6 +1072,16 @@
       "status": "done",
       "slug": "2026-12-critical-litellm-proxy-flaws-enable",
       "at": "2026-12-18T12:51:12+00:00"
+    },
+    "https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html": {
+      "status": "queued",
+      "slug": "2026-12-hackers-exploit-eight-mitel-micollab",
+      "at": "2026-12-18T18:47:17+00:00"
+    },
+    "https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html": {
+      "status": "queued",
+      "slug": "2026-12-new-rust-based-suomirat-backdoor-with",
+      "at": "2026-12-18T18:47:17+00:00"
     }
   }
 }
