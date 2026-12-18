@@ -1037,6 +1037,16 @@
       "status": "done",
       "slug": "2026-12-critical-servicenow-ai-platform-bug",
       "at": "2026-12-18T06:49:13+00:00"
+    },
+    "https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html": {
+      "status": "queued",
+      "slug": "2026-12-hackers-exploit-two-more-acronis-backup",
+      "at": "2026-12-18T08:06:09+00:00"
+    },
+    "https://thehackernews.com/2026/12/1password-hack-began-with-fake-job.html": {
+      "status": "queued",
+      "slug": "2026-12-1password-hack-began-with-fake-job",
+      "at": "2026-12-18T08:06:10+00:00"
     }
   }
 }
