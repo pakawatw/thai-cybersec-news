@@ -1,0 +1,72 @@
+{
+  "title_th": "VMware แก้ 4 ช่องโหว่วิกฤต คนร้ายหลุดจาก VM ไปรันโค้ดบนเครื่องจริงได้",
+  "summary_th": "Broadcom ออกแพตช์แก้ช่องโหว่ 13 รายการใน VMware ESX, vCenter, Workstation, Fusion และ Remote Console โดยมี 4 ตัวระดับวิกฤตที่อาจทำให้คนร้ายหลุดออกจากเครื่องเสมือน (VM) แล้วรันโค้ดบนเครื่องหลักได้ ผู้ดูแลระบบควรอัปเดตโดยเร็ว",
+  "severity": "critical",
+  "tags": [
+    "ช่องโหว่",
+    "VMware",
+    "VM Escape"
+  ],
+  "what_happened": [
+    "Broadcom เจ้าของ VMware ออกอัปเดตแก้ช่องโหว่ 13 รายการ ในผลิตภัณฑ์ VMware ESX, vCenter, Workstation, Fusion และ Remote Console โดยมี 4 ตัวที่ได้คะแนน CVSS 9.3 ระดับวิกฤต",
+    "CVE-2026-149556 อยู่ในการ์ดจอเสมือน SVGA ของ ESX, Workstation และ Fusion ถ้าคนร้ายมีสิทธิ์แอดมินใน VM ที่เปิดใช้ 3D graphics ก็อาจหลุดออกมารันโค้ดบนเครื่องหลัก (host) ได้ Broadcom เรียกตัวนี้ว่า VM escape",
+    "CVE-2026-149557 อยู่ในฟีเจอร์แชร์โฟลเดอร์แบบ 9PFS (ปิดไว้เป็นค่าเริ่มต้น) และ CVE-2026-149558 อยู่ในการ์ดเครือข่ายเสมือน VMXNET3 ทั้งสองตัวกระทบ Workstation และ Fusion ส่วน CVE-2026-149568 กระทบ Workstation, Fusion และ Remote Console โดยคนร้ายแค่หลอกให้ผู้ใช้กดลิงก์ที่สร้างขึ้นพิเศษ ก็รันโค้ดบนเครื่องได้",
+    "นอกจากนี้ยังมี CVE-2026-149559 (CVSS 8.1) ใน Workstation for Windows ที่ให้คนใน VM อ่าน เขียน หรือลบไฟล์บนเครื่องหลักนอกโฟลเดอร์ที่แชร์ไว้ และ CVE-2026-149565 (CVSS 8.8) ใน vCenter ที่ให้คนที่เขียนไฟล์ในที่เก็บข้อมูลสำรอง (backup) ได้ แก้ข้อมูลสำรองเพื่อสั่งคำสั่งบน vCenter"
+  ],
+  "extra_details": [
+    "รายงานของ Threadlinqs ระบุว่าช่องโหว่ชุดนี้อยู่ในประกาศ VMSA-2026-0012 และยังไม่พบการโจมตีจริง ไม่มีโค้ดสาธิตการโจมตี (PoC) เผยแพร่ และยังไม่อยู่ในรายการ KEV ของ CISA",
+    "รายงานเดียวกันบอกว่าวิธีลดความเสี่ยงชั่วคราวคือปิด 3D graphics ใน VM (ต้องรีบูต VM) และปิดแชร์โฟลเดอร์แบบ 9PFS แต่ทางแก้หลักยังคือการลงแพตช์ ในรอบเดียวกัน Broadcom ยังออกประกาศแยกสำหรับช่องโหว่ Kubernetes CVE-2026-126533 ที่อาจทำให้ token ของบัญชีระบบรั่วไหลด้วย"
+  ],
+  "who_affected": [
+    "องค์กรที่ใช้ VMware ESX, VMware Cloud Foundation หรือ vSphere Foundation",
+    "ผู้ดูแล VMware vCenter โดยเฉพาะที่ใช้ระบบสำรองข้อมูลแบบไฟล์",
+    "ผู้ใช้ VMware Workstation, Fusion และ Remote Console ทั้งในองค์กรและผู้ใช้ทั่วไปที่รัน VM บนเครื่องตัวเอง"
+  ],
+  "what_to_do": [
+    "อัปเดต VMware ESX, vCenter, Workstation, Fusion และ Remote Console เป็นรุ่นที่ Broadcom ออกแพตช์แล้ว เช่น Workstation และ Fusion รุ่น 26H2 และ Remote Console 13.1.2",
+    "ถ้ายังอัปเดตไม่ได้ ให้ปิด 3D graphics ใน VM ที่ไม่จำเป็นต้องใช้ และปิดฟีเจอร์แชร์โฟลเดอร์ที่ไม่ได้ใช้",
+    "จำกัดสิทธิ์เขียนในที่เก็บไฟล์สำรองของ vCenter ให้เฉพาะบัญชีที่ vCenter ใช้และผู้ดูแลที่จำเป็นเท่านั้น",
+    "ผู้ใช้ทั่วไปที่ใช้ Workstation หรือ Fusion อย่ากดลิงก์แปลก ๆ ที่ส่งมา และอย่ารันโปรแกรมที่ไม่น่าเชื่อถือใน VM โดยคิดว่าปลอดภัยแน่นอน"
+  ],
+  "glossary": [
+    {
+      "term": "VM (Virtual Machine)",
+      "meaning": "เครื่องคอมพิวเตอร์เสมือนที่รันอยู่ในคอมพิวเตอร์จริงอีกที ใช้แยกงานหรือทดสอบโปรแกรม"
+    },
+    {
+      "term": "VM escape",
+      "meaning": "การที่คนร้ายหลุดออกจากเครื่องเสมือน แล้วไปควบคุมเครื่องจริงที่อยู่ข้างนอกได้"
+    },
+    {
+      "term": "Host",
+      "meaning": "เครื่องคอมพิวเตอร์หรือเซิร์ฟเวอร์จริงที่รัน VM หลาย ๆ เครื่องอยู่"
+    }
+  ],
+  "card_lines": [
+    "VMware 4 ช่องโหว่วิกฤต",
+    "หลุดจาก VM",
+    "รันโค้ดบนเครื่องจริง"
+  ],
+  "fb_caption": "⚠️ ผู้ใช้ VMware รีบอัปเดต! Broadcom แก้ช่องโหว่ 13 รายการ มี 4 ตัวระดับวิกฤต\n\n💻 คนร้ายใน VM อาจหลุดออกมารันโค้ดบนเครื่องจริงได้ (VM escape)\n🔗 บางช่องโหว่แค่หลอกให้กดลิงก์ก็โดน ใน Workstation, Fusion และ Remote Console\n🛠️ ยังไม่พบการโจมตีจริง แต่ควรลงแพตช์ ESX, vCenter, Workstation และ Fusion โดยเร็ว",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "VMware",
+    "ช่องโหว่",
+    "CyberSecurity"
+  ],
+  "references": [
+    {
+      "title": "Critical VMware VMSA-2026-0012 flaws enabling guest-to-host code execution (Threadlinqs)",
+      "url": "https://intel.threadlinqs.com/threat/TL-2026-8737"
+    },
+    {
+      "title": "CVE-2026-149558: VMware Workstation and Fusion (Vulners/Rapid7)",
+      "url": "https://vulners.com/rapid7/RAPID7:CVE-2026-149558"
+    }
+  ],
+  "slug": "2026-12-four-critical-vmware-flaws-could-enable",
+  "source_url": "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html",
+  "source_title": "Four Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts",
+  "published": "2026-12-18T05:18:19+00:00",
+  "created": "2026-12-18T06:49:13+00:00"
+}

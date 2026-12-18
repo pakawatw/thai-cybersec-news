@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ช่องโหว่ร้ายแรงใน ServiceNow ถูกใช้โจมตีจริง รันโค้ดได้โดยไม่ต้องล็อกอิน | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="ServiceNow ออกแพตช์แก้ช่องโหว่ 3 รายการใน ServiceNow AI Platform รวมถึง CVE-2026-138442 ระดับวิกฤตที่ให้คนร้ายรันโค้ดบนระบบได้โดยไม่ต้องล็อกอิน บริษัทพบการโจมตีจริงแบบจำกัดก่อนออกแพตช์ ลูกค้าที่ติดตั้งระบบเองควรอัปเดตทันที">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ช่องโหว่ร้ายแรงใน ServiceNow ถูกใช้โจมตีจริง รันโค้ดได้โดยไม่ต้องล็อกอิน">
+<meta property="og:description" content="ServiceNow ออกแพตช์แก้ช่องโหว่ 3 รายการใน ServiceNow AI Platform รวมถึง CVE-2026-138442 ระดับวิกฤตที่ให้คนร้ายรันโค้ดบนระบบได้โดยไม่ต้องล็อกอิน บริษัทพบการโจมตีจริงแบบจำกัดก่อนออกแพตช์ ลูกค้าที่ติดตั้งระบบเองควรอัปเดตทันที">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-critical-servicenow-ai-platform-bug.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-critical-servicenow-ai-platform-bug.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">18 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">ServiceNow</span><span class="tag">ถูกโจมตีจริง</span>
+  </div>
+  <h1>ช่องโหว่ร้ายแรงใน ServiceNow ถูกใช้โจมตีจริง รันโค้ดได้โดยไม่ต้องล็อกอิน</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>ServiceNow ออกแพตช์แก้ช่องโหว่ 3 รายการใน ServiceNow AI Platform รวมถึง CVE-2026-138442 ระดับวิกฤตที่ให้คนร้ายรันโค้ดบนระบบได้โดยไม่ต้องล็อกอิน บริษัทพบการโจมตีจริงแบบจำกัดก่อนออกแพตช์ ลูกค้าที่ติดตั้งระบบเองควรอัปเดตทันที</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-critical-servicenow-ai-platform-bug.png" alt="ช่องโหว่ร้ายแรงใน ServiceNow ถูกใช้โจมตีจริง รันโค้ดได้โดยไม่ต้องล็อกอิน" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>ServiceNow ออกอัปเดตแก้ช่องโหว่ 3 รายการใน ServiceNow AI Platform ระบบที่องค์กรจำนวนมากใช้จัดการงานไอที งานบริการ และเวิร์กโฟลว์ภายใน</p><p>ตัวที่อันตรายที่สุดคือ CVE-2026-138442 (คะแนน CVSS 9.3) เป็นช่องโหว่แบบ sandbox escape คือคนร้ายหลุดออกจากกรอบจำกัดที่ระบบกันสคริปต์ไว้ แล้วรันโค้ดอะไรก็ได้บนระบบ โดยไม่ต้องมีบัญชีหรือล็อกอินเลย</p><p>ServiceNow ระบุว่าพบการโจมตีผ่านช่องโหว่นี้แบบจำกัดก่อนแก้ไข และแจ้งลูกค้าที่ได้รับผลกระทบโดยตรงแล้ว แต่ไม่ได้บอกว่าการโจมตีเริ่มเมื่อไร มีกี่องค์กรโดน หรือคนร้ายทำสำเร็จหรือไม่</p><p>อีกสองช่องโหว่คือ CVE-2026-133518 (CVSS 6.9) ที่อาจให้คนนอกสร้าง แก้ไข หรือลบข้อมูลในระบบได้ในบางกรณี และ CVE-2026-129922 (CVSS 8.7) ช่องโหว่ XSS ที่ทำให้สคริปต์อันตรายทำงานในเบราว์เซอร์ของผู้ใช้คนอื่นที่เปิดหน้าที่มีปัญหา ทั้งสองตัวก็ไม่ต้องล็อกอินเช่นกัน</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>SecurityOnline รายงานว่าประกาศของ ServiceNow สำหรับเรื่องนี้คือ KB3241765 ออกเมื่อวันที่ 17 ธันวาคม 2026 ต้นเหตุของ CVE-2026-138442 คือการใช้ reflection อย่างไม่ปลอดภัย และไม่มีวิธีแก้ชั่วคราว (workaround) นอกจากอัปเดต</p><p>รายงานเดียวกันชี้ว่ารุ่นที่ได้รับผลกระทบครอบคลุม Zurich, Australia, Brazil และ Yokohama ที่ยังไม่ได้แพตช์รอบเดือนพฤศจิกายน (W46/W48) และแนะนำให้ตรวจ log หาการรันสคริปต์ผิดปกติ การแก้ไขข้อมูลโดยไม่ได้รับอนุญาต และคำขอที่ไม่ได้ล็อกอินซึ่งดูน่าสงสัย ส่วนรายละเอียดแพตช์บางส่วนในรายงานยังไม่ตรงกัน จึงควรเช็กกับประกาศของ ServiceNow โดยตรง</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ใช้ ServiceNow AI Platform รุ่น Zurich, Australia หรือ Brazil ที่ยังไม่ได้อัปเดต</li><li>ลูกค้าที่ติดตั้ง ServiceNow เอง (self-hosted) และพาร์ตเนอร์ ซึ่งต้องลงแพตช์เอง</li><li>ระบบแบบ hosted ที่ ServiceNow ดูแลได้รับอัปเดตจากบริษัทแล้ว</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ถ้าติดตั้ง ServiceNow เอง ให้ลงแพตช์หรืออัปเกรดเป็นรุ่นที่แก้แล้วโดยเร็วที่สุด เช่น Zurich Patch 12a W48, Australia Patch 5b W48 หรือ Brazil Patch 2 W46 ขึ้นไป</li><li>ตรวจสอบว่าได้รับอีเมลแจ้งเตือนจาก ServiceNow หรือไม่ ถ้าได้รับ แปลว่าระบบอาจถูกโจมตีแล้ว ควรเริ่มตรวจสอบเหตุทันที</li><li>ไล่ดู log ย้อนหลังหาการรันสคริปต์แปลก ๆ การแก้ไขหรือลบข้อมูลที่ไม่มีใครสั่ง และคำขอจากผู้ที่ไม่ได้ล็อกอิน</li><li>จำกัดไม่ให้ระบบ ServiceNow ที่ติดตั้งเองเปิดสู่อินเทอร์เน็ตเกินความจำเป็น</li><li>ผู้ใช้ทั่วไปในองค์กร ระวังลิงก์หรือหน้าเว็บ ServiceNow ที่ดูผิดปกติ และแจ้งทีมไอทีเมื่อเจอสิ่งน่าสงสัย</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Sandbox escape</dt><dd>การหลุดออกจากพื้นที่จำกัดที่ระบบสร้างไว้กันโค้ดอันตราย ทำให้คนร้ายควบคุมระบบได้มากกว่าที่ควร</dd><dt>XSS (Cross-site scripting)</dt><dd>ช่องโหว่ที่ทำให้สคริปต์ของคนร้ายไปทำงานในเบราว์เซอร์ของคนอื่นที่เปิดหน้าเว็บนั้น</dd><dt>Self-hosted</dt><dd>การที่องค์กรติดตั้งและดูแลระบบบนเซิร์ฟเวอร์ของตัวเอง แทนการใช้บริการคลาวด์ของผู้ผลิต</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html" rel="noopener" target="_blank">Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://securityonline.info/servicenow-sandbox-escape-cve-2026-138442/" rel="noopener" target="_blank">ServiceNow Dec 2026 Fixes 3 Flaws, RCE CVE-2026-138442 (SecurityOnline)</a> <span class="src">securityonline.info</span></li><li><a href="https://cve.threatint.com/CVE/CVE-2026-138442" rel="noopener" target="_blank">CVE-2026-138442</a> <span class="src">cve.threatint.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VMware แก้ 4 ช่องโหว่วิกฤต คนร้ายหลุดจาก VM ไปรันโค้ดบนเครื่องจริงได้ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Broadcom ออกแพตช์แก้ช่องโหว่ 13 รายการใน VMware ESX, vCenter, Workstation, Fusion และ Remote Console โดยมี 4 ตัวระดับวิกฤตที่อาจทำให้คนร้ายหลุดออกจากเครื่องเสมือน (VM) แล้วรันโค้ดบนเครื่องหลักได้ ผู้ดูแลระบบควรอัปเดตโดยเร็ว">
+<meta property="og:type" content="article">
+<meta property="og:title" content="VMware แก้ 4 ช่องโหว่วิกฤต คนร้ายหลุดจาก VM ไปรันโค้ดบนเครื่องจริงได้">
+<meta property="og:description" content="Broadcom ออกแพตช์แก้ช่องโหว่ 13 รายการใน VMware ESX, vCenter, Workstation, Fusion และ Remote Console โดยมี 4 ตัวระดับวิกฤตที่อาจทำให้คนร้ายหลุดออกจากเครื่องเสมือน (VM) แล้วรันโค้ดบนเครื่องหลักได้ ผู้ดูแลระบบควรอัปเดตโดยเร็ว">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-four-critical-vmware-flaws-could-enable.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-four-critical-vmware-flaws-could-enable.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">18 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">VMware</span><span class="tag">VM Escape</span>
+  </div>
+  <h1>VMware แก้ 4 ช่องโหว่วิกฤต คนร้ายหลุดจาก VM ไปรันโค้ดบนเครื่องจริงได้</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Broadcom ออกแพตช์แก้ช่องโหว่ 13 รายการใน VMware ESX, vCenter, Workstation, Fusion และ Remote Console โดยมี 4 ตัวระดับวิกฤตที่อาจทำให้คนร้ายหลุดออกจากเครื่องเสมือน (VM) แล้วรันโค้ดบนเครื่องหลักได้ ผู้ดูแลระบบควรอัปเดตโดยเร็ว</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-four-critical-vmware-flaws-could-enable.png" alt="VMware แก้ 4 ช่องโหว่วิกฤต คนร้ายหลุดจาก VM ไปรันโค้ดบนเครื่องจริงได้" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Broadcom เจ้าของ VMware ออกอัปเดตแก้ช่องโหว่ 13 รายการ ในผลิตภัณฑ์ VMware ESX, vCenter, Workstation, Fusion และ Remote Console โดยมี 4 ตัวที่ได้คะแนน CVSS 9.3 ระดับวิกฤต</p><p>CVE-2026-149556 อยู่ในการ์ดจอเสมือน SVGA ของ ESX, Workstation และ Fusion ถ้าคนร้ายมีสิทธิ์แอดมินใน VM ที่เปิดใช้ 3D graphics ก็อาจหลุดออกมารันโค้ดบนเครื่องหลัก (host) ได้ Broadcom เรียกตัวนี้ว่า VM escape</p><p>CVE-2026-149557 อยู่ในฟีเจอร์แชร์โฟลเดอร์แบบ 9PFS (ปิดไว้เป็นค่าเริ่มต้น) และ CVE-2026-149558 อยู่ในการ์ดเครือข่ายเสมือน VMXNET3 ทั้งสองตัวกระทบ Workstation และ Fusion ส่วน CVE-2026-149568 กระทบ Workstation, Fusion และ Remote Console โดยคนร้ายแค่หลอกให้ผู้ใช้กดลิงก์ที่สร้างขึ้นพิเศษ ก็รันโค้ดบนเครื่องได้</p><p>นอกจากนี้ยังมี CVE-2026-149559 (CVSS 8.1) ใน Workstation for Windows ที่ให้คนใน VM อ่าน เขียน หรือลบไฟล์บนเครื่องหลักนอกโฟลเดอร์ที่แชร์ไว้ และ CVE-2026-149565 (CVSS 8.8) ใน vCenter ที่ให้คนที่เขียนไฟล์ในที่เก็บข้อมูลสำรอง (backup) ได้ แก้ข้อมูลสำรองเพื่อสั่งคำสั่งบน vCenter</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>รายงานของ Threadlinqs ระบุว่าช่องโหว่ชุดนี้อยู่ในประกาศ VMSA-2026-0012 และยังไม่พบการโจมตีจริง ไม่มีโค้ดสาธิตการโจมตี (PoC) เผยแพร่ และยังไม่อยู่ในรายการ KEV ของ CISA</p><p>รายงานเดียวกันบอกว่าวิธีลดความเสี่ยงชั่วคราวคือปิด 3D graphics ใน VM (ต้องรีบูต VM) และปิดแชร์โฟลเดอร์แบบ 9PFS แต่ทางแก้หลักยังคือการลงแพตช์ ในรอบเดียวกัน Broadcom ยังออกประกาศแยกสำหรับช่องโหว่ Kubernetes CVE-2026-126533 ที่อาจทำให้ token ของบัญชีระบบรั่วไหลด้วย</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ใช้ VMware ESX, VMware Cloud Foundation หรือ vSphere Foundation</li><li>ผู้ดูแล VMware vCenter โดยเฉพาะที่ใช้ระบบสำรองข้อมูลแบบไฟล์</li><li>ผู้ใช้ VMware Workstation, Fusion และ Remote Console ทั้งในองค์กรและผู้ใช้ทั่วไปที่รัน VM บนเครื่องตัวเอง</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต VMware ESX, vCenter, Workstation, Fusion และ Remote Console เป็นรุ่นที่ Broadcom ออกแพตช์แล้ว เช่น Workstation และ Fusion รุ่น 26H2 และ Remote Console 13.1.2</li><li>ถ้ายังอัปเดตไม่ได้ ให้ปิด 3D graphics ใน VM ที่ไม่จำเป็นต้องใช้ และปิดฟีเจอร์แชร์โฟลเดอร์ที่ไม่ได้ใช้</li><li>จำกัดสิทธิ์เขียนในที่เก็บไฟล์สำรองของ vCenter ให้เฉพาะบัญชีที่ vCenter ใช้และผู้ดูแลที่จำเป็นเท่านั้น</li><li>ผู้ใช้ทั่วไปที่ใช้ Workstation หรือ Fusion อย่ากดลิงก์แปลก ๆ ที่ส่งมา และอย่ารันโปรแกรมที่ไม่น่าเชื่อถือใน VM โดยคิดว่าปลอดภัยแน่นอน</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>VM (Virtual Machine)</dt><dd>เครื่องคอมพิวเตอร์เสมือนที่รันอยู่ในคอมพิวเตอร์จริงอีกที ใช้แยกงานหรือทดสอบโปรแกรม</dd><dt>VM escape</dt><dd>การที่คนร้ายหลุดออกจากเครื่องเสมือน แล้วไปควบคุมเครื่องจริงที่อยู่ข้างนอกได้</dd><dt>Host</dt><dd>เครื่องคอมพิวเตอร์หรือเซิร์ฟเวอร์จริงที่รัน VM หลาย ๆ เครื่องอยู่</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html" rel="noopener" target="_blank">Four Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://intel.threadlinqs.com/threat/TL-2026-8737" rel="noopener" target="_blank">Critical VMware VMSA-2026-0012 flaws enabling guest-to-host code execution (Threadlinqs)</a> <span class="src">intel.threadlinqs.com</span></li><li><a href="https://vulners.com/rapid7/RAPID7:CVE-2026-149558" rel="noopener" target="_blank">CVE-2026-149558: VMware Workstation and Fusion (Vulners/Rapid7)</a> <span class="src">vulners.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
