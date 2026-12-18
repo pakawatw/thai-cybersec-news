@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>มัลแวร์ SUOMIRAT แฝงมากับหน้า CAPTCHA ปลอม แพร่ต่อในเครือข่ายได้ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="นักวิจัย Elastic พบมัลแวร์ประตูหลังตัวใหม่ชื่อ SUOMIRAT เขียนด้วยภาษา Rust มันมากับกลลวง ClickFix บนเว็บ WordPress ที่ถูกแฮก ซึ่งหลอกให้ผู้ใช้ก๊อปคำสั่งไปวางรันเอง มัลแวร์นี้ควบคุมเครื่องจากระยะไกลได้ และมีโมดูลแพร่ไปเครื่องอื่นในเครือข่ายองค์กร">
+<meta property="og:type" content="article">
+<meta property="og:title" content="มัลแวร์ SUOMIRAT แฝงมากับหน้า CAPTCHA ปลอม แพร่ต่อในเครือข่ายได้">
+<meta property="og:description" content="นักวิจัย Elastic พบมัลแวร์ประตูหลังตัวใหม่ชื่อ SUOMIRAT เขียนด้วยภาษา Rust มันมากับกลลวง ClickFix บนเว็บ WordPress ที่ถูกแฮก ซึ่งหลอกให้ผู้ใช้ก๊อปคำสั่งไปวางรันเอง มัลแวร์นี้ควบคุมเครื่องจากระยะไกลได้ และมีโมดูลแพร่ไปเครื่องอื่นในเครือข่ายองค์กร">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-new-rust-based-suomirat-backdoor-with.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-new-rust-based-suomirat-backdoor-with.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">19 ธ.ค. 2569</span>
+    <span class="tag">มัลแวร์</span><span class="tag">ClickFix</span><span class="tag">WordPress</span><span class="tag">Backdoor</span>
+  </div>
+  <h1>มัลแวร์ SUOMIRAT แฝงมากับหน้า CAPTCHA ปลอม แพร่ต่อในเครือข่ายได้</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>นักวิจัย Elastic พบมัลแวร์ประตูหลังตัวใหม่ชื่อ SUOMIRAT เขียนด้วยภาษา Rust มันมากับกลลวง ClickFix บนเว็บ WordPress ที่ถูกแฮก ซึ่งหลอกให้ผู้ใช้ก๊อปคำสั่งไปวางรันเอง มัลแวร์นี้ควบคุมเครื่องจากระยะไกลได้ และมีโมดูลแพร่ไปเครื่องอื่นในเครือข่ายองค์กร</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-new-rust-based-suomirat-backdoor-with.png" alt="มัลแวร์ SUOMIRAT แฝงมากับหน้า CAPTCHA ปลอม แพร่ต่อในเครือข่ายได้" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Elastic Security Labs รายงานมัลแวร์ตัวใหม่ชื่อ SUOMIRAT เป็นประตูหลัง (backdoor) ที่เขียนด้วยภาษา Rust และติดตามแคมเปญนี้ในชื่อ REF1732 มันพัฒนาต่อมาจากมัลแวร์ที่ Unit 42 ของ Palo Alto Networks เคยพบเมื่อเดือนสิงหาคม 2026</p><p>เส้นทางการโจมตีเริ่มจากเว็บ WordPress ที่ถูกแฮก ระบบกระจายทราฟฟิกชื่อ KongTuke จะเช็กข้อมูลผู้เข้าชมก่อน แล้วแสดงหน้าหลอกแบบ ClickFix เช่น หน้ายืนยันว่าไม่ใช่บอท ที่บอกให้ผู้ใช้ก๊อปคำสั่งไปวางรันในเครื่อง พอรันแล้วเครื่องจะดาวน์โหลดโปรแกรมของจริงที่มีลายเซ็นถูกต้องของ Embarcadero มาพร้อมไฟล์ DLL อันตราย เพื่อให้โปรแกรมของจริงเป็นตัวเปิดมัลแวร์ให้</p><p>เมื่อติดแล้ว SUOMIRAT ให้คนร้ายสั่งรันคำสั่งและ PowerShell จัดการไฟล์ แคปหน้าจอ และติดตั้งตัวเองให้อยู่ถาวรได้ ที่เด่นคือโมดูล worm ที่สำรวจเครือข่าย หาเครื่องที่แชร์ไฟล์ได้ วางมัลแวร์ไว้ในโฟลเดอร์แชร์ และแก้สคริปต์ที่มีอยู่ (.bat .ps1 .vbs .js ฯลฯ) ให้เรียกมัลแวร์ด้วย โมดูลนี้จะทำงานเมื่อคนร้ายสั่งเท่านั้น และยังไม่พบการใช้งานจริง</p><p>รายงานเสริมว่าเว็บ WordPress บางส่วนถูกเจาะผ่านไฟล์ JavaScript ของผู้ให้บริการ widget ที่ถูกแก้ไข ถ้าคนที่เปิดเว็บเป็นผู้ดูแลที่ล็อกอินอยู่ มันจะแอบติดตั้งปลั๊กอินอันตรายชื่อ wmedia-optimizer และซ่อนตัวจากเจ้าของเว็บ</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>ในรายงานต้นฉบับ Elastic บอกว่าได้ยึดโดเมนที่มัลแวร์ใช้ติดต่อ 3 โดเมนมาเป็น sinkhole ตั้งแต่ 1 ธันวาคม ภายในสองสัปดาห์เห็นเครื่องติดเชื้อส่งสัญญาณมาจาก 170 IP ใน 10 ประเทศ ราว 79% อยู่ในสหรัฐฯ และ 14% ในแคนาดา เหยื่อกระจายทั้งผู้ใช้อินเทอร์เน็ตบ้านและหลายภาคธุรกิจ จึงน่าจะเป็นการหว่านแห ไม่ได้เจาะจงเป้าหมาย</p><p>Elastic แนะนำจุดที่ทีมความปลอดภัยควรล่าหา เช่น ไฟล์ vclreg.exe ที่โผล่ในโฟลเดอร์ AppData\Roaming\Microsoft\Windows\Themes ของผู้ใช้ และการเชื่อมต่อเครือข่ายจาก vclreg.exe ที่อ้างถึงไฟล์ .bpl หรือ .dat</p><p>Trend Micro เคยอธิบายกลลวง KongTuke บน WordPress ไว้ว่าคนร้ายฝัง JavaScript ลงในเว็บจริง แสดงหน้า CAPTCHA ปลอม แล้วให้ผู้ใช้วางคำสั่งในหน้าต่าง Run ของ Windows พร้อมย้ำว่าเว็บหรือระบบความปลอดภัยของจริงจะไม่มีวันให้ผู้ใช้ก๊อปคำสั่งไปรันเอง</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ใช้ Windows ที่เข้าเว็บที่ถูกแฮกแล้วทำตามหน้า CAPTCHA หรือหน้าแก้ปัญหาปลอม</li><li>องค์กรที่มีเครื่องติดเชื้อ เพราะมัลแวร์แพร่ไปเครื่องอื่นผ่านโฟลเดอร์แชร์ได้</li><li>เจ้าของเว็บ WordPress โดยเฉพาะผู้ดูแลที่ล็อกอินค้างไว้ขณะเปิดหน้าเว็บ</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อย่าก๊อปคำสั่งจากหน้าเว็บไปวางในหน้าต่าง Run, PowerShell หรือ Terminal เด็ดขาด แม้หน้าเว็บจะบอกว่าเป็นการยืนยันตัวตน</li><li>ถ้าเผลอทำไปแล้ว ให้ตัดเน็ต แจ้งฝ่ายไอที และเปลี่ยนรหัสผ่านจากเครื่องอื่น</li><li>องค์กรควรจำกัดหรือเฝ้าดูการใช้หน้าต่าง Run และ PowerShell ของผู้ใช้ทั่วไป และให้ EDR แจ้งเตือนคำสั่งแปลก ๆ</li><li>จำกัดสิทธิ์เขียนในโฟลเดอร์แชร์ และตรวจสคริปต์ .bat .ps1 .vbs .js ในโฟลเดอร์แชร์ว่าถูกแก้ไขหรือไม่</li><li>เจ้าของเว็บ WordPress ควรอัปเดตปลั๊กอินและธีม ตรวจหาปลั๊กอินแปลก ๆ เช่น wmedia-optimizer รวมถึงโฟลเดอร์ must-use plugins</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>ClickFix</dt><dd>กลลวงที่ทำหน้าเว็บปลอม เช่น CAPTCHA หรือหน้าแจ้ง error แล้วหลอกให้ผู้ใช้ก๊อปคำสั่งไปรันเอง</dd><dt>Backdoor</dt><dd>ประตูหลัง คือมัลแวร์ที่เปิดทางให้คนร้ายควบคุมเครื่องจากระยะไกล</dd><dt>Worm</dt><dd>มัลแวร์ที่แพร่ตัวเองไปยังเครื่องอื่นในเครือข่ายได้</dd><dt>DLL sideloading</dt><dd>เทคนิคให้โปรแกรมของจริงที่น่าเชื่อถือโหลดไฟล์ DLL อันตรายขึ้นมาทำงานแทน</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/new-rust-based-suomirat-backdoor-with.html" rel="noopener" target="_blank">New Rust-Based SUOMIRAT Backdoor With Worming Capabilities Deployed via ClickFix Attacks</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke" rel="noopener" target="_blank">Elastic Security Labs: SUOMIRAT: Meet the Rust backdoor distributed via KongTuke with worm capabilities</a> <span class="src">elastic.co</span></li><li><a href="https://trendmicro.com/en_us/research/26/c/kongtuke-clickfix-abuse-of-compromised-wordpress-sites.html" rel="noopener" target="_blank">Trend Micro: KongTuke ClickFix abuse of compromised WordPress sites</a> <span class="src">trendmicro.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
