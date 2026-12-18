@@ -883,5 +883,15 @@
     "status": "awaiting_approval",
     "issue": 177,
     "at": "2026-12-18T12:51:45+00:00"
+  },
+  "2026-12-hackers-exploit-eight-mitel-micollab": {
+    "status": "awaiting_approval",
+    "issue": 178,
+    "at": "2026-12-18T18:50:04+00:00"
+  },
+  "2026-12-new-rust-based-suomirat-backdoor-with": {
+    "status": "awaiting_approval",
+    "issue": 179,
+    "at": "2026-12-18T18:50:05+00:00"
   }
 }
