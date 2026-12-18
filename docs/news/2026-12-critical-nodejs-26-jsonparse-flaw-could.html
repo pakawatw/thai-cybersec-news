@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ช่องโหว่ร้ายแรงใน JSON.parse ของ Node.js 26 เสี่ยงถูกรันโค้ดจากระยะไกล | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Node.js เปิดเผยช่องโหว่ CVE-2026-143945 ระดับคะแนน 9.8 จาก 10 ในฟังก์ชัน JSON.parse() ของ Node.js 26 ผู้โจมตีแค่ส่งข้อมูล JSON ที่จงใจทำให้ผิดรูปก็ทำให้เซิร์ฟเวอร์ล่มได้ และในบางเงื่อนไขอาจรันโค้ดบนเซิร์ฟเวอร์ได้ วิธีแก้มีทางเดียวคืออัปเดตเป็น 26.15.1 ขึ้นไปแล้วรีสตาร์ตบริการ">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ช่องโหว่ร้ายแรงใน JSON.parse ของ Node.js 26 เสี่ยงถูกรันโค้ดจากระยะไกล">
+<meta property="og:description" content="Node.js เปิดเผยช่องโหว่ CVE-2026-143945 ระดับคะแนน 9.8 จาก 10 ในฟังก์ชัน JSON.parse() ของ Node.js 26 ผู้โจมตีแค่ส่งข้อมูล JSON ที่จงใจทำให้ผิดรูปก็ทำให้เซิร์ฟเวอร์ล่มได้ และในบางเงื่อนไขอาจรันโค้ดบนเซิร์ฟเวอร์ได้ วิธีแก้มีทางเดียวคืออัปเดตเป็น 26.15.1 ขึ้นไปแล้วรีสตาร์ตบริการ">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-critical-nodejs-26-jsonparse-flaw-could.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-critical-nodejs-26-jsonparse-flaw-could.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">18 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Node.js</span><span class="tag">Remote Code Execution</span><span class="tag">นักพัฒนา</span>
+  </div>
+  <h1>ช่องโหว่ร้ายแรงใน JSON.parse ของ Node.js 26 เสี่ยงถูกรันโค้ดจากระยะไกล</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Node.js เปิดเผยช่องโหว่ CVE-2026-143945 ระดับคะแนน 9.8 จาก 10 ในฟังก์ชัน JSON.parse() ของ Node.js 26 ผู้โจมตีแค่ส่งข้อมูล JSON ที่จงใจทำให้ผิดรูปก็ทำให้เซิร์ฟเวอร์ล่มได้ และในบางเงื่อนไขอาจรันโค้ดบนเซิร์ฟเวอร์ได้ วิธีแก้มีทางเดียวคืออัปเดตเป็น 26.15.1 ขึ้นไปแล้วรีสตาร์ตบริการ</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-critical-nodejs-26-jsonparse-flaw-could.png" alt="ช่องโหว่ร้ายแรงใน JSON.parse ของ Node.js 26 เสี่ยงถูกรันโค้ดจากระยะไกล" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>โครงการ Node.js เปิดเผยช่องโหว่ใหม่รหัส CVE-2026-143945 ในฟังก์ชัน JSON.parse() ซึ่งเป็นฟังก์ชันพื้นฐานที่แทบทุกเว็บแอปใช้แปลงข้อมูล JSON ที่ส่งเข้ามา OpenJS Foundation ให้คะแนนความรุนแรง 9.8 จาก 10</p><p>ต้นเหตุอยู่ใน V8 ซึ่งเป็นเอนจินที่รัน JavaScript อยู่ข้างใน Node.js เมื่อเจอ JSON ที่ซ้อนกันลึกมากและผิดรูปแบบบางลักษณะ JSON.parse() จะแจ้ง SyntaxError ตามปกติ แต่เบื้องหลังหน่วยความจำกลับเสียหายไปแล้ว เพราะระบบคืนหน่วยความจำที่ยังใช้งานอยู่แล้วนำกลับมาใช้ซ้ำ ข้อผิดพลาดแบบนี้เรียกว่า use-after-free</p><p>ผลที่ตามมาคือผู้โจมตีที่ส่ง JSON เข้าแอปได้ สามารถทำให้โปรเซสล่มได้โดยไม่ต้องล็อกอิน การใช้ try/catch ดักข้อผิดพลาด หรือใช้ตัวแปลง JSON มาตรฐานของเฟรมเวิร์ก ก็ไม่ช่วยป้องกัน</p><p>ทีมความปลอดภัยของ Node.js ทำซ้ำการโจมตีที่มีผู้รายงานมาแบบส่วนตัว และพบว่ารันโค้ดบนเซิร์ฟเวอร์ได้จริง แต่ต้องครบเงื่อนไข คือใช้ไบนารี 26.15.0 ตัวทางการ มีหน้า API ที่ส่งข้อมูลกลับไปให้ผู้ใช้ และไม่มี reverse proxy คั่นหน้า ในการทดสอบนั้น nginx ที่วางไว้ด้านหน้าหยุดการโจมตีได้ ตอนนี้ยังไม่พบสัญญาณว่ามีการโจมตีจริง</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Aikido Security ระบุว่า Node.js 26 ใช้ V8 รุ่น 14.6 และเตือนว่าไม่ควรพึ่ง nginx อย่างเดียว เพราะการทำให้ระบบล่มยังทำได้ และอาจมีวิธีโจมตีรูปแบบอื่นที่เลี่ยงได้ อีกทั้งตัวแปลงข้อมูลของเฟรมเวิร์กมักเรียก JSON.parse() ก่อนถึงโค้ดของเรา การค้นหาในโค้ดตัวเองจึงอาจหาไม่เจอ</p><p>นอกจากเครื่องเซิร์ฟเวอร์แล้ว ควรตรวจ container, background worker และเครื่อง CI ด้วย โดยเฉพาะ Dockerfile ที่ระบุเวอร์ชันตายตัว เช่น node:26.15.0 ซึ่งจะดึงเวอร์ชันที่มีช่องโหว่กลับมาทุกครั้งที่ build ใหม่</p><p>ผู้ค้นพบคือ Tyler Nighswander ที่ทำงานร่วมกับ Claude และ Anthropic Research ส่วนการแก้ไขฝั่ง V8 ทำไว้ตั้งแต่ 1 ตุลาคม และ Node.js นำมาใส่ในรุ่น 26.15.1</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ระบบที่ใช้ Node.js 26 ทุกรุ่นก่อน 26.15.1 รวมถึง 26.15.0 ที่เพิ่งออกเมื่อสัปดาห์ก่อน</li><li>Node.js 27 รุ่น alpha ตั้งแต่ 27.0.0-alpha.0.3.0 ลงไป</li><li>เว็บแอปและ API ที่รับข้อมูล JSON จากภายนอก โดยเฉพาะที่ไม่มี reverse proxy อยู่ด้านหน้า</li><li>Node.js 22 และ 24 ไม่ได้รับผลกระทบจากช่องโหว่นี้</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>รันคำสั่ง node --version บนทุกเครื่องที่รันบริการจริง ถ้าเป็น v26.x ที่ต่ำกว่า 26.15.1 ให้อัปเดตทันที</li><li>หลังอัปเดตต้องรีสตาร์ตทุกโปรเซสของ Node.js และ build container ใหม่จาก base image ที่อัปเดตแล้ว</li><li>ตรวจ Dockerfile และไฟล์ CI ว่าไม่ได้ล็อกเวอร์ชันไว้ที่รุ่นเก่า</li><li>ผู้ใช้ Node.js 27 alpha ให้อัปเดตเป็น 27.0.0-alpha.0.4.0</li><li>การจำกัดความลึกของ JSON ก่อนแปลงเป็นเพียงทางเลี่ยงชั่วคราวที่ Node.js ไม่ได้รับรอง อย่าใช้แทนการอัปเดต</li><li>ผู้ใช้ทั่วไปไม่ต้องทำอะไร ช่องโหว่นี้เป็นเรื่องของผู้ดูแลระบบและนักพัฒนา</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Node.js</dt><dd>ซอฟต์แวร์ที่ใช้รันโปรแกรมภาษา JavaScript ฝั่งเซิร์ฟเวอร์ เว็บไซต์และแอปจำนวนมากใช้อยู่เบื้องหลัง</dd><dt>JSON</dt><dd>รูปแบบข้อมูลที่แอปและเว็บใช้รับส่งข้อมูลกัน</dd><dt>Use-after-free</dt><dd>ข้อผิดพลาดที่โปรแกรมคืนหน่วยความจำไปแล้วแต่ยังใช้งานต่อ ทำให้ผู้โจมตีอาจแทรกข้อมูลหรือโค้ดของตัวเองได้</dd><dt>Remote Code Execution</dt><dd>การที่ผู้โจมตีสั่งรันโปรแกรมบนเครื่องของเหยื่อได้จากระยะไกล</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html" rel="noopener" target="_blank">Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.aikido.dev/blog/nodejs-json-parse-rce-cve-2026-143945" rel="noopener" target="_blank">Critical Node.js JSON.parse() RCE, affected versions and how to fix it (CVE-2026-143945) - Aikido</a> <span class="src">aikido.dev</span></li><li><a href="https://www.cve.org/CVERecord?id=CVE-2026-143945" rel="noopener" target="_blank">CVE Record: CVE-2026-143945</a> <span class="src">cve.org</span></li><li><a href="https://www.ox.security/blog/cve-2026-143945-node-js-json-parse-rce/" rel="noopener" target="_blank">CVE-2026-143945: Critical JSON.parse() Flaw in Node.js 26 - OX Security</a> <span class="src">ox.security</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

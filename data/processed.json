@@ -1014,14 +1014,14 @@
       "at": "2026-12-17T18:50:50+00:00"
     },
     "https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-threatsday-18-second-account-hijack-ai",
-      "at": "2026-12-17T22:43:56+00:00"
+      "at": "2026-12-18T00:48:52+00:00"
     },
     "https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-critical-nodejs-26-jsonparse-flaw-could",
-      "at": "2026-12-17T22:43:56+00:00"
+      "at": "2026-12-18T00:48:52+00:00"
     }
   }
 }
