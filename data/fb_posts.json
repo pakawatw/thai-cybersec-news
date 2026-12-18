@@ -823,5 +823,15 @@
     "status": "awaiting_approval",
     "issue": 165,
     "at": "2026-12-17T18:51:23+00:00"
+  },
+  "2026-12-threatsday-18-second-account-hijack-ai": {
+    "status": "awaiting_approval",
+    "issue": 166,
+    "at": "2026-12-18T00:49:52+00:00"
+  },
+  "2026-12-critical-nodejs-26-jsonparse-flaw-could": {
+    "status": "awaiting_approval",
+    "issue": 167,
+    "at": "2026-12-18T00:49:53+00:00"
   }
 }
