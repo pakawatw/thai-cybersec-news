@@ -833,5 +833,20 @@
     "status": "awaiting_approval",
     "issue": 167,
     "at": "2026-12-18T00:49:53+00:00"
+  },
+  "2026-12-four-critical-vmware-flaws-could-enable": {
+    "status": "awaiting_approval",
+    "issue": 168,
+    "at": "2026-12-18T06:49:43+00:00"
+  },
+  "2026-12-sonicwall-warns-of-suspected": {
+    "status": "awaiting_approval",
+    "issue": 169,
+    "at": "2026-12-18T06:49:43+00:00"
+  },
+  "2026-12-critical-servicenow-ai-platform-bug": {
+    "status": "awaiting_approval",
+    "issue": 170,
+    "at": "2026-12-18T06:49:44+00:00"
   }
 }
