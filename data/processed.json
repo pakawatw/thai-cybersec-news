@@ -1022,6 +1022,21 @@
       "status": "done",
       "slug": "2026-12-critical-nodejs-26-jsonparse-flaw-could",
       "at": "2026-12-18T00:48:52+00:00"
+    },
+    "https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html": {
+      "status": "queued",
+      "slug": "2026-12-four-critical-vmware-flaws-could-enable",
+      "at": "2026-12-18T06:47:30+00:00"
+    },
+    "https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html": {
+      "status": "queued",
+      "slug": "2026-12-sonicwall-warns-of-suspected",
+      "at": "2026-12-18T06:47:30+00:00"
+    },
+    "https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html": {
+      "status": "queued",
+      "slug": "2026-12-critical-servicenow-ai-platform-bug",
+      "at": "2026-12-18T06:47:31+00:00"
     }
   }
 }
