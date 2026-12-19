@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google พบช่องทางใหม่กระตุ้นช่องโหว่ร้ายแรงใน Linux แม้ปิด MPTCP | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="นักวิจัย Google Project Zero แสดงว่าช่องโหว่ CVE-2026-98432 ในระบบ TCP ของ Linux kernel ถูกกระตุ้นได้ผ่านการเชื่อมต่อ TCP ธรรมดา ไม่ต้องใช้ Multipath TCP เซิร์ฟเวอร์ที่คิดว่าปลอดภัยเพราะปิด MPTCP จึงยังเสี่ยง วิธีป้องกันที่ได้ผลจริงคืออัปเดต kernel แล้วรีบูต">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Google พบช่องทางใหม่กระตุ้นช่องโหว่ร้ายแรงใน Linux แม้ปิด MPTCP">
+<meta property="og:description" content="นักวิจัย Google Project Zero แสดงว่าช่องโหว่ CVE-2026-98432 ในระบบ TCP ของ Linux kernel ถูกกระตุ้นได้ผ่านการเชื่อมต่อ TCP ธรรมดา ไม่ต้องใช้ Multipath TCP เซิร์ฟเวอร์ที่คิดว่าปลอดภัยเพราะปิด MPTCP จึงยังเสี่ยง วิธีป้องกันที่ได้ผลจริงคืออัปเดต kernel แล้วรีบูต">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-google-finds-new-way-to-trigger.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-google-finds-new-way-to-trigger.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">19 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Linux</span><span class="tag">Kernel</span><span class="tag">เซิร์ฟเวอร์</span>
+  </div>
+  <h1>Google พบช่องทางใหม่กระตุ้นช่องโหว่ร้ายแรงใน Linux แม้ปิด MPTCP</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>นักวิจัย Google Project Zero แสดงว่าช่องโหว่ CVE-2026-98432 ในระบบ TCP ของ Linux kernel ถูกกระตุ้นได้ผ่านการเชื่อมต่อ TCP ธรรมดา ไม่ต้องใช้ Multipath TCP เซิร์ฟเวอร์ที่คิดว่าปลอดภัยเพราะปิด MPTCP จึงยังเสี่ยง วิธีป้องกันที่ได้ผลจริงคืออัปเดต kernel แล้วรีบูต</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-google-finds-new-way-to-trigger.png" alt="Google พบช่องทางใหม่กระตุ้นช่องโหว่ร้ายแรงใน Linux แม้ปิด MPTCP" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>CVE-2026-98432 เป็นช่องโหว่ใน Linux kernel ส่วนที่ตั้งค่าการเชื่อมต่อ TCP ใหม่ผ่าน IPv4 ได้คะแนนความรุนแรง 9.8 จาก 10 ช่องโหว่นี้มีมาตั้งแต่ kernel เวอร์ชัน 4.4 และมีแพตช์ออกมาตั้งแต่เดือนตุลาคม</p><p>ปัญหาเกิดจากจังหวะเวลา (race) เมื่อ CPU สองคอร์ทำงานกับการเชื่อมต่อเดียวกันพร้อมกัน คอร์หนึ่งอาจอ่านข้อมูลที่อีกคอร์ลบทิ้งไปแล้ว ซึ่งเรียกว่า use-after-free ก่อนหน้านี้ช่องทางหลักที่รู้กันคือผ่านฟีเจอร์ Multipath TCP (MPTCP) โดย Anthropic สาธิตเมื่อ 27 ต.ค. ว่าใช้ช่องโหว่นี้รันคำสั่งระดับ root ได้โดยไม่ต้องล็อกอิน บนเซิร์ฟเวอร์ที่เปิด MPTCP</p><p>ล่าสุด Jann Horn จาก Google Project Zero แสดงว่าการเชื่อมต่อ TCP ธรรมดาเพียงครั้งเดียวก็ทำให้เกิดปัญหาได้ เขาส่งคำขอเชื่อมต่อซ้ำที่ถูกหั่นเป็นชิ้นเล็ก ๆ (IP fragment) ไปยังบริการ SSH ทำให้การ์ดเครือข่ายส่งงานไปให้สองคอร์พร้อมกัน</p><p>อย่างไรก็ตาม การทดสอบนี้ทำในห้องแล็บ บน kernel ที่ดัดแปลงให้ช่วงเวลาเกิดปัญหากว้างขึ้นมาก รายงานไม่ได้อ้างว่าโจมตีได้จริงหรือรันโค้ดได้ และยังไม่มีรายงานการโจมตีจริงด้วยวิธีนี้</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Red Hat ระบุในประกาศที่อัปเดตเมื่อ 5 ธ.ค. ว่าการปิด MPTCP ไม่ใช่การป้องกันที่สมบูรณ์ และ Red Hat Enterprise Linux ยังมีช่องโหว่แม้ปิด MPTCP ไว้เป็นค่าเริ่มต้น ทีมความปลอดภัยของภาษา Go ก็เตือนในเดือนตุลาคมว่าปัญหาไม่ได้จำกัดอยู่แค่ MPTCP</p><p>KernelScan สรุปวิธีเช็กเบื้องต้นว่า kernel ที่เก่ากว่า 4.4, เครื่องที่ใช้ CPU คอร์เดียว หรือเครื่องที่ไม่มีบริการ TCP เปิดรับผ่าน IPv4 จะไม่ได้รับผลกระทบ ส่วนเครื่องอื่นควรถือว่าเสี่ยงและอัปเดต นอกจากนี้ SUSE และ Amazon ให้คะแนนความรุนแรงที่ 8.1 และช่องโหว่นี้ยังไม่อยู่ในรายการ KEV ของ CISA</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>เซิร์ฟเวอร์และเครื่อง Linux ที่ยังไม่อัปเดต kernel และเปิดรับการเชื่อมต่อ TCP ผ่าน IPv4 เช่น SSH หรือเว็บเซิร์ฟเวอร์</li><li>องค์กรที่เคยประเมินว่าปลอดภัยเพราะปิด MPTCP หรือสแกนไม่พบ MPTCP listener</li><li>ผู้ใช้ทั่วไปได้รับผลกระทบน้อย แต่บริการออนไลน์ที่ใช้อยู่อาจรันบน Linux ที่เสี่ยง</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต kernel เป็นเวอร์ชันที่มีแพตช์ เช่น 5.10.272, 5.15.223, 6.1.190, 6.6.159, 6.12.113, 6.18.56 หรือ 7.2.10 ขึ้นไป หรือแพ็กเกจที่แก้แล้วของ Ubuntu, Debian และ Red Hat</li><li>รีบูตเครื่องเข้า kernel ใหม่ทุกครั้ง การติดตั้งแพ็กเกจอย่างเดียวยังไม่พอ</li><li>เครื่องที่เคยถูกจัดว่าปลอดภัยเพราะปิด MPTCP ให้นำกลับมาตรวจเวอร์ชัน kernel ใหม่</li><li>ถ้ายังรีบูตไม่ได้ ใช้กฎ nftables ตามคำแนะนำของ Red Hat เพื่อทิ้งแพ็กเก็ต IPv4 TCP ที่มี IP options เป็นการชั่วคราว แต่วิธีนี้ป้องกันได้ไม่ครบและอาจกระทบการใช้งานบางอย่าง</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Linux kernel</dt><dd>แกนกลางของระบบปฏิบัติการ Linux ที่ควบคุมฮาร์ดแวร์และเครือข่าย</dd><dt>Use-after-free</dt><dd>บั๊กที่โปรแกรมไปใช้หน่วยความจำที่ถูกคืนไปแล้ว อาจเปิดทางให้คนร้ายควบคุมระบบได้</dd><dt>MPTCP</dt><dd>Multipath TCP ฟีเจอร์ที่ให้การเชื่อมต่อเดียวใช้หลายเส้นทางเครือข่ายพร้อมกัน</dd><dt>Race condition</dt><dd>ปัญหาที่เกิดเมื่อสองงานทำพร้อมกันในจังหวะเวลาที่ไม่คาดคิด</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html" rel="noopener" target="_blank">Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://kernelscan.io/blog/tcp-ipv4-options-uaf-cve-2026-98432-am-i-vulnerable" rel="noopener" target="_blank">Linux Kernel TCP IP-Options UAF (CVE-2026-98432): Am I Vulnerable? (KernelScan)</a> <span class="src">kernelscan.io</span></li><li><a href="https://vulners.com/googleprojectzero/GOOGLEPROJECTZERO:4B2E759858EAAB6FEB043A1DBAE6B2FA" rel="noopener" target="_blank">Concurrency in the Linux IP stack using RSS and IP fragmentation (Project Zero, via Vulners)</a> <span class="src">vulners.com</span></li><li><a href="https://computingforgeeks.com/linux-kernel-cve-2026-98432/" rel="noopener" target="_blank">CVE-2026-98432: Check and Patch the Linux Kernel TCP Flaw (ComputingForGeeks)</a> <span class="src">computingforgeeks.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
