@@ -908,5 +908,20 @@
     "status": "awaiting_approval",
     "issue": 182,
     "at": "2026-12-19T12:49:39+00:00"
+  },
+  "2026-12-fbi-exposes-north-korea-linked-fake": {
+    "status": "awaiting_approval",
+    "issue": 183,
+    "at": "2026-12-21T12:49:43+00:00"
+  },
+  "2026-12-your-post-quantum-migration-needs-five": {
+    "status": "awaiting_approval",
+    "issue": 184,
+    "at": "2026-12-21T12:49:44+00:00"
+  },
+  "2026-12-investment-scam-spreads-android-rooting": {
+    "status": "awaiting_approval",
+    "issue": 185,
+    "at": "2026-12-21T12:49:45+00:00"
   }
 }
