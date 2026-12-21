@@ -923,5 +923,20 @@
     "status": "awaiting_approval",
     "issue": 185,
     "at": "2026-12-21T12:49:45+00:00"
+  },
+  "2026-12-attackers-run-malicious-code-in-gemini": {
+    "status": "awaiting_approval",
+    "issue": 186,
+    "at": "2026-12-21T18:49:48+00:00"
+  },
+  "2026-12-nearly-5000-fake-ai-agent-skills-flood": {
+    "status": "awaiting_approval",
+    "issue": 187,
+    "at": "2026-12-21T18:49:49+00:00"
+  },
+  "2026-12-recap-wechat-0-click-microsoft-365": {
+    "status": "awaiting_approval",
+    "issue": 188,
+    "at": "2026-12-21T18:49:50+00:00"
   }
 }
