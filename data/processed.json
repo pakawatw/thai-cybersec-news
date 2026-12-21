@@ -1097,6 +1097,21 @@
       "status": "done",
       "slug": "2026-12-google-finds-new-way-to-trigger",
       "at": "2026-12-19T12:49:08+00:00"
+    },
+    "https://thehackernews.com/2026/12/fbi-exposes-north-korea-linked-fake.html": {
+      "status": "queued",
+      "slug": "2026-12-fbi-exposes-north-korea-linked-fake",
+      "at": "2026-12-21T12:47:34+00:00"
+    },
+    "https://thehackernews.com/2026/12/your-post-quantum-migration-needs-five.html": {
+      "status": "queued",
+      "slug": "2026-12-your-post-quantum-migration-needs-five",
+      "at": "2026-12-21T12:47:34+00:00"
+    },
+    "https://thehackernews.com/2026/12/investment-scam-spreads-android-rooting.html": {
+      "status": "queued",
+      "slug": "2026-12-investment-scam-spreads-android-rooting",
+      "at": "2026-12-21T12:47:34+00:00"
     }
   }
 }
