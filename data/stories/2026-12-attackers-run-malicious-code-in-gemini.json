@@ -1,0 +1,79 @@
+{
+  "title_th": "แค่เปิด Pull Request ก็ขโมยคีย์ได้ Gemini CLI และโปรเจกต์ดังโดนเจาะ",
+  "summary_th": "คนร้ายเปิด Pull Request ปลอมไปยังโปรเจกต์โอเพนซอร์สดังอย่าง Gemini CLI, Supabase และ tRPC แล้วปิดทิ้งภายในไม่กี่นาที แต่ระบบอัตโนมัติของโปรเจกต์ก็รันโค้ดของคนร้ายไปแล้ว ทำให้คีย์ API ของ Gemini CLI รั่วไหลในรูปแบบที่เข้ารหัสไว้",
+  "severity": "high",
+  "tags": [
+    "Supply Chain",
+    "GitHub",
+    "CI/CD",
+    "Open Source"
+  ],
+  "what_happened": [
+    "ช่วงวันที่ 18-19 ธันวาคม 2026 บัญชี GitHub ชื่อ massimotest2028 เปิด Pull Request (คำขอแก้โค้ด) 20 รายการไปยัง 11 โปรเจกต์ แต่ละรายการดูเหมือนการแก้บั๊กธรรมดา แต่แอบเปลี่ยนคำสั่ง build หรือติดตั้งเพียงบรรทัดเดียว แล้วปิดทิ้งเกือบทั้งหมดภายในหนึ่งนาที",
+    "ปัญหาคือระบบอัตโนมัติของโปรเจกต์ เช่น GitHub Actions และระบบ preview ของ Vercel กับ Netlify เริ่มรันโค้ดทันทีที่มี Pull Request เข้ามา โดยไม่ต้องรอให้ใครกดรวมโค้ด นักวิจัยพบว่าโค้ดของคนร้ายได้รันจริงใน 9 จาก 11 โปรเจกต์ เช่น Gemini CLI, Genesis, Supabase, Excalidraw, tRPC, Material UI, Chakra UI, nodejs.org และ Strapi",
+    "กรณีที่ชัดที่สุดคือ Gemini CLI ซึ่ง workflow ทดสอบชุดหนึ่งดึงโค้ดจาก fork มารันพร้อมกับ GEMINI_API_KEY สคริปต์ของคนร้ายจึงเข้ารหัสคีย์นี้แล้วอัปโหลดเป็นไฟล์สาธารณะที่ใครก็ดาวน์โหลดได้ แต่มีแค่คนร้ายที่ถอดรหัสได้ ส่วน Genesis ถูกเก็บชื่อตัวแปรลับ ความยาว token และข้อมูลของ repository ส่วนตัวที่อยู่ข้างกัน",
+    "วันที่ 20 ธันวาคม บัญชีที่สองชื่อ nespresso2020 ใช้วิธีเดียวกันอีก 14 รายการกับ 11 โปรเจกต์ จนถึงตอนนี้ยังไม่มีการยืนยันว่าความลับใดถูกนำไปใช้จริง และยังไม่รู้ว่าใครอยู่เบื้องหลัง"
+  ],
+  "extra_details": [
+    "SafeDep ผู้ค้นพบรายงานว่าคนร้ายปรับ payload ทุกครั้งที่ลอง และใช้กุญแจ RSA ใหม่ในแต่ละครั้ง บาง Pull Request ยังพยายามแก้ไฟล์ตั้งค่าของ AI ช่วยรีวิวโค้ด เช่น CLAUDE.md เพื่อหลอกให้ AI agent รันสคริปต์ ข้อมูลถูกส่งออกผ่าน artifact สาธารณะของ GitHub และบริการ ntfy.sh",
+    "OpenSourceMalware อธิบายว่าระบบ preview ของ Vercel และ Netlify รัน build บนเครื่องของผู้ให้บริการเอง จึงไม่ผ่าน GitHub Actions และเครื่องมือตรวจ workflow มองไม่เห็น payload ที่ส่งไปยัง Supabase พยายามอ่านหน่วยความจำของระบบ build เพื่อหา AWS credentials ชั่วคราว ส่วน nodejs.org ยืนยันว่า preview ของตนมีแต่ค่าที่เปิดเผยอยู่แล้ว จึงไม่มีความลับรั่ว"
+  ],
+  "who_affected": [
+    "เจ้าของโปรเจกต์โอเพนซอร์สที่ให้ CI หรือ preview build รันโค้ดจาก fork โดยอัตโนมัติ",
+    "โปรเจกต์ที่ระบุชื่อ เช่น Gemini CLI, Genesis, Supabase, tRPC, Material UI, Chakra UI, Excalidraw และ Strapi",
+    "ทีมที่ใช้ Vercel หรือ Netlify และยังใช้ค่าตั้งค่าเก่าที่ไม่ต้องอนุมัติ build จาก fork"
+  ],
+  "what_to_do": [
+    "ถ้า CI หรือ preview เคย build Pull Request จาก fork ในวันที่ 18-20 ธ.ค. ให้ถือว่าความลับทุกตัวที่ build นั้นเข้าถึงได้รั่วแล้ว และเปลี่ยนใหม่ทันที",
+    "ค้นหา log การ build ว่ามีไฟล์ capture-secret.cjs, _env_check.cjs, _build_backend.py หรือ site_check.mjs หรือไม่ และลบ artifact กับ cache จากการรันเหล่านั้น",
+    "เปิด Git Fork Protection ใน Vercel และตรวจค่าตั้ง untrusted deploys ใน Netlify ให้ต้องมีคนอนุมัติก่อน build",
+    "อย่าให้งานที่มีความลับรันโค้ดจาก fork ให้ build fork แบบไม่มีความลับ หรือตั้ง environment ที่ต้องมีผู้รีวิวอนุมัติก่อน",
+    "ตั้งการแจ้งเตือนเมื่อเครื่อง build ติดต่อ ntfy.sh หรือ webhook.site",
+    "นักพัฒนาทั่วไป: ระวัง Pull Request ที่แก้คำสั่ง build หรือไฟล์ตั้งค่า AI แม้จะดูเล็กน้อย"
+  ],
+  "glossary": [
+    {
+      "term": "Pull Request",
+      "meaning": "คำขอให้เจ้าของโปรเจกต์รับโค้ดที่เราแก้ไขเข้าไปรวมกับโค้ดหลัก"
+    },
+    {
+      "term": "Fork",
+      "meaning": "สำเนาของโปรเจกต์ที่คนอื่นคัดลอกไปแก้ไขในบัญชีของตัวเอง"
+    },
+    {
+      "term": "CI/CD",
+      "meaning": "ระบบอัตโนมัติที่คอยทดสอบและ build โค้ดทุกครั้งที่มีการเปลี่ยนแปลง"
+    },
+    {
+      "term": "Preview Build",
+      "meaning": "เว็บตัวอย่างที่ระบบสร้างขึ้นอัตโนมัติ ให้ดูผลการแก้ไขก่อนใช้งานจริง"
+    }
+  ],
+  "card_lines": [
+    "แค่เปิด Pull Request",
+    "ก็ขโมยคีย์ได้",
+    "Gemini CLI โดนเจาะ"
+  ],
+  "fb_caption": "😱 ไม่ต้องรวมโค้ดก็โดนเจาะได้! คนร้ายเปิด Pull Request ปลอมแล้วปิดทิ้งในไม่กี่นาที แต่ระบบอัตโนมัติรันโค้ดไปแล้ว\n\n🔑 คีย์ API ของ Gemini CLI ถูกเข้ารหัสส่งออกไปเป็นไฟล์สาธารณะ\n🏗️ โค้ดได้รันใน 9 จาก 11 โปรเจกต์ เช่น Supabase, tRPC, Material UI\n✅ ทีมพัฒนาควรเปลี่ยนความลับ และตั้งให้ build จาก fork ต้องมีคนอนุมัติก่อน",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "GitHub",
+    "SupplyChainAttack",
+    "OpenSource"
+  ],
+  "references": [
+    {
+      "title": "Fork Pull Requests Stole Gemini CLI's API Key and Ran Code in Supabase, MUI and Six More (SafeDep)",
+      "url": "https://safedep.io/blog/fork-pull-request-secret-theft-gemini-cli-supabase"
+    },
+    {
+      "title": "Vercel and Netlify Preview Builds Ran Attacker Code Without a Merge (OpenSourceMalware)",
+      "url": "https://opensourcemalware.com/blog/github-attack-google-supabase"
+    }
+  ],
+  "slug": "2026-12-attackers-run-malicious-code-in-gemini",
+  "source_url": "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html",
+  "source_title": "Attackers Run Malicious Code in Gemini CLI and Other Builds via Unmerged Pull Requests",
+  "published": "2026-12-21T12:21:36+00:00",
+  "created": "2026-12-21T18:49:15+00:00"
+}

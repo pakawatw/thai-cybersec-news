@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สรุปข่าวไซเบอร์ประจำสัปดาห์: WeChat โดนเจาะแบบไม่ต้องคลิก บั๊ก Oracle อายุ 24 ปี | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="สรุปข่าวเด่นรอบสัปดาห์ ทั้งช่องโหว่ Oracle Database ที่ซ่อนอยู่ 24 ปี การเจาะ WeChat บน Android ผ่านคำขอเป็นเพื่อน ช่องโหว่ Microsoft 365 ที่ให้ปลอมอีเมลแบรนด์ดังได้ 1Password ถูกเจาะผ่านการสัมภาษณ์งานปลอม และ Redis ถูกบุกระบบ build">
+<meta property="og:type" content="article">
+<meta property="og:title" content="สรุปข่าวไซเบอร์ประจำสัปดาห์: WeChat โดนเจาะแบบไม่ต้องคลิก บั๊ก Oracle อายุ 24 ปี">
+<meta property="og:description" content="สรุปข่าวเด่นรอบสัปดาห์ ทั้งช่องโหว่ Oracle Database ที่ซ่อนอยู่ 24 ปี การเจาะ WeChat บน Android ผ่านคำขอเป็นเพื่อน ช่องโหว่ Microsoft 365 ที่ให้ปลอมอีเมลแบรนด์ดังได้ 1Password ถูกเจาะผ่านการสัมภาษณ์งานปลอม และ Redis ถูกบุกระบบ build">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-recap-wechat-0-click-microsoft-365.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-recap-wechat-0-click-microsoft-365.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">21 ธ.ค. 2569</span>
+    <span class="tag">สรุปข่าว</span><span class="tag">ช่องโหว่</span><span class="tag">Spyware</span><span class="tag">อีเมลปลอม</span>
+  </div>
+  <h1>สรุปข่าวไซเบอร์ประจำสัปดาห์: WeChat โดนเจาะแบบไม่ต้องคลิก บั๊ก Oracle อายุ 24 ปี</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>สรุปข่าวเด่นรอบสัปดาห์ ทั้งช่องโหว่ Oracle Database ที่ซ่อนอยู่ 24 ปี การเจาะ WeChat บน Android ผ่านคำขอเป็นเพื่อน ช่องโหว่ Microsoft 365 ที่ให้ปลอมอีเมลแบรนด์ดังได้ 1Password ถูกเจาะผ่านการสัมภาษณ์งานปลอม และ Redis ถูกบุกระบบ build</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-recap-wechat-0-click-microsoft-365.png" alt="สรุปข่าวไซเบอร์ประจำสัปดาห์: WeChat โดนเจาะแบบไม่ต้องคลิก บั๊ก Oracle อายุ 24 ปี" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Microsoft แก้ช่องโหว่ใน Microsoft 365 ที่ถูกใช้ในแคมเปญชื่อ SoftSeal (ตั้งชื่อโดย Guardio) นานหลายเดือน คนร้ายหลอกให้ Microsoft ส่งต่ออีเมลที่อ้างว่ามาจากโดเมนที่ตนไม่ได้เป็นเจ้าของ จึงปลอมเป็นแบรนด์กว่า 100 แบรนด์ เช่น GitHub, Cisco และ Hilton และหลุดผ่านการตรวจสอบอีเมลเข้ากล่องจดหมายได้</p><p>Oracle แก้ช่องโหว่ร้ายแรง CVE-2026-127507 หรือ Oracle24Shell ที่มีมาตั้งแต่ Oracle Database 9.2.0.1 ปี 2002 คนร้ายรันคำสั่งจากระยะไกลได้โดยไม่ต้องมีชื่อผู้ใช้หรือรหัสผ่าน มีการตรวจพบการสแกนหาช่องโหว่นี้จากกว่า 51 IP แต่ยังไม่มีรายงานการเจาะสำเร็จ</p><p>Citizen Lab เปิดเผยชุดโจมตี BADFRIEND ที่เชื่อมโยงกับบริษัทสปายแวร์อิสราเอล Candiru เจาะแอป WeChat และ Weixin บน Android ผ่านคำขอเป็นเพื่อน โดยเหยื่อแค่เปิดแอปเท่านั้น ช่องโหว่ถูกแก้แล้ว Citizen Lab ยังมองว่าโค้ดบางส่วนอาจใช้ AI ช่วยเขียน</p><p>ข่าวอื่น ๆ: 1Password ยืนยันว่าการเจาะระบบเมื่อเดือนพฤศจิกายนเริ่มจากนักพัฒนาถูกหลอกให้ทำโจทย์เขียนโค้ดในการสัมภาษณ์งานปลอม จนถูกขโมย token ของ GitHub, Cisco เปิดเผยช่องโหว่ CVE-2026-131524 (CVSS 10.0) ใน ASA และ FTD ที่ถูกโจมตีจริง, ตัวติดตั้ง Mailbird Next 4.38.2 บน Windows บางชุดมีมัลแวร์ปนมา และ Redis ถูกบุกระบบ build จนต้องเปลี่ยนกุญแจเซ็นแพ็กเกจ</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>BleepingComputer รายงานว่า Oracle24Shell อยู่ในส่วน Oracle XML DB (XDB) ที่รับคำขอ HTTP และ WebDAV มีคะแนน CVSS 9.8 เกิดจาก HTTP Authorization header ที่ผิดรูปแบบ เปิดถึงได้ทางพอร์ต TCP 8080 และ 1521 แพตช์คือเวอร์ชัน 19.33 หรือ 23.26.4 ขึ้นไป หรือแพตช์เดือนธันวาคม 2026 สำหรับสาย 21.x</p><p>The Record รายงานว่า Citizen Lab แจ้ง Tencent ตั้งแต่ต้นเดือนตุลาคม และ WeChat ออกแพตช์หลังจากนั้นไม่นาน ชุดโจมตีใช้ช่องโหว่ 6 ขั้นทั้งในเซิร์ฟเวอร์และแอป โฆษกของ Tencent บอกว่า &#34;ผลกระทบจำกัด และแก้ไขครบถ้วนแล้ว&#34;</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ใช้ Oracle Database โดยเฉพาะที่เปิดพอร์ต 1521 หรือ 8080 ออกอินเทอร์เน็ต</li><li>ผู้ใช้ WeChat บน Android ที่ยังไม่ได้อัปเดตแอป</li><li>องค์กรที่ใช้ Cisco ASA หรือ FTD และผู้ใช้ Mailbird บน Windows</li><li>ผู้ใช้อีเมลทั่วไปที่อาจได้รับอีเมลปลอมแอบอ้างแบรนด์ดัง</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต Oracle Database เป็น 19.33 หรือ 23.26.4 ขึ้นไป และจำกัดการเข้าถึงพอร์ต 1521 เฉพาะเครื่องที่เชื่อถือได้ ปิด XDB HTTP ถ้าไม่ได้ใช้</li><li>อัปเดต Cisco ASA/FTD เป็นเวอร์ชันที่แก้ไขแล้วโดยเร็ว เพราะช่องโหว่ถูกโจมตีจริง</li><li>ผู้ใช้ Mailbird บน Windows ให้อัปเดตเป็น 4.39.1 ซึ่งจะตรวจและลบมัลแวร์ให้</li><li>ผู้ใช้ทั่วไป: อัปเดตแอป WeChat และระวังอีเมลที่อ้างว่ามาจากแบรนด์ดัง แม้จะดูน่าเชื่อถือ</li><li>นักพัฒนา: อย่ารันโค้ดจากการสัมภาษณ์งานบนเครื่องที่เชื่อมต่อกับระบบของบริษัท</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Zero-click</dt><dd>การโจมตีที่เหยื่อไม่ต้องกดหรือเปิดอะไรเลยก็โดนเจาะได้</dd><dt>Spyware</dt><dd>โปรแกรมสอดแนมที่แอบเก็บข้อมูลจากโทรศัพท์หรือคอมพิวเตอร์ของเหยื่อ</dd><dt>Email Spoofing</dt><dd>การปลอมอีเมลให้ดูเหมือนส่งมาจากบริษัทหรือคนที่เราไว้ใจ</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html" rel="noopener" target="_blank">⚡ Recap: WeChat 0-Click, Microsoft 365 Spoofing, Redis Hack, AI Passcode Guessing and More</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://bleepingcomputer.com/news/security/24-year-old-oracle24shell-database-flaw-lets-remote-hackers-run-commands" rel="noopener" target="_blank">24-year-old Oracle24Shell database flaw lets remote hackers run commands (BleepingComputer)</a> <span class="src">bleepingcomputer.com</span></li><li><a href="https://therecord.media/spyware-maker-candiru-developed-zero-click-exploit-targeting-wechat" rel="noopener" target="_blank">Spyware maker Candiru developed zero-click exploit targeting WeChat (The Record)</a> <span class="src">therecord.media</span></li><li><a href="https://csa.gov.sg/alerts-and-advisories/alerts/al-2026-183" rel="noopener" target="_blank">Critical Vulnerability in Oracle Database Server (Oracle24Shell) (CSA Singapore)</a> <span class="src">csa.gov.sg</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

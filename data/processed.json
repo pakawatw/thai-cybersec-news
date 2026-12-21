@@ -1114,19 +1114,19 @@
       "at": "2026-12-21T12:49:13+00:00"
     },
     "https://thehackernews.com/2026/12/attackers-run-malicious-code-in-gemini.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-attackers-run-malicious-code-in-gemini",
-      "at": "2026-12-21T14:54:35+00:00"
+      "at": "2026-12-21T18:49:15+00:00"
     },
     "https://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-nearly-5000-fake-ai-agent-skills-flood",
-      "at": "2026-12-21T14:54:36+00:00"
+      "at": "2026-12-21T18:49:15+00:00"
     },
     "https://thehackernews.com/2026/12/recap-wechat-0-click-microsoft-365.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-recap-wechat-0-click-microsoft-365",
-      "at": "2026-12-21T18:47:05+00:00"
+      "at": "2026-12-21T18:49:15+00:00"
     }
   }
 }
