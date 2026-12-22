@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apple ออก iOS 27.3.1 อุดช่องโหว่ iPhone ที่อาจถูกใช้โจมตีแล้ว | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Apple ออกอัปเดตแก้ช่องโหว่ในระบบสำรองข้อมูลของ iPhone ซึ่งอาจถูกใช้โจมตีบุคคลเป้าหมายไปแล้ว รอบนี้ยังแก้ปัญหา IP รั่วทั้งที่เปิด Private Relay และจุดอ่อนที่เปิดทางให้ดักข้อมูลในเครือข่าย ผู้ใช้ควรอัปเดตทันที">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Apple ออก iOS 27.3.1 อุดช่องโหว่ iPhone ที่อาจถูกใช้โจมตีแล้ว">
+<meta property="og:description" content="Apple ออกอัปเดตแก้ช่องโหว่ในระบบสำรองข้อมูลของ iPhone ซึ่งอาจถูกใช้โจมตีบุคคลเป้าหมายไปแล้ว รอบนี้ยังแก้ปัญหา IP รั่วทั้งที่เปิด Private Relay และจุดอ่อนที่เปิดทางให้ดักข้อมูลในเครือข่าย ผู้ใช้ควรอัปเดตทันที">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-apple-patches-iphone-zero-day.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-apple-patches-iphone-zero-day.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">22 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Zero-day</span><span class="tag">Apple</span><span class="tag">iPhone</span>
+  </div>
+  <h1>Apple ออก iOS 27.3.1 อุดช่องโหว่ iPhone ที่อาจถูกใช้โจมตีแล้ว</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Apple ออกอัปเดตแก้ช่องโหว่ในระบบสำรองข้อมูลของ iPhone ซึ่งอาจถูกใช้โจมตีบุคคลเป้าหมายไปแล้ว รอบนี้ยังแก้ปัญหา IP รั่วทั้งที่เปิด Private Relay และจุดอ่อนที่เปิดทางให้ดักข้อมูลในเครือข่าย ผู้ใช้ควรอัปเดตทันที</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-apple-patches-iphone-zero-day.png" alt="Apple ออก iOS 27.3.1 อุดช่องโหว่ iPhone ที่อาจถูกใช้โจมตีแล้ว" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>เมื่อวันที่ 21 ธันวาคม Apple ปล่อย iOS 27.3.1 และ iPadOS 27.3.1 เพื่อแก้ช่องโหว่ CVE-2026-145459 ใน MobileBackup ซึ่งเป็นส่วนที่ดูแลการสำรองข้อมูล หากระบบประมวลผลไฟล์ฐานข้อมูล SQLite ที่คนร้ายดัดแปลงมา คนร้ายอาจสั่งรันโค้ดบนเครื่องได้</p><p>Apple บอกว่าได้รับรายงานว่าช่องโหว่นี้อาจถูกใช้ในการโจมตีที่ซับซ้อนมาก โดยเจาะจงเป้าหมายเป็นรายบุคคล และเกิดกับ iOS รุ่นก่อน 27.3 แต่ไม่ได้เปิดเผยว่าใครเป็นผู้โจมตีหรือใครตกเป็นเป้า</p><p>ผู้รายงานช่องโหว่คือ Maddie Stone จาก OpenAI และ Bill Marczak จาก Citizen Lab ซึ่งเป็นทีมที่ติดตามเรื่องสปายแวร์มานาน The Hacker News จึงมองว่าอาจเกี่ยวข้องกับสปายแวร์รับจ้าง แต่ Apple ยังไม่ได้ยืนยันเรื่องนี้</p><p>อัปเดตนี้ยังแก้อีก 2 จุด คือ CVE-2026-145443 ที่ทำให้เว็บไซต์อาจรู้ IP จริงของผู้ใช้แม้เปิด Private Relay และ CVE-2026-114015 ที่อาจทำให้คนร้ายซึ่งคุมเครือข่ายอยู่ดักข้อมูลได้</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>เอกสารของ Apple ระบุว่า iOS 27.3.1 ใช้ได้กับ iPhone 11 ขึ้นไป และ iPad อีกหลายรุ่น ส่วนวิธีแก้ช่องโหว่ MobileBackup คือจำกัดโฟลเดอร์ที่ระบบยอมให้ประมวลผลไฟล์ SQLite ระหว่างสำรองข้อมูล</p><p>MacRumors รายงานว่าปัญหา IP รั่วเคยแก้ไปแล้วใน iOS 26.6.1 แต่กลับมาอีกใน iOS 27.3 และอัปเดตรอบนี้ยังไม่ได้แก้ช่องโหว่อีกตัวชื่อ hotd0g ที่ถูกเปิดเผยเมื่อสัปดาห์ก่อน</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ใช้ iPhone และ iPad ที่ยังไม่ได้อัปเดต โดย Apple ออกตัวแก้ให้ iOS 18 และ iPadOS 17, 18 และ 26 ด้วย</li><li>ผู้ใช้ Mac, Apple Watch, Apple TV, Vision Pro และ HomePod ซึ่งมีอัปเดตออกมาพร้อมกัน</li><li>คนที่เสี่ยงถูกสอดแนม เช่น นักข่าว นักเคลื่อนไหว และนักการเมือง ควรรีบเป็นพิเศษ</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ไปที่ การตั้งค่า &gt; ทั่วไป &gt; รายการอัปเดตซอฟต์แวร์ แล้วติดตั้ง iOS 27.3.1 หรือรุ่นล่าสุดที่เครื่องรองรับ</li><li>เปิดการอัปเดตอัตโนมัติ และอัปเดต Mac, Apple Watch และอุปกรณ์ Apple อื่นๆ ด้วย</li><li>อย่ากู้คืนเครื่องจากไฟล์สำรองข้อมูลที่ไม่รู้ที่มา</li><li>ผู้ที่เสี่ยงถูกสอดแนมควรพิจารณาเปิด Lockdown Mode</li><li>องค์กรควรตรวจว่าเครื่องของพนักงานอัปเดตครบ และเร่งเครื่องของผู้บริหารหรือผู้ที่ดูแลข้อมูลสำคัญก่อน</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Zero-day</dt><dd>ช่องโหว่ที่ถูกใช้โจมตีก่อนที่ผู้ผลิตจะออกตัวแก้</dd><dt>SQLite</dt><dd>รูปแบบไฟล์ฐานข้อมูลขนาดเล็กที่แอปในมือถือนิยมใช้</dd><dt>Private Relay</dt><dd>บริการของ Apple ที่ช่วยซ่อน IP ของผู้ใช้เวลาเปิดเว็บด้วย Safari</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/apple-patches-iphone-zero-day.html" rel="noopener" target="_blank">Apple Patches iPhone Zero-Day Vulnerability Suspected of Exploitation in Targeted Attacks</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://support.apple.com/en-us/150281" rel="noopener" target="_blank">Apple: About the security content of iOS 27.3.1 and iPadOS 27.3.1</a> <span class="src">support.apple.com</span></li><li><a href="https://www.macrumors.com/2026/12/21/ios-27-3-1-vulnerability-fix/" rel="noopener" target="_blank">MacRumors: Update Now: iOS 27.3.1 Fixes Flaw Possibly Used in Attacks</a> <span class="src">macrumors.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
