@@ -1184,19 +1184,19 @@
       "at": "2026-12-22T12:49:40+00:00"
     },
     "https://thehackernews.com/2026/12/hackers-abuse-pymilvus-release-pipeline.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-hackers-abuse-pymilvus-release-pipeline",
-      "at": "2026-12-22T18:47:44+00:00"
+      "at": "2026-12-22T18:49:27+00:00"
     },
     "https://thehackernews.com/2026/12/new-demon-cookies-phishing-kit-enables.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-new-demon-cookies-phishing-kit-enables",
-      "at": "2026-12-22T18:47:44+00:00"
+      "at": "2026-12-22T18:49:27+00:00"
     },
     "https://thehackernews.com/2026/12/hacker-breaches-w3c-via-critical-html.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-hacker-breaches-w3c-via-critical-html",
-      "at": "2026-12-22T18:47:44+00:00"
+      "at": "2026-12-22T18:49:27+00:00"
     }
   }
 }
