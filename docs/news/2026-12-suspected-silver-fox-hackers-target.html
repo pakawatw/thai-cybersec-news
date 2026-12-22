@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silver Fox ส่งใบสั่งซื้อปลอมทาง Telegram ฝังมัลแวร์ ValleyRAT | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Kaspersky พบการโจมตีองค์กรในเบลารุสด้วยไฟล์ ZIP ที่ส่งผ่าน Telegram อ้างว่าเป็นใบสั่งซื้อด่วน ถ้าเปิดไฟล์ข้างใน เครื่องจะติดมัลแวร์ ValleyRAT ที่ให้คนร้ายควบคุมเครื่องจากระยะไกลได้ คาดว่าเป็นฝีมือกลุ่ม Silver Fox ซึ่งเดิมเน้นโจมตีในเอเชียและรัสเซีย">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Silver Fox ส่งใบสั่งซื้อปลอมทาง Telegram ฝังมัลแวร์ ValleyRAT">
+<meta property="og:description" content="Kaspersky พบการโจมตีองค์กรในเบลารุสด้วยไฟล์ ZIP ที่ส่งผ่าน Telegram อ้างว่าเป็นใบสั่งซื้อด่วน ถ้าเปิดไฟล์ข้างใน เครื่องจะติดมัลแวร์ ValleyRAT ที่ให้คนร้ายควบคุมเครื่องจากระยะไกลได้ คาดว่าเป็นฝีมือกลุ่ม Silver Fox ซึ่งเดิมเน้นโจมตีในเอเชียและรัสเซีย">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-suspected-silver-fox-hackers-target.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-suspected-silver-fox-hackers-target.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">22 ธ.ค. 2569</span>
+    <span class="tag">มัลแวร์</span><span class="tag">Phishing</span><span class="tag">Telegram</span>
+  </div>
+  <h1>Silver Fox ส่งใบสั่งซื้อปลอมทาง Telegram ฝังมัลแวร์ ValleyRAT</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Kaspersky พบการโจมตีองค์กรในเบลารุสด้วยไฟล์ ZIP ที่ส่งผ่าน Telegram อ้างว่าเป็นใบสั่งซื้อด่วน ถ้าเปิดไฟล์ข้างใน เครื่องจะติดมัลแวร์ ValleyRAT ที่ให้คนร้ายควบคุมเครื่องจากระยะไกลได้ คาดว่าเป็นฝีมือกลุ่ม Silver Fox ซึ่งเดิมเน้นโจมตีในเอเชียและรัสเซีย</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-suspected-silver-fox-hackers-target.png" alt="Silver Fox ส่งใบสั่งซื้อปลอมทาง Telegram ฝังมัลแวร์ ValleyRAT" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Kaspersky บริษัทความปลอดภัยจากรัสเซีย พบการโจมตีนี้ในเดือนตุลาคม 2026 เหยื่อได้รับข้อความทาง Telegram พร้อมไฟล์ ZIP ที่อ้างเรื่องใบสั่งซื้อ ข้างในเป็นไฟล์ทางลัดของ Windows (LNK) ที่ซ่อนคำสั่งอันตรายไว้</p><p>พอกดเปิด ไฟล์จะสั่ง PowerShell ให้ดาวน์โหลดไฟล์อีกชุดจากเซิร์ฟเวอร์ของคนร้าย จากนั้นใช้โปรแกรมของจริงสองตัว คือ chgport.exe และ vmtoolsd.exe เป็นตัวเปิดไฟล์อันตรายที่วางไว้ข้าง ๆ วิธีนี้ช่วยให้มัลแวร์ดูกลมกลืนกับโปรแกรมปกติ และยังตั้งค่าให้ทำงานใหม่ทุกครั้งที่เปิดเครื่อง</p><p>ปลายทางคือ ValleyRAT หรือ Winos 4.0 มัลแวร์ที่ให้คนร้ายเก็บข้อมูล สั่งรันคำสั่ง แคปหน้าจอ โหลดโมดูลเพิ่ม และลบข้อมูลของ Telegram, QQ และเบราว์เซอร์ได้</p><p>ในอีกเหตุการณ์หนึ่ง Unit 42 ของ Palo Alto Networks พบการบุกรุกหลายเครื่องเมื่อวันที่ 8-9 ธันวาคม 2026 โดยใช้ไฟล์ ISO ที่ส่งผ่านแอปแชตบนเว็บ และประเมินด้วยความมั่นใจระดับปานกลางถึงสูงว่าปลายทางเป็น ValleyRAT เช่นกัน</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>รายงานต้นฉบับของ Kaspersky ระบุว่าไฟล์ ZIP ตั้งชื่อเป็นภาษารัสเซีย แปลว่า “ใบสั่งซื้อด่วน” และมัลแวร์มีความสามารถเพิ่มเติม เช่น ล้างบันทึกเหตุการณ์ของ Windows เก็บข้อมูลเข้าระบบของ QQ และ TIM และเลี่ยงหน้าต่างขอสิทธิ์ผู้ดูแล (UAC)</p><p>Kaspersky เชื่อมโยงกับ Silver Fox ด้วยความมั่นใจระดับปานกลางเท่านั้น เพราะ ValleyRAT มีหลายกลุ่มใช้ และยังต้องติดตามต่อว่ากลุ่มนี้ขยายเป้าหมายไปยุโรปตะวันออกจริงหรือไม่ บริษัทไม่พบว่ามัลแวร์ถูกปรับแต่งเพื่อเบลารุสโดยเฉพาะ จึงน่าจะเป็นการใช้เครื่องมือสำเร็จรูปแล้วเปลี่ยนแค่วิธีส่ง</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรในเบลารุส ซึ่งเป็นที่ตั้งของเหยื่อที่พบ</li><li>เครื่องในจีนที่พบขั้นตอนติดเชื้อคล้ายกัน แต่ไม่พบการหลอกผ่าน Telegram</li><li>ผู้ใช้ Windows ที่รับไฟล์งานผ่านแอปแชต โดยเฉพาะฝ่ายจัดซื้อ ฝ่ายขาย และบัญชี ควรระวังกลลวงแบบเดียวกัน</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อย่าเปิดไฟล์ ZIP หรือ ISO ที่ไม่ได้คาดไว้ แม้จะอ้างว่าเป็นงานด่วน ให้โทรเช็กกับผู้ส่งผ่านเบอร์ที่รู้จักก่อน</li><li>ถ้าแตกไฟล์แล้วเจอไฟล์ทางลัด (Shortcut) แทนเอกสาร ให้หยุดและลบทิ้ง</li><li>ถ้าเผลอเปิดไปแล้ว ให้ตัดเน็ตและแจ้งฝ่ายไอทีทันที แล้วเปลี่ยนรหัสผ่านจากเครื่องอื่น</li><li>องค์กรควรบล็อกหรือแจ้งเตือนไฟล์ LNK ที่มากับไฟล์บีบอัด และเฝ้าดู PowerShell ที่ดาวน์โหลดไฟล์จากภายนอก</li><li>ทีมความปลอดภัยควรตรวจหา rundll32.exe ที่ทำงานโดยไม่มีพารามิเตอร์ และค่า autorun ที่ชี้ไปยัง chgport.exe พร้อมเทียบ IOC จากรายงานของ Kaspersky</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>RAT</dt><dd>มัลแวร์ที่ให้คนร้ายควบคุมเครื่องของเราจากระยะไกล</dd><dt>LNK</dt><dd>ไฟล์ทางลัดของ Windows ซึ่งซ่อนคำสั่งให้เครื่องทำงานได้</dd><dt>DLL sideloading</dt><dd>การวางไฟล์อันตรายไว้ข้างโปรแกรมของจริง เพื่อให้โปรแกรมนั้นเปิดมัลแวร์ให้</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/suspected-silver-fox-hackers-target.html" rel="noopener" target="_blank">Suspected Silver Fox Hackers Target Belarus With ValleyRAT in Telegram Phishing Attacks</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://securelist.com/tr/valleyrat-targets-belarus/122281/" rel="noopener" target="_blank">Securelist (Kaspersky): Is Silver Fox expanding its reach? ValleyRAT detected in Belarus</a> <span class="src">securelist.com</span></li><li><a href="https://www.kaspersky.com/about/press-releases/silver-fox-expands-attack-geography-with-new-campaign" rel="noopener" target="_blank">Kaspersky: Silver Fox expands attack geography with new campaign</a> <span class="src">kaspersky.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

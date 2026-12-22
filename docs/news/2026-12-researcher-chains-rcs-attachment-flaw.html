@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ช่องโหว่ Google Messages รันโค้ดได้โดยเจ้าของเครื่องไม่ต้องกดอะไร | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="นักวิจัยสาธิตการโจมตีแอป Google Messages บน Android ผ่านข้อความ RCS ที่รันโค้ดในแอปได้โดยเหยื่อไม่ต้องแตะหรือเปิดอะไรเลย Google แก้จุดสำคัญในแอปเวอร์ชันใหม่แล้ว และรายงานไม่ได้ระบุว่ามีการใช้โจมตีจริง ผู้ใช้ควรอัปเดตแอปผ่าน Play Store">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ช่องโหว่ Google Messages รันโค้ดได้โดยเจ้าของเครื่องไม่ต้องกดอะไร">
+<meta property="og:description" content="นักวิจัยสาธิตการโจมตีแอป Google Messages บน Android ผ่านข้อความ RCS ที่รันโค้ดในแอปได้โดยเหยื่อไม่ต้องแตะหรือเปิดอะไรเลย Google แก้จุดสำคัญในแอปเวอร์ชันใหม่แล้ว และรายงานไม่ได้ระบุว่ามีการใช้โจมตีจริง ผู้ใช้ควรอัปเดตแอปผ่าน Play Store">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-researcher-chains-rcs-attachment-flaw.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-researcher-chains-rcs-attachment-flaw.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">22 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Android</span><span class="tag">Zero-click</span>
+  </div>
+  <h1>ช่องโหว่ Google Messages รันโค้ดได้โดยเจ้าของเครื่องไม่ต้องกดอะไร</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>นักวิจัยสาธิตการโจมตีแอป Google Messages บน Android ผ่านข้อความ RCS ที่รันโค้ดในแอปได้โดยเหยื่อไม่ต้องแตะหรือเปิดอะไรเลย Google แก้จุดสำคัญในแอปเวอร์ชันใหม่แล้ว และรายงานไม่ได้ระบุว่ามีการใช้โจมตีจริง ผู้ใช้ควรอัปเดตแอปผ่าน Play Store</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-researcher-chains-rcs-attachment-flaw.png" alt="ช่องโหว่ Google Messages รันโค้ดได้โดยเจ้าของเครื่องไม่ต้องกดอะไร" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Gabriele Digregorio นักวิจัยความปลอดภัย เผยวิธีโจมตีแอป Google Messages ผ่าน RCS ซึ่งเป็นระบบส่งข้อความที่ใช้แทน SMS จุดเริ่มต้นคือแอปดาวน์โหลดไฟล์แนบ RCS เองโดยอัตโนมัติ และเคยบันทึกไฟล์ตามชื่อที่ผู้ส่งตั้งมาโดยไม่ตรวจให้ดี</p><p>คนร้ายจึงตั้งชื่อไฟล์แบบพิเศษให้ไฟล์ไปตกนอกโฟลเดอร์ที่ควรอยู่ แล้วปลอมไฟล์ตั้งค่าของระบบกรองสแปมในแอป เมื่อแอปเริ่มทำงานใหม่ และมีข้อความธรรมดาจากเบอร์ที่ไม่ได้บันทึกไว้ส่งเข้ามา ระบบกรองสแปมจะโหลดโค้ดของคนร้ายแทนของจริง</p><p>ไฟล์ที่ฝังไว้ยังอยู่แม้แอปจะแครช จึงทำตัวเหมือนประตูหลังจนกว่าจะล้างข้อมูลแอป อย่างไรก็ตาม วิธีนี้ไม่ได้สำเร็จทุกครั้ง และผู้โจมตีต้องมีบัญชี RCS ที่ใช้งานได้</p><p>นักวิจัยแจ้ง Google เมื่อวันที่ 2 กันยายน 2026 และได้เงินรางวัล 5,000 ดอลลาร์ในเดือนพฤศจิกายน เขาระบุว่าช่องโหว่ชื่อไฟล์ถูกแก้ในแอปบิลด์ 328483063 ส่วนการปฏิเสธไฟล์รูปแบบที่ถูกใช้โจมตีเริ่มในบิลด์ 329290063</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>บทความของนักวิจัยระบุว่าทดสอบครบทั้งขั้นตอนบน Pixel 9 Pro XL ที่ใช้ Android 17 กับ Google Messages บิลด์ 322065063 เท่านั้น จึงยังไม่ได้พิสูจน์ว่าใช้ได้ทันทีกับทุกรุ่น และเขาไม่ได้เผยแพร่โค้ดสาธิตต่อสาธารณะ</p><p>เขายังบอกว่าจุดอ่อนบางส่วน เช่น บั๊กหน่วยความจำ ยังไม่ได้แก้ในเวอร์ชันปัจจุบัน แต่เส้นทางโจมตีที่สาธิตถูกปิดแล้วเพราะช่องโหว่ต้นทางถูกแก้ ลำดับการแก้ไขนี้เป็นการวิเคราะห์ของเขาเองจากแอป 47 เวอร์ชัน โดยมี AI ช่วย ไม่ใช่ประกาศจาก Google และยังไม่มีหมายเลข CVE</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ใช้ Android ที่ใช้แอป Google Messages เวอร์ชันเก่าและเปิดใช้ RCS</li><li>ผู้ที่ปิดการอัปเดตแอปอัตโนมัติ เพราะตัวแก้มากับแอป ไม่ได้มากับอัปเดตระบบ Android</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>เปิด Play Store ค้นหา Google Messages แล้วกดอัปเดตให้เป็นเวอร์ชันล่าสุด</li><li>เปิดการอัปเดตแอปอัตโนมัติไว้</li><li>ถ้ายังอัปเดตไม่ได้ ลองปิด RCS chats หรือปิดการดาวน์โหลดไฟล์อัตโนมัติในการตั้งค่าของแอปไว้ก่อน เพื่อลดความเสี่ยง</li><li>องค์กรที่ดูแลมือถือพนักงานควรใช้ระบบ MDM ตรวจเวอร์ชันแอปและบังคับอัปเดต</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>RCS</dt><dd>ระบบส่งข้อความรุ่นใหม่ที่ใช้แทน SMS ส่งรูปและไฟล์ได้</dd><dt>Zero-click</dt><dd>การโจมตีที่เหยื่อไม่ต้องกดหรือเปิดอะไรเลย</dd><dt>Path traversal</dt><dd>ช่องโหว่ที่ใช้ชื่อไฟล์พิเศษหลอกให้ระบบวางไฟล์ผิดโฟลเดอร์</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/researcher-chains-rcs-attachment-flaw.html" rel="noopener" target="_blank">Researcher Chains RCS Attachment Flaw to Zero-Click Code Execution in Google Messages</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://towerofhanoi.it/writeups/google-messages-rcs-rce/" rel="noopener" target="_blank">Tower of Hanoi: From RCS Path Traversal to Zero-Click RCE in Google Messages</a> <span class="src">towerofhanoi.it</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
