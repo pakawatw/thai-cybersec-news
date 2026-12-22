@@ -1164,24 +1164,24 @@
       "at": "2026-12-22T06:48:55+00:00"
     },
     "https://thehackernews.com/2026/12/us-unseals-shinyhunters-indictment-over.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-us-unseals-shinyhunters-indictment-over",
-      "at": "2026-12-22T11:20:43+00:00"
+      "at": "2026-12-22T12:49:40+00:00"
     },
     "https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-openwrt-patches-13-year-old-router-web",
-      "at": "2026-12-22T11:20:43+00:00"
+      "at": "2026-12-22T12:49:40+00:00"
     },
     "https://thehackernews.com/2026/12/tophants-mopmonk-security-llm-lifts.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-tophants-mopmonk-security-llm-lifts",
-      "at": "2026-12-22T12:47:29+00:00"
+      "at": "2026-12-22T12:49:40+00:00"
     },
     "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-anthropic-and-openai-launch-new-ai",
-      "at": "2026-12-22T12:47:30+00:00"
+      "at": "2026-12-22T12:49:40+00:00"
     }
   }
 }

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenWrt อุดช่องโหว่ 13 ปี ที่เปิดทางยึดเราเตอร์ได้โดยไม่ต้องล็อกอิน | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="OpenWrt ระบบปฏิบัติการสำหรับเราเตอร์ ออกรุ่น 25.12.7 แก้ช่องโหว่ร้ายแรงระดับ 9.8 เต็ม 10 คนที่เข้าถึงหน้าเว็บตั้งค่าเราเตอร์ได้ อาจยึดเครื่องได้ทั้งหมดโดยไม่ต้องรู้รหัสผ่าน ผู้ใช้ควรอัปเดตโดยเร็ว">
+<meta property="og:type" content="article">
+<meta property="og:title" content="OpenWrt อุดช่องโหว่ 13 ปี ที่เปิดทางยึดเราเตอร์ได้โดยไม่ต้องล็อกอิน">
+<meta property="og:description" content="OpenWrt ระบบปฏิบัติการสำหรับเราเตอร์ ออกรุ่น 25.12.7 แก้ช่องโหว่ร้ายแรงระดับ 9.8 เต็ม 10 คนที่เข้าถึงหน้าเว็บตั้งค่าเราเตอร์ได้ อาจยึดเครื่องได้ทั้งหมดโดยไม่ต้องรู้รหัสผ่าน ผู้ใช้ควรอัปเดตโดยเร็ว">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-openwrt-patches-13-year-old-router-web.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-openwrt-patches-13-year-old-router-web.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">22 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">เราเตอร์</span><span class="tag">OpenWrt</span>
+  </div>
+  <h1>OpenWrt อุดช่องโหว่ 13 ปี ที่เปิดทางยึดเราเตอร์ได้โดยไม่ต้องล็อกอิน</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>OpenWrt ระบบปฏิบัติการสำหรับเราเตอร์ ออกรุ่น 25.12.7 แก้ช่องโหว่ร้ายแรงระดับ 9.8 เต็ม 10 คนที่เข้าถึงหน้าเว็บตั้งค่าเราเตอร์ได้ อาจยึดเครื่องได้ทั้งหมดโดยไม่ต้องรู้รหัสผ่าน ผู้ใช้ควรอัปเดตโดยเร็ว</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-openwrt-patches-13-year-old-router-web.png" alt="OpenWrt อุดช่องโหว่ 13 ปี ที่เปิดทางยึดเราเตอร์ได้โดยไม่ต้องล็อกอิน" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>OpenWrt เป็นระบบปฏิบัติการโอเพนซอร์สที่หลายคนนำไปติดตั้งแทนระบบเดิมของเราเตอร์ ล่าสุดโครงการออกรุ่น 25.12.7 เพื่อแก้ช่องโหว่ใน uhttpd ซึ่งเป็นเว็บเซิร์ฟเวอร์ที่อยู่เบื้องหลังหน้าตั้งค่าเราเตอร์ที่ชื่อ LuCI</p><p>คนร้ายที่เข้าถึงหน้าเว็บนี้ได้สามารถส่งคำขอที่ทำให้หน่วยความจำของโปรแกรมเสียหาย อย่างเบาคือเว็บเซิร์ฟเวอร์ล่ม อย่างหนักคือสั่งงานเราเตอร์ด้วยสิทธิ์ root ได้โดยไม่ต้องล็อกอิน การเปลี่ยนรหัสผ่านจึงไม่ช่วย</p><p>โค้ดที่มีปัญหาอยู่มาตั้งแต่ปี 2013 ผู้วิจัยสาธิตการยึดเครื่องสำเร็จบน OpenWrt 25.12.6 แบบหนึ่ง แต่โครงการเตือนว่ารุ่นและอุปกรณ์อื่นก็ควรถือว่าเสี่ยงเช่นกัน</p><p>ข้อดีคือไฟร์วอลล์ที่ตั้งมาแต่แรกจะกันไม่ให้คนจากอินเทอร์เน็ตเข้าหน้าเว็บนี้ คนร้ายจึงมักต้องอยู่ในเครือข่ายเดียวกันก่อน และขณะที่รายงานข่าวยังไม่พบข้อมูลสาธารณะว่ามีการโจมตีจริง</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>ประกาศของ OpenWrt วันที่ 20 ธันวาคม ระบุว่ารุ่นนี้ยังแก้ปัญหาความปลอดภัยในส่วนอื่นอีกหลายจุด เช่น dnsmasq, OpenSSL และ Linux kernel รวมถึงช่องโหว่ร้ายแรงในแพ็กเกจเสริม ddns-scripts จึงควรอัปเดตแพ็กเกจที่ติดตั้งเพิ่มด้วย</p><p>เราเตอร์บางรุ่นมีขั้นตอนอัปเดตพิเศษ เช่น อุปกรณ์กลุ่ม bcm53xx ที่ใช้หน่วยความจำ NAND ควรสำรองค่าก่อน ผู้ใช้จึงควรอ่านหมายเหตุของรุ่นตัวเองก่อนลงมือ</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ใช้เราเตอร์ OpenWrt ทุกรุ่นที่มี uhttpd-mod-ubus ซึ่งหน้าเว็บ LuCI ต้องใช้</li><li>ผู้ที่ยังใช้ OpenWrt 24.10 หรือเก่ากว่า เพราะรุ่นเหล่านี้ไม่มีตัวแก้ของตัวเอง</li><li>ร้านค้า หอพัก หรือสำนักงานที่ให้คนอื่นใช้ Wi-Fi ร่วมกับเครือข่ายที่เข้าหน้าตั้งค่าเราเตอร์ได้</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดตเป็น OpenWrt 25.12.7 หรือใหม่กว่า โดยเลือกไฟล์ให้ตรงกับรุ่นอุปกรณ์ และสำรองค่าก่อนทุกครั้ง</li><li>ถ้าใช้ 24.10 ให้ย้ายไป 25.12 ส่วนรุ่น 23.05 หรือเก่ากว่า การอัปเกรดตรงไม่ได้รับการรองรับอย่างเป็นทางการ ควรอ่านคู่มือก่อน</li><li>ถ้ายังอัปเดตไม่ได้ ให้จำกัดหน้าเว็บตั้งค่าไว้เฉพาะอุปกรณ์ที่ไว้ใจ หรือปิด uhttpd แล้วจัดการผ่าน SSH แทน</li><li>แยก Wi-Fi แขกและอุปกรณ์ IoT ออกจากเครือข่ายหลัก และอย่าเปิดหน้าตั้งค่าเราเตอร์ออกอินเทอร์เน็ต</li><li>ถ้าไม่แน่ใจว่าเราเตอร์ใช้ OpenWrt หรือไม่ ให้ดูชื่อระบบในหน้าตั้งค่า หรือถามผู้ที่ติดตั้งให้</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>root</dt><dd>สิทธิ์สูงสุดของระบบ ทำได้ทุกอย่างในเครื่อง</dd><dt>LuCI</dt><dd>หน้าเว็บสำหรับตั้งค่าเราเตอร์ที่ใช้ OpenWrt</dd><dt>CVSS</dt><dd>คะแนนความรุนแรงของช่องโหว่ เต็ม 10</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/openwrt-patches-13-year-old-router-web.html" rel="noopener" target="_blank">OpenWrt Patches 13-Year-Old Router Web Interface Flaw That Can Give Attackers Root Access</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://lists.openwrt.org/pipermail/openwrt-announce/2026-December/000092.html" rel="noopener" target="_blank">OpenWrt: OpenWrt 25.12.7 - Service Release</a> <span class="src">lists.openwrt.org</span></li><li><a href="https://www.kbytechnologies.com/news-security/openwrt-25-12-7-uhttpd-flaw-unauthenticated-root-update-routers" rel="noopener" target="_blank">KBY Technologies: OpenWrt 25.12.7: Critical uhttpd Root Flaw, What to Update</a> <span class="src">kbytechnologies.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
