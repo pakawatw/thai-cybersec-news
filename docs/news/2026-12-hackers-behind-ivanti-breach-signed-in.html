@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คนร้ายคดี Ivanti สร้างกุญแจสำรองไว้ เปลี่ยนรหัสเดิมอย่างเดียวไม่พอ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Microsoft พบว่าคนร้ายที่ขโมยรหัสเชื่อมระบบจาก Ivanti ได้แอบสร้างกุญแจลับของตัวเองไว้ในระบบ Microsoft ของลูกค้า แล้วใช้กุญแจนั้นล็อกอินจริง การเปลี่ยนเฉพาะรหัสที่ถูกขโมยจึงอาจยังปิดประตูไม่สนิท">
+<meta property="og:type" content="article">
+<meta property="og:title" content="คนร้ายคดี Ivanti สร้างกุญแจสำรองไว้ เปลี่ยนรหัสเดิมอย่างเดียวไม่พอ">
+<meta property="og:description" content="Microsoft พบว่าคนร้ายที่ขโมยรหัสเชื่อมระบบจาก Ivanti ได้แอบสร้างกุญแจลับของตัวเองไว้ในระบบ Microsoft ของลูกค้า แล้วใช้กุญแจนั้นล็อกอินจริง การเปลี่ยนเฉพาะรหัสที่ถูกขโมยจึงอาจยังปิดประตูไม่สนิท">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-hackers-behind-ivanti-breach-signed-in.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-hackers-behind-ivanti-breach-signed-in.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">23 ธ.ค. 2569</span>
+    <span class="tag">Ivanti</span><span class="tag">Microsoft 365</span><span class="tag">ข้อมูลรั่ว</span><span class="tag">Cloud</span>
+  </div>
+  <h1>คนร้ายคดี Ivanti สร้างกุญแจสำรองไว้ เปลี่ยนรหัสเดิมอย่างเดียวไม่พอ</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Microsoft พบว่าคนร้ายที่ขโมยรหัสเชื่อมระบบจาก Ivanti ได้แอบสร้างกุญแจลับของตัวเองไว้ในระบบ Microsoft ของลูกค้า แล้วใช้กุญแจนั้นล็อกอินจริง การเปลี่ยนเฉพาะรหัสที่ถูกขโมยจึงอาจยังปิดประตูไม่สนิท</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-hackers-behind-ivanti-breach-signed-in.png" alt="คนร้ายคดี Ivanti สร้างกุญแจสำรองไว้ เปลี่ยนรหัสเดิมอย่างเดียวไม่พอ" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>ข่าวนี้เป็นความคืบหน้าของเหตุที่ฐานข้อมูลเก็บรหัสเชื่อมระบบของลูกค้า Ivanti ถูกเข้าถึง จน Ivanti ต้องปิดบริการ Cloud ITSM เมื่อวันจันทร์ที่ผ่านมา</p><p>Microsoft รายงานว่าคนร้ายใช้รหัสที่ขโมยมาเข้าระบบของลูกค้า แล้วเพิ่มกุญแจลับ (client secret) และใบรับรองให้แอปอื่นในองค์กรเดียวกัน ระหว่างวันที่ 18-21 ธันวาคม ความพยายามส่วนใหญ่ล้มเหลว แต่สำเร็จในหลายองค์กร กุญแจบางส่วนตั้งให้ใช้ได้ถึงเดือนธันวาคม 2028</p><p>คนร้ายยังค้นอีเมลด้วยคำอย่าง password, secret, VPN และ API key แล้วเปิดอ่านฉบับที่สนใจ บางองค์กรถูกดึงกุญแจของที่เก็บข้อมูล Azure และรหัสผู้ดูแลระบบ Kubernetes ไปด้วย แต่รายงานไม่ได้ระบุว่ามีการนำไปใช้ต่อ</p><p>Ivanti ระบุว่าลูกค้าหลายร้อยรายแจ้งว่ามีคนพยายามใช้รหัสที่ถูกขโมย และมีการใช้รหัสเหล่านี้ในระบบของลูกค้าจำนวนจำกัด โดยไม่ได้บอกตัวเลข</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>รายงานของ Microsoft ระบุว่าการล็อกอินสำเร็จครั้งแรกเกิดขึ้นเมื่อ 18 ธันวาคม เวลา 08:13 UTC จากนั้นช่วงคืนวันที่ 19 ถึงเช้ามืดวันที่ 20 มีการล็อกอินเป็นระลอกจาก 23 หมายเลข IP ในฮ่องกง แต่ละหมายเลขถูกใช้กับ 13-24 องค์กร</p><p>Microsoft แนะนำให้ปิดการล็อกอินของแอปที่ได้รับผลกระทบแทนการลบทิ้ง และย้ำว่าลูกค้าต้องเปลี่ยนหรือปิดรหัสเอง เพราะแอปเหล่านี้อยู่ในระบบของลูกค้าแต่ละราย</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ใช้ Ivanti Cloud ITSM และเคยใส่รหัสเพื่อเชื่อมกับระบบอื่น</li><li>องค์กรที่เชื่อม Ivanti กับ Microsoft 365, Entra ID หรือ Azure</li><li>พนักงานที่เคยส่งรหัสผ่านหรือกุญแจลับผ่านอีเมลในองค์กรเหล่านี้</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>รีบสำรอง log ของ Entra ID, Microsoft Graph และอีเมล ตั้งแต่ 17 ธันวาคม เพราะแพ็กเกจฟรีเก็บไว้แค่ 7 วัน ส่วนแบบเสียเงินเก็บ 30 วัน</li><li>ตรวจทุกแอปใน Entra ID ว่ามีกุญแจ ใบรับรอง เจ้าของ หรือสิทธิ์ที่ถูกเพิ่มโดยไม่รู้ที่มาหรือไม่ แล้วลบออก</li><li>เปลี่ยนรหัสทุกตัวที่เคยให้ Ivanti ไว้ เริ่มจากอีเมลและระบบยืนยันตัวตน แล้วยกเลิกรหัสเก่า</li><li>เปลี่ยนรหัสหรือกุญแจลับที่เคยอยู่ในอีเมลซึ่งอาจถูกค้นไปแล้ว</li><li>พนักงานทั่วไปไม่ควรส่งรหัสผ่านทางอีเมล ให้ใช้โปรแกรมจัดการรหัสผ่านแทน</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Client secret</dt><dd>รหัสลับที่แอปใช้ล็อกอินแทนคน คล้ายรหัสผ่านของแอป</dd><dt>Entra ID</dt><dd>ระบบจัดการบัญชีและสิทธิ์ของ Microsoft สำหรับองค์กร</dd><dt>ITSM</dt><dd>ระบบรับแจ้งปัญหาและจัดการงานไอทีขององค์กร</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html" rel="noopener" target="_blank">Hackers Behind Ivanti Breach Signed In to Microsoft Tenants Using App Secrets They Created</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/" rel="noopener" target="_blank">Microsoft Security Blog: Storm-3429 uses AOFs and targets Ivanti integration credentials for Microsoft Graph reconnaissance and mailbox access</a> <span class="src">microsoft.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
