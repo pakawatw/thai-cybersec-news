@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grafana อุดช่องโหว่ร้ายแรง แค่สิทธิ์ดูอย่างเดียวก็อาจรันโค้ดได้ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Grafana ออกอัปเดตแก้ช่องโหว่ร้ายแรงที่ผู้ใช้สิทธิ์ดูอย่างเดียวอาจทำให้เซิร์ฟเวอร์ล่มหรือรันโค้ดได้ ระบบที่เปิดให้ดูโดยไม่ล็อกอินยิ่งเสี่ยง ยังไม่พบการโจมตีจริง แต่ควรอัปเดตโดยเร็ว">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Grafana อุดช่องโหว่ร้ายแรง แค่สิทธิ์ดูอย่างเดียวก็อาจรันโค้ดได้">
+<meta property="og:description" content="Grafana ออกอัปเดตแก้ช่องโหว่ร้ายแรงที่ผู้ใช้สิทธิ์ดูอย่างเดียวอาจทำให้เซิร์ฟเวอร์ล่มหรือรันโค้ดได้ ระบบที่เปิดให้ดูโดยไม่ล็อกอินยิ่งเสี่ยง ยังไม่พบการโจมตีจริง แต่ควรอัปเดตโดยเร็ว">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-grafana-patches-critical-sql.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-grafana-patches-critical-sql.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">23 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Grafana</span><span class="tag">อัปเดตด่วน</span>
+  </div>
+  <h1>Grafana อุดช่องโหว่ร้ายแรง แค่สิทธิ์ดูอย่างเดียวก็อาจรันโค้ดได้</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Grafana ออกอัปเดตแก้ช่องโหว่ร้ายแรงที่ผู้ใช้สิทธิ์ดูอย่างเดียวอาจทำให้เซิร์ฟเวอร์ล่มหรือรันโค้ดได้ ระบบที่เปิดให้ดูโดยไม่ล็อกอินยิ่งเสี่ยง ยังไม่พบการโจมตีจริง แต่ควรอัปเดตโดยเร็ว</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-grafana-patches-critical-sql.png" alt="Grafana อุดช่องโหว่ร้ายแรง แค่สิทธิ์ดูอย่างเดียวก็อาจรันโค้ดได้" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Grafana Labs แก้ช่องโหว่ CVE-2026-142621 คะแนนความรุนแรง 9.2 ใน Grafana โปรแกรมทำแดชบอร์ดติดตามระบบ ประกาศระบุว่าช่องโหว่นี้ทำให้เซิร์ฟเวอร์ล่มได้ และอาจถูกใช้รันโค้ดด้วยสิทธิ์ของ Grafana</p><p>ปัญหาอยู่ในฟีเจอร์ SQL Expressions ซึ่งประมวลผลข้อมูลด้วยคำสั่ง SQL บนเซิร์ฟเวอร์ คำสั่งที่เขียนขึ้นเป็นพิเศษอาจทำให้หน่วยความจำเสียหาย</p><p>ผู้โจมตีใช้แค่สิทธิ์ Viewer ที่ปกติดูแดชบอร์ดได้อย่างเดียว และถ้าระบบเปิดให้คนที่ไม่ล็อกอินได้สิทธิ์ Viewer ก็ไม่ต้องมีบัญชีเลย ส่วนแดชบอร์ดที่แชร์ผ่านลิงก์ภายนอกอย่างเดียวไม่ได้ให้สิทธิ์ส่งคำสั่งแบบนี้</p><p>ฟีเจอร์นี้เปิดเป็นค่าเริ่มต้นตั้งแต่ Grafana 13.1.0 รุ่นก่อนหน้าจะเสี่ยงเมื่อเปิดใช้เองเท่านั้น ผู้แจ้งช่องโหว่คือ OpenAI และยังไม่มีการสาธิตต่อสาธารณะว่ารันโค้ดได้จริง</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Ostorlab สรุปรุ่นที่แก้แล้วคือ 12.4.18, 13.0.16, 13.1.13, 13.2.9, 13.3.4 และ 13.4.1 ส่วนสาย 12.1, 12.2 และ 12.3 ไม่มีตัวแก้ จึงควรย้ายไปรุ่นใหม่</p><p>ถ้ายังอัปเดตไม่ได้ ให้ตั้ง sqlExpressions = false ในส่วน [feature_toggles] ของ grafana.ini แล้วรีสตาร์ต หากใช้คอนเทนเนอร์ให้ตั้ง GF_FEATURE_TOGGLES_SQLEXPRESSIONS=false โดยแดชบอร์ดที่ใช้ฟีเจอร์นี้จะหยุดทำงาน</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ติดตั้ง Grafana เองตั้งแต่ 13.1.0 ขึ้นไปและยังไม่อัปเดต</li><li>ผู้ใช้ Grafana รุ่นก่อนหน้าที่เปิดฟีเจอร์ SQL Expressions ไว้</li><li>ระบบที่เปิดให้เข้าดูแบบไม่ต้องล็อกอิน (anonymous access)</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต Grafana เป็นรุ่นที่แก้แล้วของสายที่ใช้อยู่</li><li>ถ้ายังอัปเดตไม่ได้ ให้ปิดฟีเจอร์ sqlExpressions ชั่วคราว และเช็กก่อนว่าแดชบอร์ดหรือการแจ้งเตือนใดใช้อยู่</li><li>ปิดการเข้าดูแบบไม่ล็อกอินหากไม่จำเป็น</li><li>ทบทวนว่าใครมีบัญชี Viewer และลบบัญชีที่ไม่ใช้แล้ว</li><li>ถ้าใช้ Grafana ผ่านผู้ให้บริการ ให้สอบถามว่าแก้แล้วหรือยัง</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Viewer</dt><dd>สิทธิ์ระดับต่ำใน Grafana ดูแดชบอร์ดได้แต่แก้ไขไม่ได้</dd><dt>Race condition</dt><dd>บั๊กที่เกิดเมื่อหลายงานทำพร้อมกันแล้วจังหวะชนกัน</dd><dt>Remote Code Execution</dt><dd>การที่ผู้โจมตีสั่งรันโปรแกรมบนเครื่องของเหยื่อจากระยะไกลได้</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/grafana-patches-critical-sql.html" rel="noopener" target="_blank">Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://blog.ostorlab.co/grafana-sql-expressions-rce-cve-2026-142621.html" rel="noopener" target="_blank">Grafana SQL Expressions RCE, Fixed in 13.4.1 (Ostorlab)</a> <span class="src">blog.ostorlab.co</span></li><li><a href="https://www.cve.org/CVERecord?id=CVE-2026-142621" rel="noopener" target="_blank">CVE Record: CVE-2026-142621</a> <span class="src">cve.org</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

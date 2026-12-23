@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux ประกาศช่องโหว่ 548 รายการในวันเดียว มีบั๊กเก่า 14 ปีรวมอยู่ด้วย | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="ทีมพัฒนา Linux kernel ประกาศช่องโหว่ 548 รายการในวันเดียว ตัวที่น่าจับตาคือบั๊กอายุ 14 ปีที่อาจทำให้ผู้ใช้ทั่วไปในเครื่องอ่านข้อมูลลับในหน่วยความจำได้ ยังไม่มีรายงานการโจมตี แต่ผู้ดูแลระบบควรวางแผนอัปเดต">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Linux ประกาศช่องโหว่ 548 รายการในวันเดียว มีบั๊กเก่า 14 ปีรวมอยู่ด้วย">
+<meta property="og:description" content="ทีมพัฒนา Linux kernel ประกาศช่องโหว่ 548 รายการในวันเดียว ตัวที่น่าจับตาคือบั๊กอายุ 14 ปีที่อาจทำให้ผู้ใช้ทั่วไปในเครื่องอ่านข้อมูลลับในหน่วยความจำได้ ยังไม่มีรายงานการโจมตี แต่ผู้ดูแลระบบควรวางแผนอัปเดต">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-548-linux-kernel-cves-land-in-one-day.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-548-linux-kernel-cves-land-in-one-day.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">23 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Linux</span><span class="tag">อัปเดตด่วน</span>
+  </div>
+  <h1>Linux ประกาศช่องโหว่ 548 รายการในวันเดียว มีบั๊กเก่า 14 ปีรวมอยู่ด้วย</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>ทีมพัฒนา Linux kernel ประกาศช่องโหว่ 548 รายการในวันเดียว ตัวที่น่าจับตาคือบั๊กอายุ 14 ปีที่อาจทำให้ผู้ใช้ทั่วไปในเครื่องอ่านข้อมูลลับในหน่วยความจำได้ ยังไม่มีรายงานการโจมตี แต่ผู้ดูแลระบบควรวางแผนอัปเดต</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-548-linux-kernel-cves-land-in-one-day.png" alt="Linux ประกาศช่องโหว่ 548 รายการในวันเดียว มีบั๊กเก่า 14 ปีรวมอยู่ด้วย" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>เมื่อวันที่ 22 ธันวาคม 2026 โครงการ Linux kernel ประกาศหมายเลขช่องโหว่ (CVE) พร้อมกัน 548 รายการ ตัวเลขดูน่าตกใจ แต่ไม่ได้แปลว่าเพิ่งเจอทั้งหมดในวันเดียว เพราะทีมงานจะออกหมายเลขให้หลังแก้บั๊กแล้ว และให้หมายเลขกับการแก้บั๊กแทบทุกตัวเพื่อความรอบคอบ</p><p>ตัวเด่นคือ CVE-2026-146388 ในไดรเวอร์ TUN ซึ่งใช้สร้างเครือข่ายเสมือน เช่น VPN บั๊กนี้มีมาตั้งแต่ Linux 3.6 ในปี 2012 ผู้ที่มีบัญชีในเครื่องอยู่แล้วอาจอ่านหน่วยความจำของ kernel ได้ครั้งละ 8 ไบต์ แต่ทำได้เฉพาะเครื่องที่อนุญาตให้ผู้ใช้สร้าง namespace และอุปกรณ์เครือข่ายเสมือน</p><p>อีกตัวคือ CVE-2026-157425 กระทบเซิร์ฟเวอร์เก็บข้อมูลที่เปิดบริการ iSCSI ผู้โจมตีที่เชื่อมต่อถึงบริการได้อาจทำให้ kernel ขัดข้องโดยไม่ต้องล็อกอิน แต่ต้องอาศัยจังหวะ ในการทดสอบผ่านเครือข่ายเกิดขึ้น 1 ครั้งจากการลอง 19,577 ครั้ง</p><p>ส่วน CVE-2026-157519 ในระบบ perf เปิดทางให้ผู้ใช้ทั่วไปเดาข้อมูลในหน่วยความจำของ kernel ได้ ประกาศของช่องโหว่ทั้งสี่ตัวที่กล่าวถึงในข่าวนี้ไม่ได้รายงานว่ามีการโจมตี</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>IT-Connect ระบุว่าเวอร์ชันที่แก้ปัญหา TUN, TAP และ iSCSI แล้วคือ Linux 7.4, 7.3.10, 6.18.69, 6.12.123, 6.6.166 และ 6.1.196 ส่วนปัญหา perf ยังไม่มีตัวแก้สำหรับสาย 6.6 และ 6.1</p><p>รายงานเดียวกันเตือนว่า ณ วันที่ 23 ธันวาคม Debian 12 และ 13 ยังมีช่องโหว่อยู่ แม้จะติดตั้งอัปเดตที่แก้ช่องโหว่ Dirty Wrap ไปแล้วก็ตาม</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>เซิร์ฟเวอร์และคอมพิวเตอร์ที่ใช้ Linux โดยเฉพาะเครื่องที่มีผู้ใช้หลายคน</li><li>เซิร์ฟเวอร์เก็บข้อมูลที่เปิดบริการ iSCSI target</li><li>ผู้ใช้ Debian 12 และ 13 ที่ยังรออัปเดตจากผู้พัฒนา</li><li>ระบบที่ยังใช้ kernel 5.10 หรือ 5.15 ซึ่งต้นทางเลิกดูแลแล้ว</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต kernel เป็นรุ่นล่าสุดของสายที่ใช้อยู่ แล้วรีบูตเครื่อง แทนการเลือกแก้ทีละช่องโหว่</li><li>ตรวจประกาศของ distro ที่ใช้ เพราะเลขเวอร์ชันอาจไม่ตรงกับต้นทางแม้จะแก้แล้ว</li><li>จำกัดให้เฉพาะเครื่องที่ได้รับอนุญาตเชื่อมต่อ iSCSI เพราะรหัสผ่านป้องกันช่องโหว่นี้ไม่ได้</li><li>ติดตามอัปเดตรอบถัดไป เพราะยังมีตัวแก้เสริมของ TUN และ TAP ที่กำลังตามมา</li><li>ผู้ใช้ทั่วไปที่ใช้ Linux: กดติดตั้งอัปเดตระบบเมื่อมีแจ้งเตือน</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Kernel</dt><dd>แกนกลางของระบบปฏิบัติการ ทำหน้าที่ควบคุมฮาร์ดแวร์และโปรแกรมทั้งหมด</dd><dt>CVE</dt><dd>หมายเลขประจำตัวของช่องโหว่ ใช้อ้างอิงตรงกันทั่วโลก</dd><dt>iSCSI</dt><dd>วิธีเชื่อมต่อพื้นที่เก็บข้อมูลผ่านเครือข่าย เสมือนเป็นฮาร์ดดิสก์ในเครื่อง</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/548-linux-kernel-cves-land-in-one-day.html" rel="noopener" target="_blank">548 Linux Kernel CVEs Land in One Day, Led by 14-Year-Old Local Kernel Memory Read Vulnerability</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.it-connect.tech/linux-kernel-548-cves-published-in-a-single-day-including-a-14-year-old-flaw/" rel="noopener" target="_blank">Linux Kernel CVEs: 548 Flaws Published in One Day (IT-Connect)</a> <span class="src">it-connect.tech</span></li><li><a href="https://www.cve.org/CVERecord?id=CVE-2026-157425" rel="noopener" target="_blank">CVE Record: CVE-2026-157425</a> <span class="src">cve.org</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>พบช่องโหว่ DNSSEC หลอกเซิร์ฟเวอร์ DNS ให้รับรองที่อยู่เว็บปลอม | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="นักวิจัยเผยช่องโหว่ใน DNSSEC ที่ทำให้เซิร์ฟเวอร์ DNS ยอดนิยมส่งที่อยู่ปลอมและรับรองว่าเป็นของจริง ทุกโครงการออกตัวแก้ตั้งแต่ 22 กรกฎาคมแล้ว และยังไม่พบการโจมตี แต่เครื่องที่ยังไม่อัปเดตยังเสี่ยงอยู่">
+<meta property="og:type" content="article">
+<meta property="og:title" content="พบช่องโหว่ DNSSEC หลอกเซิร์ฟเวอร์ DNS ให้รับรองที่อยู่เว็บปลอม">
+<meta property="og:description" content="นักวิจัยเผยช่องโหว่ใน DNSSEC ที่ทำให้เซิร์ฟเวอร์ DNS ยอดนิยมส่งที่อยู่ปลอมและรับรองว่าเป็นของจริง ทุกโครงการออกตัวแก้ตั้งแต่ 22 กรกฎาคมแล้ว และยังไม่พบการโจมตี แต่เครื่องที่ยังไม่อัปเดตยังเสี่ยงอยู่">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-dnssec-flaw-let-attackers-trick-major.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-dnssec-flaw-let-attackers-trick-major.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">23 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">DNS</span><span class="tag">DNSSEC</span>
+  </div>
+  <h1>พบช่องโหว่ DNSSEC หลอกเซิร์ฟเวอร์ DNS ให้รับรองที่อยู่เว็บปลอม</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>นักวิจัยเผยช่องโหว่ใน DNSSEC ที่ทำให้เซิร์ฟเวอร์ DNS ยอดนิยมส่งที่อยู่ปลอมและรับรองว่าเป็นของจริง ทุกโครงการออกตัวแก้ตั้งแต่ 22 กรกฎาคมแล้ว และยังไม่พบการโจมตี แต่เครื่องที่ยังไม่อัปเดตยังเสี่ยงอยู่</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-dnssec-flaw-let-attackers-trick-major.png" alt="พบช่องโหว่ DNSSEC หลอกเซิร์ฟเวอร์ DNS ให้รับรองที่อยู่เว็บปลอม" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>DNS เปรียบเหมือนสมุดโทรศัพท์ของอินเทอร์เน็ต ส่วน DNSSEC คือลายเซ็นดิจิทัลที่ยืนยันว่าข้อมูลในสมุดเป็นของจริง ทีมวิจัยจาก Unit 42 ของ Palo Alto Networks และมหาวิทยาลัยในสหรัฐฯ พบวิธีหลอกการตรวจลายเซ็นนี้</p><p>ผู้โจมตีแค่มีโดเมนที่เซ็น DNSSEC ของตัวเอง ก็ทำให้เซิร์ฟเวอร์ที่มีช่องโหว่ส่งที่อยู่ปลอมของชื่อที่ไม่มีอยู่จริงในโซนแม่ได้ โดยไม่ต้องดักข้อมูลหรือขโมยกุญแจ แต่เปลี่ยนที่อยู่ของชื่อที่มีอยู่แล้วไม่ได้</p><p>BIND, Knot Resolver และ PowerDNS Recursor ส่งคำตอบปลอมพร้อมเครื่องหมายรับรอง ส่วน Unbound ป้องกันการโจมตีแบบพื้นฐานได้ แต่บางรูปแบบยังทำให้ตอบข้อมูลปลอมโดยไม่มีเครื่องหมายรับรอง</p><p>ทั้งสี่โครงการออกตัวแก้พร้อมกันเมื่อวันที่ 22 กรกฎาคม 2026 นักวิจัยเพิ่งเผยรายละเอียดในสัปดาห์นี้ และกำลังเสนอให้แก้ตัวมาตรฐาน DNSSEC ด้วย</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>ISC ผู้ดูแล BIND ระบุว่าช่องโหว่ CVE-2026-11721 มีคะแนน 7.5 กระทบ BIND 9.11.0-9.18.50, 9.20.0-9.20.24 และ 9.21.0-9.21.23 แก้แล้วในรุ่น 9.20.26 และ 9.21.24 ไม่มีวิธีป้องกันชั่วคราว และไม่พบการโจมตีจริง</p><p>PowerDNS ระบุว่า CVE-2026-52688 กระทบ Recursor จนถึงรุ่น 5.2.11, 5.3.8 และ 5.4.3 โดยแก้แล้วในรุ่น 5.2.12, 5.3.9 และ 5.4.4</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ให้บริการอินเทอร์เน็ตและองค์กรที่ดูแลเซิร์ฟเวอร์ DNS ด้วย BIND, Knot Resolver, PowerDNS Recursor หรือ Unbound รุ่นเก่า</li><li>ผู้ใช้ Debian 12 ที่ใช้แพ็กเกจ PowerDNS Recursor หรือ Unbound ซึ่งยังถูกระบุว่ามีช่องโหว่</li><li>ผู้ใช้อินเทอร์เน็ตที่พึ่งเซิร์ฟเวอร์ DNS ที่ยังไม่อัปเดต</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดตเซิร์ฟเวอร์ DNS เป็นรุ่นที่แก้แล้ว</li><li>ถ้าใช้ BIND 9.18 ให้วางแผนย้ายไป 9.20 เพราะประกาศไม่ได้ระบุรุ่นแก้สำหรับสายนี้</li><li>ถ้าใช้ Knot Resolver ให้ตรวจเวอร์ชันเอง เพราะตัวแก้ไม่มีหมายเลข CVE ระบบแจ้งเตือนอาจมองไม่เห็น</li><li>เปิดการตรวจสอบ DNSSEC ไว้ต่อไป อย่าปิดเพราะข่าวนี้</li><li>ผู้ใช้ทั่วไป: อัปเดตเราเตอร์และอุปกรณ์ และสังเกตชื่อเว็บก่อนกรอกข้อมูลสำคัญ</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>DNS</dt><dd>ระบบที่แปลงชื่อเว็บเป็นที่อยู่ของเซิร์ฟเวอร์</dd><dt>DNSSEC</dt><dd>ลายเซ็นดิจิทัลที่ช่วยยืนยันว่าข้อมูล DNS ไม่ถูกปลอม</dd><dt>Resolver</dt><dd>เซิร์ฟเวอร์ที่ค้นหาที่อยู่เว็บแทนผู้ใช้</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/dnssec-flaw-let-attackers-trick-major.html" rel="noopener" target="_blank">DNSSEC Flaw Let Attackers Trick Major DNS Resolvers Into Authenticating Forged Answers</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://kb.isc.org/docs/cve-2026-11721" rel="noopener" target="_blank">CVE-2026-11721 (ISC)</a> <span class="src">kb.isc.org</span></li><li><a href="https://doc.powerdns.com/recursor/security-advisories/powerdns-advisory-2026-10.html" rel="noopener" target="_blank">PowerDNS Security Advisory 2026-10 for PowerDNS Recursor</a> <span class="src">doc.powerdns.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
