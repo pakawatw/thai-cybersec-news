@@ -1197,6 +1197,31 @@
       "status": "done",
       "slug": "2026-12-hacker-breaches-w3c-via-critical-html",
       "at": "2026-12-22T18:49:27+00:00"
+    },
+    "https://thehackernews.com/2026/12/hackers-behind-ivanti-breach-signed-in.html": {
+      "status": "queued",
+      "slug": "2026-12-hackers-behind-ivanti-breach-signed-in",
+      "at": "2026-12-23T12:47:29+00:00"
+    },
+    "https://thehackernews.com/2026/12/whatsapp-begins-rolling-out-hybrid-post.html": {
+      "status": "queued",
+      "slug": "2026-12-whatsapp-begins-rolling-out-hybrid-post",
+      "at": "2026-12-23T12:47:29+00:00"
+    },
+    "https://thehackernews.com/2026/12/scylla-attacker-got-back-in-using.html": {
+      "status": "queued",
+      "slug": "2026-12-scylla-attacker-got-back-in-using",
+      "at": "2026-12-23T12:47:29+00:00"
+    },
+    "https://thehackernews.com/2026/12/hackers-deploy-darksword-on-news-sites.html": {
+      "status": "queued",
+      "slug": "2026-12-hackers-deploy-darksword-on-news-sites",
+      "at": "2026-12-23T12:47:30+00:00"
+    },
+    "https://thehackernews.com/2026/12/why-helpdesk-verification-has-to-work.html": {
+      "status": "queued",
+      "slug": "2026-12-why-helpdesk-verification-has-to-work",
+      "at": "2026-12-23T12:47:30+00:00"
     }
   }
 }
