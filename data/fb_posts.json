@@ -1033,5 +1033,40 @@
     "status": "awaiting_approval",
     "issue": 207,
     "at": "2026-12-23T12:50:35+00:00"
+  },
+  "2026-12-redis-confirms-stolen-credentials-were": {
+    "status": "awaiting_approval",
+    "issue": 208,
+    "at": "2026-12-23T18:51:13+00:00"
+  },
+  "2026-12-548-linux-kernel-cves-land-in-one-day": {
+    "status": "awaiting_approval",
+    "issue": 209,
+    "at": "2026-12-23T18:51:14+00:00"
+  },
+  "2026-12-dnssec-flaw-let-attackers-trick-major": {
+    "status": "awaiting_approval",
+    "issue": 210,
+    "at": "2026-12-23T18:51:15+00:00"
+  },
+  "2026-12-attacker-uses-ai-to-hijack-five-gaming": {
+    "status": "awaiting_approval",
+    "issue": 211,
+    "at": "2026-12-23T18:51:15+00:00"
+  },
+  "2026-12-grafana-patches-critical-sql": {
+    "status": "awaiting_approval",
+    "issue": 212,
+    "at": "2026-12-23T18:51:16+00:00"
+  },
+  "2026-12-critical-mongodb-ops-manager-flaw-lets": {
+    "status": "awaiting_approval",
+    "issue": 213,
+    "at": "2026-12-23T18:51:16+00:00"
+  },
+  "2026-12-new-wa-sync-malware-steals-whatsapp-web": {
+    "status": "awaiting_approval",
+    "issue": 214,
+    "at": "2026-12-23T18:51:17+00:00"
   }
 }
