@@ -1237,6 +1237,26 @@
       "status": "queued",
       "slug": "2026-12-dnssec-flaw-let-attackers-trick-major",
       "at": "2026-12-23T14:49:47+00:00"
+    },
+    "https://thehackernews.com/2026/12/attacker-uses-ai-to-hijack-five-gaming.html": {
+      "status": "queued",
+      "slug": "2026-12-attacker-uses-ai-to-hijack-five-gaming",
+      "at": "2026-12-23T18:47:28+00:00"
+    },
+    "https://thehackernews.com/2026/12/grafana-patches-critical-sql.html": {
+      "status": "queued",
+      "slug": "2026-12-grafana-patches-critical-sql",
+      "at": "2026-12-23T18:47:28+00:00"
+    },
+    "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html": {
+      "status": "queued",
+      "slug": "2026-12-critical-mongodb-ops-manager-flaw-lets",
+      "at": "2026-12-23T18:47:28+00:00"
+    },
+    "https://thehackernews.com/2026/12/new-wa-sync-malware-steals-whatsapp-web.html": {
+      "status": "queued",
+      "slug": "2026-12-new-wa-sync-malware-steals-whatsapp-web",
+      "at": "2026-12-23T18:47:28+00:00"
     }
   }
 }
