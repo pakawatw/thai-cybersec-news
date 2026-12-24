@@ -1262,6 +1262,11 @@
       "status": "done",
       "slug": "2026-12-anthropic-says-open-source-maintainers",
       "at": "2026-12-24T00:48:21+00:00"
+    },
+    "https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html": {
+      "status": "queued",
+      "slug": "2026-12-hackers-exploit-two-quantum-catdv-zero",
+      "at": "2026-12-24T06:47:12+00:00"
     }
   }
 }
