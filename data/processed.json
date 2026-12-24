@@ -1267,6 +1267,11 @@
       "status": "done",
       "slug": "2026-12-hackers-exploit-two-quantum-catdv-zero",
       "at": "2026-12-24T06:48:04+00:00"
+    },
+    "https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html": {
+      "status": "queued",
+      "slug": "2026-12-microsoft-warns-of-unpatched-smb-flaw",
+      "at": "2026-12-24T08:40:57+00:00"
     }
   }
 }
