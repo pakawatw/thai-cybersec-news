@@ -1068,5 +1068,10 @@
     "status": "awaiting_approval",
     "issue": 214,
     "at": "2026-12-23T18:51:17+00:00"
+  },
+  "2026-12-anthropic-says-open-source-maintainers": {
+    "status": "awaiting_approval",
+    "issue": 215,
+    "at": "2026-12-24T00:48:44+00:00"
   }
 }
