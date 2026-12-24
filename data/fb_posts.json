@@ -1078,5 +1078,20 @@
     "status": "awaiting_approval",
     "issue": 216,
     "at": "2026-12-24T06:48:40+00:00"
+  },
+  "2026-12-microsoft-warns-of-unpatched-smb-flaw": {
+    "status": "awaiting_approval",
+    "issue": 217,
+    "at": "2026-12-24T12:49:34+00:00"
+  },
+  "2026-12-attackers-exploit-3-critical-trellix-hx": {
+    "status": "awaiting_approval",
+    "issue": 218,
+    "at": "2026-12-24T12:49:34+00:00"
+  },
+  "2026-12-researchers-uncover-40-hugging-face": {
+    "status": "awaiting_approval",
+    "issue": 219,
+    "at": "2026-12-24T12:49:35+00:00"
   }
 }
