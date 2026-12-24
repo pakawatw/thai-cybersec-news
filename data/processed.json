@@ -1292,6 +1292,11 @@
       "status": "queued",
       "slug": "2026-12-hackers-plant-card-skimming-loaders-on",
       "at": "2026-12-24T16:20:56+00:00"
+    },
+    "https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html": {
+      "status": "queued",
+      "slug": "2026-12-papercut-warns-of-ai-generated-attacks",
+      "at": "2026-12-24T18:47:10+00:00"
     }
   }
 }
