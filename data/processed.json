@@ -1282,6 +1282,16 @@
       "status": "done",
       "slug": "2026-12-researchers-uncover-40-hugging-face",
       "at": "2026-12-24T12:48:54+00:00"
+    },
+    "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html": {
+      "status": "queued",
+      "slug": "2026-12-threatsday-signal-tip-line-hijack",
+      "at": "2026-12-24T16:20:56+00:00"
+    },
+    "https://thehackernews.com/2026/12/hackers-plant-card-skimming-loaders-on.html": {
+      "status": "queued",
+      "slug": "2026-12-hackers-plant-card-skimming-loaders-on",
+      "at": "2026-12-24T16:20:56+00:00"
     }
   }
 }
