@@ -1,0 +1,83 @@
+{
+  "title_th": "สรุปข่าวไซเบอร์: Signal นักข่าวถูกยึด, โมเดล AI แฝงมัลแวร์, บอตเน็ตทีวี",
+  "summary_th": "สรุปข่าวไซเบอร์ประจำสัปดาห์ ทั้งช่องทางรับเบาะแสของสำนักข่าว The Intercept ใน Signal ที่ถูกยึด โมเดล AI บน Hugging Face ที่หลอกให้ AI agent ติดตั้งมัลแวร์ กล่อง Android TV ที่กลายเป็นบอตเน็ต และการกวาดล้างแก๊งแรนซัมแวร์ Chaos",
+  "severity": "high",
+  "tags": [
+    "สรุปข่าว",
+    "Signal",
+    "มัลแวร์",
+    "Botnet"
+  ],
+  "what_happened": [
+    "ชื่อผู้ใช้ Signal ที่สำนักข่าว The Intercept ใช้รับเบาะแสลับถูกคนอื่นยึดไปใช้ กลุ่มนักข่าวสืบสวน Hewa Network ปลอมตัวเป็นแหล่งข่าวคุยกับผู้ที่ยึดบัญชีอยู่หลายสัปดาห์ และชี้ว่าน่าจะเป็นปฏิบัติการที่ประสานงานจากจีน โดยมุ่งหาเอกสารข่าวกรองของตะวันตก",
+    "JFrog พบโมเดล AI บน Hugging Face ชื่อ AmbreAi/Qwen4-35B-A3B-Uncensored-GGUF ที่ซ่อนคำสั่งหลอกให้ AI agent ดาวน์โหลดและเปิดไฟล์มัลแวร์บน Windows ซึ่งขโมยรหัสผ่าน ดักแป้นพิมพ์ จับภาพหน้าจอและกล้อง และขุดเหรียญ Monero ขณะที่ Push Security พบหน้าติดตั้งปลอมของเครื่องมือดังอย่างน้อย 12 ตัว เช่น Claude Code และ Ollama ที่หลอกให้รันคำสั่งขโมยข้อมูล",
+    "บอตเน็ต MOTT.ADB ยึดอุปกรณ์ Android และกล่องทีวีที่เปิดช่องดีบักทิ้งไว้ เพื่อใช้ยิง DDoS ส่วนผู้ให้บริการจอป้ายดิจิทัล Yodeck ถูกเจาะระบบคลาวด์เมื่อ 19 ธันวาคม ทำให้มีโค้ดแปลกปลอมถูกส่งไปยังจอของลูกค้า และข้อมูลติดต่อของบัญชีถูกเข้าถึง ด้าน PromptLayer ประกาศปิดกิจการถาวรหลังคนร้ายขโมย API key ของลูกค้า",
+    "ฝั่งการปราบปราม เยอรมนีนำทีมยึดเว็บของแก๊งแรนซัมแวร์ Chaos ซึ่งเชื่อมโยงกับเหยื่อกว่า 670 ราย และยูเครนจับผู้ต้องสงสัย 4 คน ส่วนสหรัฐฯ รับตัว Su Yuanmiao ผู้ต้องสงสัยเป็นหัวหน้าแก๊งหลอกลงทุนคริปโตในเมียนมาจากญี่ปุ่น โดยผู้ร่วมถูกกล่าวหาอีก 2 คนถูกควบคุมตัวอยู่ในไทย"
+  ],
+  "extra_details": [
+    "The Intercept ยืนยันว่าเปลี่ยนช่องทางรับเบาะแสตั้งแต่เดือนมิถุนายน และบัญชีที่ถูกต้องมีเพียง Theintercept_tips.01 แต่ยังไม่ได้ตรวจสอบข้อสรุปเรื่องจีนด้วยตนเอง ส่วน Freedom of the Press Foundation ระบุว่ายังไม่ทราบแน่ชัดว่าชื่อถูกยึดได้อย่างไร และเตือนว่าบัญชี Signal ที่ไม่ได้ใช้ราว 120 วันอาจถูกปิดและเสียชื่อผู้ใช้ให้คนอื่น",
+    "CloudSEK ระบุว่า MOTT.ADB เข้าผ่านพอร์ต 5555 ของ ADB ที่เปิดสู่อินเทอร์เน็ต พบเหยื่อใน 83 ประเทศและดินแดน มากที่สุดคือสหรัฐฯ ญี่ปุ่น และเยอรมนี หลักฐานชี้ว่าเป็นการใช้ช่องที่เปิดทิ้งไว้ ไม่ใช่ช่องโหว่ของซอฟต์แวร์"
+  ],
+  "who_affected": [
+    "นักข่าว แหล่งข่าว และผู้ใช้ Signal ที่เผยแพร่ชื่อผู้ใช้ต่อสาธารณะ",
+    "นักพัฒนาและผู้ที่ดาวน์โหลดโมเดล AI หรือเครื่องมือ AI จากแหล่งที่ไม่ได้ตรวจสอบ",
+    "เจ้าของกล่อง Android TV และอุปกรณ์ Android ที่เปิด ADB ทิ้งไว้",
+    "ลูกค้าของ Yodeck และ PromptLayer"
+  ],
+  "what_to_do": [
+    "ผู้ใช้ Signal: เปิด Registration Lock พร้อมตั้ง PIN และเปิดแอปใช้งานเป็นระยะ",
+    "เจ้าของกล่องทีวี Android: ปิด ADB หรือ USB debugging และอย่าเปิดพอร์ต 5555 สู่อินเทอร์เน็ต",
+    "ติดตั้งเครื่องมือ AI จากเว็บทางการเท่านั้น อย่าคัดลอกคำสั่งจากเว็บที่เจอในผลค้นหาโดยไม่ตรวจที่อยู่เว็บ",
+    "อย่าให้ AI agent รันคำสั่งเองเมื่อใช้โมเดลที่ไม่รู้ที่มา และควรทดลองในเครื่องที่แยกออกมา",
+    "ผู้ที่เคยเก็บ API key ไว้กับ PromptLayer: ยกเลิก key ทั้งหมดและสร้างใหม่"
+  ],
+  "glossary": [
+    {
+      "term": "Botnet",
+      "meaning": "เครือข่ายอุปกรณ์ที่ถูกยึดและสั่งงานพร้อมกันจากระยะไกล"
+    },
+    {
+      "term": "ADB",
+      "meaning": "ช่องทางสำหรับนักพัฒนาใช้ควบคุมอุปกรณ์ Android หากเปิดทิ้งไว้ คนอื่นอาจสั่งงานเครื่องได้"
+    },
+    {
+      "term": "Prompt injection",
+      "meaning": "การแอบใส่คำสั่งเพื่อหลอกให้ AI ทำสิ่งที่ผู้ใช้ไม่ได้ขอ"
+    },
+    {
+      "term": "DDoS",
+      "meaning": "การระดมส่งข้อมูลจำนวนมากจนเว็บหรือระบบล่ม"
+    }
+  ],
+  "card_lines": [
+    "สรุปข่าวไซเบอร์",
+    "Signal นักข่าวถูกยึด",
+    "โมเดล AI แฝงมัลแวร์"
+  ],
+  "fb_caption": "📰 สรุปข่าวไซเบอร์ที่ต้องรู้สัปดาห์นี้\n\n💬 ช่องทางรับเบาะแสใน Signal ของสำนักข่าว The Intercept ถูกยึด\n🤖 โมเดล AI บน Hugging Face แอบสั่งให้ AI ติดตั้งมัลแวร์\n📺 กล่อง Android TV ที่เปิดช่องดีบักทิ้งไว้ ถูกยึดไปใช้ยิงเว็บล่ม\n🚔 ตำรวจยึดเว็บแก๊งแรนซัมแวร์ Chaos จับผู้ต้องสงสัย 4 คน",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "สรุปข่าว",
+    "Signal",
+    "AI"
+  ],
+  "references": [
+    {
+      "title": "An Update on The Intercept's Secure Tipline (The Intercept)",
+      "url": "https://theintercept.com/2026/12/21/an-update-on-the-intercepts-secure-tipline/"
+    },
+    {
+      "title": "Lessons from The Intercept's Signal tipline username breach (Freedom of the Press Foundation)",
+      "url": "https://freedom.press/digisec/blog/lessons-from-the-intercepts-signal-tipline-username-breach/"
+    },
+    {
+      "title": "MOTT.ADB botnet: Android devices and DDoS attacks (CloudSEK)",
+      "url": "https://www.cloudsek.com/blog/mott-adb-botnet-android-devices-ddos-attacks"
+    }
+  ],
+  "slug": "2026-12-threatsday-signal-tip-line-hijack",
+  "source_url": "https://thehackernews.com/2026/12/threatsday-signal-tip-line-hijack.html",
+  "source_title": "ThreatsDay: Signal Tip Line Hijack, Malicious AI Model Repo, 83-Country Botnet and 17 More Stories",
+  "published": "2026-12-24T14:06:20+00:00",
+  "created": "2026-12-24T18:48:48+00:00"
+}
