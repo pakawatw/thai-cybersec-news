@@ -1093,5 +1093,20 @@
     "status": "awaiting_approval",
     "issue": 219,
     "at": "2026-12-24T12:49:35+00:00"
+  },
+  "2026-12-threatsday-signal-tip-line-hijack": {
+    "status": "awaiting_approval",
+    "issue": 220,
+    "at": "2026-12-24T18:49:38+00:00"
+  },
+  "2026-12-hackers-plant-card-skimming-loaders-on": {
+    "status": "awaiting_approval",
+    "issue": 221,
+    "at": "2026-12-24T18:49:38+00:00"
+  },
+  "2026-12-papercut-warns-of-ai-generated-attacks": {
+    "status": "awaiting_approval",
+    "issue": 222,
+    "at": "2026-12-24T18:49:39+00:00"
   }
 }
