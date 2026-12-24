@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows มีช่องโหว่แชร์ไฟล์ที่ยังไม่มีแพตช์ เสี่ยงถูกแก้ไฟล์กลางทาง | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Microsoft เตือนช่องโหว่ในระบบแชร์ไฟล์ SMB ของ Windows 11 และ Windows Server คนร้ายที่ดักข้อมูลในเครือข่ายได้อาจสวมรอยเป็นผู้ใช้เพื่ออ่าน แก้ หรือลบไฟล์ ตอนนี้ยังไม่มีแพตช์ แต่มีวิธีป้องกันชั่วคราว และยังไม่พบการโจมตีจริง">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Windows มีช่องโหว่แชร์ไฟล์ที่ยังไม่มีแพตช์ เสี่ยงถูกแก้ไฟล์กลางทาง">
+<meta property="og:description" content="Microsoft เตือนช่องโหว่ในระบบแชร์ไฟล์ SMB ของ Windows 11 และ Windows Server คนร้ายที่ดักข้อมูลในเครือข่ายได้อาจสวมรอยเป็นผู้ใช้เพื่ออ่าน แก้ หรือลบไฟล์ ตอนนี้ยังไม่มีแพตช์ แต่มีวิธีป้องกันชั่วคราว และยังไม่พบการโจมตีจริง">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-microsoft-warns-of-unpatched-smb-flaw.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-microsoft-warns-of-unpatched-smb-flaw.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">24 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Windows</span><span class="tag">SMB</span><span class="tag">Samba</span>
+  </div>
+  <h1>Windows มีช่องโหว่แชร์ไฟล์ที่ยังไม่มีแพตช์ เสี่ยงถูกแก้ไฟล์กลางทาง</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Microsoft เตือนช่องโหว่ในระบบแชร์ไฟล์ SMB ของ Windows 11 และ Windows Server คนร้ายที่ดักข้อมูลในเครือข่ายได้อาจสวมรอยเป็นผู้ใช้เพื่ออ่าน แก้ หรือลบไฟล์ ตอนนี้ยังไม่มีแพตช์ แต่มีวิธีป้องกันชั่วคราว และยังไม่พบการโจมตีจริง</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-microsoft-warns-of-unpatched-smb-flaw.png" alt="Windows มีช่องโหว่แชร์ไฟล์ที่ยังไม่มีแพตช์ เสี่ยงถูกแก้ไฟล์กลางทาง" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>วันที่ 23 ธันวาคม 2026 Microsoft ออกประกาศเตือนช่องโหว่ CVE-2026-126983 (CVSS 7.4) ใน SMB ซึ่งเป็นระบบที่ Windows ใช้แชร์ไฟล์ผ่านเครือข่าย บริษัทกำลังทำแพตช์อยู่ แต่ยังไม่บอกว่าจะออกเมื่อไร</p><p>ปกติ SMB จะมี &#34;ลายเซ็น&#34; กำกับข้อมูลทุกชิ้น เพื่อให้รู้ว่าไม่มีใครแอบแก้ระหว่างทาง ปัญหาคือลายเซ็นแบบ AES-GMAC อาจใช้ค่าที่ควรใช้ได้ครั้งเดียวซ้ำสองครั้ง คนร้ายที่ดักข้อมูลได้จึงคำนวณหาวิธีปลอมลายเซ็นได้</p><p>เมื่อปลอมลายเซ็นได้ คนร้ายจะอ่าน แก้ หรือลบไฟล์ได้เท่ากับสิทธิ์ของผู้ใช้ที่ล็อกอินอยู่ โดยไม่ต้องมีบัญชีบนเซิร์ฟเวอร์ แต่ต้องดักข้อมูลระหว่างเครื่องกับเซิร์ฟเวอร์ให้ได้ก่อน</p><p>Microsoft ระบุว่าช่องโหว่นี้ถูกเปิดเผยต่อสาธารณะแล้ว แต่ยังไม่พบการโจมตีจริง และประเมินว่ามีโอกาสถูกใช้โจมตีค่อนข้างน้อย</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>ช่องโหว่นี้กระทบ Samba ด้วย ซึ่งเป็นโปรแกรมแชร์ไฟล์แบบเดียวกันบน Linux และอุปกรณ์เก็บข้อมูล โดยกระทบตั้งแต่รุ่น 4.15.0 ฝั่ง Samba ออกรุ่นแก้ไขแล้วเมื่อวันที่ 10 ธันวาคม คือ 4.25.3, 4.24.10 และ 4.23.14</p><p>ข้อมูลใน Red Hat Bugzilla ระบุว่า Samba เสี่ยงตั้งแต่การตั้งค่าเริ่มต้น เพราะ AES-128-GMAC เป็นตัวเลือกแรกในรายการ ส่วน Cybersecurity News อธิบายว่าการเชื่อมต่อจะเสี่ยงก็ต่อเมื่อทั้งสองฝั่งเลือกใช้ AES-GMAC ร่วมกัน</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>Windows 11 รุ่น 23H2, 24H2, 25H2, 26H1 และ 26H2</li><li>Windows Server 2022 และ Windows Server 2025 รวมถึงแบบ Server Core</li><li>เซิร์ฟเวอร์ Linux และอุปกรณ์เก็บข้อมูลที่ใช้ Samba ตั้งแต่ 4.15.0 และยังไม่ได้อัปเดต</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ผู้ดูแลระบบ: สำรวจก่อนว่าเครื่องใดใช้ลายเซ็น AES-GMAC และเครื่องใดใช้ SMB over RDMA เพราะวิธีป้องกันต่างกัน</li><li>บังคับเข้ารหัส SMB (SMB encryption) แล้วรีสตาร์ตเครื่องเพื่อให้ครอบคลุมการเชื่อมต่อเดิม แต่เครื่องเก่าที่ไม่รองรับ SMB 3.0 จะเข้าแชร์นั้นไม่ได้</li><li>ถ้าไม่ได้ใช้ RDMA อีกทางคือเอา AES-GMAC ออกจากรายการลายเซ็น หรือปิด SMB Multichannel ซึ่งอาจทำให้ส่งไฟล์ช้าลง</li><li>ระบบที่ใช้ RDMA ให้ใช้วิธีบังคับเข้ารหัสเท่านั้น เพราะการเปลี่ยนชนิดลายเซ็นอาจทำให้ Windows ล่ม</li><li>จำกัดพอร์ต TCP 445 ให้ใช้ได้เฉพาะเครือข่ายที่เชื่อถือ วิธีนี้ช่วยลดความเสี่ยงแต่ไม่ได้แก้ช่องโหว่</li><li>อัปเดต Samba เป็น 4.25.3, 4.24.10 หรือ 4.23.14 แยกต่างหาก เพราะการอัปเดต Samba ไม่ได้แก้ให้ Windows</li><li>ผู้ใช้ทั่วไป: เปิด Windows Update ไว้และติดตั้งทันทีเมื่อแพตช์ออก และเลี่ยงการเปิดไฟล์แชร์ผ่าน Wi-Fi สาธารณะ</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>SMB</dt><dd>ระบบที่ Windows ใช้แชร์ไฟล์และเครื่องพิมพ์ในเครือข่าย</dd><dt>SMB signing</dt><dd>การใส่ลายเซ็นดิจิทัลกำกับข้อมูล เพื่อตรวจว่าไม่ถูกแก้ระหว่างทาง</dd><dt>Nonce</dt><dd>ค่าที่ควรใช้เพียงครั้งเดียวในการเข้ารหัสหรือเซ็นข้อมูล ถ้าใช้ซ้ำอาจถูกถอดกุญแจได้</dd><dt>RDMA</dt><dd>เทคโนโลยีส่งข้อมูลความเร็วสูงระหว่างเครื่อง มักใช้ในศูนย์ข้อมูล</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html" rel="noopener" target="_blank">Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://forethreat.com/news/windows-smb-signing-aes-gmac-nonce-reuse-cve-2026-126983/" rel="noopener" target="_blank">Windows SMB signing AES-GMAC nonce reuse, CVE-2026-126983 (Forethreat)</a> <span class="src">forethreat.com</span></li><li><a href="https://cybersecuritynews.com/windows-11-smb-security-vulnerability/" rel="noopener" target="_blank">Microsoft Warns of Unpatched Windows 11 SMB Flaw (Cybersecurity News)</a> <span class="src">cybersecuritynews.com</span></li><li><a href="https://bugzilla.redhat.com/show_bug.cgi?id=2596947" rel="noopener" target="_blank">Bug 2596947: CVE-2026-126983 Samba (Red Hat Bugzilla)</a> <span class="src">bugzilla.redhat.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

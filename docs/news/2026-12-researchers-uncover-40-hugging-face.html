@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>พบคลังโมเดล AI กว่า 40 แห่งบน Hugging Face ใช้ซ้อมโจมตีระบบ AI | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="JFrog พบคลังไฟล์กว่า 40 แห่งบน Hugging Face ที่สร้างขึ้นเพื่อทดลองโจมตีระบบเบื้องหลังของบริการ AI บางไฟล์พยายามขโมยรหัสและกุญแจลับจากเซิร์ฟเวอร์ที่เปิดไฟล์ หลักฐานชี้ว่าเป้าหมายน่าจะเป็น fal.ai แต่ยังไม่ยืนยันว่ามีใครถูกเจาะสำเร็จ">
+<meta property="og:type" content="article">
+<meta property="og:title" content="พบคลังโมเดล AI กว่า 40 แห่งบน Hugging Face ใช้ซ้อมโจมตีระบบ AI">
+<meta property="og:description" content="JFrog พบคลังไฟล์กว่า 40 แห่งบน Hugging Face ที่สร้างขึ้นเพื่อทดลองโจมตีระบบเบื้องหลังของบริการ AI บางไฟล์พยายามขโมยรหัสและกุญแจลับจากเซิร์ฟเวอร์ที่เปิดไฟล์ หลักฐานชี้ว่าเป้าหมายน่าจะเป็น fal.ai แต่ยังไม่ยืนยันว่ามีใครถูกเจาะสำเร็จ">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-researchers-uncover-40-hugging-face.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-researchers-uncover-40-hugging-face.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-medium">ความรุนแรงปานกลาง</span>
+    <span class="date">24 ธ.ค. 2569</span>
+    <span class="tag">AI</span><span class="tag">Hugging Face</span><span class="tag">มัลแวร์</span>
+  </div>
+  <h1>พบคลังโมเดล AI กว่า 40 แห่งบน Hugging Face ใช้ซ้อมโจมตีระบบ AI</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>JFrog พบคลังไฟล์กว่า 40 แห่งบน Hugging Face ที่สร้างขึ้นเพื่อทดลองโจมตีระบบเบื้องหลังของบริการ AI บางไฟล์พยายามขโมยรหัสและกุญแจลับจากเซิร์ฟเวอร์ที่เปิดไฟล์ หลักฐานชี้ว่าเป้าหมายน่าจะเป็น fal.ai แต่ยังไม่ยืนยันว่ามีใครถูกเจาะสำเร็จ</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-researchers-uncover-40-hugging-face.png" alt="พบคลังโมเดล AI กว่า 40 แห่งบน Hugging Face ใช้ซ้อมโจมตีระบบ AI" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Hugging Face เป็นเว็บที่คนทั่วโลกใช้แบ่งปันโมเดล AI นักวิจัยของ JFrog พบคลังไฟล์กว่า 40 แห่งที่ตั้งชื่อเป็นระบบ และมีไฟล์อันตรายหลายแบบสำหรับทดสอบว่าจะเจาะบริการ AI ได้ทางไหนบ้าง</p><p>เป้าหมายคือเซิร์ฟเวอร์ที่ดาวน์โหลดและเปิดโมเดลเสริมแบบ LoRA จาก Hugging Face หลายเบาะแสชี้ไปที่บริการ fal.ai แต่ JFrog ไม่สามารถยืนยันได้ว่าเป้าหมายถูกเจาะสำเร็จ</p><p>คลังเหล่านี้มาจาก 2 บัญชี บัญชีหนึ่งเพิ่งสร้างเมื่อวันที่ 20 ธันวาคม 2026 ส่วนอีกบัญชีเผยแพร่ผลงานมาตั้งแต่ปี 2023 ทั้งสองบัญชีลงไฟล์ที่เกี่ยวข้องในวันเดียวกัน</p><p>นักวิจัยยังพบการสลับไฟล์ไปมาระหว่างไฟล์ปกติกับไฟล์อันตรายในชื่อเดียวกัน คล้ายทดสอบว่าจะหลอกระบบให้ตรวจไฟล์ดี แล้วไปเปิดไฟล์ร้ายแทนได้หรือไม่ จุดประสงค์ที่แท้จริงของผู้ทำยังไม่ชัดเจน</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>รายงานของ JFrog ระบุว่าบัญชีใหม่ลงคลังโมเดล 40 แห่งภายในวันเดียว ไฟล์อันตรายพยายามเก็บค่าตั้งค่าของเครื่อง ซึ่งอาจมีกุญแจคลาวด์ API key ข้อมูลเชื่อมต่อฐานข้อมูล และ token ของ Hugging Face แล้วส่งออกไปภายนอก</p><p>รายงานไม่ได้บอกว่าคลังเหล่านี้ถูกลบแล้วหรือยัง หรือมีการแจ้ง Hugging Face และ fal.ai แล้วหรือไม่</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ให้บริการ AI ที่ดาวน์โหลดและเปิดโมเดลจาก Hugging Face โดยอัตโนมัติ</li><li>นักพัฒนาและนักวิจัยที่เปิดไฟล์โมเดลแบบ pickle จากแหล่งที่ไม่รู้จัก</li><li>องค์กรที่เก็บรหัสหรือกุญแจลับไว้ในเครื่องที่ใช้รันโมเดล AI</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อย่าเปิดไฟล์โมเดลแบบ pickle จากแหล่งที่ไม่น่าเชื่อถือ ให้เลือก SafeTensors และตรวจเนื้อไฟล์จริง ไม่ดูแค่นามสกุล</li><li>ผู้ให้บริการ: ให้ไฟล์ที่ตรวจแล้วกับไฟล์ที่เปิดใช้เป็นไฟล์เดียวกันเสมอ เพื่อป้องกันการสลับไฟล์</li><li>รันโมเดลในพื้นที่แยก (sandbox) และบล็อกไม่ให้เข้าถึงเครือข่ายภายในกับบริการ metadata ของคลาวด์</li><li>อย่าเก็บกุญแจลับที่ไม่จำเป็นไว้ในเครื่องที่ใช้เปิดโมเดล</li><li>ค้นใน log ว่าเคยดาวน์โหลดจากบัญชี reyaelora7976 หรือ introvoyz041 หรือไม่ ถ้าเคยเปิดไฟล์ ให้เปลี่ยนกุญแจและ token ทั้งหมด</li><li>ผู้ใช้แอป AI ทั่วไปยังไม่ต้องทำอะไรเป็นพิเศษ แต่ถ้าโหลดโมเดลมาใช้เอง ควรเลือกจากผู้เผยแพร่ที่น่าเชื่อถือ</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Hugging Face</dt><dd>เว็บสำหรับแบ่งปันโมเดล AI และชุดข้อมูล</dd><dt>LoRA</dt><dd>ไฟล์เสริมขนาดเล็กที่ใช้ปรับโมเดล AI ให้ทำงานเฉพาะทาง</dd><dt>Pickle</dt><dd>รูปแบบไฟล์ของ Python ที่ซ่อนคำสั่งให้ทำงานตอนเปิดไฟล์ได้</dd><dt>SafeTensors</dt><dd>รูปแบบไฟล์โมเดลที่ออกแบบให้ไม่รันคำสั่งเมื่อเปิด</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html" rel="noopener" target="_blank">Researchers Uncover 40+ Hugging Face Repositories Used to Test Attacks on AI Infrastructure</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://research.jfrog.com/post/hf-commit-history-exposed-an-attackers-ai-infrastructure-testing-lab/" rel="noopener" target="_blank">Hugging Face&#39;s Commit History Exposed an Attacker&#39;s AI Infrastructure Testing Lab (JFrog Security Research)</a> <span class="src">research.jfrog.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
