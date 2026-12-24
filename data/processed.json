@@ -1272,6 +1272,16 @@
       "status": "queued",
       "slug": "2026-12-microsoft-warns-of-unpatched-smb-flaw",
       "at": "2026-12-24T08:40:57+00:00"
+    },
+    "https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html": {
+      "status": "queued",
+      "slug": "2026-12-attackers-exploit-3-critical-trellix-hx",
+      "at": "2026-12-24T12:47:12+00:00"
+    },
+    "https://thehackernews.com/2026/12/researchers-uncover-40-hugging-face.html": {
+      "status": "queued",
+      "slug": "2026-12-researchers-uncover-40-hugging-face",
+      "at": "2026-12-24T12:47:12+00:00"
     }
   }
 }
