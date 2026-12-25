@@ -1324,19 +1324,19 @@
       "at": "2026-12-25T12:48:51+00:00"
     },
     "https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-adminer-fixes-critical-pre-auth-rce",
-      "at": "2026-12-25T17:37:39+00:00"
+      "at": "2026-12-25T18:49:25+00:00"
     },
     "https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-hackers-exploit-coinbase-deposit",
-      "at": "2026-12-25T18:47:50+00:00"
+      "at": "2026-12-25T18:49:26+00:00"
     },
     "https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-attacker-abuses-universitys-firewall-in",
-      "at": "2026-12-25T18:47:50+00:00"
+      "at": "2026-12-25T18:49:25+00:00"
     }
   }
 }

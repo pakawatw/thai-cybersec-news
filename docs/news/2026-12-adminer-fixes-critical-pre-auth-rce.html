@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adminer อุดช่องโหว่ร้ายแรง แฮกได้โดยไม่ต้องล็อกอิน | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Adminer เครื่องมือจัดการฐานข้อมูลผ่านเว็บ ออกเวอร์ชัน 6.3.4 แก้ช่องโหว่คะแนน 9.8 เต็ม 10 ที่เปิดทางให้คนไม่มีบัญชีรันคำสั่งบนเซิร์ฟเวอร์ผ่านหน้าล็อกอินได้ ผู้ใช้ Docker ต้องระวังเป็นพิเศษ เพราะตอนที่มีรายงานข่าว อิมเมจทางการยังเป็นรุ่นที่มีช่องโหว่">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Adminer อุดช่องโหว่ร้ายแรง แฮกได้โดยไม่ต้องล็อกอิน">
+<meta property="og:description" content="Adminer เครื่องมือจัดการฐานข้อมูลผ่านเว็บ ออกเวอร์ชัน 6.3.4 แก้ช่องโหว่คะแนน 9.8 เต็ม 10 ที่เปิดทางให้คนไม่มีบัญชีรันคำสั่งบนเซิร์ฟเวอร์ผ่านหน้าล็อกอินได้ ผู้ใช้ Docker ต้องระวังเป็นพิเศษ เพราะตอนที่มีรายงานข่าว อิมเมจทางการยังเป็นรุ่นที่มีช่องโหว่">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-adminer-fixes-critical-pre-auth-rce.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-adminer-fixes-critical-pre-auth-rce.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">25 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Adminer</span><span class="tag">Docker</span><span class="tag">RCE</span>
+  </div>
+  <h1>Adminer อุดช่องโหว่ร้ายแรง แฮกได้โดยไม่ต้องล็อกอิน</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Adminer เครื่องมือจัดการฐานข้อมูลผ่านเว็บ ออกเวอร์ชัน 6.3.4 แก้ช่องโหว่คะแนน 9.8 เต็ม 10 ที่เปิดทางให้คนไม่มีบัญชีรันคำสั่งบนเซิร์ฟเวอร์ผ่านหน้าล็อกอินได้ ผู้ใช้ Docker ต้องระวังเป็นพิเศษ เพราะตอนที่มีรายงานข่าว อิมเมจทางการยังเป็นรุ่นที่มีช่องโหว่</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-adminer-fixes-critical-pre-auth-rce.png" alt="Adminer อุดช่องโหว่ร้ายแรง แฮกได้โดยไม่ต้องล็อกอิน" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Adminer เป็นเครื่องมือที่ผู้ดูแลเว็บใช้จัดการฐานข้อมูลผ่านเบราว์เซอร์ เมื่อวันที่ 25 ธันวาคม 2026 ผู้พัฒนาออกเวอร์ชัน 6.3.4 เพื่อแก้ช่องโหว่รหัส GHSA-ppcf-545x-q33p ซึ่งกระทบทุกเวอร์ชันจนถึง 6.3.3</p><p>ปัญหาคือ Adminer ต่อไปยังเซิร์ฟเวอร์ฐานข้อมูลที่ผู้เข้าชมระบุก่อนจะตรวจการล็อกอิน คนร้ายจึงใส่ค่าพิเศษในช่องชื่อฐานข้อมูลและชื่อผู้ใช้ เพื่อหลอกให้เซิร์ฟเวอร์โหลดไฟล์อันตรายที่ส่งมาด้วยกัน การตั้งรหัสผ่านให้แข็งแรงจึงป้องกันไม่ได้</p><p>การโจมตีตามที่เผยแพร่ต้องมีเงื่อนไขครบ 4 ข้อ คือ มีไดรเวอร์ pdo_pgsql, เซิร์ฟเวอร์ต่อออกไปหาเครื่องของคนร้ายได้, โฟลเดอร์ชั่วคราวอนุญาตให้รันโปรแกรม และใช้ OpenSSL 3.x ที่รองรับ engine ทั้งนี้ เว็บที่ใช้แค่ MySQL ก็อาจมีไดรเวอร์นี้ติดตั้งอยู่</p><p>ตอนที่มีรายงานข่าว ยังไม่พบการโจมตีจริงที่เปิดเผยต่อสาธารณะ แต่ประกาศเตือนมีโค้ดตัวอย่างที่ใช้งานได้แล้ว และช่องโหว่นี้ยังไม่มีรหัส CVE</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Forethreat ระบุว่า ณ วันที่ 25 ธันวาคม แท็ก latest, 6 และ 6.3.2 ของอิมเมจ Docker ทางการยังชี้ไปที่ 6.3.2 ซึ่งมีช่องโหว่ การดึงอิมเมจใหม่อย่างเดียวจึงอาจยังไม่ปลอดภัย</p><p>เวอร์ชัน 6.3.4 ยังแก้ช่องโหว่อีกตัวคือ GHSA-g58q-jvwr-x3pg คะแนน 8.0 ซึ่งกระทบ Adminer 4.8.1 ถึง 6.3.3 เมื่อนำเข้าไฟล์สำรองฐานข้อมูลของ MySQL และ MariaDB ข้อความที่ซ่อนในตารางอาจถูกรันเป็นคำสั่งด้วยสิทธิ์ของผู้ดูแลที่นำเข้าไฟล์</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>เว็บและเซิร์ฟเวอร์ที่ใช้ Adminer เวอร์ชัน 6.3.3 หรือเก่ากว่า รวมถึงสาย 5.x</li><li>ผู้ใช้อิมเมจ Docker ทางการที่ยังเป็นรุ่นเก่ากว่า 6.3.4</li><li>ผู้ที่เปิดหน้าล็อกอิน Adminer ให้เข้าถึงได้จากอินเทอร์เน็ตเสี่ยงที่สุด</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>เปลี่ยนไฟล์ Adminer เป็นเวอร์ชัน 6.3.4 หรือใหม่กว่า และค้นหาไฟล์เก่าที่อาจถูกเก็บไว้ในชื่ออื่น</li><li>ผู้ใช้ Docker ให้ตรวจเวอร์ชันภายในคอนเทนเนอร์ที่รันอยู่ และสร้างคอนเทนเนอร์ใหม่จากรุ่นที่แก้แล้ว</li><li>ถ้ายังอัปเดตไม่ได้ ให้จำกัดคนที่เข้าหน้าล็อกอินได้ที่ระดับเครือข่ายหรือเว็บเซิร์ฟเวอร์ ปลั๊กอิน login-ip ป้องกันช่องโหว่นี้ไม่ได้</li><li>ตรวจ log ของเว็บ หาคำขอที่ช่อง db มี %00 และชื่อผู้ใช้มีคำว่า sslkey</li><li>ถ้าเคยเปิดหน้าล็อกอินไว้สาธารณะ ให้เทียบไฟล์กับต้นฉบับ และหากสงสัยว่าถูกแก้ไข ให้เปลี่ยนรหัสผ่านฐานข้อมูล</li><li>ผู้ใช้เว็บทั่วไปไม่ต้องทำอะไร เรื่องนี้เป็นหน้าที่ของผู้ดูแลเว็บ</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>RCE</dt><dd>ช่องโหว่ที่ทำให้คนร้ายสั่งรันโปรแกรมบนเครื่องของเราจากระยะไกลได้</dd><dt>Docker image</dt><dd>ชุดโปรแกรมสำเร็จรูปที่นำไปเปิดใช้งานได้ทันที</dd><dt>NUL byte (%00)</dt><dd>อักขระพิเศษที่บอกว่าข้อความจบแล้ว คนร้ายใช้หลอกให้โปรแกรมอ่านข้อมูลผิด</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html" rel="noopener" target="_blank">Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://forethreat.com/news/adminer-preauth-rce-ghsa-ppcf-545x-q33p/" rel="noopener" target="_blank">Adminer fixes critical flaw that lets anyone who can open the login page run code on the server (Forethreat)</a> <span class="src">forethreat.com</span></li><li><a href="https://hol.org/guard/security/campaigns/adminer-pre-auth-rce" rel="noopener" target="_blank">Adminer login page lets anyone run code on the server before any password check (HOL)</a> <span class="src">hol.org</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แฮกเกอร์ใช้ไฟร์วอลล์มหาวิทยาลัย สแกน WordPress กว่า 3.5 แสนเว็บ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Censys พบคนร้ายใช้ไฟร์วอลล์ของมหาวิทยาลัยในอินโดนีเซียเป็นฐานโจมตีเว็บ WordPress ผ่านปลั๊กอินอัปโหลดไฟล์ที่มีช่องโหว่ มีเว็บถูกสแกนกว่า 351,000 แห่ง แต่พบว่าถูกฝังช่องทางลับสำเร็จ 6 เว็บ">
+<meta property="og:type" content="article">
+<meta property="og:title" content="แฮกเกอร์ใช้ไฟร์วอลล์มหาวิทยาลัย สแกน WordPress กว่า 3.5 แสนเว็บ">
+<meta property="og:description" content="Censys พบคนร้ายใช้ไฟร์วอลล์ของมหาวิทยาลัยในอินโดนีเซียเป็นฐานโจมตีเว็บ WordPress ผ่านปลั๊กอินอัปโหลดไฟล์ที่มีช่องโหว่ มีเว็บถูกสแกนกว่า 351,000 แห่ง แต่พบว่าถูกฝังช่องทางลับสำเร็จ 6 เว็บ">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-attacker-abuses-universitys-firewall-in.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-attacker-abuses-universitys-firewall-in.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">26 ธ.ค. 2569</span>
+    <span class="tag">WordPress</span><span class="tag">ช่องโหว่</span><span class="tag">Web Shell</span><span class="tag">AI</span>
+  </div>
+  <h1>แฮกเกอร์ใช้ไฟร์วอลล์มหาวิทยาลัย สแกน WordPress กว่า 3.5 แสนเว็บ</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Censys พบคนร้ายใช้ไฟร์วอลล์ของมหาวิทยาลัยในอินโดนีเซียเป็นฐานโจมตีเว็บ WordPress ผ่านปลั๊กอินอัปโหลดไฟล์ที่มีช่องโหว่ มีเว็บถูกสแกนกว่า 351,000 แห่ง แต่พบว่าถูกฝังช่องทางลับสำเร็จ 6 เว็บ</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-attacker-abuses-universitys-firewall-in.png" alt="แฮกเกอร์ใช้ไฟร์วอลล์มหาวิทยาลัย สแกน WordPress กว่า 3.5 แสนเว็บ" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>นักวิจัยของ Censys พบไฟล์ของคนร้าย 1,103 ไฟล์เปิดทิ้งไว้บนไฟร์วอลล์ OPNsense ในเครือข่ายของมหาวิทยาลัยแห่งหนึ่งในอินโดนีเซีย มีทั้งสคริปต์โจมตี รายชื่อเป้าหมาย และบันทึกเว็บที่เจาะสำเร็จ</p><p>คนร้ายค้นหาเว็บ WordPress ที่ใช้ปลั๊กอินมีช่องโหว่ แล้วอัปโหลด web shell ชื่อ Alfa Team เพื่อเข้ามาควบคุมเว็บได้ตลอดโดยไม่ต้องล็อกอิน จากนั้นส่งข้อมูลเว็บที่เจาะได้ไปทาง Telegram</p><p>การสแกนรอบใหญ่ที่สุดมุ่งไปที่ปลั๊กอิน Drag and Drop Multiple File Upload for Contact Form 7 กว่า 351,000 เว็บ แต่พบ web shell ทำงานได้จริงเพียง 6 เว็บของ 5 องค์กร เพราะหลายเว็บอัปเดตปลั๊กอินแล้ว</p><p>ยังไม่รู้ว่าใครอยู่เบื้องหลัง ร่องรอยในไฟล์บอกว่าคนร้ายน่าจะใช้ AI ช่วยเขียนเครื่องมือ โดยเครื่องมือสแกนบางส่วนมีชื่อโฟลเดอร์ของ OpenCode ซึ่งเป็นผู้ช่วยเขียนโค้ดด้วย AI</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>SQ Magazine รายงานว่ามีอีก 12 เว็บที่ไฟล์ของคนร้ายถูกอัปโหลดขึ้นไปแล้วแต่ไม่ได้ทำงาน และ web shell จะเติมข้อความสุ่มทุกครั้งเพื่อเปลี่ยนลายนิ้วมือของไฟล์ ทำให้การตรวจแบบเทียบค่าแฮชอาจไม่เจอ</p><p>บทความของ HOL ระบุว่าหน้าล็อกอินของ web shell ใช้ชื่อ “Better Call Saul” และย้ำว่าการอัปเดตปลั๊กอินไม่ได้ลบ web shell ที่ฝังไว้ก่อนแล้ว</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>เว็บ WordPress ที่ใช้ปลั๊กอินอัปโหลดไฟล์รุ่นเก่า เช่น Ninja Forms File Uploads, Drag and Drop Multiple File Upload for Contact Form 7, Forminator และ Podlove Podcast Publisher</li><li>เว็บที่ใช้ Elementor Pro, Hash Form หรือ File Manager รุ่นเก่า ซึ่งอยู่ในรายการเป้าหมายเช่นกัน</li><li>เว็บทดสอบหรือเว็บสาธิตที่ไม่มีคนดูแลหรืออัปเดต</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต WordPress ปลั๊กอิน และธีมทั้งหมด พร้อมลบปลั๊กอินที่ไม่ได้ใช้</li><li>ค้นหาไฟล์ .php, .phtml, .php7 หรือ .phar ที่ไม่รู้จักใน /wp-content/ และโฟลเดอร์อัปโหลด</li><li>ตรวจไฟล์ .htaccess ในโฟลเดอร์อัปโหลด โดยเฉพาะ wp_dndcf7_uploads ว่ามีการเปิดให้รัน PHP หรือไม่</li><li>ค้น log หาการเชื่อมต่อจาก 103.69.197.43 และ 103.69.197.44</li><li>ถ้าพบว่าถูกเจาะ ให้แยกเว็บออก เก็บหลักฐาน และเปลี่ยนรหัสผ่านที่เกี่ยวข้อง</li><li>องค์กรควรดูแลไฟร์วอลล์ให้เป็นรุ่นล่าสุดด้วย เพราะอุปกรณ์ป้องกันก็ถูกใช้เป็นฐานโจมตีได้</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Web shell</dt><dd>ไฟล์ลับที่คนร้ายฝังไว้บนเว็บ เพื่อสั่งงานเซิร์ฟเวอร์จากระยะไกล</dd><dt>ปลั๊กอิน (Plugin)</dt><dd>โปรแกรมเสริมที่เพิ่มความสามารถให้เว็บ เช่น ฟอร์มหรือการอัปโหลดไฟล์</dd><dt>ไฟร์วอลล์ (Firewall)</dt><dd>อุปกรณ์หรือโปรแกรมที่คอยกรองการเข้าออกของเครือข่าย</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/attacker-abuses-universitys-firewall-in.html" rel="noopener" target="_blank">Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://sqmagazine.co.uk/wordpress-file-upload-plugins-exploited/" rel="noopener" target="_blank">WordPress File Upload Plugins Exploited From University Firewall (SQ Magazine)</a> <span class="src">sqmagazine.co.uk</span></li><li><a href="https://hol.org/blog/wordpress-file-upload-campaign-censys-toolkit" rel="noopener" target="_blank">Censys Finds WordPress File-Upload Toolkit on Firewall (HOL)</a> <span class="src">hol.org</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
