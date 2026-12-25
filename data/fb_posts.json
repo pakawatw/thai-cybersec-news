@@ -1108,5 +1108,15 @@
     "status": "awaiting_approval",
     "issue": 222,
     "at": "2026-12-24T18:49:39+00:00"
+  },
+  "2026-12-google-uncovers-linux-backdoor-hidden": {
+    "status": "awaiting_approval",
+    "issue": 223,
+    "at": "2026-12-25T06:49:24+00:00"
+  },
+  "2026-12-leaked-adoptium-key-used-to-sign": {
+    "status": "awaiting_approval",
+    "issue": 224,
+    "at": "2026-12-25T06:49:25+00:00"
   }
 }
