@@ -1118,5 +1118,20 @@
     "status": "awaiting_approval",
     "issue": 224,
     "at": "2026-12-25T06:49:25+00:00"
+  },
+  "2026-12-researchers-exploit-ios-certificate": {
+    "status": "awaiting_approval",
+    "issue": 225,
+    "at": "2026-12-25T12:49:32+00:00"
+  },
+  "2026-12-researcher-finds-3-wolfssl-client": {
+    "status": "awaiting_approval",
+    "issue": 226,
+    "at": "2026-12-25T12:49:32+00:00"
+  },
+  "2026-12-lazarus-deploys-rewritten-blindingcan": {
+    "status": "awaiting_approval",
+    "issue": 227,
+    "at": "2026-12-25T12:49:33+00:00"
   }
 }
