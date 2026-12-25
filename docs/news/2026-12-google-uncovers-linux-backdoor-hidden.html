@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google พบโค้ดลับใน anacron ของ Debian และ Ubuntu 26.10 | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="ทีมความปลอดภัยของ Google พบ backdoor ซ่อนอยู่ใน anacron โปรแกรมตั้งเวลางานบน Linux นานราวหนึ่งปี เปิดทางให้คนที่วางไฟล์ลับไว้ในเครื่องรันคำสั่งด้วยสิทธิ์สูงสุด (root) ได้ Debian ถอนโค้ดนี้ออกแล้วในเวอร์ชัน 2.3-53.1">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Google พบโค้ดลับใน anacron ของ Debian และ Ubuntu 26.10">
+<meta property="og:description" content="ทีมความปลอดภัยของ Google พบ backdoor ซ่อนอยู่ใน anacron โปรแกรมตั้งเวลางานบน Linux นานราวหนึ่งปี เปิดทางให้คนที่วางไฟล์ลับไว้ในเครื่องรันคำสั่งด้วยสิทธิ์สูงสุด (root) ได้ Debian ถอนโค้ดนี้ออกแล้วในเวอร์ชัน 2.3-53.1">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-google-uncovers-linux-backdoor-hidden.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-google-uncovers-linux-backdoor-hidden.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">25 ธ.ค. 2569</span>
+    <span class="tag">Backdoor</span><span class="tag">Linux</span><span class="tag">Supply Chain</span>
+  </div>
+  <h1>Google พบโค้ดลับใน anacron ของ Debian และ Ubuntu 26.10</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>ทีมความปลอดภัยของ Google พบ backdoor ซ่อนอยู่ใน anacron โปรแกรมตั้งเวลางานบน Linux นานราวหนึ่งปี เปิดทางให้คนที่วางไฟล์ลับไว้ในเครื่องรันคำสั่งด้วยสิทธิ์สูงสุด (root) ได้ Debian ถอนโค้ดนี้ออกแล้วในเวอร์ชัน 2.3-53.1</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-google-uncovers-linux-backdoor-hidden.png" alt="Google พบโค้ดลับใน anacron ของ Debian และ Ubuntu 26.10" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>anacron เป็นโปรแกรมตั้งเวลางานบน Linux ช่วยให้งานประจำได้ทำงานแม้เครื่องจะปิดอยู่ตอนถึงเวลา Charlie Schaezlein นักวิจัยของ Google พบระหว่างตรวจสอบแพ็กเกจของ Debian ว่าเวอร์ชัน 2.3-46 ถึง 2.3-53 มี backdoor ซ่อนอยู่</p><p>โค้ดนี้ถูกเพิ่มเข้ามาเมื่อ 16 ธันวาคม 2025 โดยอ้างว่าเป็นการแก้บั๊กและเพิ่มการตรวจค่าแฮชของไฟล์ แต่ความจริงมันคอยมองหาไฟล์ขนาด 4 KB ในโฟลเดอร์ /tmp ถ้าไฟล์มีค่าแฮชตรงกับที่ซ่อนไว้ ก็จะรันเนื้อหาในไฟล์ด้วยสิทธิ์ root และยังซ่อนงานนี้ไม่ให้เห็นในบันทึกของโปรแกรมด้วย</p><p>ช่องโหว่นี้ได้รหัส CVE-2026-159651 คะแนนความรุนแรง 7.0 โดยทั่วไปคนร้ายต้องเข้าถึงเครื่องได้ก่อน และน่าจะมีเพียงผู้สร้าง backdoor ที่รู้ว่าไฟล์ลับต้องมีเนื้อหาอะไร</p><p>ตอนนี้ยังไม่รู้ว่าใครอยู่เบื้องหลัง ไฟล์ลับนั้นทำอะไร และเคยถูกใช้จริงหรือไม่ เหตุการณ์นี้ชวนให้นึกถึงกรณี XZ Utils เมื่อปี 2024 ที่มีคนแอบใส่โค้ดร้ายผ่านช่องทางที่เชื่อถือได้เช่นกัน</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>SecurityOnline รายงานว่า Debian stable (2.3-43) และ Ubuntu 26.04 LTS (2.3-45ubuntu1) ไม่ได้รับผลกระทบ ส่วน Debian testing, Kali Linux และ Raspbian testing มีรุ่นที่ได้รับผลกระทบ ขณะที่ Ubuntu 26.10 รุ่นเดสก์ท็อปติดตั้ง anacron มาให้ตั้งแต่แรก และเมื่อ 25 ธันวาคมยังไม่เห็นแพ็กเกจที่แก้แล้ว</p><p>Shmulik Cohen จาก Apiiro เสนอวิธีค้นหาร่องรอยในไฟล์ /tmp/anacron-* แต่เตือนว่าคนร้ายลบไฟล์ทิ้งได้ การค้นไม่พบจึงไม่ได้ยืนยันว่าเครื่องปลอดภัย</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>เครื่องที่ติดตั้ง anacron เวอร์ชัน 2.3-46 ถึง 2.3-53</li><li>ผู้ใช้ Ubuntu 26.10 รุ่นเดสก์ท็อป (anacron 2.3-50ubuntu1)</li><li>ผู้ใช้ Debian testing, Kali Linux และ Raspbian testing ที่ยังไม่ได้อัปเดต</li><li>Debian stable และ Ubuntu 26.04 LTS ไม่ได้รับผลกระทบตามรายงาน</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ตรวจเวอร์ชันด้วยคำสั่ง dpkg -s anacron แล้วเทียบกับช่วง 2.3-46 ถึง 2.3-53</li><li>อัปเดตเป็น 2.3-53.1 หรือรุ่นที่ผู้พัฒนาระบบของคุณแก้ไขแล้ว</li><li>ถ้ายังไม่มีรุ่นแก้ไข ให้ดูก่อนว่างานใดต้องใช้ anacron แล้วพิจารณาถอนออกชั่วคราว</li><li>องค์กรควรสำรวจเครื่อง Linux ทั้งหมด รวมถึงเครื่องของนักพัฒนา และตรวจไฟล์ /tmp/anacron-* ที่ผิดปกติ</li><li>ถ้าพบร่องรอยของไฟล์ลับ ให้ถือว่าเครื่องถูกเจาะแล้วและติดตั้งระบบใหม่ เพราะการอัปเดตไม่ได้ลบสิ่งที่คนร้ายทำไปก่อนหน้า</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Backdoor</dt><dd>ช่องทางลับที่ซ่อนไว้ในโปรแกรม ให้คนที่รู้วิธีเข้ามาควบคุมเครื่องได้</dd><dt>root</dt><dd>บัญชีสิทธิ์สูงสุดบน Linux ทำได้ทุกอย่างในเครื่อง</dd><dt>ค่าแฮช (Hash)</dt><dd>รหัสที่คำนวณจากเนื้อหาไฟล์ ใช้เหมือนลายนิ้วมือเพื่อเช็กว่าเป็นไฟล์เดียวกันหรือไม่</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html" rel="noopener" target="_blank">Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://thecybersecguru.com/news/anacron-backdoor-cve-2026-159651" rel="noopener" target="_blank">Anacron Backdoor: Hidden Linux Root Backdoor Lurked 1 Year (The CyberSec Guru)</a> <span class="src">thecybersecguru.com</span></li><li><a href="https://securityonline.info/anacron-backdoor-debian-ubuntu/" rel="noopener" target="_blank">Anacron Backdoor in Debian and Ubuntu Can Run Code as Root (SecurityOnline)</a> <span class="src">securityonline.info</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

@@ -1,0 +1,74 @@
+{
+  "title_th": "Google พบโค้ดลับใน anacron ของ Debian และ Ubuntu 26.10",
+  "summary_th": "ทีมความปลอดภัยของ Google พบ backdoor ซ่อนอยู่ใน anacron โปรแกรมตั้งเวลางานบน Linux นานราวหนึ่งปี เปิดทางให้คนที่วางไฟล์ลับไว้ในเครื่องรันคำสั่งด้วยสิทธิ์สูงสุด (root) ได้ Debian ถอนโค้ดนี้ออกแล้วในเวอร์ชัน 2.3-53.1",
+  "severity": "high",
+  "tags": [
+    "Backdoor",
+    "Linux",
+    "Supply Chain"
+  ],
+  "what_happened": [
+    "anacron เป็นโปรแกรมตั้งเวลางานบน Linux ช่วยให้งานประจำได้ทำงานแม้เครื่องจะปิดอยู่ตอนถึงเวลา Charlie Schaezlein นักวิจัยของ Google พบระหว่างตรวจสอบแพ็กเกจของ Debian ว่าเวอร์ชัน 2.3-46 ถึง 2.3-53 มี backdoor ซ่อนอยู่",
+    "โค้ดนี้ถูกเพิ่มเข้ามาเมื่อ 16 ธันวาคม 2025 โดยอ้างว่าเป็นการแก้บั๊กและเพิ่มการตรวจค่าแฮชของไฟล์ แต่ความจริงมันคอยมองหาไฟล์ขนาด 4 KB ในโฟลเดอร์ /tmp ถ้าไฟล์มีค่าแฮชตรงกับที่ซ่อนไว้ ก็จะรันเนื้อหาในไฟล์ด้วยสิทธิ์ root และยังซ่อนงานนี้ไม่ให้เห็นในบันทึกของโปรแกรมด้วย",
+    "ช่องโหว่นี้ได้รหัส CVE-2026-159651 คะแนนความรุนแรง 7.0 โดยทั่วไปคนร้ายต้องเข้าถึงเครื่องได้ก่อน และน่าจะมีเพียงผู้สร้าง backdoor ที่รู้ว่าไฟล์ลับต้องมีเนื้อหาอะไร",
+    "ตอนนี้ยังไม่รู้ว่าใครอยู่เบื้องหลัง ไฟล์ลับนั้นทำอะไร และเคยถูกใช้จริงหรือไม่ เหตุการณ์นี้ชวนให้นึกถึงกรณี XZ Utils เมื่อปี 2024 ที่มีคนแอบใส่โค้ดร้ายผ่านช่องทางที่เชื่อถือได้เช่นกัน"
+  ],
+  "extra_details": [
+    "SecurityOnline รายงานว่า Debian stable (2.3-43) และ Ubuntu 26.04 LTS (2.3-45ubuntu1) ไม่ได้รับผลกระทบ ส่วน Debian testing, Kali Linux และ Raspbian testing มีรุ่นที่ได้รับผลกระทบ ขณะที่ Ubuntu 26.10 รุ่นเดสก์ท็อปติดตั้ง anacron มาให้ตั้งแต่แรก และเมื่อ 25 ธันวาคมยังไม่เห็นแพ็กเกจที่แก้แล้ว",
+    "Shmulik Cohen จาก Apiiro เสนอวิธีค้นหาร่องรอยในไฟล์ /tmp/anacron-* แต่เตือนว่าคนร้ายลบไฟล์ทิ้งได้ การค้นไม่พบจึงไม่ได้ยืนยันว่าเครื่องปลอดภัย"
+  ],
+  "who_affected": [
+    "เครื่องที่ติดตั้ง anacron เวอร์ชัน 2.3-46 ถึง 2.3-53",
+    "ผู้ใช้ Ubuntu 26.10 รุ่นเดสก์ท็อป (anacron 2.3-50ubuntu1)",
+    "ผู้ใช้ Debian testing, Kali Linux และ Raspbian testing ที่ยังไม่ได้อัปเดต",
+    "Debian stable และ Ubuntu 26.04 LTS ไม่ได้รับผลกระทบตามรายงาน"
+  ],
+  "what_to_do": [
+    "ตรวจเวอร์ชันด้วยคำสั่ง dpkg -s anacron แล้วเทียบกับช่วง 2.3-46 ถึง 2.3-53",
+    "อัปเดตเป็น 2.3-53.1 หรือรุ่นที่ผู้พัฒนาระบบของคุณแก้ไขแล้ว",
+    "ถ้ายังไม่มีรุ่นแก้ไข ให้ดูก่อนว่างานใดต้องใช้ anacron แล้วพิจารณาถอนออกชั่วคราว",
+    "องค์กรควรสำรวจเครื่อง Linux ทั้งหมด รวมถึงเครื่องของนักพัฒนา และตรวจไฟล์ /tmp/anacron-* ที่ผิดปกติ",
+    "ถ้าพบร่องรอยของไฟล์ลับ ให้ถือว่าเครื่องถูกเจาะแล้วและติดตั้งระบบใหม่ เพราะการอัปเดตไม่ได้ลบสิ่งที่คนร้ายทำไปก่อนหน้า"
+  ],
+  "glossary": [
+    {
+      "term": "Backdoor",
+      "meaning": "ช่องทางลับที่ซ่อนไว้ในโปรแกรม ให้คนที่รู้วิธีเข้ามาควบคุมเครื่องได้"
+    },
+    {
+      "term": "root",
+      "meaning": "บัญชีสิทธิ์สูงสุดบน Linux ทำได้ทุกอย่างในเครื่อง"
+    },
+    {
+      "term": "ค่าแฮช (Hash)",
+      "meaning": "รหัสที่คำนวณจากเนื้อหาไฟล์ ใช้เหมือนลายนิ้วมือเพื่อเช็กว่าเป็นไฟล์เดียวกันหรือไม่"
+    }
+  ],
+  "card_lines": [
+    "พบโค้ดลับใน anacron",
+    "บน Debian และ Ubuntu",
+    "รันคำสั่งสิทธิ์ root"
+  ],
+  "fb_caption": "🐧 ใครใช้ Linux เช็กด่วน! Google พบ backdoor ซ่อนอยู่ใน anacron นานราวหนึ่งปี\n\n🔓 ถ้ามีไฟล์ลับที่ตรงเงื่อนไขอยู่ในเครื่อง โค้ดนี้จะรันคำสั่งด้วยสิทธิ์สูงสุด\n💻 กระทบ Ubuntu 26.10, Debian testing และ Kali ส่วน Debian stable และ Ubuntu 26.04 LTS ไม่กระทบ\n✅ ตรวจด้วย dpkg -s anacron แล้วอัปเดตเป็นรุ่นที่แก้ไขแล้ว",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "Linux",
+    "Ubuntu",
+    "Debian"
+  ],
+  "references": [
+    {
+      "title": "Anacron Backdoor: Hidden Linux Root Backdoor Lurked 1 Year (The CyberSec Guru)",
+      "url": "https://thecybersecguru.com/news/anacron-backdoor-cve-2026-159651"
+    },
+    {
+      "title": "Anacron Backdoor in Debian and Ubuntu Can Run Code as Root (SecurityOnline)",
+      "url": "https://securityonline.info/anacron-backdoor-debian-ubuntu/"
+    }
+  ],
+  "slug": "2026-12-google-uncovers-linux-backdoor-hidden",
+  "source_url": "https://thehackernews.com/2026/12/google-uncovers-linux-backdoor-hidden.html",
+  "source_title": "Google Uncovers Linux Backdoor Hidden in Anacron Package Shipped with Ubuntu and Debian",
+  "published": "2026-12-25T05:46:28+00:00",
+  "created": "2026-12-25T06:48:34+00:00"
+}

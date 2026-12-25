@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>กุญแจลับ Adoptium รั่ว ถูกใช้แก้ลิงก์ดาวน์โหลด Java Temurin 17 | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="บัญชีบอตของ Eclipse Adoptium ผู้ทำ Java ฟรียอดนิยมชื่อ Temurin ถูกใช้พิมพ์รหัสลับออกสู่สาธารณะ และเปลี่ยนลิงก์ดาวน์โหลดไปเว็บภายนอกนานราว 4 นาที ยังไม่พบว่าไฟล์ Temurin ถูกแก้ไข ทางโครงการเปลี่ยนรหัสลับทั้งหมดและปิด API ชั่วคราวเพื่อตรวจสอบ">
+<meta property="og:type" content="article">
+<meta property="og:title" content="กุญแจลับ Adoptium รั่ว ถูกใช้แก้ลิงก์ดาวน์โหลด Java Temurin 17">
+<meta property="og:description" content="บัญชีบอตของ Eclipse Adoptium ผู้ทำ Java ฟรียอดนิยมชื่อ Temurin ถูกใช้พิมพ์รหัสลับออกสู่สาธารณะ และเปลี่ยนลิงก์ดาวน์โหลดไปเว็บภายนอกนานราว 4 นาที ยังไม่พบว่าไฟล์ Temurin ถูกแก้ไข ทางโครงการเปลี่ยนรหัสลับทั้งหมดและปิด API ชั่วคราวเพื่อตรวจสอบ">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-leaked-adoptium-key-used-to-sign.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-leaked-adoptium-key-used-to-sign.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">25 ธ.ค. 2569</span>
+    <span class="tag">Supply Chain</span><span class="tag">Java</span><span class="tag">ข้อมูลรั่ว</span><span class="tag">นักพัฒนา</span>
+  </div>
+  <h1>กุญแจลับ Adoptium รั่ว ถูกใช้แก้ลิงก์ดาวน์โหลด Java Temurin 17</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>บัญชีบอตของ Eclipse Adoptium ผู้ทำ Java ฟรียอดนิยมชื่อ Temurin ถูกใช้พิมพ์รหัสลับออกสู่สาธารณะ และเปลี่ยนลิงก์ดาวน์โหลดไปเว็บภายนอกนานราว 4 นาที ยังไม่พบว่าไฟล์ Temurin ถูกแก้ไข ทางโครงการเปลี่ยนรหัสลับทั้งหมดและปิด API ชั่วคราวเพื่อตรวจสอบ</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-leaked-adoptium-key-used-to-sign.png" alt="กุญแจลับ Adoptium รั่ว ถูกใช้แก้ลิงก์ดาวน์โหลด Java Temurin 17" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Eclipse Temurin เป็นชุดเครื่องมือ Java ฟรีที่ใช้กันแพร่หลาย เมื่อ 24 ธันวาคม บัญชีบอต 2 บัญชีของโครงการ Adoptium ถูกใช้ส่งโค้ดที่พิมพ์รหัสลับของระบบลงในบันทึกสาธารณะบน GitHub โดยแปลงเป็นชุดตัวเลขเพื่อหลบระบบปิดบังรหัส</p><p>ไม่กี่ชั่วโมงต่อมา บอตตัวหนึ่งแก้ลิงก์ดาวน์โหลด Temurin 17 สำหรับ Linux x64 ในข้อมูล marketplace ให้ชี้ไปเว็บภายนอก พร้อมลายเซ็นดิจิทัลที่ตรวจผ่านด้วยกุญแจของโครงการ ก่อนจะเปลี่ยนกลับในเวลาราว 4 นาที</p><p>ค่า SHA-256 ในรายการไม่ได้ถูกเปลี่ยน โปรแกรมที่ตรวจค่านี้จึงจะปฏิเสธไฟล์แปลกปลอม ยังไม่รู้ว่ารายการที่ถูกแก้เคยถูกส่งถึงผู้ใช้จริงหรือไม่ และนักวิจัยยังไม่พบว่าไฟล์ Temurin ที่เผยแพร่ถูกแก้ไข</p><p>Adoptium ยืนยันเหตุการณ์ เปลี่ยนรหัสลับที่ได้รับผลกระทบทั้งหมด และปิด API ดาวน์โหลดระหว่างตรวจสอบโดยยังไม่มีกำหนดเปิด ข้อความในโค้ดบางส่วนอ้างว่าเป็นการทดสอบเจาะระบบที่ได้รับอนุญาต แต่ยังไม่มีใครยืนยัน</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>StepSecurity นับการแก้ไขโค้ดได้ 61 ครั้งใน 11 โปรเจกต์ มีครั้งหนึ่งที่เข้าสู่ระบบคลาวด์ Azure ของโครงการได้สำเร็จ บริษัทมองว่ากลุ่มที่เสี่ยงสุดคือผู้ติดตั้งผ่าน apt จาก packages.adoptium.net เพราะรหัสสำหรับอัปโหลดแพ็กเกจรวมอยู่ในสิ่งที่รั่ว แต่ยังไม่พบแพ็กเกจที่ถูกแก้</p><p>SafeDep ซึ่งเป็นผู้แจ้งเหตุ ระบุว่ายังไม่รู้ว่าบัญชีบอตถูกยึดได้อย่างไร และแนะนำให้ทุกโครงการจำกัดสิทธิ์ของบอต รวมถึงให้มีคนอนุมัติก่อนใช้กุญแจลงลายเซ็น</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ที่ดาวน์โหลด Temurin 17.0.21.1+2 สำหรับ Linux x64 ผ่าน marketplace เมื่อ 24 ธันวาคม</li><li>เครื่องที่ติดตั้งหรืออัปเดต Temurin ผ่าน apt จาก packages.adoptium.net</li><li>ทีมพัฒนาที่ระบบ build ดึง Java ผ่าน API ของ Adoptium ซึ่งอาจใช้งานไม่ได้ช่วงนี้</li><li>Java ที่ติดตั้งอยู่ก่อนแล้วไม่ได้เปลี่ยนไปเพราะลิงก์ที่ถูกแก้</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ถ้าดาวน์โหลด Temurin 17 ในวันเกิดเหตุ ให้ตรวจค่า SHA-256 และลายเซ็น GPG เทียบกับไฟล์ทางการ</li><li>พักการติดตั้งและอัปเดตผ่าน apt จาก packages.adoptium.net จนกว่าโครงการจะยืนยันผลตรวจสอบ</li><li>ผู้ใช้ GitHub Actions setup-java v6 ควรตั้ง verify-signature: true เพื่อให้หยุดทันทีเมื่อลายเซ็นไม่ถูกต้อง</li><li>องค์กรควรค้นหา 93ymtz.dnslog[.]cn ในบันทึก DNS, proxy และ CI และบล็อก *.dnslog.cn บนเครื่อง build และเครื่องนักพัฒนา</li><li>ผู้ใช้ทั่วไปให้ดาวน์โหลด Java จากแหล่งทางการเท่านั้น และติดตามประกาศของ Adoptium</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>JDK</dt><dd>ชุดเครื่องมือสำหรับสร้างและรันโปรแกรมภาษา Java</dd><dt>Signing key</dt><dd>กุญแจลับที่ใช้ลงลายเซ็นดิจิทัล เพื่อยืนยันว่าข้อมูลมาจากเจ้าของจริง</dd><dt>CI</dt><dd>ระบบอัตโนมัติที่ช่วยสร้างและทดสอบโปรแกรมทุกครั้งที่แก้โค้ด</dd><dt>API</dt><dd>ช่องทางให้โปรแกรมต่าง ๆ ดึงข้อมูลหรือสั่งงานกันได้</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/leaked-adoptium-key-used-to-sign.html" rel="noopener" target="_blank">Leaked Adoptium Key Used to Sign Temurin 17 Marketplace Listing with Altered Download URL</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.stepsecurity.io/blog/adoptium-ci-compromise-bot-accounts-release-secrets-azure-temurin" rel="noopener" target="_blank">Adoptium CI Incident: Two Bot Accounts Exposed Release Secrets (StepSecurity)</a> <span class="src">stepsecurity.io</span></li><li><a href="https://safedep.io/blog/adoptium-ci-secrets" rel="noopener" target="_blank">Eclipse Temurin JDK Metadata Signing Key and Infrastructure Secrets Leaked (SafeDep)</a> <span class="src">safedep.io</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
