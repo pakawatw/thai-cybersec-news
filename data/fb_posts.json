@@ -1133,5 +1133,20 @@
     "status": "awaiting_approval",
     "issue": 227,
     "at": "2026-12-25T12:49:33+00:00"
+  },
+  "2026-12-adminer-fixes-critical-pre-auth-rce": {
+    "status": "awaiting_approval",
+    "issue": 228,
+    "at": "2026-12-25T18:50:04+00:00"
+  },
+  "2026-12-hackers-exploit-coinbase-deposit": {
+    "status": "awaiting_approval",
+    "issue": 229,
+    "at": "2026-12-25T18:50:05+00:00"
+  },
+  "2026-12-attacker-abuses-universitys-firewall-in": {
+    "status": "awaiting_approval",
+    "issue": 230,
+    "at": "2026-12-25T18:50:05+00:00"
   }
 }
