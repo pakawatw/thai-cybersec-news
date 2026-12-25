@@ -1307,6 +1307,11 @@
       "status": "done",
       "slug": "2026-12-leaked-adoptium-key-used-to-sign",
       "at": "2026-12-25T06:48:34+00:00"
+    },
+    "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html": {
+      "status": "queued",
+      "slug": "2026-12-researchers-exploit-ios-certificate",
+      "at": "2026-12-25T10:13:41+00:00"
     }
   }
 }
