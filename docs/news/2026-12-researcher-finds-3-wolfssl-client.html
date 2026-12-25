@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>พบ 3 ช่องโหว่ wolfSSL ข้ามการตรวจใบรับรองได้ แต่ไม่มีรหัส CVE | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="นักวิจัยพบ 3 วิธีผ่านการตรวจใบรับรองของผู้เชื่อมต่อใน wolfSSL ซึ่งใช้ในเซิร์ฟเวอร์และอุปกรณ์ฝังตัว ทั้งหมดแก้แล้วในเวอร์ชัน 5.9.6 แต่ไม่มีรหัส CVE ทีมไอทีที่ติดตามช่องโหว่จาก CVE จึงอาจไม่รู้ว่าต้องอัปเดต">
+<meta property="og:type" content="article">
+<meta property="og:title" content="พบ 3 ช่องโหว่ wolfSSL ข้ามการตรวจใบรับรองได้ แต่ไม่มีรหัส CVE">
+<meta property="og:description" content="นักวิจัยพบ 3 วิธีผ่านการตรวจใบรับรองของผู้เชื่อมต่อใน wolfSSL ซึ่งใช้ในเซิร์ฟเวอร์และอุปกรณ์ฝังตัว ทั้งหมดแก้แล้วในเวอร์ชัน 5.9.6 แต่ไม่มีรหัส CVE ทีมไอทีที่ติดตามช่องโหว่จาก CVE จึงอาจไม่รู้ว่าต้องอัปเดต">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-researcher-finds-3-wolfssl-client.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-researcher-finds-3-wolfssl-client.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">25 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">wolfSSL</span><span class="tag">เซิร์ฟเวอร์</span>
+  </div>
+  <h1>พบ 3 ช่องโหว่ wolfSSL ข้ามการตรวจใบรับรองได้ แต่ไม่มีรหัส CVE</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>นักวิจัยพบ 3 วิธีผ่านการตรวจใบรับรองของผู้เชื่อมต่อใน wolfSSL ซึ่งใช้ในเซิร์ฟเวอร์และอุปกรณ์ฝังตัว ทั้งหมดแก้แล้วในเวอร์ชัน 5.9.6 แต่ไม่มีรหัส CVE ทีมไอทีที่ติดตามช่องโหว่จาก CVE จึงอาจไม่รู้ว่าต้องอัปเดต</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-researcher-finds-3-wolfssl-client.png" alt="พบ 3 ช่องโหว่ wolfSSL ข้ามการตรวจใบรับรองได้ แต่ไม่มีรหัส CVE" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>wolfSSL เป็นชุดโค้ดสำหรับเข้ารหัสการเชื่อมต่อ ใช้แทน OpenSSL ในเซิร์ฟเวอร์และอุปกรณ์ฝังตัว บางระบบใช้มันตรวจใบรับรองของผู้ที่เชื่อมต่อเข้ามาด้วย คล้ายการตรวจบัตรก่อนให้เข้าอาคาร</p><p>Abhinav Agarwal พบ 3 จุดที่ทำให้คนที่ควรถูกปฏิเสธผ่านเข้าไปได้ จุดแรก ระบบยังเชื่อถือผู้ออกใบรับรองที่คนร้ายส่งมา แม้การเชื่อมต่อครั้งแรกจะล้มเหลว จุดที่สอง ใบรับรองของเซิร์ฟเวอร์เองถูกนับเป็นผู้ออกใบรับรองที่เชื่อถือได้ จุดที่สาม การเชื่อมต่อต่อเนื่องแบบ TLS 1.3 ยอมรับตัวตนโดยไม่ตรวจว่าผู้ใช้มีกุญแจจริง</p><p>สองจุดแก้แล้วในเวอร์ชัน 5.9.4 และอีกจุดแก้ใน 5.9.6 แต่ไม่มีจุดใดได้รหัส CVE นักวิจัยเสนอคะแนนความรุนแรงจุดละ 9.1 จาก 10 ส่วนผู้พัฒนายังไม่มีคะแนนที่เผยแพร่ในเอกสารที่ตรวจสอบ</p><p>ผลทดสอบมาจาก nginx 1.28.1 ที่ใช้ร่วมกับ wolfSSL และเปิดการตรวจใบรับรองผู้เชื่อมต่อ ซึ่งปกติปิดอยู่ ยังไม่มีผู้ยืนยันผลอย่างอิสระ และยังไม่พบรายงานการโจมตีจริง</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>ForeThreat สรุปช่วงเวอร์ชันที่ได้รับผลกระทบ จุดแรกคือ 4.2.0 ถึง 5.9.4 จุดที่สองคือ 3.11.0 ถึง 5.9.2 และจุดที่สามคือ 5.2.0 ถึง 5.9.2</p><p>นักวิจัยยังแจ้งปัญหาการตรวจใบรับรองอีก 2 เรื่องในส่วนที่ทำให้ใช้งานแทน OpenSSL ได้ ซึ่งรายงานว่ายังกระทบ 5.9.6 ด้วย รายละเอียดยังไม่เปิดเผยจนกว่าจะมีรุ่นแก้ไข จึงควรติดตามเวอร์ชันถัดไป</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>เซิร์ฟเวอร์หรืออุปกรณ์ที่ใช้ wolfSSL ก่อน 5.9.6 และตรวจใบรับรองของผู้เชื่อมต่อ (mTLS)</li><li>ผู้ที่สร้าง nginx ให้ใช้ wolfSSL และเปิด ssl_verify_client</li><li>ผู้ผลิตซอฟต์แวร์และอุปกรณ์ที่ฝัง wolfSSL ไว้ในผลิตภัณฑ์</li><li>ระบบที่ไม่ได้ตรวจใบรับรองของผู้เชื่อมต่อไม่เข้าข่ายช่องโหว่ทั้งสามนี้</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>สำรวจว่าระบบใดใช้ wolfSSL ตรวจใบรับรองผู้เชื่อมต่อ โดยดูจากบันทึกการติดตั้งหรือถามผู้ขาย เพราะเลขเวอร์ชัน nginx อย่างเดียวบอกไม่ได้</li><li>อัปเดตเป็น wolfSSL 5.9.6 เพราะ 5.9.4 ยังแก้ไม่ครบ</li><li>สร้างโปรแกรมและ container ที่ฝัง wolfSSL ใหม่ แล้วรีสตาร์ตบริการ</li><li>ตรวจบันทึกการเข้าใช้ว่ามีผู้ผ่านการยืนยันตัวตนที่ไม่ควรมีสิทธิ์หรือไม่</li><li>อย่าพึ่งเครื่องมือสแกน CVE อย่างเดียว ให้ติดตามบันทึกการออกรุ่นของผู้พัฒนาด้วย</li><li>ผู้ใช้ทั่วไปควรอัปเดตเฟิร์มแวร์ของเราเตอร์และอุปกรณ์ IoT เมื่อผู้ผลิตออกรุ่นใหม่</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>mTLS</dt><dd>การเชื่อมต่อที่ทั้งเซิร์ฟเวอร์และผู้เชื่อมต่อต้องแสดงใบรับรองยืนยันตัวตน</dd><dt>CVE</dt><dd>รหัสกลางของช่องโหว่ ใช้อ้างอิงและติดตามการแก้ไข</dd><dt>ผู้ออกใบรับรอง (CA)</dt><dd>หน่วยงานหรือระบบที่รับรองว่าใบรับรองดิจิทัลเป็นของจริง</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html" rel="noopener" target="_blank">Researcher Finds 3 wolfSSL Client Certificate Bypasses, All Patched With No CVEs to Track</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://forethreat.com/news/wolfssl-client-certificate-auth-bypass-dec-2026/" rel="noopener" target="_blank">Researcher discloses three wolfSSL client certificate authentication bypasses fixed without CVEs (ForeThreat)</a> <span class="src">forethreat.com</span></li><li><a href="https://mallory.ai/stories/01a2ac71-bf12-7506-89ac-ba09bf753bfa" rel="noopener" target="_blank">wolfSSL 5.9.6 Addresses Three Reported mTLS Bypasses; Other Verification Issues Remain (Mallory)</a> <span class="src">mallory.ai</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

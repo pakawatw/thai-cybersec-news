@@ -1309,19 +1309,19 @@
       "at": "2026-12-25T06:48:34+00:00"
     },
     "https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-researchers-exploit-ios-certificate",
-      "at": "2026-12-25T10:13:41+00:00"
+      "at": "2026-12-25T12:48:51+00:00"
     },
     "https://thehackernews.com/2026/12/researcher-finds-3-wolfssl-client.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-researcher-finds-3-wolfssl-client",
-      "at": "2026-12-25T12:47:18+00:00"
+      "at": "2026-12-25T12:48:51+00:00"
     },
     "https://thehackernews.com/2026/12/lazarus-deploys-rewritten-blindingcan.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-lazarus-deploys-rewritten-blindingcan",
-      "at": "2026-12-25T12:47:19+00:00"
+      "at": "2026-12-25T12:48:51+00:00"
     }
   }
 }
