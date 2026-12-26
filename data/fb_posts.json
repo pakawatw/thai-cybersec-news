@@ -1153,5 +1153,15 @@
     "status": "awaiting_approval",
     "issue": 231,
     "at": "2026-12-26T00:48:53+00:00"
+  },
+  "2026-12-webrtc-skimmer-may-have-stolen-32000": {
+    "status": "awaiting_approval",
+    "issue": 232,
+    "at": "2026-12-26T12:49:16+00:00"
+  },
+  "2026-12-nexi-breach-exposes-card-data-from": {
+    "status": "awaiting_approval",
+    "issue": 233,
+    "at": "2026-12-26T12:49:17+00:00"
   }
 }
