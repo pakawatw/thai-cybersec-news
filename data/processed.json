@@ -1342,6 +1342,16 @@
       "status": "done",
       "slug": "2026-12-interpol-led-cyber-fraud-operation",
       "at": "2026-12-26T00:48:06+00:00"
+    },
+    "https://thehackernews.com/2026/12/webrtc-skimmer-may-have-stolen-32000.html": {
+      "status": "queued",
+      "slug": "2026-12-webrtc-skimmer-may-have-stolen-32000",
+      "at": "2026-12-26T09:42:46+00:00"
+    },
+    "https://thehackernews.com/2026/12/nexi-breach-exposes-card-data-from.html": {
+      "status": "queued",
+      "slug": "2026-12-nexi-breach-exposes-card-data-from",
+      "at": "2026-12-26T09:42:47+00:00"
     }
   }
 }
