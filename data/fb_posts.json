@@ -1163,5 +1163,30 @@
     "status": "awaiting_approval",
     "issue": 233,
     "at": "2026-12-26T12:49:17+00:00"
+  },
+  "2026-12-vim-flaw-can-run-commands-when-users": {
+    "status": "awaiting_approval",
+    "issue": 234,
+    "at": "2026-12-28T06:50:21+00:00"
+  },
+  "2026-12-halo-takes-its-entire-hosted-psa": {
+    "status": "awaiting_approval",
+    "issue": 235,
+    "at": "2026-12-28T06:50:21+00:00"
+  },
+  "2026-12-critical-apache-activemq-flaw-allows": {
+    "status": "awaiting_approval",
+    "issue": 236,
+    "at": "2026-12-28T06:50:22+00:00"
+  },
+  "2026-12-intruder-breached-mistral-ais-vibe": {
+    "status": "awaiting_approval",
+    "issue": 237,
+    "at": "2026-12-28T06:50:22+00:00"
+  },
+  "2026-12-critical-cacti-flaw-lets-attackers": {
+    "status": "awaiting_approval",
+    "issue": 238,
+    "at": "2026-12-28T06:50:23+00:00"
   }
 }
