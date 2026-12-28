@@ -1377,6 +1377,31 @@
       "status": "done",
       "slug": "2026-12-critical-cacti-flaw-lets-attackers",
       "at": "2026-12-28T06:49:36+00:00"
+    },
+    "https://thehackernews.com/2026/12/google-bans-use-of-gemini-to-crack.html": {
+      "status": "queued",
+      "slug": "2026-12-google-bans-use-of-gemini-to-crack",
+      "at": "2026-12-28T18:47:07+00:00"
+    },
+    "https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html": {
+      "status": "queued",
+      "slug": "2026-12-cryraster-hides-64-mb-windows-installer",
+      "at": "2026-12-28T18:47:07+00:00"
+    },
+    "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html": {
+      "status": "queued",
+      "slug": "2026-12-nine-backdoored-adalflow-releases-on",
+      "at": "2026-12-28T18:47:07+00:00"
+    },
+    "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html": {
+      "status": "queued",
+      "slug": "2026-12-react2shell-attacker-steals-litellm",
+      "at": "2026-12-28T18:47:07+00:00"
+    },
+    "https://thehackernews.com/2026/12/recap-iphone-0-day-halo2shell.html": {
+      "status": "queued",
+      "slug": "2026-12-recap-iphone-0-day-halo2shell",
+      "at": "2026-12-28T18:47:07+00:00"
     }
   }
 }
