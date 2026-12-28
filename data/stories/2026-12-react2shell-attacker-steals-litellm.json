@@ -1,0 +1,79 @@
+{
+  "title_th": "แฮกเกอร์ขโมยกุญแจหลัก LiteLLM สร้างคีย์ AI วงเงินล้านดอลลาร์",
+  "summary_th": "คนร้ายเจาะเว็บของบริษัทในตุรกีผ่านช่องโหว่ React2Shell แล้วขโมยกุญแจหลักของ LiteLLM ระบบกลางที่เชื่อมแอปกับบริการ AI จากนั้นสร้างคีย์ใหม่วงเงิน 1 ล้านดอลลาร์ และลามไปถึงอีเมลกับฐานข้อมูลการเงิน",
+  "severity": "high",
+  "tags": [
+    "AI",
+    "ช่องโหว่",
+    "LiteLLM",
+    "ข้อมูลรั่วไหล"
+  ],
+  "what_happened": [
+    "Lupovis เปิดเผยการโจมตี LiteLLM สองกรณี กรณีแรกคนร้ายเจาะเว็บ Next.js ของบริษัทในตุรกีผ่าน React2Shell (CVE-2025-55182) แล้วขโมยกุญแจหลักของ LiteLLM มาสร้างคีย์ปลอมที่มีวงเงิน 1 ล้านดอลลาร์",
+    "คนร้ายยังเข้าถึงที่เก็บรหัสลับของบริษัท ตรวจพบคีย์ AI ที่ใช้งานได้ 9 ตัว เช่น ของ Anthropic, OpenAI และ Gemini แล้วไปต่อที่ Gmail, Drive, App Store Connect และฐานข้อมูลการเงิน",
+    "กรณีที่สองคนร้ายใช้ช่องโหว่ CVE-2026-42208 ซึ่งมีแพตช์แล้ว ดึงข้อมูลคีย์ AI ที่เข้ารหัสไว้ออกจากฐานข้อมูล",
+    "แยกจากกัน Broadcom พบแคมเปญ Mooncrack พยายามโจมตีระบบล่อที่ตั้งไว้ดักแฮกเกอร์ในเดือนตุลาคม แต่ไม่สำเร็จ ข้อมูลจาก Shodan เมื่อ 21 ธันวาคมพบเครื่องที่มีชื่อ LiteLLM บนหน้าเว็บและเปิดสู่อินเทอร์เน็ต 7,795 เครื่อง"
+  ],
+  "extra_details": [
+    "Dark Web Informer รายงานว่าคีย์ปลอมมีอายุ 30 วันและใช้ AI ได้ทุกรุ่น ส่วนช่องโหว่ CVE-2026-42208 และ CVE-2026-42271 แก้แล้วใน LiteLLM 1.83.7 แต่ควรอัปเดตเป็น 1.108.33, 1.112.9, 1.113.7, 1.114.1 หรือใหม่กว่าในสายเดียวกัน เพราะแก้ช่องโหว่อีก 5 ตัวที่เปิดเผยเมื่อ 18 ธันวาคมด้วย",
+    "Let's Data Science ระบุว่าแคมเปญ Mooncrack ลองเดากุญแจที่คนมักตั้งไว้ เช่น sk-1234 และ sk-litellm-master"
+  ],
+  "who_affected": [
+    "องค์กรที่ใช้ LiteLLM โดยเฉพาะระบบที่เปิดให้เข้าถึงจากอินเทอร์เน็ต",
+    "เว็บที่ใช้ React Server Components หรือ Next.js และยังไม่ได้แก้ช่องโหว่ React2Shell",
+    "บริษัทที่เก็บคีย์ AI หลายเจ้าไว้ในที่เดียว ซึ่งอาจเจอค่าใช้จ่ายก้อนใหญ่ถ้าคีย์หลุด"
+  ],
+  "what_to_do": [
+    "อัปเดต LiteLLM และแพตช์ React กับ Next.js ให้เป็นรุ่นที่แก้ช่องโหว่แล้ว",
+    "อย่าให้แอปใช้กุญแจหลักโดยตรง ให้ใช้คีย์ย่อยที่จำกัดสิทธิ์และวงเงินแทน",
+    "ตั้ง LITELLM_SALT_KEY เป็นค่าสุ่มที่ไม่ซ้ำกับกุญแจหลัก และปิดหน้าจัดการกับช่องทาง MCP จากอินเทอร์เน็ต",
+    "ตรวจหาคีย์ที่ไม่รู้จัก โดยเฉพาะคีย์วงเงินสูงหรือชื่อลงท้ายด้วย -audit",
+    "ถ้าคีย์หลุด ต้องยกเลิกกับผู้ให้บริการ AI โดยตรง เปลี่ยนแค่ใน LiteLLM ไม่พอ",
+    "ผู้ที่ใช้คีย์ AI ส่วนตัวควรตั้งวงเงินและการแจ้งเตือน และอย่าแปะคีย์ในที่สาธารณะ"
+  ],
+  "glossary": [
+    {
+      "term": "LiteLLM",
+      "meaning": "ระบบกลางที่ช่วยให้แอปเชื่อมกับ AI หลายเจ้าผ่านจุดเดียว"
+    },
+    {
+      "term": "Master key",
+      "meaning": "กุญแจหลักที่ควบคุมระบบได้ทั้งหมด"
+    },
+    {
+      "term": "React2Shell",
+      "meaning": "ช่องโหว่ใน React ที่ให้คนร้ายสั่งรันคำสั่งบนเซิร์ฟเวอร์ได้โดยไม่ต้องล็อกอิน"
+    },
+    {
+      "term": "LLMjacking",
+      "meaning": "การแอบใช้บัญชี AI ของคนอื่น โดยเจ้าของเป็นคนจ่ายเงิน"
+    }
+  ],
+  "card_lines": [
+    "ขโมยกุญแจ LiteLLM",
+    "สร้างคีย์ AI ปลอม",
+    "วงเงินล้านดอลลาร์"
+  ],
+  "fb_caption": "กุญแจดอกเดียวหลุด คนร้ายสร้างคีย์ AI วงเงิน 1 ล้านดอลลาร์ได้เลย\n\n🔓 แฮกเกอร์เจาะเว็บบริษัทในตุรกีผ่าน React2Shell แล้วขโมยกุญแจหลักของ LiteLLM\n📂 จากนั้นลามไปถึง Gmail, Drive และฐานข้อมูลการเงิน\n🛡️ องค์กรควรอัปเดตระบบ ใช้คีย์ที่จำกัดวงเงิน และยกเลิกคีย์ที่หลุดกับผู้ให้บริการ AI โดยตรง",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "AI",
+    "LiteLLM",
+    "React2Shell"
+  ],
+  "references": [
+    {
+      "title": "Dark Web Informer: Hackers Use React2Shell to Steal LiteLLM and AI Provider Keys",
+      "url": "https://darkwebinformer.com/hackers-use-react2shell-to-steal-litellm-and-ai-provider-keys/"
+    },
+    {
+      "title": "Let's Data Science: Broadcom Details Mooncrack Campaign Targeting LiteLLM Proxies and MCP Endpoints",
+      "url": "https://letsdatascience.com/news/broadcom-details-mooncrack-campaign-targeting-litellm-proxie-5877fd7e"
+    }
+  ],
+  "slug": "2026-12-react2shell-attacker-steals-litellm",
+  "source_url": "https://thehackernews.com/2026/12/react2shell-attacker-steals-litellm.html",
+  "source_title": "React2Shell Attacker Steals LiteLLM Master Key, Creates Virtual Key With $1 Million Budget",
+  "published": "2026-12-28T16:27:40+00:00",
+  "created": "2026-12-28T18:49:29+00:00"
+}

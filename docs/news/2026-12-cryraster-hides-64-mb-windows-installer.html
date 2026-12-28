@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CryRaster ซ่อนมัลแวร์ 64 MB ในโลโก้ SVG ของแพ็กเกจ npm | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="นักวิจัยพบแพ็กเกจ npm 3 ตัวที่แบ่งหน้าที่กันเพื่อปล่อยมัลแวร์ CryBound RAT ลงเครื่อง Windows โดยซ่อนตัวติดตั้งไว้ในไฟล์โลโก้ มัลแวร์ขโมยรหัสผ่าน บัญชี Discord และคริปโตได้ ตอนนี้แพ็กเกจถูกถอดออกแล้ว">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CryRaster ซ่อนมัลแวร์ 64 MB ในโลโก้ SVG ของแพ็กเกจ npm">
+<meta property="og:description" content="นักวิจัยพบแพ็กเกจ npm 3 ตัวที่แบ่งหน้าที่กันเพื่อปล่อยมัลแวร์ CryBound RAT ลงเครื่อง Windows โดยซ่อนตัวติดตั้งไว้ในไฟล์โลโก้ มัลแวร์ขโมยรหัสผ่าน บัญชี Discord และคริปโตได้ ตอนนี้แพ็กเกจถูกถอดออกแล้ว">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-cryraster-hides-64-mb-windows-installer.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-cryraster-hides-64-mb-windows-installer.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">28 ธ.ค. 2569</span>
+    <span class="tag">มัลแวร์</span><span class="tag">npm</span><span class="tag">Supply chain</span>
+  </div>
+  <h1>CryRaster ซ่อนมัลแวร์ 64 MB ในโลโก้ SVG ของแพ็กเกจ npm</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>นักวิจัยพบแพ็กเกจ npm 3 ตัวที่แบ่งหน้าที่กันเพื่อปล่อยมัลแวร์ CryBound RAT ลงเครื่อง Windows โดยซ่อนตัวติดตั้งไว้ในไฟล์โลโก้ มัลแวร์ขโมยรหัสผ่าน บัญชี Discord และคริปโตได้ ตอนนี้แพ็กเกจถูกถอดออกแล้ว</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-cryraster-hides-64-mb-windows-installer.png" alt="CryRaster ซ่อนมัลแวร์ 64 MB ในโลโก้ SVG ของแพ็กเกจ npm" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>SafeDep เปิดเผยแคมเปญชื่อ CryRaster ที่ใช้แพ็กเกจ npm ชื่อ raster-svg, raster-decode และ raster-run คนร้ายแยกการโจมตีเป็นสามส่วน เพื่อให้แต่ละแพ็กเกจดูไม่มีพิษภัยเมื่อตรวจทีละตัว</p><p>raster-svg มีไฟล์โลโก้ SVG ที่ซ่อนตัวติดตั้ง Windows ขนาด 64 MB แบบเข้ารหัสไว้ ส่วน raster-decode ทำหน้าที่ถอดรหัส และ raster-run เป็นตัวสั่งรัน แต่ตัวสุดท้ายยังถูกพักไว้ ไม่ได้เปิดให้คนทั่วไปโหลด</p><p>ถ้าตัวติดตั้งถูกเปิด เครื่องจะติด CryBound RAT ซึ่งเป็นมัลแวร์ให้เช่าราคาเริ่มต้น 80 ดอลลาร์ต่อเดือน คนร้ายขโมยข้อมูล Discord รหัสผ่านและคุกกี้จาก 11 เบราว์เซอร์ กระเป๋าคริปโต 8 แบบ รวมถึงดูหน้าจอ เปิดกล้องและไมโครโฟนได้</p><p>ชื่อบัญชีที่เผยแพร่และข้อความภาษาโปรตุเกสในโค้ด ทำให้นักวิจัยสงสัยว่าอาจเกี่ยวกับ LofyGang กลุ่มอาชญากรที่มีต้นทางในบราซิล แต่ยังไม่ยืนยัน</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>รายงานของ SafeDep ระบุว่าแพ็กเกจถูกเผยแพร่วันที่ 18 ธันวาคม และระบบของบริษัทตรวจพบภายใน 5 นาทีหลังแพ็กเกจตัวที่สองขึ้นระบบ ผลกระทบเท่าที่เห็นยังน้อย เพราะเหยื่อต้องติดตั้งแพ็กเกจและสั่งถอดรหัสเองก่อน</p><p>ตัวติดตั้งใช้ลายเซ็นปลอมที่อ้างชื่อ Microsoft Corporation ซึ่ง Windows ไม่เชื่อถือ SafeDep แนะนำให้สังเกตไฟล์ SVG ในโฟลเดอร์ node_modules ที่ใหญ่เกิน 500 KB เพราะโลโก้ปกติไม่ควรใหญ่ขนาดนั้น</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>นักพัฒนาบน Windows ที่ติดตั้ง raster-svg หรือ raster-decode</li><li>ผู้ที่เปิดตัวติดตั้งที่ถอดรหัสออกมา โดยเฉพาะคนที่เก็บรหัสผ่านในเบราว์เซอร์ ใช้ Discord หรือมีกระเป๋าคริปโตในเครื่อง</li><li>ผู้ใช้ทั่วไปที่ไม่ได้ใช้ npm ไม่ได้รับผลโดยตรงจากแพ็กเกจชุดนี้</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>นักพัฒนาควรตรวจว่าโปรเจกต์มีแพ็กเกจทั้งสามตัวหรือไม่ ถ้ามีให้ลบออก พร้อมลบตัวติดตั้งที่ถูกถอดรหัส</li><li>ถ้าเคยเปิดตัวติดตั้ง ให้ถือว่าเครื่องถูกยึดแล้ว และใช้เครื่องอื่นที่สะอาดเปลี่ยนรหัสผ่าน</li><li>เปลี่ยนรหัส Discord สร้างรหัสสำรองใหม่ ออกจากระบบทุกอุปกรณ์ และย้ายคริปโตไปกระเป๋าใหม่</li><li>องค์กรควรบล็อกโดเมน breakingxz[.]lat และ artxz[.]lat และตรวจแพ็กเกจใหม่ก่อนอนุญาตให้ใช้</li><li>ผู้ใช้ทั่วไปควรเลี่ยงม็อดหรือโปรแกรมโกงเกมจากคนแปลกหน้า เพราะเคยพบ CryBound แฝงมากับม็อด Minecraft ปลอม</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>npm</dt><dd>คลังโค้ดสำเร็จรูปที่นักพัฒนา JavaScript ดาวน์โหลดไปใช้</dd><dt>RAT</dt><dd>มัลแวร์ที่ให้คนร้ายควบคุมเครื่องของเราจากระยะไกล</dd><dt>SVG</dt><dd>ไฟล์ภาพชนิดหนึ่งที่เก็บเป็นข้อความ จึงซ่อนข้อมูลอื่นไว้ข้างในได้</dd><dt>Supply chain attack</dt><dd>การโจมตีผ่านซอฟต์แวร์หรือส่วนประกอบที่เหยื่อไว้ใจ</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/cryraster-hides-64-mb-windows-installer.html" rel="noopener" target="_blank">CryRaster Hides 64 MB Windows Installer for CryBound RAT in npm Package&#39;s SVG Logo</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://safedep.io/blog/raster-svg-npm-svg-dropper" rel="noopener" target="_blank">SafeDep: CryRaster: A Four-Stage npm Attack That Drops a Windows RAT</a> <span class="src">safedep.io</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
