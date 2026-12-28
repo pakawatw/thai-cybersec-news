@@ -1188,5 +1188,30 @@
     "status": "awaiting_approval",
     "issue": 238,
     "at": "2026-12-28T06:50:23+00:00"
+  },
+  "2026-12-google-bans-use-of-gemini-to-crack": {
+    "status": "awaiting_approval",
+    "issue": 239,
+    "at": "2026-12-28T18:50:13+00:00"
+  },
+  "2026-12-cryraster-hides-64-mb-windows-installer": {
+    "status": "awaiting_approval",
+    "issue": 240,
+    "at": "2026-12-28T18:50:13+00:00"
+  },
+  "2026-12-nine-backdoored-adalflow-releases-on": {
+    "status": "awaiting_approval",
+    "issue": 241,
+    "at": "2026-12-28T18:50:14+00:00"
+  },
+  "2026-12-react2shell-attacker-steals-litellm": {
+    "status": "awaiting_approval",
+    "issue": 242,
+    "at": "2026-12-28T18:50:15+00:00"
+  },
+  "2026-12-recap-iphone-0-day-halo2shell": {
+    "status": "awaiting_approval",
+    "issue": 243,
+    "at": "2026-12-28T18:50:15+00:00"
   }
 }
