@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ช่องโหว่ร้ายแรงใน Apache ActiveMQ ยึดเซิร์ฟเวอร์ได้โดยไม่ต้องล็อกอิน | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Apache ActiveMQ Classic ระบบรับส่งข้อความระหว่างโปรแกรม มีช่องโหว่ร้ายแรงที่ให้คนร้ายรันโค้ดได้โดยไม่ต้องล็อกอิน หากเปิดการเชื่อมต่อแบบ WebSocket ไว้และเข้าถึงได้จากภายนอก มีรุ่นแก้ไขแล้วคือ 5.19.13 และ 6.4.1">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ช่องโหว่ร้ายแรงใน Apache ActiveMQ ยึดเซิร์ฟเวอร์ได้โดยไม่ต้องล็อกอิน">
+<meta property="og:description" content="Apache ActiveMQ Classic ระบบรับส่งข้อความระหว่างโปรแกรม มีช่องโหว่ร้ายแรงที่ให้คนร้ายรันโค้ดได้โดยไม่ต้องล็อกอิน หากเปิดการเชื่อมต่อแบบ WebSocket ไว้และเข้าถึงได้จากภายนอก มีรุ่นแก้ไขแล้วคือ 5.19.13 และ 6.4.1">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-critical-apache-activemq-flaw-allows.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-critical-apache-activemq-flaw-allows.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">28 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Apache ActiveMQ</span><span class="tag">เซิร์ฟเวอร์</span>
+  </div>
+  <h1>ช่องโหว่ร้ายแรงใน Apache ActiveMQ ยึดเซิร์ฟเวอร์ได้โดยไม่ต้องล็อกอิน</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Apache ActiveMQ Classic ระบบรับส่งข้อความระหว่างโปรแกรม มีช่องโหว่ร้ายแรงที่ให้คนร้ายรันโค้ดได้โดยไม่ต้องล็อกอิน หากเปิดการเชื่อมต่อแบบ WebSocket ไว้และเข้าถึงได้จากภายนอก มีรุ่นแก้ไขแล้วคือ 5.19.13 และ 6.4.1</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-critical-apache-activemq-flaw-allows.png" alt="ช่องโหว่ร้ายแรงใน Apache ActiveMQ ยึดเซิร์ฟเวอร์ได้โดยไม่ต้องล็อกอิน" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Apache เปิดเผยช่องโหว่ CVE-2026-149118 ใน ActiveMQ Classic เมื่อวันที่ 26 ธันวาคม 2026 คนร้ายส่งคำขอเชื่อมต่อที่สร้างมาเป็นพิเศษ เพื่อหลอกให้ระบบโหลดการตั้งค่าที่คนร้ายควบคุม แล้วรันโค้ดบนเซิร์ฟเวอร์ได้</p><p>รหัสผ่านและการกำหนดสิทธิ์ช่วยกันไม่ได้ เพราะระบบประมวลผลคำขอนี้ก่อนตรวจว่าใครเป็นคนเชื่อมต่อ</p><p>การโจมตีจะสำเร็จได้ต้องเปิดตัวเชื่อมต่อ WebSocket (WS หรือ WSS) ไว้ Apache บอกว่าปกติปิดอยู่ แต่ไฟล์ตั้งค่าของบางรุ่นก่อนหน้า เช่น 5.19.6 และ 6.2.5 เปิดไว้ที่พอร์ต 61614 ใครที่อัปเกรดแต่ใช้ไฟล์ตั้งค่าเดิมจึงอาจยังเปิดอยู่โดยไม่รู้ตัว</p><p>ขณะที่รายงานข่าว ยังไม่พบรายงานสาธารณะว่ามีการโจมตีผ่านช่องโหว่นี้</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>ForeThreat ระบุว่า ณ วันที่ 27 ธันวาคม ยังไม่พบโค้ดเจาะระบบที่เผยแพร่ต่อสาธารณะ และรุ่นใหม่ยังแก้ช่องโหว่อื่นอีก 16 รายการ ซึ่งไม่มีรายการใดอยู่ในระดับ critical</p><p>ข้อมูล CVE บน notcve.org ระบุว่าแพ็กเกจ ActiveMQ HTTP, Broker และ All ในช่วงรุ่นเดียวกันได้รับผลกระทบด้วย องค์กรที่ฝัง ActiveMQ ไว้ในแอปของตัวเองจึงควรตรวจสอบเช่นกัน</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ใช้ ActiveMQ Classic รุ่น 5.14.0 ถึง 5.19.12 และ 6.0.0 ถึง 6.4.0 ที่เปิดตัวเชื่อมต่อ WS หรือ WSS</li><li>องค์กรที่อัปเกรดแล้วแต่ยังใช้ไฟล์ตั้งค่าเก่า และยังไม่ได้ลงรุ่น 5.19.13 หรือ 6.4.1</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดตเป็น ActiveMQ Classic 5.19.13 หรือ 6.4.1</li><li>ตรวจไฟล์ตั้งค่าที่ใช้งานจริงว่าเปิด WS หรือ WSS ไว้หรือไม่ อย่าดูแค่เลขรุ่น</li><li>ถ้าไม่ได้ใช้ WebSocket ให้ปิด ถ้าจำเป็นต้องใช้ ให้จำกัดเฉพาะเครือข่ายที่ไว้ใจ</li><li>ตรวจว่าพอร์ต 61614 เข้าถึงจากอินเทอร์เน็ตได้หรือไม่</li><li>ผู้ใช้ทั่วไปไม่ต้องทำอะไร เพราะเป็นระบบฝั่งเซิร์ฟเวอร์ขององค์กร</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Message broker</dt><dd>ตัวกลางรับส่งข้อความระหว่างโปรแกรมหรือระบบต่าง ๆ</dd><dt>WebSocket</dt><dd>การเชื่อมต่อที่ให้เว็บกับเซิร์ฟเวอร์คุยกันได้ต่อเนื่อง</dd><dt>RCE</dt><dd>การรันโค้ดบนเครื่องเป้าหมายจากระยะไกล</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html" rel="noopener" target="_blank">Critical Apache ActiveMQ Flaw Allows Unauthenticated RCE on Brokers with WebSockets Enabled</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://forethreat.com/news/apache-activemq-cve-2026-149118-websocket-unauthenticated-rce/" rel="noopener" target="_blank">Apache ActiveMQ Classic CVE-2026-149118 lets an unauthenticated attacker run code through an enabled WebSocket connector (ForeThreat)</a> <span class="src">forethreat.com</span></li><li><a href="https://notcve.org/cve/CVE-2026-149118" rel="noopener" target="_blank">CVE-2026-149118 - Apache ActiveMQ (notcve.org)</a> <span class="src">notcve.org</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

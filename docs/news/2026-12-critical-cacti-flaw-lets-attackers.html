@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ช่องโหว่ร้ายแรงใน Cacti สร้างบัญชีแอดมินได้โดยไม่ต้องล็อกอิน | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Cacti เครื่องมือเฝ้าดูระบบเครือข่าย มีช่องโหว่ที่ให้คนนอกสร้างบัญชีผู้ดูแลได้โดยไม่ต้องล็อกอิน หากเว็บเซิร์ฟเวอร์ nginx ตั้งค่าไว้ไม่รัดกุม โค้ดทดสอบการเจาะเผยแพร่แล้ว แต่ยังไม่มีรุ่นแก้ไข ต้องปรับการตั้งค่าไปก่อน">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ช่องโหว่ร้ายแรงใน Cacti สร้างบัญชีแอดมินได้โดยไม่ต้องล็อกอิน">
+<meta property="og:description" content="Cacti เครื่องมือเฝ้าดูระบบเครือข่าย มีช่องโหว่ที่ให้คนนอกสร้างบัญชีผู้ดูแลได้โดยไม่ต้องล็อกอิน หากเว็บเซิร์ฟเวอร์ nginx ตั้งค่าไว้ไม่รัดกุม โค้ดทดสอบการเจาะเผยแพร่แล้ว แต่ยังไม่มีรุ่นแก้ไข ต้องปรับการตั้งค่าไปก่อน">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-critical-cacti-flaw-lets-attackers.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-critical-cacti-flaw-lets-attackers.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">28 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Cacti</span><span class="tag">nginx</span>
+  </div>
+  <h1>ช่องโหว่ร้ายแรงใน Cacti สร้างบัญชีแอดมินได้โดยไม่ต้องล็อกอิน</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Cacti เครื่องมือเฝ้าดูระบบเครือข่าย มีช่องโหว่ที่ให้คนนอกสร้างบัญชีผู้ดูแลได้โดยไม่ต้องล็อกอิน หากเว็บเซิร์ฟเวอร์ nginx ตั้งค่าไว้ไม่รัดกุม โค้ดทดสอบการเจาะเผยแพร่แล้ว แต่ยังไม่มีรุ่นแก้ไข ต้องปรับการตั้งค่าไปก่อน</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-critical-cacti-flaw-lets-attackers.png" alt="ช่องโหว่ร้ายแรงใน Cacti สร้างบัญชีแอดมินได้โดยไม่ต้องล็อกอิน" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>ประกาศบนหน้า GitHub ของ Cacti เมื่อวันที่ 27 ธันวาคม 2026 ระบุช่องโหว่คะแนน 9.8 เต็ม 10 ใน Cacti รุ่น 1.2.0 ถึง 1.2.31 คนร้ายที่ไม่มีบัญชีสามารถสร้างบัญชีผู้ดูแลแบบถาวรได้</p><p>ปัญหาเกิดเฉพาะเครื่องที่ใช้ nginx คู่กับ PHP-FPM โดยไม่ตรวจก่อนว่าไฟล์ที่ขอมีอยู่จริง คนร้ายจึงแต่งที่อยู่เว็บให้ Cacti เข้าใจว่าเป็นหน้าออกจากระบบซึ่งไม่ต้องล็อกอิน ทั้งที่จริงกำลังเปิดหน้าจัดการผู้ใช้</p><p>ช่องทางเดียวกันยังเปิดดูข้อมูลอุปกรณ์ที่เฝ้าดูอยู่ รวมถึง SNMP community string ซึ่งทำหน้าที่คล้ายรหัสผ่านสำหรับอ่านข้อมูลอุปกรณ์</p><p>ขณะที่รายงานข่าว ยังไม่พบการโจมตีจริงที่ยืนยันได้ และยังไม่มีหมายเลข CVE ใช้รหัสติดตาม GHSA-qpc4-4j9q-wc9g ไปก่อน</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>SecurityOnline รายงานว่ามีการเสนอโค้ดแก้ไขเข้าโครงการแล้ว แต่ยังรอการรวมเข้าระบบ ณ วันที่ 28 ธันวาคม และแนะนำให้จัดการเรื่องนี้ภายใน 24 ชั่วโมง</p><p>SecurityOnline แนะนำให้ใช้คำสั่ง nginx -T ตรวจการตั้งค่า PHP ที่ใช้งานอยู่ทุกจุด รวมถึงเว็บเริ่มต้นที่ติดมากับแพ็กเกจ และค้นบันทึกเว็บหาคำขอที่มีข้อความต่อท้ายชื่อไฟล์ .php</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ใช้ Cacti 1.2.0 ถึง 1.2.31 บน nginx กับ PHP-FPM โดยไม่มีการตรวจว่าไฟล์มีอยู่จริง</li><li>ผู้ที่ติดตั้งบน Rocky Linux 9 ด้วยไฟล์ตั้งค่าเว็บเซิร์ฟเวอร์จากแพ็กเกจเดิม ซึ่งทดสอบแล้วว่าเจาะได้</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>จำกัดให้เข้าหน้าเว็บ Cacti ได้เฉพาะผ่าน VPN หรือเครือข่ายภายใน</li><li>เพิ่มการตรวจไฟล์ในทุกจุดที่ nginx ส่งต่อให้ PHP: if (!-f $document_root$fastcgi_script_name) { return 404; } แล้วโหลดการตั้งค่าใหม่</li><li>หรือตั้ง cgi.fix_pathinfo=0 ใน PHP-FPM โดยทดสอบแอปอื่นที่ใช้ร่วมกันก่อน</li><li>ตรวจบัญชีผู้ใช้ Cacti ทั้งหมด และลบบัญชีผู้ดูแลที่ไม่รู้จัก เพราะการแก้การตั้งค่าไม่ได้ลบบัญชีที่ถูกสร้างไปแล้ว</li><li>เปลี่ยน SNMP community string หากสงสัยว่าถูกเห็น และติดตามรุ่นแก้ไขจาก Cacti</li><li>ผู้ใช้ทั่วไปไม่ต้องทำอะไร เพราะเป็นเครื่องมือของผู้ดูแลระบบ</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Cacti</dt><dd>เครื่องมือเก็บข้อมูลและแสดงกราฟสถานะของอุปกรณ์เครือข่าย</dd><dt>nginx</dt><dd>โปรแกรมเว็บเซิร์ฟเวอร์ที่รับคำขอจากผู้ใช้</dd><dt>SNMP</dt><dd>วิธีมาตรฐานในการอ่านสถานะอุปกรณ์เครือข่าย</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html" rel="noopener" target="_blank">Critical Cacti Flaw Lets Attackers Create Admin Accounts Without Logging In on Some Nginx Setups</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://securityonline.info/cacti-authentication-bypass-poc/" rel="noopener" target="_blank">Cacti Authentication Bypass Details and PoC Exploit Public (SecurityOnline)</a> <span class="src">securityonline.info</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

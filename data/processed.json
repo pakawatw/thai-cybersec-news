@@ -1354,29 +1354,29 @@
       "at": "2026-12-26T12:48:38+00:00"
     },
     "https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-vim-flaw-can-run-commands-when-users",
-      "at": "2026-12-28T05:58:14+00:00"
+      "at": "2026-12-28T06:49:36+00:00"
     },
     "https://thehackernews.com/2026/12/halo-takes-its-entire-hosted-psa.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-halo-takes-its-entire-hosted-psa",
-      "at": "2026-12-28T05:58:14+00:00"
+      "at": "2026-12-28T06:49:36+00:00"
     },
     "https://thehackernews.com/2026/12/critical-apache-activemq-flaw-allows.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-critical-apache-activemq-flaw-allows",
-      "at": "2026-12-28T05:58:14+00:00"
+      "at": "2026-12-28T06:49:36+00:00"
     },
     "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-intruder-breached-mistral-ais-vibe",
-      "at": "2026-12-28T05:58:14+00:00"
+      "at": "2026-12-28T06:49:36+00:00"
     },
     "https://thehackernews.com/2026/12/critical-cacti-flaw-lets-attackers.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-critical-cacti-flaw-lets-attackers",
-      "at": "2026-12-28T06:47:12+00:00"
+      "at": "2026-12-28T06:49:36+00:00"
     }
   }
 }

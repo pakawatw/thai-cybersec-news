@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ช่องโหว่ Vim แค่เปิดไฟล์ข้อความ ก็อาจถูกสั่งรันคำสั่งในเครื่อง | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Vim โปรแกรมแก้ไขข้อความยอดนิยมบน Linux และระบบตระกูล Unix มีช่องโหว่ที่ทำให้ไฟล์ข้อความซึ่งสร้างมาเป็นพิเศษรันคำสั่งในเครื่องได้ทันทีที่เปิด แม้เปิดโหมดป้องกันแบบเข้มงวดไว้ก็กันไม่ได้ ผู้ใช้ควรอัปเดตเป็นรุ่น 9.2.1608 ขึ้นไป">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ช่องโหว่ Vim แค่เปิดไฟล์ข้อความ ก็อาจถูกสั่งรันคำสั่งในเครื่อง">
+<meta property="og:description" content="Vim โปรแกรมแก้ไขข้อความยอดนิยมบน Linux และระบบตระกูล Unix มีช่องโหว่ที่ทำให้ไฟล์ข้อความซึ่งสร้างมาเป็นพิเศษรันคำสั่งในเครื่องได้ทันทีที่เปิด แม้เปิดโหมดป้องกันแบบเข้มงวดไว้ก็กันไม่ได้ ผู้ใช้ควรอัปเดตเป็นรุ่น 9.2.1608 ขึ้นไป">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-vim-flaw-can-run-commands-when-users.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-vim-flaw-can-run-commands-when-users.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">28 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Vim</span><span class="tag">Linux</span>
+  </div>
+  <h1>ช่องโหว่ Vim แค่เปิดไฟล์ข้อความ ก็อาจถูกสั่งรันคำสั่งในเครื่อง</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Vim โปรแกรมแก้ไขข้อความยอดนิยมบน Linux และระบบตระกูล Unix มีช่องโหว่ที่ทำให้ไฟล์ข้อความซึ่งสร้างมาเป็นพิเศษรันคำสั่งในเครื่องได้ทันทีที่เปิด แม้เปิดโหมดป้องกันแบบเข้มงวดไว้ก็กันไม่ได้ ผู้ใช้ควรอัปเดตเป็นรุ่น 9.2.1608 ขึ้นไป</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-vim-flaw-can-run-commands-when-users.png" alt="ช่องโหว่ Vim แค่เปิดไฟล์ข้อความ ก็อาจถูกสั่งรันคำสั่งในเครื่อง" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>โครงการ Vim เตือนเมื่อวันที่ 27 ธันวาคม 2026 ถึงช่องโหว่ CVE-2026-160591 ความรุนแรง 8.5 คะแนน (ระดับสูง) หากเหยื่อเปิดไฟล์ข้อความที่คนร้ายเตรียมไว้ด้วย Vim แบบ terminal คำสั่งที่ซ่อนอยู่อาจทำงานด้วยสิทธิ์ของคนที่เปิดไฟล์</p><p>ต้นเหตุอยู่ที่ modeline หรือบรรทัดพิเศษในไฟล์ที่บอก Vim ว่าควรแสดงไฟล์อย่างไร ปกติ Vim จำกัดว่าตั้งค่าอะไรได้บ้าง แต่ลืมตรวจการตั้งค่า “รหัสปุ่ม” ของ terminal ไฟล์อันตรายจึงหลอกให้ Vim เข้าใจว่าข้อความที่ terminal ตอบกลับมาเองเป็นการกดปุ่มของผู้ใช้</p><p>การปิด modeline ช่วยได้ไม่ทั้งหมด เพราะไฟล์ tags ซึ่งเป็นดัชนีช่วยค้นหาในซอร์สโค้ด ก็ใช้ช่องโหว่เดียวกันนี้ได้</p><p>ขณะที่รายงานข่าว ยังไม่พบรายงานสาธารณะว่ามีการโจมตีจริง</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>ฐานข้อมูล notcve.org ระบุว่าช่องโหว่นี้เกิดได้โดยผู้ใช้ไม่ต้องกดอะไรเพิ่มหลังเปิดไฟล์ และยังไม่ถูกจัดว่ามีการใช้โจมตีจริง</p><p>ก่อนหน้านี้ในปีเดียวกัน Vim เคยมีช่องโหว่ลักษณะใกล้เคียงกัน BleepingComputer รายงานว่ามีการใช้ Claude AI ช่วยค้นพบช่องโหว่ใน Vim และ Emacs ที่ทำงานเมื่อเปิดไฟล์</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ใช้ Vim แบบ terminal รุ่นก่อน 9.2.1608 บนระบบตระกูล Unix เช่น Linux</li><li>นักพัฒนาและผู้ดูแลระบบที่เปิดไฟล์หรือโปรเจกต์จากแหล่งที่ไม่รู้จัก</li><li>Vim แบบหน้าต่างกราฟิก (GUI) ไม่ได้รับผลกระทบ</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต Vim เป็น 9.2.1608 ขึ้นไป หรือ 9.2.1611 ขึ้นไปเพื่อรับการแก้ไขความปลอดภัยครบทั้ง 6 รายการในรอบนี้</li><li>ถ้าติดตั้งผ่าน Linux distribution ให้ตรวจประกาศของผู้พัฒนาโดยค้นหมายเลข CVE เพราะบางรายแก้ไขแล้วแต่ยังใช้เลขรุ่นเดิม</li><li>ระหว่างรออัปเดต อย่าเปิดไฟล์หรือไฟล์ tags จากแหล่งที่ไม่น่าเชื่อถือด้วย Vim ใน terminal</li><li>ผู้ดูแลระบบควรไล่ตรวจเซิร์ฟเวอร์และเครื่องของนักพัฒนาที่มี Vim ติดตั้งอยู่</li><li>ผู้ใช้ทั่วไปที่ไม่เคยใช้ Vim ให้อัปเดตระบบปฏิบัติการตามปกติก็เพียงพอ</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Vim</dt><dd>โปรแกรมแก้ไขข้อความที่นักพัฒนาและผู้ดูแลระบบนิยมใช้</dd><dt>Terminal</dt><dd>หน้าต่างที่สั่งงานคอมพิวเตอร์ด้วยการพิมพ์คำสั่ง</dd><dt>Modeline</dt><dd>บรรทัดในไฟล์ที่บอก Vim ว่าควรแสดงหรือแก้ไขไฟล์นั้นอย่างไร</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html" rel="noopener" target="_blank">Vim Flaw Can Run Commands When Users Open a Text File Despite Strict Modeline Checks</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://notcve.org/cve/CVE-2026-160591" rel="noopener" target="_blank">CVE-2026-160591 - Vim (notcve.org)</a> <span class="src">notcve.org</span></li><li><a href="https://www.bleepingcomputer.com/news/security/claude-ai-finds-vim-emacs-rce-bugs-that-trigger-on-file-open/" rel="noopener" target="_blank">Claude AI finds Vim, Emacs RCE bugs that trigger on file open (BleepingComputer)</a> <span class="src">bleepingcomputer.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
