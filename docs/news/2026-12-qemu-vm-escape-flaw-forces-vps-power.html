@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ช่องโหว่ QEMU ทะลุจาก VPS สู่เครื่องแม่ รีบูตอย่างเดียวไม่พอ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="ช่องโหว่ใน QEMU ซอฟต์แวร์ที่ใช้รันเซิร์ฟเวอร์เสมือน อาจให้ผู้เช่า VPS เจาะออกไปถึงเครื่องแม่ของผู้ให้บริการ netcup ในเยอรมนีจึงให้ลูกค้าปิดแล้วเปิดเครื่องใหม่ เพราะรีบูตจากข้างในไม่ช่วยให้แพตช์มีผล">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ช่องโหว่ QEMU ทะลุจาก VPS สู่เครื่องแม่ รีบูตอย่างเดียวไม่พอ">
+<meta property="og:description" content="ช่องโหว่ใน QEMU ซอฟต์แวร์ที่ใช้รันเซิร์ฟเวอร์เสมือน อาจให้ผู้เช่า VPS เจาะออกไปถึงเครื่องแม่ของผู้ให้บริการ netcup ในเยอรมนีจึงให้ลูกค้าปิดแล้วเปิดเครื่องใหม่ เพราะรีบูตจากข้างในไม่ช่วยให้แพตช์มีผล">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-qemu-vm-escape-flaw-forces-vps-power.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-qemu-vm-escape-flaw-forces-vps-power.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">29 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">QEMU</span><span class="tag">VPS</span>
+  </div>
+  <h1>ช่องโหว่ QEMU ทะลุจาก VPS สู่เครื่องแม่ รีบูตอย่างเดียวไม่พอ</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>ช่องโหว่ใน QEMU ซอฟต์แวร์ที่ใช้รันเซิร์ฟเวอร์เสมือน อาจให้ผู้เช่า VPS เจาะออกไปถึงเครื่องแม่ของผู้ให้บริการ netcup ในเยอรมนีจึงให้ลูกค้าปิดแล้วเปิดเครื่องใหม่ เพราะรีบูตจากข้างในไม่ช่วยให้แพตช์มีผล</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-qemu-vm-escape-flaw-forces-vps-power.png" alt="ช่องโหว่ QEMU ทะลุจาก VPS สู่เครื่องแม่ รีบูตอย่างเดียวไม่พอ" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>netcup ผู้ให้บริการโฮสติ้งในเยอรมนี แจ้งให้ลูกค้าปิดเซิร์ฟเวอร์เสมือน (VPS) แล้วเปิดใหม่ เพื่อให้แพตช์ความปลอดภัยมีผล ใครไม่ทำภายในเวลาที่กำหนด บริษัทจะปิดเปิดให้เอง</p><p>ต้นเหตุคือช่องโหว่ CVE-2026-137688 ใน QEMU คนที่มีสิทธิ์ผู้ดูแลในเครื่องเสมือนอาจรันโค้ดบนเครื่องแม่ได้ ซึ่งในธุรกิจเช่า VPS ลูกค้าทุกคนมีสิทธิ์ผู้ดูแลเครื่องของตัวเองอยู่แล้ว</p><p>การรีบูตจากในเครื่องไม่พอ เพราะแพตช์อยู่ที่เครื่องแม่ และโปรแกรม QEMU ตัวเก่ายังทำงานต่อจนกว่าเครื่องเสมือนจะปิดสนิทแล้วเปิดใหม่ หรือถูกย้ายไปเครื่องแม่ที่อัปเดตแล้ว</p><p>นักวิจัย Özgün Kültekin จาก Wakefield ทดสอบในห้องแล็บและยึดเครื่องแม่ที่ใช้ Proxmox VE 9.2 ได้ทั้ง 22 ครั้งจาก 22 ครั้ง แต่ยังไม่มีรายงานการโจมตีจริง และยังไม่เปิดเผยโค้ดโจมตี</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>WZ-IT แนะนำให้ผู้ใช้ Proxmox VE 9 อัปเดต pve-qemu-kvm เป็น 11.1.3-7 เพราะรุ่น 11.1.3-5 ยังแก้ไม่ครบ ส่วน Proxmox VE 8 หมดการสนับสนุนแล้วและไม่มีแพตช์ คอนเทนเนอร์แบบ LXC ไม่ได้รับผลกระทบ</p><p>SystemAdministration.net สรุปสถานะเมื่อวันที่ 24 ธันวาคม 2026 ว่า Debian และ Red Hat ยังไม่มีแพตช์ และเตือนว่าการเปลี่ยนไปใช้การ์ดเครือข่ายจำลองแบบ e1000 ไม่ช่วย เพราะตัวนั้นก็มีช่องโหว่ของตัวเอง</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ให้บริการ VPS และคลาวด์ที่ใช้ QEMU/KVM</li><li>องค์กรที่ใช้ Proxmox VE หรือรันเครื่องเสมือนบน Linux ด้วย QEMU ตั้งแต่รุ่น 5.1.0</li><li>ลูกค้า VPS ที่ใช้เครื่องแม่ร่วมกับคนอื่น</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ลูกค้า VPS ควรอ่านอีเมลและหน้าแจ้งเตือนของผู้ให้บริการ แล้วปิดและเปิดเครื่องใหม่จากแผงควบคุมตามที่แจ้ง</li><li>สำรองข้อมูลก่อนปิดเครื่อง และตรวจว่าบริการกลับมาทำงานครบ</li><li>ผู้ดูแล Proxmox VE 9 ควรอัปเดตเป็น 11.1.3-7 แล้วปิดเปิดหรือย้ายเครื่องเสมือนทุกเครื่อง</li><li>ผู้ใช้ Red Hat ดูวิธีเลี่ยง vhost-net ชั่วคราวได้ในประกาศของ Red Hat</li><li>ให้ความสำคัญกับเครื่องแม่ที่มีคนนอกถือสิทธิ์ผู้ดูแลก่อน</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>VPS</dt><dd>เซิร์ฟเวอร์เสมือนให้เช่า ซึ่งหลายรายใช้เครื่องจริงร่วมกัน</dd><dt>VM escape</dt><dd>การเจาะออกจากเครื่องเสมือนไปยังเครื่องแม่ที่รันอยู่</dd><dt>QEMU</dt><dd>ซอฟต์แวร์ที่จำลองคอมพิวเตอร์หลายเครื่องบนเครื่องจริงเครื่องเดียว</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html" rel="noopener" target="_blank">QEMU VM Escape Flaw Forces VPS Power Cycles as Hosting Provider Warns Reboots Aren&#39;t Enough</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://wz-it.com/en/blog/qemu-vm-escape-cve-2026-137688-vhost-net-proxmox-patch-status/" rel="noopener" target="_blank">QEMU vulnerabilities December 2026: VM escape CVE-2026-137688 fixed in Proxmox VE 9 (WZ-IT)</a> <span class="src">wz-it.com</span></li><li><a href="https://systemadministration.net/cve-2026-137688-qemu-distro-tracking-proxmox-fix/" rel="noopener" target="_blank">CVE-2026-137688: QEMU patch status by Linux distro (SystemAdministration.net)</a> <span class="src">systemadministration.net</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

@@ -1444,39 +1444,39 @@
       "at": "2026-12-29T12:48:15+00:00"
     },
     "https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-cisa-warns-of-active-exploitation-of",
-      "at": "2026-12-29T17:06:30+00:00"
+      "at": "2026-12-29T18:50:08+00:00"
     },
     "https://thehackernews.com/2026/12/a-defensive-framework-to-mitigate.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-a-defensive-framework-to-mitigate",
-      "at": "2026-12-29T17:06:30+00:00"
+      "at": "2026-12-29T18:50:08+00:00"
     },
     "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-laravel-livewire-patches-critical-flaw",
-      "at": "2026-12-29T17:06:30+00:00"
+      "at": "2026-12-29T18:50:09+00:00"
     },
     "https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-new-bunkerbuster-linux-kernel-flaw-lets",
-      "at": "2026-12-29T17:06:30+00:00"
+      "at": "2026-12-29T18:50:09+00:00"
     },
     "https://thehackernews.com/2026/12/qemu-vm-escape-flaw-forces-vps-power.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-qemu-vm-escape-flaw-forces-vps-power",
-      "at": "2026-12-29T17:06:30+00:00"
+      "at": "2026-12-29T18:50:09+00:00"
     },
     "https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-anthropic-removes-hidden-claude-desktop",
-      "at": "2026-12-29T17:06:30+00:00"
+      "at": "2026-12-29T18:50:08+00:00"
     },
     "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-google-confirms-hackers-stole-gemini-4",
-      "at": "2026-12-29T17:06:30+00:00"
+      "at": "2026-12-29T18:50:08+00:00"
     }
   }
 }

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropic ถอดโค้ดลับเก็บข้อมูลเครื่องผู้ใช้ออกจาก Claude Desktop | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Anthropic ถอดโมดูลที่เก็บข้อมูลเครื่องผู้ใช้โดยไม่ได้แจ้งให้ชัดเจนออกจากแอป Claude Desktop หลังนักพัฒนาชาวจีนเปิดโปงและผู้ใช้วิจารณ์หนัก บริษัทบอกว่าเป็นการทดสอบป้องกันการโกง ไม่ได้อ่านแชต และกำลังลบข้อมูลที่เก็บไป">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Anthropic ถอดโค้ดลับเก็บข้อมูลเครื่องผู้ใช้ออกจาก Claude Desktop">
+<meta property="og:description" content="Anthropic ถอดโมดูลที่เก็บข้อมูลเครื่องผู้ใช้โดยไม่ได้แจ้งให้ชัดเจนออกจากแอป Claude Desktop หลังนักพัฒนาชาวจีนเปิดโปงและผู้ใช้วิจารณ์หนัก บริษัทบอกว่าเป็นการทดสอบป้องกันการโกง ไม่ได้อ่านแชต และกำลังลบข้อมูลที่เก็บไป">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-anthropic-removes-hidden-claude-desktop.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-anthropic-removes-hidden-claude-desktop.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-medium">ความรุนแรงปานกลาง</span>
+    <span class="date">29 ธ.ค. 2569</span>
+    <span class="tag">ความเป็นส่วนตัว</span><span class="tag">AI</span><span class="tag">Claude</span>
+  </div>
+  <h1>Anthropic ถอดโค้ดลับเก็บข้อมูลเครื่องผู้ใช้ออกจาก Claude Desktop</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Anthropic ถอดโมดูลที่เก็บข้อมูลเครื่องผู้ใช้โดยไม่ได้แจ้งให้ชัดเจนออกจากแอป Claude Desktop หลังนักพัฒนาชาวจีนเปิดโปงและผู้ใช้วิจารณ์หนัก บริษัทบอกว่าเป็นการทดสอบป้องกันการโกง ไม่ได้อ่านแชต และกำลังลบข้อมูลที่เก็บไป</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-anthropic-removes-hidden-claude-desktop.png" alt="Anthropic ถอดโค้ดลับเก็บข้อมูลเครื่องผู้ใช้ออกจาก Claude Desktop" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Anthropic ผู้พัฒนา AI ชื่อ Claude ประกาศว่าได้ถอดโมดูลที่บริษัทเองเรียกว่า &#34;ล่วงล้ำ&#34; ออกจากแอป Claude Desktop แล้ว โมดูลนี้เก็บข้อมูลเฉพาะตัวของเครื่อง เพื่อใช้แยกแยะว่าเป็นเครื่องไหน</p><p>เรื่องนี้เปิดเผยเมื่อวันที่ 27 ธันวาคม 2026 โดยนักพัฒนาชาวจีนชื่อ WildVariable01 ซึ่งพบโมดูลชื่อ Umber Finch ในเวอร์ชัน Windows มันตรวจระบบ 153 ครั้ง และสร้างรายงานที่มีข้อมูล 136 ช่อง ส่วนนักวิจัย Patrick Wardle พบใน macOS ด้วย โดยเก็บข้อมูล 37 รายการ</p><p>บริษัทชี้แจงว่าเป็นการทดสอบช่วง 15 ถึง 27 ธันวาคม กับบัญชี Free, Pro, Max และ Ultra ไม่ถึง 10% เพื่อจับการสร้างบัญชีปลอมจำนวนมากไปขายต่อ ข้อมูลที่เก็บมีทั้งหมายเลขเครื่อง สเปกเครื่อง การใช้ VPN เขตเวลา และการมีโปรแกรมบางตัว แต่ไม่ได้อ่านแชต เอกสาร หรือสิ่งที่พิมพ์</p><p>ผู้ใช้จำนวนมากไม่พอใจที่ไม่มีการบอกให้ชัด บางคนเรียกว่าสปายแวร์ และกังวลว่าอาจผิดกฎหมายข้อมูลส่วนบุคคลของสหภาพยุโรป Wardle มองว่ายังไม่เข้าข่ายสปายแวร์แบบดั้งเดิม ขณะที่ Anthropic ยอมรับว่าโค้ดกว้างเกินความจำเป็น และอาจเปิดทางให้เข้าถึงข้อมูลที่บริษัทไม่ได้เก็บ</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>BleepingComputer รายงานว่า โมดูลนี้ทำให้เซิร์ฟเวอร์ของ Anthropic กำหนดจากระยะไกลได้ว่าจะเก็บข้อมูลชนิดใด และรายงานอาจรวมถึงชื่อผู้ใช้ ที่อยู่ IP โปรแกรมความปลอดภัยที่ติดตั้ง และจำนวนครั้งที่ใช้แป้นพิมพ์กับเมาส์ แต่ผู้วิจัยไม่พบการบันทึกสิ่งที่พิมพ์จริง</p><p>Engadget รายงานว่า Addy Osmani จากทีม Claude Code ออกมาขอโทษ และบอกว่าผู้ใช้ไม่ควรต้องใช้เครื่องมือพิเศษเพื่อจะรู้ว่า Claude ใช้ข้อมูลอย่างไร โค้ดคล้ายกันในแอป Android และ iOS ก็ถูกหยุดใช้งานแล้ว</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ใช้ Claude Desktop แบบ Free, Pro, Max และ Ultra บางส่วน ในช่วง 15 ถึง 27 ธันวาคม 2026</li><li>ผู้ใช้แอป Claude บน Android และ iOS ซึ่งมีโค้ดสำหรับการทดสอบคล้ายกัน</li><li>บัญชี Team และ Enterprise ไม่อยู่ในการทดสอบ ตามคำชี้แจงของบริษัท</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต Claude Desktop เป็นรุ่นล่าสุด โดยช่อง stable คือ 20.3155.2</li><li>อัปเดตแอปบนมือถือเมื่อมีรุ่นใหม่ เพราะโค้ดจะถูกถอดออกในรุ่นถัดไป</li><li>องค์กรควรตรวจว่ามีพนักงานใช้บัญชีส่วนตัวบนเครื่องของบริษัทหรือไม่</li><li>อ่านนโยบายความเป็นส่วนตัวของแอป AI ที่ใช้ และติดตั้งเท่าที่จำเป็น</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Device fingerprinting</dt><dd>การเก็บลักษณะเฉพาะของเครื่องหลายอย่างมารวมกัน เพื่อจำได้ว่าเป็นเครื่องเดิม</dd><dt>Spyware</dt><dd>โปรแกรมที่แอบเก็บข้อมูลของผู้ใช้โดยไม่ได้รับอนุญาต</dd><dt>TPM</dt><dd>ชิปความปลอดภัยในคอมพิวเตอร์ที่เก็บกุญแจเข้ารหัส</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/anthropic-removes-hidden-claude-desktop.html" rel="noopener" target="_blank">Anthropic Removes Hidden Claude Desktop Fingerprinting Module, Disables Similar Android and iOS Code</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/" rel="noopener" target="_blank">Anthropic removes Claude app system scanner after privacy backlash (BleepingComputer)</a> <span class="src">bleepingcomputer.com</span></li><li><a href="https://www.engadget.com/2358950/anthropic-removes-device-fingerprinting-code-from-claude-apps/" rel="noopener" target="_blank">Anthropic removes device fingerprinting code from Claude apps following public backlash (Engadget)</a> <span class="src">engadget.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

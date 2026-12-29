@@ -1,0 +1,72 @@
+{
+  "title_th": "Laravel Livewire มีช่องโหว่ร้ายแรง ยึดเว็บได้โดยไม่ต้องล็อกอิน",
+  "summary_th": "Livewire เครื่องมือยอดนิยมสำหรับทำเว็บด้วย Laravel ออกแพตช์แก้ช่องโหว่ร้ายแรงที่ให้คนร้ายรันโค้ดบนเซิร์ฟเวอร์ได้โดยไม่ต้องล็อกอิน เว็บที่ใช้รุ่น 4.3.2 ถึง 4.4.13 ควรอัปเดตเป็น 4.4.14 ทันที เพราะไม่มีวิธีแก้ทางอื่น",
+  "severity": "critical",
+  "tags": [
+    "ช่องโหว่",
+    "Laravel",
+    "เว็บไซต์"
+  ],
+  "what_happened": [
+    "Livewire ซึ่งเป็นเครื่องมือช่วยสร้างหน้าเว็บโต้ตอบได้สำหรับ Laravel ออกรุ่น 4.4.14 เพื่อแก้ช่องโหว่ร้ายแรงหมายเลข GHSA-cj62-77f8-5j8p ช่องโหว่นี้ยังไม่มีเลข CVE",
+    "คนร้ายหลอกให้เซิร์ฟเวอร์เซ็นรับรองข้อมูลที่ปลอมขึ้นได้ แล้ว Livewire ก็เชื่อข้อมูลนั้นในภายหลัง ผลคืออาจขโมยกุญแจหลักของเว็บ (APP_KEY) อ่านฐานข้อมูล และรันโค้ด PHP บนเซิร์ฟเวอร์",
+    "เว็บเสี่ยงเมื่อคนนอกเข้าถึงส่วนที่ใช้ WithPagination หรือการแบ่งหน้ารายการได้ รวมถึงส่วนที่ต้องสมัครสมาชิกแต่ใครก็สมัครได้ ไม่ต้องตั้งค่าพิเศษใด ๆ และเว็บที่ใช้งานจริงก็โดนได้"
+  ],
+  "extra_details": [
+    "ประกาศของ Livewire บน GitHub ระบุว่า รุ่น 3.x และรุ่น 4.0.0 ถึง 4.3.1 ไม่ได้รับผลกระทบ และถ้าสงสัยว่าถูกโจมตีก่อนอัปเดต ให้เปลี่ยน APP_KEY รวมถึงรหัสฐานข้อมูล อีเมล และบริการภายนอก",
+    "ForeThreat รายงานว่ายังไม่มีข้อมูลว่าช่องโหว่นี้ถูกใช้โจมตีจริง และ Livewire ยังไม่ได้เผยแพร่ร่องรอยให้ใช้ตรวจสอบ วิธีเช็กหลักจึงเป็นการดูเลขรุ่นและค้นหาส่วนที่ใช้ WithPagination"
+  ],
+  "who_affected": [
+    "เว็บไซต์ Laravel ที่ใช้ Livewire รุ่น 4.3.2 ถึง 4.4.13 และมีส่วนที่ใช้ WithPagination ซึ่งคนนอกเข้าถึงได้",
+    "ผู้ใช้เว็บเหล่านั้น เพราะข้อมูลในฐานข้อมูลอาจถูกอ่านได้"
+  ],
+  "what_to_do": [
+    "ตรวจรุ่นด้วยคำสั่ง composer show livewire/livewire",
+    "อัปเดตเป็น Livewire 4.4.14 หรือใหม่กว่าทันที",
+    "ถ้าสงสัยว่าถูกโจมตี ให้เปลี่ยน APP_KEY และรหัสทั้งหมดในไฟล์ตั้งค่า",
+    "ตรวจบันทึกการใช้งานและไฟล์แปลกปลอมบนเซิร์ฟเวอร์",
+    "เจ้าของธุรกิจที่จ้างทำเว็บ ควรถามผู้พัฒนาว่าใช้ Livewire รุ่นใด",
+    "ผู้ใช้ทั่วไปควรใช้รหัสผ่านไม่ซ้ำกันในแต่ละเว็บ"
+  ],
+  "glossary": [
+    {
+      "term": "Remote Code Execution (RCE)",
+      "meaning": "การที่คนร้ายสั่งรันโปรแกรมบนเครื่องเป้าหมายจากระยะไกล"
+    },
+    {
+      "term": "APP_KEY",
+      "meaning": "กุญแจลับที่ Laravel ใช้เข้ารหัสและรับรองข้อมูลของเว็บ"
+    },
+    {
+      "term": "Laravel",
+      "meaning": "ชุดเครื่องมือยอดนิยมสำหรับสร้างเว็บไซต์ด้วยภาษา PHP"
+    }
+  ],
+  "card_lines": [
+    "Laravel Livewire",
+    "ช่องโหว่ร้ายแรง",
+    "อัปเดตเว็บด่วน"
+  ],
+  "fb_caption": "⚠️ เว็บที่สร้างด้วย Laravel ต้องเช็กด่วน! ช่องโหว่ Livewire ให้คนร้ายรันโค้ดได้โดยไม่ต้องล็อกอิน\n\n🔢 กระทบ Livewire รุ่น 4.3.2 ถึง 4.4.13\n🗝️ เสี่ยงถูกขโมยกุญแจของเว็บและอ่านฐานข้อมูล\n⬆️ อัปเดตเป็น 4.4.14 ทันที เพราะไม่มีวิธีแก้ทางอื่น",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "Laravel",
+    "Livewire",
+    "ช่องโหว่"
+  ],
+  "references": [
+    {
+      "title": "Livewire remote code execution via paginated components (GitHub Advisory)",
+      "url": "https://github.com/livewire/livewire/security/advisories/GHSA-cj62-77f8-5j8p"
+    },
+    {
+      "title": "Laravel Livewire fixes a critical unauthenticated remote code execution flaw in versions 4.3.2 through 4.4.13 (ForeThreat)",
+      "url": "https://forethreat.com/news/laravel-livewire-ghsa-cj62-77f8-5j8p-unauthenticated-rce-dec-2026/"
+    }
+  ],
+  "slug": "2026-12-laravel-livewire-patches-critical-flaw",
+  "source_url": "https://thehackernews.com/2026/12/laravel-livewire-patches-critical-flaw.html",
+  "source_title": "Laravel Livewire Patches Critical Flaw That Could Let Unauthenticated Attackers Execute PHP Code",
+  "published": "2026-12-29T12:31:15+00:00",
+  "created": "2026-12-29T18:50:08+00:00"
+}

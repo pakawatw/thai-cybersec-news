@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BunkerBuster ช่องโหว่ Linux ทะลุไฟร์วอลล์ผ่าน IPv6 | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="นักวิจัยพบช่องโหว่ BunkerBuster ใน Linux ที่ให้คนจากอินเทอร์เน็ตเข้าถึงบริการที่ไฟร์วอลล์ของเครื่องบล็อกไว้ ผ่านเครือข่าย IPv6 ยังไม่พบการโจมตีจริง แต่ Linux รุ่นเสถียรของหลายค่ายยังไม่มีแพตช์">
+<meta property="og:type" content="article">
+<meta property="og:title" content="BunkerBuster ช่องโหว่ Linux ทะลุไฟร์วอลล์ผ่าน IPv6">
+<meta property="og:description" content="นักวิจัยพบช่องโหว่ BunkerBuster ใน Linux ที่ให้คนจากอินเทอร์เน็ตเข้าถึงบริการที่ไฟร์วอลล์ของเครื่องบล็อกไว้ ผ่านเครือข่าย IPv6 ยังไม่พบการโจมตีจริง แต่ Linux รุ่นเสถียรของหลายค่ายยังไม่มีแพตช์">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-new-bunkerbuster-linux-kernel-flaw-lets.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-new-bunkerbuster-linux-kernel-flaw-lets.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">29 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Linux</span><span class="tag">ไฟร์วอลล์</span>
+  </div>
+  <h1>BunkerBuster ช่องโหว่ Linux ทะลุไฟร์วอลล์ผ่าน IPv6</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>นักวิจัยพบช่องโหว่ BunkerBuster ใน Linux ที่ให้คนจากอินเทอร์เน็ตเข้าถึงบริการที่ไฟร์วอลล์ของเครื่องบล็อกไว้ ผ่านเครือข่าย IPv6 ยังไม่พบการโจมตีจริง แต่ Linux รุ่นเสถียรของหลายค่ายยังไม่มีแพตช์</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-new-bunkerbuster-linux-kernel-flaw-lets.png" alt="BunkerBuster ช่องโหว่ Linux ทะลุไฟร์วอลล์ผ่าน IPv6" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Ikotas Labs สาธิตช่องโหว่ CVE-2026-157642 หรือ BunkerBuster ในแกนกลาง (kernel) ของ Linux ซึ่งทำให้ข้อมูลจากอินเทอร์เน็ตแบบ IPv6 ไปถึงบริการที่ไฟร์วอลล์ในเครื่องสั่งบล็อกไว้ได้</p><p>ปัญหาเกิดตอน Linux ประกอบข้อมูลที่ถูกแบ่งเป็นชิ้น ๆ กลับเข้าด้วยกัน ระบบจดตำแหน่งผิด ไฟร์วอลล์จึงตรวจพอร์ตหนึ่ง แต่ข้อมูลกลับถูกส่งไปอีกพอร์ตหนึ่ง</p><p>ในการสาธิตบน Ubuntu 24.04 LTS นักวิจัยเข้าถึง SSH ที่ถูกบล็อกได้ แต่ยังต้องใส่รหัสผ่านที่ถูกต้องเพื่อล็อกอิน ช่องโหว่นี้จึงไม่ได้ข้ามการยืนยันตัวตนของบริการ</p><p>ผู้ดูแลต้องระวังความสับสน เพราะเดือนนี้มีแพตช์ของช่องโหว่คล้ายกันคือ CVE-2026-139281 การลงแพตช์ตัวนั้นไม่ได้แก้ BunkerBuster ต้องลงแยกกัน</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>Ikotas Labs ระบุว่า kernel ที่แก้แล้วคือ 6.6.166, 6.12.123, 6.18.69, 7.3.10 และ 7.4 และทดสอบซ้ำได้ทั้งบน Ubuntu และ Arch Linux</p><p>ForeThreat รายงานสถานะวันที่ 29 ธันวาคม 2026 ว่า Ubuntu, Debian รุ่นเสถียร, Red Hat และ Amazon Linux ยังไม่มีแพตช์ พร้อมแนะให้จำกัดเครือข่ายที่ส่ง IPv6 เข้ามาได้ และอย่าพึ่งไฟร์วอลล์ในเครื่องเพียงชั้นเดียว</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>เซิร์ฟเวอร์ Linux ที่รับ IPv6 จากอินเทอร์เน็ตและใช้ไฟร์วอลล์ในเครื่องแบบติดตามการเชื่อมต่อ</li><li>ผู้ใช้ Ubuntu, Debian, Red Hat Enterprise Linux และ Amazon Linux ที่รอแพตช์</li><li>การสาธิตไม่ได้ครอบคลุมกฎ IPv4 ไฟร์วอลล์แบบอุปกรณ์แยก หรือ security group ของคลาวด์</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ติดตามประกาศของ Linux ที่ใช้ และอัปเดต kernel ทันทีที่มีแพตช์ แล้วรีสตาร์ตเครื่อง</li><li>ตรวจ CVE-2026-157642 และ CVE-2026-139281 แยกกัน</li><li>ระหว่างรอ ให้กรอง IPv6 ที่อุปกรณ์ด้านนอก หรือปิด IPv6 ถ้าไม่ได้ใช้ โดยทดสอบก่อนเพราะอาจกระทบบริการอื่น</li><li>ใช้กุญแจ SSH แทนรหัสผ่าน และปิดบริการที่ไม่จำเป็น</li><li>ผู้ใช้ตามบ้านที่ใช้ Linux ให้อัปเดตระบบตามปกติ</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Kernel</dt><dd>แกนกลางของระบบปฏิบัติการที่ควบคุมเครื่องทั้งหมด</dd><dt>IPv6</dt><dd>ระบบที่อยู่อินเทอร์เน็ตรุ่นใหม่ที่รองรับอุปกรณ์ได้มากกว่าเดิม</dd><dt>พอร์ต (Port)</dt><dd>หมายเลขช่องทางที่แต่ละบริการบนเครื่องใช้รับข้อมูล</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/new-bunkerbuster-linux-kernel-flaw-lets.html" rel="noopener" target="_blank">New &#34;BunkerBuster&#34; Linux Kernel Flaw Lets Attackers Reach Services Blocked by IPv6 Firewall Rules</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://ikotaslabs.com/en/news/2026-12-28" rel="noopener" target="_blank">Ikotas Labs Discovers BunkerBuster, an IPv6 Firewall Bypass in the Linux Kernel</a> <span class="src">ikotaslabs.com</span></li><li><a href="https://forethreat.com/news/linux-kernel-bunkerbuster-cve-2026-157642-ipv6-firewall-bypass-dec-2026/" rel="noopener" target="_blank">Linux kernel flaw &#34;BunkerBuster&#34; (CVE-2026-157642) lets attackers bypass IPv6 host firewall rules (ForeThreat)</a> <span class="src">forethreat.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
