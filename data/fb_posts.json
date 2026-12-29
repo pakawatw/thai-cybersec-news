@@ -1253,5 +1253,40 @@
     "status": "awaiting_approval",
     "issue": 251,
     "at": "2026-12-29T12:48:53+00:00"
+  },
+  "2026-12-cisa-warns-of-active-exploitation-of": {
+    "status": "awaiting_approval",
+    "issue": 252,
+    "at": "2026-12-29T18:50:47+00:00"
+  },
+  "2026-12-a-defensive-framework-to-mitigate": {
+    "status": "awaiting_approval",
+    "issue": 253,
+    "at": "2026-12-29T18:50:47+00:00"
+  },
+  "2026-12-laravel-livewire-patches-critical-flaw": {
+    "status": "awaiting_approval",
+    "issue": 254,
+    "at": "2026-12-29T18:50:48+00:00"
+  },
+  "2026-12-new-bunkerbuster-linux-kernel-flaw-lets": {
+    "status": "awaiting_approval",
+    "issue": 255,
+    "at": "2026-12-29T18:50:48+00:00"
+  },
+  "2026-12-qemu-vm-escape-flaw-forces-vps-power": {
+    "status": "awaiting_approval",
+    "issue": 256,
+    "at": "2026-12-29T18:50:49+00:00"
+  },
+  "2026-12-anthropic-removes-hidden-claude-desktop": {
+    "status": "awaiting_approval",
+    "issue": 257,
+    "at": "2026-12-29T18:50:49+00:00"
+  },
+  "2026-12-google-confirms-hackers-stole-gemini-4": {
+    "status": "awaiting_approval",
+    "issue": 258,
+    "at": "2026-12-29T18:50:50+00:00"
   }
 }
