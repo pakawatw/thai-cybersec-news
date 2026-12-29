@@ -1213,5 +1213,40 @@
     "status": "awaiting_approval",
     "issue": 243,
     "at": "2026-12-28T18:50:15+00:00"
+  },
+  "2026-12-mailcow-warns-of-attacks-targeting-sogo": {
+    "status": "awaiting_approval",
+    "issue": 244,
+    "at": "2026-12-29T06:50:51+00:00"
+  },
+  "2026-12-hackers-breached-ansible-galaxy-and": {
+    "status": "awaiting_approval",
+    "issue": 245,
+    "at": "2026-12-29T06:50:51+00:00"
+  },
+  "2026-12-what-happens-when-security-teams-give": {
+    "status": "awaiting_approval",
+    "issue": 246,
+    "at": "2026-12-29T06:50:52+00:00"
+  },
+  "2026-12-papercut-ships-urgent-patches-after": {
+    "status": "awaiting_approval",
+    "issue": 247,
+    "at": "2026-12-29T06:50:52+00:00"
+  },
+  "2026-12-citrix-says-hacker-stole-customer-data": {
+    "status": "awaiting_approval",
+    "issue": 248,
+    "at": "2026-12-29T06:50:53+00:00"
+  },
+  "2026-12-lantern-vpn-breach-exposed-android-and": {
+    "status": "awaiting_approval",
+    "issue": 249,
+    "at": "2026-12-29T06:50:53+00:00"
+  },
+  "2026-12-halo-confirms-hackers-are-exploiting": {
+    "status": "awaiting_approval",
+    "issue": 250,
+    "at": "2026-12-29T06:50:54+00:00"
   }
 }
