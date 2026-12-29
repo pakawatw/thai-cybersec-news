@@ -1439,9 +1439,9 @@
       "at": "2026-12-29T06:50:06+00:00"
     },
     "https://thehackernews.com/2026/12/hackers-exploit-cvss-100-bytedance-ui.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-hackers-exploit-cvss-100-bytedance-ui",
-      "at": "2026-12-29T12:47:25+00:00"
+      "at": "2026-12-29T12:48:15+00:00"
     }
   }
 }
