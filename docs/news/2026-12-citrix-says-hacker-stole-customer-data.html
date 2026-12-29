@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Citrix ถูกเจาะระบบคลาวด์ ข้อมูลลูกค้ารั่ว เตือนทุกรายเปลี่ยนรหัส | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="แฮกเกอร์เจาะ Citrix Endpoint Management บริการคลาวด์ที่องค์กรใช้ดูแลมือถือและคอมพิวเตอร์พนักงาน แล้วคัดลอกข้อมูลลูกค้าบางส่วนออกไป Citrix ขอให้ลูกค้าคลาวด์ทุกรายเปลี่ยนรหัสผ่านและกุญแจที่ตั้งไว้ในบริการ แม้ยังไม่ได้รับการติดต่อ">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Citrix ถูกเจาะระบบคลาวด์ ข้อมูลลูกค้ารั่ว เตือนทุกรายเปลี่ยนรหัส">
+<meta property="og:description" content="แฮกเกอร์เจาะ Citrix Endpoint Management บริการคลาวด์ที่องค์กรใช้ดูแลมือถือและคอมพิวเตอร์พนักงาน แล้วคัดลอกข้อมูลลูกค้าบางส่วนออกไป Citrix ขอให้ลูกค้าคลาวด์ทุกรายเปลี่ยนรหัสผ่านและกุญแจที่ตั้งไว้ในบริการ แม้ยังไม่ได้รับการติดต่อ">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-citrix-says-hacker-stole-customer-data.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-citrix-says-hacker-stole-customer-data.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">29 ธ.ค. 2569</span>
+    <span class="tag">ข้อมูลรั่ว</span><span class="tag">Citrix</span><span class="tag">ช่องโหว่</span>
+  </div>
+  <h1>Citrix ถูกเจาะระบบคลาวด์ ข้อมูลลูกค้ารั่ว เตือนทุกรายเปลี่ยนรหัส</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>แฮกเกอร์เจาะ Citrix Endpoint Management บริการคลาวด์ที่องค์กรใช้ดูแลมือถือและคอมพิวเตอร์พนักงาน แล้วคัดลอกข้อมูลลูกค้าบางส่วนออกไป Citrix ขอให้ลูกค้าคลาวด์ทุกรายเปลี่ยนรหัสผ่านและกุญแจที่ตั้งไว้ในบริการ แม้ยังไม่ได้รับการติดต่อ</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-citrix-says-hacker-stole-customer-data.png" alt="Citrix ถูกเจาะระบบคลาวด์ ข้อมูลลูกค้ารั่ว เตือนทุกรายเปลี่ยนรหัส" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Citrix เปิดเผยว่าคนร้ายเข้าถึงระบบคลาวด์ของ Citrix Endpoint Management (CEM) เมื่อวันที่ 24 ธันวาคม 2026 และคัดลอกข้อมูลของลูกค้าบางรายออกไป บริษัทยังไม่บอกว่ามีกี่องค์กรที่ได้รับผลกระทบ หรือใครอยู่เบื้องหลัง</p><p>คนร้ายเข้ามาทางช่องโหว่ CVE-2026-90436 ใน Apache Axis 1.4 ซอฟต์แวร์เก่าที่หมดการสนับสนุนแล้ว จากเซิร์ฟเวอร์เครื่องเดียวก็ไปต่อถึงรหัสของระบบ ฐานข้อมูลลูกค้า และข้อมูลสำรอง ช่องโหว่นี้ถูกเปิดเผยก่อนเกิดเหตุ 48 วัน และ CISA เตือนว่าถูกใช้โจมตีจริงก่อนเกิดเหตุ 36 วัน</p><p>ข้อมูลที่อาจหลุดต่างกันไปในแต่ละลูกค้า มีทั้งชื่อ อีเมล เบอร์มือถือ ประวัติตำแหน่งของอุปกรณ์ รวมถึงรหัสผ่าน โทเคน และใบรับรองที่ตั้งไว้ในบริการ Citrix ให้ถือว่าความลับทั้งหมดของลูกค้าที่ได้รับผลกระทบหลุดแล้ว แม้จะเข้ารหัสไว้</p><p>Citrix ตัดการเข้าถึงของคนร้าย ย้ายบริการไปเซิร์ฟเวอร์ใหม่ และเปลี่ยนกุญแจที่บริษัทดูแลเองแล้ว แต่รหัสที่ลูกค้าตั้งเอง ลูกค้าต้องเปลี่ยนเอง บริษัทบอกว่าไม่พบหลักฐานว่าผลิตภัณฑ์อื่นถูกเข้าถึง</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>ForeThreat สรุปประกาศ CTX697472 ว่า ผู้ที่ติดตั้ง XenMobile Server เองต้องใช้ 10.15 Rolling Patch 15 Hotfix หรือ 10.16 Rolling Patch 10 Hotfix ขึ้นไป และ Citrix ยังไม่ได้เผยแพร่ร่องรอยการโจมตี (IoC) ให้ลูกค้าใช้ตรวจสอบ</p><p>AsumeTech ย้ำว่าการลง Rolling Patch ตัวหลักอย่างเดียวไม่พอ ต้องตรวจว่าลง Hotfix แยกแล้วด้วย และเตือนว่าประวัติตำแหน่งกับข้อมูลติดต่ออาจทำให้องค์กรมีหน้าที่แจ้งเหตุตามกฎหมายข้อมูลส่วนบุคคล</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ใช้ Citrix Endpoint Management บนคลาวด์</li><li>พนักงานที่ลงทะเบียนมือถือหรือคอมพิวเตอร์ไว้กับบริการนี้</li><li>องค์กรที่ติดตั้ง XenMobile Server เองและยังไม่ได้ลง Hotfix ซึ่งพบการโจมตีผ่านช่องโหว่เดียวกัน แม้ไม่เกี่ยวกับข้อมูลที่ถูกขโมยครั้งนี้</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ลูกค้าคลาวด์ทุกรายควรเปลี่ยน API key และโทเคนที่ตั้งไว้ รวมถึงโทเคน Apple VPP และ DEP</li><li>รีเซ็ตรหัสบัญชี Active Directory, Microsoft Entra ID และบัญชี LDAP ที่เชื่อมกับบริการ รวมถึงรหัส Wi-Fi และ VPN ที่ส่งไปยังอุปกรณ์</li><li>ต่ออายุใบรับรอง APNs ด้วยชื่อองค์กรและ Apple ID เดิม ไม่อย่างนั้นอาจต้องลงทะเบียนอุปกรณ์ใหม่</li><li>ตรวจอุปกรณ์และบัญชีที่ไม่รู้จักตั้งแต่วันที่ 24 ธันวาคม 2026 และตรวจว่าต้องแจ้งเหตุตามกฎหมาย เช่น PDPA หรือไม่</li><li>ผู้ที่ติดตั้ง XenMobile Server เองควรลง Hotfix โดยเร็ว</li><li>พนักงานทั่วไปควรระวังอีเมลหรือ SMS หลอกลวงที่รู้ชื่อและเบอร์ของเรา</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Endpoint Management</dt><dd>ระบบที่องค์กรใช้ควบคุมและตั้งค่ามือถือหรือคอมพิวเตอร์ของพนักงานจากศูนย์กลาง</dd><dt>โทเคน (Token)</dt><dd>รหัสที่โปรแกรมใช้ยืนยันตัวตนแทนการใส่รหัสผ่าน</dd><dt>APNs</dt><dd>ใบรับรองที่ใช้ส่งคำสั่งและการแจ้งเตือนไปยังอุปกรณ์ Apple</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html" rel="noopener" target="_blank">Citrix Says Hacker Stole Customer Data in Endpoint Management Cloud Breach, Urges Credential Rotation</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://forethreat.com/news/citrix-endpoint-management-cloud-breach-xenmobile-cve-2026-90436-dec-2026/" rel="noopener" target="_blank">Citrix says an attacker copied customer data from its Endpoint Management cloud service through CVE-2026-90436 (ForeThreat)</a> <span class="src">forethreat.com</span></li><li><a href="https://asumetech.com/2026/12/29/citrix-endpoint-management-cloud-breach-rotate-credentials/" rel="noopener" target="_blank">Citrix Endpoint Management Cloud Breach: What to Rotate (AsumeTech)</a> <span class="src">asumetech.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

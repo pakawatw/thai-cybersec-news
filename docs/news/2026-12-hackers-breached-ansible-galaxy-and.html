@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ansible Galaxy ถูกเจาะ คนร้ายเล็งโทเคน GitHub ของผู้ใช้ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Ansible Galaxy คลังโค้ดที่ทีมไอทีใช้ดาวน์โหลดชุดคำสั่งอัตโนมัติ ถูกเจาะและปิดให้บริการชั่วคราว คนร้ายฝังโค้ดให้ดึงโทเคน GitHub จากฐานข้อมูล ยังไม่ยืนยันว่ามีโทเคนถูกขโมย แต่ผู้ที่เคยล็อกอินด้วย GitHub ควรยกเลิกสิทธิ์ไว้ก่อน">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ansible Galaxy ถูกเจาะ คนร้ายเล็งโทเคน GitHub ของผู้ใช้">
+<meta property="og:description" content="Ansible Galaxy คลังโค้ดที่ทีมไอทีใช้ดาวน์โหลดชุดคำสั่งอัตโนมัติ ถูกเจาะและปิดให้บริการชั่วคราว คนร้ายฝังโค้ดให้ดึงโทเคน GitHub จากฐานข้อมูล ยังไม่ยืนยันว่ามีโทเคนถูกขโมย แต่ผู้ที่เคยล็อกอินด้วย GitHub ควรยกเลิกสิทธิ์ไว้ก่อน">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-hackers-breached-ansible-galaxy-and.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-hackers-breached-ansible-galaxy-and.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">29 ธ.ค. 2569</span>
+    <span class="tag">Supply chain</span><span class="tag">GitHub</span><span class="tag">Ansible</span>
+  </div>
+  <h1>Ansible Galaxy ถูกเจาะ คนร้ายเล็งโทเคน GitHub ของผู้ใช้</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Ansible Galaxy คลังโค้ดที่ทีมไอทีใช้ดาวน์โหลดชุดคำสั่งอัตโนมัติ ถูกเจาะและปิดให้บริการชั่วคราว คนร้ายฝังโค้ดให้ดึงโทเคน GitHub จากฐานข้อมูล ยังไม่ยืนยันว่ามีโทเคนถูกขโมย แต่ผู้ที่เคยล็อกอินด้วย GitHub ควรยกเลิกสิทธิ์ไว้ก่อน</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-hackers-breached-ansible-galaxy-and.png" alt="Ansible Galaxy ถูกเจาะ คนร้ายเล็งโทเคน GitHub ของผู้ใช้" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>StepSecurity รายงานว่าคนร้ายอัปโหลดชุดโค้ดที่ออกแบบมาให้ทำงานบนเซิร์ฟเวอร์ของ Ansible Galaxy เอง ไม่ใช่บนเครื่องของผู้ใช้ เริ่มเมื่อวันที่ 7 ธันวาคม 2026</p><p>โค้ดชุดแรก ๆ เก็บกุญแจ AWS โทเคน Kubernetes และค่าตั้งของระบบ ส่วนชุดสุดท้ายเข้าไปค้นฐานข้อมูลเพื่อดึงโทเคน GitHub ของผู้ใช้และค่าแฮชของรหัสผ่านผู้ดูแล ผลลัพธ์ถูกซ่อนไว้ในข้อความ error ที่ระบบแสดงกลับให้คนอัปโหลดเห็น</p><p>Lava Security พบเหตุและแจ้ง Red Hat ในวันที่ 26 ธันวาคม ทีม Ansible จึงปิดเว็บไซต์ในวันเดียวกัน จากนั้นเปลี่ยนรหัสของระบบและยกเลิกการล็อกอินทั้งหมด ขณะรายงานข่าวเว็บไซต์ยังไม่กลับมา</p><p>ยังไม่มีข้อมูลยืนยันว่าโทเคนถูกนำออกไปหรือถูกใช้ และยังไม่รู้ว่ามีชุดโค้ดของผู้อื่นถูกแก้ไขหรือไม่</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>StepSecurity ตรวจชุดโค้ด 1,026 เวอร์ชันที่เผยแพร่ตั้งแต่ 7 ธันวาคมจนระบบปิด และไม่พบการแก้ไขที่เป็นอันตราย แต่ย้ำว่ายังไม่ใช่การรับรองว่าปลอดภัย เพราะมี 9 รายการที่ถูกอัปโหลดทับแล้วกู้มาตรวจไม่ได้</p><p>รายงานยังแนะนำให้นับรวมงาน CI ที่รันชั่วคราวและการดาวน์โหลดเวอร์ชันเดิมซ้ำในช่วงวันที่ 7 ถึง 26 ธันวาคมด้วย ไม่ใช่ดูแค่เครื่องที่ใช้งานอยู่ตอนนี้</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ที่เคยล็อกอิน Ansible Galaxy ด้วยบัญชี GitHub</li><li>ทีมไอทีและ DevOps ที่ดาวน์โหลดชุดโค้ดจาก Galaxy ตั้งแต่วันที่ 7 ธันวาคม</li><li>องค์กรที่ตั้งระบบ galaxy_ng หรือ Private Automation Hub ใช้เอง</li><li>ผู้ใช้ทั่วไปที่ไม่ได้ใช้ Ansible ไม่ได้รับผลโดยตรง</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ใน GitHub ไปที่ Settings &gt; Applications &gt; Authorized OAuth Apps แล้วยกเลิกสิทธิ์ของ Ansible Galaxy</li><li>เปลี่ยน Galaxy API token ที่ใช้เผยแพร่ชุดโค้ด</li><li>รวบรวมรายการที่ดาวน์โหลดตั้งแต่วันที่ 7 ธันวาคม แล้วเทียบกับต้นฉบับใน git หรือ GitHub release ของผู้พัฒนา</li><li>อย่าเพิ่งลบแคชของ CI หรือคลังสำรอง เพราะอาจเป็นหลักฐานเดียวว่าได้รับไฟล์อะไรมา</li><li>เมื่อ Galaxy กลับมา อย่าเพิ่งดาวน์โหลดใหม่จนกว่าจะมีประกาศว่าเวอร์ชันไหนได้รับผลกระทบ</li><li>ผู้ที่ตั้งระบบเองควรตั้ง run_ansible_doc = False ตรวจรายการนำเข้าตั้งแต่ 7 ธันวาคม และเปลี่ยนรหัสของ import worker</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Ansible</dt><dd>เครื่องมือที่ทีมไอทีใช้ตั้งค่าเซิร์ฟเวอร์จำนวนมากแบบอัตโนมัติ</dd><dt>OAuth token</dt><dd>กุญแจที่ให้เว็บหนึ่งเข้าถึงบัญชีของเราในอีกเว็บ โดยไม่ต้องรู้รหัสผ่าน</dd><dt>CI</dt><dd>ระบบที่สร้างและทดสอบโปรแกรมให้อัตโนมัติ</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html" rel="noopener" target="_blank">Hackers Breached Ansible Galaxy and Planted Code Targeting Users’ GitHub OAuth Tokens</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://www.stepsecurity.io/blog/ansible-galaxy-compromise-what-we-verified-how-to-check-exposure" rel="noopener" target="_blank">Ansible Galaxy Compromise: What We Verified Across 1,026 Collection Versions, and How to Check Your Exposure (StepSecurity)</a> <span class="src">stepsecurity.io</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

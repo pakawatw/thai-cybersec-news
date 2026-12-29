@@ -1404,39 +1404,39 @@
       "at": "2026-12-28T18:49:29+00:00"
     },
     "https://thehackernews.com/2026/12/mailcow-warns-of-attacks-targeting-sogo.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-mailcow-warns-of-attacks-targeting-sogo",
-      "at": "2026-12-29T06:47:13+00:00"
+      "at": "2026-12-29T06:50:06+00:00"
     },
     "https://thehackernews.com/2026/12/hackers-breached-ansible-galaxy-and.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-hackers-breached-ansible-galaxy-and",
-      "at": "2026-12-29T06:47:14+00:00"
+      "at": "2026-12-29T06:50:05+00:00"
     },
     "https://thehackernews.com/2026/12/what-happens-when-security-teams-give.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-what-happens-when-security-teams-give",
-      "at": "2026-12-29T06:47:14+00:00"
+      "at": "2026-12-29T06:50:06+00:00"
     },
     "https://thehackernews.com/2026/12/papercut-ships-urgent-patches-after.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-papercut-ships-urgent-patches-after",
-      "at": "2026-12-29T06:47:14+00:00"
+      "at": "2026-12-29T06:50:06+00:00"
     },
     "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-citrix-says-hacker-stole-customer-data",
-      "at": "2026-12-29T06:47:14+00:00"
+      "at": "2026-12-29T06:50:05+00:00"
     },
     "https://thehackernews.com/2026/12/lantern-vpn-breach-exposed-android-and.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-lantern-vpn-breach-exposed-android-and",
-      "at": "2026-12-29T06:47:14+00:00"
+      "at": "2026-12-29T06:50:06+00:00"
     },
     "https://thehackernews.com/2026/12/halo-confirms-hackers-are-exploiting.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-halo-confirms-hackers-are-exploiting",
-      "at": "2026-12-29T06:47:14+00:00"
+      "at": "2026-12-29T06:50:06+00:00"
     }
   }
 }
