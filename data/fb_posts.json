@@ -1248,5 +1248,10 @@
     "status": "awaiting_approval",
     "issue": 250,
     "at": "2026-12-29T06:50:54+00:00"
+  },
+  "2026-12-hackers-exploit-cvss-100-bytedance-ui": {
+    "status": "awaiting_approval",
+    "issue": 251,
+    "at": "2026-12-29T12:48:53+00:00"
   }
 }
