@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ubiquiti อุด 10 ช่องโหว่ UniFi OS ร้ายแรงถึงขั้นข้ามการล็อกอิน | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Ubiquiti ออกอัปเดตแก้ช่องโหว่ 10 รายการใน UniFi OS ระบบที่ใช้ในเราเตอร์ ไฟร์วอลล์ และเครื่องบันทึกกล้องของ UniFi โดย 3 รายการอยู่ในระดับร้ายแรง ยังไม่พบการโจมตีจริง แต่ควรอัปเดตโดยเร็ว">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ubiquiti อุด 10 ช่องโหว่ UniFi OS ร้ายแรงถึงขั้นข้ามการล็อกอิน">
+<meta property="og:description" content="Ubiquiti ออกอัปเดตแก้ช่องโหว่ 10 รายการใน UniFi OS ระบบที่ใช้ในเราเตอร์ ไฟร์วอลล์ และเครื่องบันทึกกล้องของ UniFi โดย 3 รายการอยู่ในระดับร้ายแรง ยังไม่พบการโจมตีจริง แต่ควรอัปเดตโดยเร็ว">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-ubiquiti-patches-critical.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-ubiquiti-patches-critical.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-critical">วิกฤต</span>
+    <span class="date">30 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">Ubiquiti</span><span class="tag">เราเตอร์</span>
+  </div>
+  <h1>Ubiquiti อุด 10 ช่องโหว่ UniFi OS ร้ายแรงถึงขั้นข้ามการล็อกอิน</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Ubiquiti ออกอัปเดตแก้ช่องโหว่ 10 รายการใน UniFi OS ระบบที่ใช้ในเราเตอร์ ไฟร์วอลล์ และเครื่องบันทึกกล้องของ UniFi โดย 3 รายการอยู่ในระดับร้ายแรง ยังไม่พบการโจมตีจริง แต่ควรอัปเดตโดยเร็ว</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-ubiquiti-patches-critical.png" alt="Ubiquiti อุด 10 ช่องโหว่ UniFi OS ร้ายแรงถึงขั้นข้ามการล็อกอิน" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Ubiquiti ออกแพตช์ให้ UniFi OS ซึ่งเป็นระบบปฏิบัติการในอุปกรณ์เครือข่าย UniFi ที่นิยมใช้ทั้งในบ้าน ร้านค้า และสำนักงาน รวมแก้ช่องโหว่ 10 รายการ</p><p>ช่องโหว่ CVE-2026-162357 (ความรุนแรง 9.0 เต็ม 10) ทำให้คนที่เข้าถึงเครือข่ายได้ข้ามการล็อกอินและเข้าอุปกรณ์ได้ในบางเงื่อนไข</p><p>อีกสองรายการคือ CVE-2026-162355 และ CVE-2026-162356 (9.6 ทั้งคู่) เปิดทางให้คนที่มีบัญชีสิทธิ์ต่ำในระบบเห็นข้อมูลสำคัญ แล้วนำไปใช้แก้ไขบัญชีผู้ใช้ในระบบรายชื่อภายนอกขององค์กรได้</p><p>ช่องโหว่ที่เหลือมีทั้งการเพิ่มสิทธิ์ตัวเองในเครื่อง การแก้บัญชีผู้ใช้โดยไม่ได้รับอนุญาต และการรบกวนบริการ Directory ขณะนี้ยังไม่มีหลักฐานว่าถูกใช้โจมตีจริง</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>ForeThreat สรุปประกาศ Security Advisory Bulletin 075 ของ Ubiquiti ว่ามีช่องโหว่ระดับกลางอีก 3 รายการ หนึ่งในนั้นคือ CVE-2026-162362 ที่ทำให้ผู้ที่มีสิทธิ์สูงในเครื่องอยู่แล้วยังคงสิทธิ์ไว้ได้แม้ล้างเครื่องกลับค่าโรงงาน และ CVE-2026-162364 ที่ทำให้ผู้ใช้ยังมีสิทธิ์อยู่หลังจากควรถูกถอนสิทธิ์แล้ว</p><p>SecurityOnline ระบุว่า Ubiquiti ไม่ได้อธิบายว่าการข้ามล็อกอินต้องใช้เงื่อนไขอะไร และไม่มีวิธีแก้ชั่วคราวให้ พร้อมเตือนว่าช่องโหว่ UniFi OS 3 รายการที่แก้ไปเมื่อเดือนพฤษภาคม ถูกเพิ่มในบัญชีช่องโหว่ที่ถูกโจมตีจริงของ CISA ในเดือนถัดมา</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ใช้ Dream Machine, Dream Router, Dream Wall, Cloud Gateway, Cloud Key และ Enterprise Firewall ที่ใช้ UniFi OS 6.1.12 หรือเก่ากว่า</li><li>ผู้ใช้เครื่องบันทึกกล้อง (NVR) และเครื่องเก็บข้อมูล (NAS) ของ UniFi ที่ใช้ 6.1.12 หรือเก่ากว่า</li><li>ผู้ใช้ Express 7 รุ่น 5.2.17 หรือเก่ากว่า และ UniFi OS Server รุ่น 6.0.24 หรือเก่ากว่า</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต UniFi OS เป็น 6.1.13 ขึ้นไป ส่วน Express 7 เป็น 5.2.18 ขึ้นไป และ UniFi OS Server เป็น 6.0.27 ขึ้นไป</li><li>ดูให้แน่ใจว่าเป็นเลขรุ่นของ UniFi OS ไม่ใช่รุ่นของแอป Network หรือ Protect</li><li>ถ้ายังอัปเดตไม่ได้ ให้ปิดไม่ให้หน้าจัดการเข้าถึงได้จากอินเทอร์เน็ต และแยก Wi-Fi แขกออกจากเครือข่ายที่เข้าหน้าจัดการได้</li><li>หลังอัปเดต ตรวจว่ามีบัญชีแปลกหรือการตั้งค่า Directory ที่เปลี่ยนไปหรือไม่ และเช็กว่าคนที่ลาออกแล้วเข้าไม่ได้จริง</li><li>ผู้ใช้ตามบ้านหรือร้านค้าที่ให้ช่างติดตั้งให้ ควรถามช่างว่าอัปเดตให้แล้วหรือยัง</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>UniFi OS</dt><dd>ระบบปฏิบัติการในอุปกรณ์เครือข่าย กล้อง และที่เก็บข้อมูลของ UniFi</dd><dt>Authentication bypass</dt><dd>ช่องโหว่ที่ทำให้เข้าระบบได้โดยไม่ผ่านการล็อกอิน</dd><dt>Directory</dt><dd>ระบบรายชื่อกลางที่เก็บบัญชีและสิทธิ์ของผู้ใช้ในองค์กร</dd><dt>CVSS</dt><dd>คะแนนความรุนแรงของช่องโหว่ สูงสุดคือ 10</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/ubiquiti-patches-critical.html" rel="noopener" target="_blank">Ubiquiti Patches Critical Authentication Bypass Flaw in UniFi Routers, Gateways, and Firewalls</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://forethreat.com/news/ubiquiti-unifi-os-security-advisory-bulletin-075-dec-2026/" rel="noopener" target="_blank">Ubiquiti fixes ten UniFi OS flaws in Security Advisory Bulletin 075, including three rated critical (ForeThreat)</a> <span class="src">forethreat.com</span></li><li><a href="https://securityonline.info/unifi-os-vulnerabilities-cve-2026-162355/" rel="noopener" target="_blank">UniFi OS Vulnerabilities Fixed, CVE-2026-162355 CVSS 9.6 (SecurityOnline)</a> <span class="src">securityonline.info</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

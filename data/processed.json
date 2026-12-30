@@ -1499,14 +1499,14 @@
       "at": "2026-12-30T12:48:47+00:00"
     },
     "https://thehackernews.com/2026/12/ubiquiti-patches-critical.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-ubiquiti-patches-critical",
-      "at": "2026-12-30T18:47:19+00:00"
+      "at": "2026-12-30T18:48:45+00:00"
     },
     "https://thehackernews.com/2026/12/hacker-exploits-critical-citrix.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-hacker-exploits-critical-citrix",
-      "at": "2026-12-30T18:47:20+00:00"
+      "at": "2026-12-30T18:48:45+00:00"
     }
   }
 }
