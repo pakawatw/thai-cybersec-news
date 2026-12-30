@@ -1487,6 +1487,16 @@
       "status": "done",
       "slug": "2026-12-cisa-flags-4-actively-exploited-flaws",
       "at": "2026-12-30T06:48:12+00:00"
+    },
+    "https://thehackernews.com/2026/12/thousands-of-iphones-infected-with.html": {
+      "status": "queued",
+      "slug": "2026-12-thousands-of-iphones-infected-with",
+      "at": "2026-12-30T12:47:23+00:00"
+    },
+    "https://thehackernews.com/2026/12/new-macos-rpg-stealer-poses-as-chrome.html": {
+      "status": "queued",
+      "slug": "2026-12-new-macos-rpg-stealer-poses-as-chrome",
+      "at": "2026-12-30T12:47:23+00:00"
     }
   }
 }
