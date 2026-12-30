@@ -1477,6 +1477,16 @@
       "status": "done",
       "slug": "2026-12-google-confirms-hackers-stole-gemini-4",
       "at": "2026-12-29T18:50:08+00:00"
+    },
+    "https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html": {
+      "status": "queued",
+      "slug": "2026-12-apache-software-foundation-breached-via",
+      "at": "2026-12-30T05:58:57+00:00"
+    },
+    "https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html": {
+      "status": "queued",
+      "slug": "2026-12-cisa-flags-4-actively-exploited-flaws",
+      "at": "2026-12-30T05:58:58+00:00"
     }
   }
 }
