@@ -1308,5 +1308,15 @@
     "status": "awaiting_approval",
     "issue": 262,
     "at": "2026-12-30T12:49:26+00:00"
+  },
+  "2026-12-ubiquiti-patches-critical": {
+    "status": "awaiting_approval",
+    "issue": 263,
+    "at": "2026-12-30T18:49:30+00:00"
+  },
+  "2026-12-hacker-exploits-critical-citrix": {
+    "status": "awaiting_approval",
+    "issue": 264,
+    "at": "2026-12-30T18:49:30+00:00"
   }
 }
