@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apache ถูกเจาะผ่านเว็บเดโม Syncope ข้อมูลสำรองและรหัสผ่านเสี่ยงรั่ว | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="มูลนิธิ Apache เปิดเผยว่ามีผู้บุกรุกเข้าถึงระบบภายในบางส่วน รวมถึงข้อมูลสำรองและรหัสที่เก็บไว้ โดยเข้ามาทางเว็บทดลองใช้ของโปรแกรม Syncope ซึ่งแจกรหัสผู้ดูแลให้คนทั่วไปทดสอบ มูลนิธิเชื่อว่าซอร์สโค้ดและโปรแกรมที่เผยแพร่ไม่ได้รับผลกระทบ">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Apache ถูกเจาะผ่านเว็บเดโม Syncope ข้อมูลสำรองและรหัสผ่านเสี่ยงรั่ว">
+<meta property="og:description" content="มูลนิธิ Apache เปิดเผยว่ามีผู้บุกรุกเข้าถึงระบบภายในบางส่วน รวมถึงข้อมูลสำรองและรหัสที่เก็บไว้ โดยเข้ามาทางเว็บทดลองใช้ของโปรแกรม Syncope ซึ่งแจกรหัสผู้ดูแลให้คนทั่วไปทดสอบ มูลนิธิเชื่อว่าซอร์สโค้ดและโปรแกรมที่เผยแพร่ไม่ได้รับผลกระทบ">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-apache-software-foundation-breached-via.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-apache-software-foundation-breached-via.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">30 ธ.ค. 2569</span>
+    <span class="tag">Apache</span><span class="tag">ข้อมูลรั่วไหล</span><span class="tag">ช่องโหว่</span>
+  </div>
+  <h1>Apache ถูกเจาะผ่านเว็บเดโม Syncope ข้อมูลสำรองและรหัสผ่านเสี่ยงรั่ว</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>มูลนิธิ Apache เปิดเผยว่ามีผู้บุกรุกเข้าถึงระบบภายในบางส่วน รวมถึงข้อมูลสำรองและรหัสที่เก็บไว้ โดยเข้ามาทางเว็บทดลองใช้ของโปรแกรม Syncope ซึ่งแจกรหัสผู้ดูแลให้คนทั่วไปทดสอบ มูลนิธิเชื่อว่าซอร์สโค้ดและโปรแกรมที่เผยแพร่ไม่ได้รับผลกระทบ</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-apache-software-foundation-breached-via.png" alt="Apache ถูกเจาะผ่านเว็บเดโม Syncope ข้อมูลสำรองและรหัสผ่านเสี่ยงรั่ว" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Apache Software Foundation (ASF) มูลนิธิที่ดูแลซอฟต์แวร์โอเพนซอร์สจำนวนมาก แจ้งว่าพบการบุกรุกระบบภายในเมื่อวันที่ 8 ธันวาคม 2026 ผู้บุกรุกเข้าถึงระบบบางส่วน ข้อมูลสำรอง และรหัสที่เก็บอยู่ในนั้นได้</p><p>ทางเข้าคือเว็บเดโมสาธารณะของ Apache Syncope โปรแกรมจัดการบัญชีผู้ใช้ของ Apache เอง เว็บนี้ให้รหัสผู้ดูแลแก่ผู้เข้าชมเพื่อทดลองใช้ แต่ส่วนเสริมที่ติดมากับโปรแกรมกลับเปิดให้ผู้ดูแลสั่งรันคำสั่งบนเซิร์ฟเวอร์ได้ ช่องโหว่นี้มีรหัส CVE-2026-149407 (คะแนน 7.2)</p><p>มูลนิธิปิดเว็บเดโมและช่องทางที่ถูกใช้ เปลี่ยนรหัสที่อาจหลุด และติดต่อโครงการที่ต้องดำเนินการแล้ว แต่ยังไม่ได้บอกว่ามีข้อมูลถูกคัดลอกออกไปหรือไม่ หรือใครอยู่เบื้องหลัง</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>ประกาศของ ASF ลงวันที่ 21 ธันวาคม ระบุว่าหากพบว่ามีโครงการหรือหน่วยงานอื่นต้องดำเนินการเพิ่ม จะติดต่อไปโดยตรง</p><p>Brandefense ระบุว่ารุ่นที่มีช่องโหว่คือ 3.0.0-M0 ถึง 3.0.16, 4.0.0-M0 ถึง 4.0.9 และ 4.1.0-M0 ถึง 4.1.4 โดยผู้ที่มีสิทธิ์ตั้งค่าตัวเชื่อมต่อสามารถรันคำสั่งได้ผ่านการกดทดสอบค่า แม้ไม่ได้บันทึกค่านั้น</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>องค์กรที่ใช้ Apache Syncope รุ่น 3.0, 4.0 หรือ 4.1 ที่ยังไม่ได้อัปเดต</li><li>โครงการและหน่วยงานที่ ASF ติดต่อไปให้ดำเนินการ</li><li>ผู้ใช้โปรแกรมอื่นของ Apache ยังไม่มีข้อมูลว่าได้รับผลกระทบ</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>อัปเดต Syncope เป็นรุ่น 4.1.5 หรือ 4.2.0 ส่วนรุ่น 3.0 และ 4.0 ไม่มีตัวแก้แยก ต้องย้ายมารุ่นใหม่</li><li>หลังอัปเดต ตรวจว่าไม่มีไฟล์ ConnId CMD connector ในโฟลเดอร์ bundles ถ้ามีให้ลบ แล้วรีสตาร์ต Syncope Core ทุกเครื่อง</li><li>ปิดเว็บเดโมที่ไม่จำเป็น และแยกระบบทดสอบออกจากระบบจริง</li><li>ตรวจประวัติการใช้งานของบัญชีผู้ดูแล และเปลี่ยนรหัสที่อาจหลุด</li><li>ผู้ใช้ทั่วไปยังไม่ต้องทำอะไรเป็นพิเศษ</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Open source</dt><dd>ซอฟต์แวร์ที่เปิดให้ทุกคนดูและนำโค้ดไปใช้ได้</dd><dt>Apache Syncope</dt><dd>โปรแกรมสำหรับองค์กร ใช้จัดการบัญชีและสิทธิ์ของผู้ใช้</dd><dt>Connector</dt><dd>ส่วนเสริมที่เชื่อมโปรแกรมหนึ่งเข้ากับระบบอื่น</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/apache-software-foundation-breached-via.html" rel="noopener" target="_blank">Apache Software Foundation Breached via Public Syncope Demo, Exposing Backups and Credentials</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://infra.apache.org/blog/security-notice-2026.html" rel="noopener" target="_blank">Apache Software Foundation Security Notice (Apache Infrastructure)</a> <span class="src">infra.apache.org</span></li><li><a href="https://brandefense.io/security-news/apache-syncope-demo-intrusion/" rel="noopener" target="_blank">Apache Syncope Demo Intrusion: ASF Response (Brandefense)</a> <span class="src">brandefense.io</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
