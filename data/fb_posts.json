@@ -1353,5 +1353,10 @@
     "status": "awaiting_approval",
     "issue": 271,
     "at": "2026-12-31T12:49:43+00:00"
+  },
+  "2026-12-zerotier-discloses-breach-linked-to": {
+    "status": "awaiting_approval",
+    "issue": 272,
+    "at": "2026-12-31T18:48:32+00:00"
   }
 }
