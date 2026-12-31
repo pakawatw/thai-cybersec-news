@@ -1522,6 +1522,21 @@
       "status": "done",
       "slug": "2026-12-nsa-cisa-urge-immediate-action-on-3",
       "at": "2026-12-31T06:49:10+00:00"
+    },
+    "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html": {
+      "status": "queued",
+      "slug": "2026-12-google-rolls-out-post-quantum-tls",
+      "at": "2026-12-31T09:14:26+00:00"
+    },
+    "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html": {
+      "status": "queued",
+      "slug": "2026-12-cisa-flags-8-actively-exploited-flaws",
+      "at": "2026-12-31T09:14:26+00:00"
+    },
+    "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html": {
+      "status": "queued",
+      "slug": "2026-12-anthropic-also-faced-cyberattack",
+      "at": "2026-12-31T09:14:26+00:00"
     }
   }
 }
