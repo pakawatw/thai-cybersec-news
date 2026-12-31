@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroTier ถูกเจาะระบบ แนะผู้ใช้สร้างเครือข่ายใหม่และรีเซ็ต MFA | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="ZeroTier ผู้ให้บริการเครือข่ายเสมือน เปิดเผยว่ามีคนร้ายเข้าถึงระบบภายในช่วง 18-22 ธันวาคม 2026 คาดว่าใช้ช่องโหว่ Zero-day ในระบบ Legacy Central บริษัทแนะให้ลูกค้าสร้างเครือข่ายใหม่เพื่อความปลอดภัย เพราะคีย์ควบคุมเครือข่ายอาจหลุดไป">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ZeroTier ถูกเจาะระบบ แนะผู้ใช้สร้างเครือข่ายใหม่และรีเซ็ต MFA">
+<meta property="og:description" content="ZeroTier ผู้ให้บริการเครือข่ายเสมือน เปิดเผยว่ามีคนร้ายเข้าถึงระบบภายในช่วง 18-22 ธันวาคม 2026 คาดว่าใช้ช่องโหว่ Zero-day ในระบบ Legacy Central บริษัทแนะให้ลูกค้าสร้างเครือข่ายใหม่เพื่อความปลอดภัย เพราะคีย์ควบคุมเครือข่ายอาจหลุดไป">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-zerotier-discloses-breach-linked-to.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-zerotier-discloses-breach-linked-to.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-high">ความรุนแรงสูง</span>
+    <span class="date">31 ธ.ค. 2569</span>
+    <span class="tag">ข้อมูลรั่วไหล</span><span class="tag">Zero-day</span><span class="tag">ZeroTier</span>
+  </div>
+  <h1>ZeroTier ถูกเจาะระบบ แนะผู้ใช้สร้างเครือข่ายใหม่และรีเซ็ต MFA</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>ZeroTier ผู้ให้บริการเครือข่ายเสมือน เปิดเผยว่ามีคนร้ายเข้าถึงระบบภายในช่วง 18-22 ธันวาคม 2026 คาดว่าใช้ช่องโหว่ Zero-day ในระบบ Legacy Central บริษัทแนะให้ลูกค้าสร้างเครือข่ายใหม่เพื่อความปลอดภัย เพราะคีย์ควบคุมเครือข่ายอาจหลุดไป</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-zerotier-discloses-breach-linked-to.png" alt="ZeroTier ถูกเจาะระบบ แนะผู้ใช้สร้างเครือข่ายใหม่และรีเซ็ต MFA" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>ZeroTier เป็นบริการที่ช่วยให้อุปกรณ์ซึ่งอยู่คนละที่เชื่อมถึงกันได้เหมือนอยู่ในเครือข่ายเดียวกัน บริษัทแจ้งว่าคนร้ายเข้าถึงเครือข่ายภายใน ฐานข้อมูล และข้อมูลการเรียกเก็บเงินบางส่วน และอาจเข้าถึงที่เก็บซอร์สโค้ดด้วย</p><p>จุดที่น่ากังวลที่สุดคือคีย์ของตัวควบคุมเครือข่ายที่ ZeroTier ดูแลให้ลูกค้า หากคนร้ายได้คีย์นี้ไป อาจแก้การตั้งค่าเครือข่าย หรือแอบเพิ่มอุปกรณ์แปลกปลอมเข้ามาได้</p><p>บริษัทยังยืนยันไม่ได้ว่าคีย์ถูกเข้าถึงหรือไม่ แต่ยังไม่พบหลักฐานว่าเกิดขึ้น และกำลังเฝ้าดูสัญญาณผิดปกติอยู่</p><p>ZeroTier แก้ช่องโหว่แล้ว พร้อมเปลี่ยนรหัสและคีย์ทั้งหมด ติดตั้งเซิร์ฟเวอร์ใหม่ และเพิ่มการเฝ้าระวัง แต่ยังไม่เปิดเผยรายละเอียดของช่องโหว่ หรือจำนวนผู้ใช้ที่อาจได้รับผลกระทบ</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>CyberInsider รายงานว่าบริษัทตรวจพบความผิดปกติเมื่อวันที่ 21 ธันวาคม บริการที่ได้รับผลกระทบมี 4 ส่วน คือ Legacy Central Dashboard, Controller Pool, Identity Management และ New Central Dashboard</p><p>เครือข่ายที่สร้างขึ้นหลังประกาศแจ้งเหตุจะใช้คีย์ชุดใหม่ จึงไม่ได้รับผลกระทบ ส่วน SC Media รายงานว่าบริษัททำงานร่วมกับผู้เชี่ยวชาญภายนอกและหน่วยงานบังคับใช้กฎหมายเพื่อตรวจสอบเหตุนี้</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ใช้และองค์กรที่ใช้เครือข่ายซึ่ง ZeroTier เป็นผู้ดูแลตัวควบคุมให้ โดยเฉพาะเครือข่ายที่สร้างก่อนประกาศแจ้งเหตุ</li><li>ลูกค้าที่มีข้อมูลอยู่ในระบบของ ZeroTier ซึ่งบริษัทจะติดต่อผู้ที่อาจได้รับผลกระทบโดยตรง</li><li>ส่วนที่บริษัทยืนยันว่าไม่กระทบ: ตัวควบคุมที่ลูกค้าติดตั้งเอง, root server ของ ZeroTier, โปรแกรมและโปรโตคอล ZeroTier One, ZeroTier Quantum และข้อมูลเข้ารหัสที่วิ่งผ่านเครือข่าย</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>สร้างเครือข่าย ZeroTier ใหม่ แล้วย้ายอุปกรณ์ทั้งหมดไปใช้เครือข่ายใหม่</li><li>รีเซ็ตการยืนยันตัวตนหลายขั้นตอน (MFA) ของบัญชี ZeroTier แล้วลงทะเบียนใหม่</li><li>ตรวจรายชื่ออุปกรณ์ ผู้ดูแล และการตั้งค่าเครือข่าย หากพบสิ่งที่ไม่รู้จักให้ลบออกและตรวจสอบทันที</li><li>องค์กร: วางแผนย้ายทีละส่วน และเตรียมช่องทางสำรองเข้าถึงเครื่องที่อยู่ไกล เพื่อไม่ให้หลุดการเชื่อมต่อระหว่างย้าย</li><li>ผู้ใช้ทั่วไป: ระวังอีเมลปลอมที่อ้างชื่อ ZeroTier และเข้าเว็บไซต์ด้วยตัวเองแทนการกดลิงก์</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>Zero-day</dt><dd>ช่องโหว่ที่ถูกใช้โจมตีก่อนที่ผู้พัฒนาจะรู้หรือออกตัวแก้ไข</dd><dt>Controller</dt><dd>ตัวควบคุมที่กำหนดว่าอุปกรณ์ใดเข้าร่วมเครือข่ายได้ และใช้การตั้งค่าแบบใด</dd><dt>คีย์ (Key)</dt><dd>รหัสลับดิจิทัลที่ใช้ยืนยันสิทธิ์หรือเข้ารหัสข้อมูล เปรียบเหมือนกุญแจ</dd><dt>MFA</dt><dd>การยืนยันตัวตนหลายขั้นตอน เช่น ใช้รหัสผ่านคู่กับรหัสจากแอป</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/zerotier-discloses-breach-linked-to.html" rel="noopener" target="_blank">ZeroTier Discloses Breach Linked to Suspected Zero-Day, Urges Users to Recreate Networks</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://cyberinsider.com/zerotier-data-breach-network-security/" rel="noopener" target="_blank">ZeroTier confirms data breach, urges users to recreate their networks (CyberInsider)</a> <span class="src">cyberinsider.com</span></li><li><a href="https://www.scworld.com/brief/zerotier-discloses-security-breach-involving-potential-exposure-of-controller-keys" rel="noopener" target="_blank">ZeroTier discloses security breach involving potential exposure of controller keys (SC Media)</a> <span class="src">scworld.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>
