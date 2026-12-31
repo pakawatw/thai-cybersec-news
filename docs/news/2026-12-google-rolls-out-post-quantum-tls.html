@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google เพิ่มเกราะกันควอนตัมให้ Android 12 ขึ้นไป อัปเดตให้อัตโนมัติ | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="Google เริ่มเปลี่ยนการเข้ารหัสการเชื่อมต่อของ Android ให้ทนต่อคอมพิวเตอร์ควอนตัมในอนาคต เครื่อง Android 12 ขึ้นไปที่รองรับจะทยอยได้รับถึงเดือนมกราคม 2027 ผู้ใช้ไม่ต้องตั้งค่าเอง แต่นักพัฒนาแอปและผู้ดูแลเซิร์ฟเวอร์ควรเตรียมตัว">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Google เพิ่มเกราะกันควอนตัมให้ Android 12 ขึ้นไป อัปเดตให้อัตโนมัติ">
+<meta property="og:description" content="Google เริ่มเปลี่ยนการเข้ารหัสการเชื่อมต่อของ Android ให้ทนต่อคอมพิวเตอร์ควอนตัมในอนาคต เครื่อง Android 12 ขึ้นไปที่รองรับจะทยอยได้รับถึงเดือนมกราคม 2027 ผู้ใช้ไม่ต้องตั้งค่าเอง แต่นักพัฒนาแอปและผู้ดูแลเซิร์ฟเวอร์ควรเตรียมตัว">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-google-rolls-out-post-quantum-tls.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-google-rolls-out-post-quantum-tls.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-low">ความรุนแรงต่ำ</span>
+    <span class="date">31 ธ.ค. 2569</span>
+    <span class="tag">Android</span><span class="tag">การเข้ารหัส</span><span class="tag">ควอนตัม</span>
+  </div>
+  <h1>Google เพิ่มเกราะกันควอนตัมให้ Android 12 ขึ้นไป อัปเดตให้อัตโนมัติ</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>Google เริ่มเปลี่ยนการเข้ารหัสการเชื่อมต่อของ Android ให้ทนต่อคอมพิวเตอร์ควอนตัมในอนาคต เครื่อง Android 12 ขึ้นไปที่รองรับจะทยอยได้รับถึงเดือนมกราคม 2027 ผู้ใช้ไม่ต้องตั้งค่าเอง แต่นักพัฒนาแอปและผู้ดูแลเซิร์ฟเวอร์ควรเตรียมตัว</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-google-rolls-out-post-quantum-tls.png" alt="Google เพิ่มเกราะกันควอนตัมให้ Android 12 ขึ้นไป อัปเดตให้อัตโนมัติ" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>Google กำลังอัปเกรดระบบเครือข่ายของ Android ให้ใช้วิธีแลกกุญแจเข้ารหัสแบบผสมชื่อ X25519MLKEM768 เป็นตัวเลือกแรก วิธีนี้รวมการเข้ารหัสที่ใช้อยู่เดิมกับแบบใหม่ที่ออกแบบให้ทนคอมพิวเตอร์ควอนตัม</p><p>เหตุผลสำคัญคือกลัวว่าคนร้ายจะดักเก็บข้อมูลที่เข้ารหัสไว้ตั้งแต่วันนี้ แล้วรอถอดรหัสในวันที่เทคโนโลยีไปถึง ข้อมูลที่ต้องเป็นความลับนานหลายปีจึงเสี่ยงที่สุด</p><p>ถ้าเซิร์ฟเวอร์ปลายทางยังไม่รองรับ Android จะกลับไปใช้วิธีเดิม โดยเลือก P-384 ก่อน ตามด้วย X25519 และ P-256</p><p>Google จะเลิกเชื่อถือใบรับรองระดับ root และตัวกลางสาธารณะที่ใช้ ECDSA P-256 หลัง Chrome เริ่มเปลี่ยนในวันที่ 15 มีนาคม 2027 ไม่นาน และมีแผนเพิ่มระบบยืนยันตัวตนเซิร์ฟเวอร์ที่ทนควอนตัมภายในปีเดียวกัน</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>บล็อก Android Developers ระบุว่าส่วนที่แอปจำนวนมากใช้จะได้รับผ่าน Google Play system update ในเดือนมกราคม 2027 ส่วนใบรับรองของเว็บไซต์เอง (leaf) ที่ใช้ P-256 ยังใช้ได้ แต่แนะนำให้ย้ายไป P-384</p><p>Android Police ย้ำว่าการเข้ารหัสของ Android ในวันนี้ยังไม่ถือว่าไม่ปลอดภัย และการอัปเดตนี้อาจไปถึงมือถือที่วางขายมานานกว่าห้าปี ส่วน Chrome และ WebView ได้การป้องกันลักษณะนี้ไปก่อนแล้วในช่วงปี 2024 ถึง 2025</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>ผู้ใช้มือถือ Android 12 ขึ้นไปที่รองรับ ซึ่งจะได้การป้องกันเพิ่มโดยอัตโนมัติ</li><li>นักพัฒนาแอป Android โดยเฉพาะแอปที่ตรึงใบรับรองไว้ (certificate pinning) หรือใช้ไลบรารีเข้ารหัสของตัวเอง</li><li>ผู้ดูแลเซิร์ฟเวอร์ CDN และไฟร์วอลล์ที่ให้บริการแอป Android</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ผู้ใช้ทั่วไป: ไม่ต้องตั้งค่าอะไร แค่อัปเดต Android, Google Play system update และแอปต่าง ๆ ให้ล่าสุดเสมอ</li><li>นักพัฒนา: ทดสอบแอปกับ Google system services public beta ในเดือนมกราคม 2027</li><li>นักพัฒนา: ตรวจและแก้ certificate pinning ที่ผูกกับ P-256 ก่อนเดือนมีนาคม 2027</li><li>นักพัฒนา: ใช้การตั้งค่า TLS มาตรฐานของ Android และอัปเดต OkHttp, Cronet และ Conscrypt ที่ฝังมากับแอป</li><li>ผู้ดูแลระบบ: ตรวจว่าเซิร์ฟเวอร์ CDN และไฟร์วอลล์รองรับ TLS 1.3 และข้อความเริ่มเชื่อมต่อที่ใหญ่ขึ้น แล้วเปิดใช้ X25519MLKEM768</li><li>ผู้ดูแลระบบ: ย้ายชุดใบรับรองที่พึ่ง root หรือตัวกลางแบบ P-256 ไปใช้ P-384 หรือ RSA</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>TLS</dt><dd>มาตรฐานเข้ารหัสการเชื่อมต่อ เช่น เว็บที่ขึ้นต้นด้วย https</dd><dt>Post-quantum cryptography</dt><dd>การเข้ารหัสที่ออกแบบให้ทนการถอดรหัสด้วยคอมพิวเตอร์ควอนตัม</dd><dt>Harvest now, decrypt later</dt><dd>การดักเก็บข้อมูลที่เข้ารหัสไว้ก่อน แล้วรอถอดรหัสในอนาคต</dd><dt>Certificate pinning</dt><dd>การตั้งให้แอปเชื่อถือเฉพาะใบรับรองที่กำหนดไว้</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html" rel="noopener" target="_blank">Google Rolls Out Post-Quantum TLS Protection for Supported Android 12 and Newer Devices</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://developer.android.com/blog/posts/securing-androids-network-connections-for-the-quantum-era" rel="noopener" target="_blank">Securing Android&#39;s network connections for the quantum era (Android Developers&#39; Blog)</a> <span class="src">developer.android.com</span></li><li><a href="https://www.androidpolice.com/google-preparing-android-for-security-threat-thats-years-away/" rel="noopener" target="_blank">Google is preparing Android for a security threat that&#39;s years away (Android Police)</a> <span class="src">androidpolice.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

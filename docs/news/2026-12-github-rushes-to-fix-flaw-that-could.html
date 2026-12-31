@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitHub เร่งปิดช่องโหว่ใน Actions ทำระบบรันงานล่าช้าชั่วคราว | ข่าวไซเบอร์ง่ายๆ</title>
+<meta name="description" content="GitHub พบปัญหาที่อาจเปิดทางให้คนร้ายแทรกแซงงานอัตโนมัติบางส่วนใน GitHub Actions จึงรีบแก้จนบริการสะดุดชั่วคราว ตอนนี้แก้เสร็จและกลับมาทำงานปกติแล้ว ผู้ใช้ไม่ต้องติดตั้งอะไรเพิ่ม">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GitHub เร่งปิดช่องโหว่ใน Actions ทำระบบรันงานล่าช้าชั่วคราว">
+<meta property="og:description" content="GitHub พบปัญหาที่อาจเปิดทางให้คนร้ายแทรกแซงงานอัตโนมัติบางส่วนใน GitHub Actions จึงรีบแก้จนบริการสะดุดชั่วคราว ตอนนี้แก้เสร็จและกลับมาทำงานปกติแล้ว ผู้ใช้ไม่ต้องติดตั้งอะไรเพิ่ม">
+<meta property="og:image" content="https://pakawatw.github.io/thai-cybersec-news/images/2026-12-github-rushes-to-fix-flaw-that-could.png">
+<meta property="og:url" content="https://pakawatw.github.io/thai-cybersec-news/news/2026-12-github-rushes-to-fix-flaw-that-could.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site"><a href="../index.html" class="brand">🛡️ ข่าวไซเบอร์ง่ายๆ</a></header>
+<main class="article">
+  <div class="meta">
+    <span class="sev sev-medium">ความรุนแรงปานกลาง</span>
+    <span class="date">31 ธ.ค. 2569</span>
+    <span class="tag">ช่องโหว่</span><span class="tag">GitHub</span><span class="tag">CI/CD</span>
+  </div>
+  <h1>GitHub เร่งปิดช่องโหว่ใน Actions ทำระบบรันงานล่าช้าชั่วคราว</h1>
+
+  <section class="tldr">
+    <h2>สรุปสั้นๆ</h2>
+    <p>GitHub พบปัญหาที่อาจเปิดทางให้คนร้ายแทรกแซงงานอัตโนมัติบางส่วนใน GitHub Actions จึงรีบแก้จนบริการสะดุดชั่วคราว ตอนนี้แก้เสร็จและกลับมาทำงานปกติแล้ว ผู้ใช้ไม่ต้องติดตั้งอะไรเพิ่ม</p>
+  </section>
+
+  <img class="card" src="../images/2026-12-github-rushes-to-fix-flaw-that-could.png" alt="GitHub เร่งปิดช่องโหว่ใน Actions ทำระบบรันงานล่าช้าชั่วคราว" width="1080" height="1080">
+
+  <section>
+    <h2>📰 เกิดอะไรขึ้น</h2>
+    <p>วันที่ 30 ธันวาคม 2026 Vladimir Fedorov ผู้บริหารสูงสุดด้านเทคโนโลยีของ GitHub เปิดเผยว่า บริษัทพบปัญหาความปลอดภัยที่อาจทำให้คนร้ายเจาะ workflow บางส่วนของ GitHub Actions ได้</p><p>GitHub Actions คือบริการที่ช่วยสร้าง ทดสอบ และนำโปรแกรมขึ้นใช้งานโดยอัตโนมัติ ถ้าถูกแทรกแซง โปรแกรมที่ส่งต่อถึงผู้ใช้ก็อาจเสี่ยงไปด้วย</p><p>บริษัทเลือกปิดความเสี่ยงทันที แม้จะทำให้ Actions ใช้งานได้ไม่เต็มที่ระหว่างแก้ไข ตอนนี้แก้เสร็จแล้ว ปัญหาอยู่ในระบบควบคุมส่วนกลางของ GitHub ผู้ใช้จึงไม่ต้องทำอะไร</p><p>GitHub ยังไม่บอกรายละเอียดของช่องโหว่ แต่สัญญาว่าจะเผยแพร่รายงานฉบับเต็มภายหลัง โดยยังไม่กำหนดวัน</p>
+  </section>
+
+  
+  <section>
+    <h2>🔎 ข้อมูลเพิ่มเติมจากแหล่งอื่น</h2>
+    <p>บันทึกสถานะของ GitHub ระบุว่างานใน Actions เริ่มช้ากว่าปกติตั้งแต่ราว 03:05 น. ถึง 07:19 น. ของวันที่ 31 ธันวาคมตามเวลาไทย สาเหตุคือมาตรการแก้ปัญหาก่อนหน้านั้นทำให้มีข้อมูลอัปเดตของ runner ค้างสะสมจนระบบประมวลผลไม่ทัน</p><p>Sulat ตั้งข้อสังเกตว่า GitHub ยังไม่ได้บอกว่ามีใครใช้ช่องโหว่นี้โจมตีแล้วหรือไม่ และยังไม่ระบุว่า GitHub Enterprise Server ได้รับผลกระทบหรือเปล่า</p>
+  </section>
+  
+
+  <div class="two-col">
+    <section class="box">
+      <h2>👥 ใครได้รับผลกระทบ</h2>
+      <ul><li>นักพัฒนาและองค์กรที่ใช้ GitHub Actions</li><li>ทีมที่ใช้ self-hosted runner, larger runner และ runner มาตรฐาน ซึ่งงานเริ่มช้ากว่าปกติในช่วงเกิดเหตุ</li><li>ผู้ใช้โปรแกรมทั่วไปยังไม่มีข้อมูลว่าได้รับผลกระทบ</li></ul>
+    </section>
+    <section class="box todo">
+      <h2>✅ ควรทำอย่างไร</h2>
+      <ul><li>ไม่ต้องติดตั้งแพตช์เอง เพราะ GitHub แก้ที่ระบบส่วนกลางแล้ว</li><li>เปิดแท็บ Actions ดูงานช่วง 30 ถึง 31 ธันวาคมที่ค้าง ล้มเหลว หรือถูกยกเลิก แล้วรันใหม่ถ้าจำเป็น</li><li>ตรวจว่างานตั้งเวลา เช่น การสำรองข้อมูล ทำงานครบหรือไม่</li><li>ถ้าแก้ไข runner group ในช่วงนั้น ให้ตรวจว่าการตั้งค่าถูกต้อง</li><li>ใช้โอกาสนี้ลดสิทธิ์ของ workflow ให้เหลือเท่าที่จำเป็น และระบุเวอร์ชันของ action ด้วย commit ID</li><li>ติดตามรายงานฉบับเต็มจาก GitHub ก่อนตัดสินใจทำอะไรเพิ่ม เช่น เปลี่ยน secret ทั้งหมด</li><li>ผู้ใช้ทั่วไป: ไม่ต้องทำอะไร</li></ul>
+    </section>
+  </div>
+
+  
+  <section>
+    <h2>📖 คำศัพท์น่ารู้</h2>
+    <dl class="glossary">
+      <dt>CI/CD</dt><dd>ระบบที่สร้าง ทดสอบ และนำโปรแกรมขึ้นใช้งานโดยอัตโนมัติ</dd><dt>Workflow</dt><dd>ชุดขั้นตอนงานอัตโนมัติที่ตั้งไว้ใน GitHub Actions</dd><dt>Runner</dt><dd>เครื่องที่รับงานจาก GitHub Actions ไปรัน</dd><dt>Control plane</dt><dd>ระบบส่วนกลางที่คอยสั่งและจัดการการทำงานของบริการ</dd>
+    </dl>
+  </section>
+  
+
+  <section class="refs">
+    <h2>แหล่งอ้างอิง</h2>
+    <ol>
+      <li><a href="https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html" rel="noopener" target="_blank">GitHub Rushes to Fix Flaw That Could Compromise CI/CD Workflows, Temporarily Disrupting Actions</a> <span class="src">The Hacker News (ข่าวต้นฉบับ)</span></li>
+      <li><a href="https://news.sulat.com/2026/12/31/github-actions-security-issue/" rel="noopener" target="_blank">GitHub fixes a security issue in Actions (Sulat)</a> <span class="src">news.sulat.com</span></li><li><a href="https://github.com/SecOpsNews/news/issues/82288" rel="noopener" target="_blank">[GitHub] Run start delays for Actions runners (SecOpsNews)</a> <span class="src">github.com</span></li>
+    </ol>
+    <p class="note">บทความนี้เรียบเรียงเป็นภาษาไทยโดยใช้ AI ช่วยจากแหล่งข่าวด้านบน โปรดตรวจสอบรายละเอียดจากแหล่งอ้างอิงก่อนนำไปใช้</p>
+  </section>
+</main>
+<footer class="site">© ข่าวไซเบอร์ง่ายๆ · <a href="../index.html">ข่าวทั้งหมด</a></footer>
+</body>
+</html>

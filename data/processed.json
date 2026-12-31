@@ -1524,24 +1524,24 @@
       "at": "2026-12-31T06:49:10+00:00"
     },
     "https://thehackernews.com/2026/12/google-rolls-out-post-quantum-tls.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-google-rolls-out-post-quantum-tls",
-      "at": "2026-12-31T09:14:26+00:00"
+      "at": "2026-12-31T12:49:04+00:00"
     },
     "https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-cisa-flags-8-actively-exploited-flaws",
-      "at": "2026-12-31T09:14:26+00:00"
+      "at": "2026-12-31T12:49:04+00:00"
     },
     "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-anthropic-also-faced-cyberattack",
-      "at": "2026-12-31T09:14:26+00:00"
+      "at": "2026-12-31T12:49:04+00:00"
     },
     "https://thehackernews.com/2026/12/github-rushes-to-fix-flaw-that-could.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2026-12-github-rushes-to-fix-flaw-that-could",
-      "at": "2026-12-31T12:47:09+00:00"
+      "at": "2026-12-31T12:49:04+00:00"
     }
   }
 }
