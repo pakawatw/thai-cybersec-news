@@ -1318,5 +1318,20 @@
     "status": "awaiting_approval",
     "issue": 264,
     "at": "2026-12-30T18:49:30+00:00"
+  },
+  "2026-12-ai-assisted-hackers-abused-halopsa": {
+    "status": "awaiting_approval",
+    "issue": 265,
+    "at": "2026-12-31T06:49:45+00:00"
+  },
+  "2026-12-zoho-confirms-hackers-stole-customer": {
+    "status": "awaiting_approval",
+    "issue": 266,
+    "at": "2026-12-31T06:49:46+00:00"
+  },
+  "2026-12-nsa-cisa-urge-immediate-action-on-3": {
+    "status": "awaiting_approval",
+    "issue": 267,
+    "at": "2026-12-31T06:49:46+00:00"
   }
 }
