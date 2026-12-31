@@ -1512,6 +1512,16 @@
       "status": "queued",
       "slug": "2026-12-ai-assisted-hackers-abused-halopsa",
       "at": "2026-12-31T01:36:49+00:00"
+    },
+    "https://thehackernews.com/2026/12/zoho-confirms-hackers-stole-customer.html": {
+      "status": "queued",
+      "slug": "2026-12-zoho-confirms-hackers-stole-customer",
+      "at": "2026-12-31T06:47:16+00:00"
+    },
+    "https://thehackernews.com/2026/12/nsa-cisa-urge-immediate-action-on-3.html": {
+      "status": "queued",
+      "slug": "2026-12-nsa-cisa-urge-immediate-action-on-3",
+      "at": "2026-12-31T06:47:16+00:00"
     }
   }
 }
