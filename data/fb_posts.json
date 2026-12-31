@@ -1333,5 +1333,25 @@
     "status": "awaiting_approval",
     "issue": 267,
     "at": "2026-12-31T06:49:46+00:00"
+  },
+  "2026-12-google-rolls-out-post-quantum-tls": {
+    "status": "awaiting_approval",
+    "issue": 268,
+    "at": "2026-12-31T12:49:41+00:00"
+  },
+  "2026-12-cisa-flags-8-actively-exploited-flaws": {
+    "status": "awaiting_approval",
+    "issue": 269,
+    "at": "2026-12-31T12:49:42+00:00"
+  },
+  "2026-12-anthropic-also-faced-cyberattack": {
+    "status": "awaiting_approval",
+    "issue": 270,
+    "at": "2026-12-31T12:49:42+00:00"
+  },
+  "2026-12-github-rushes-to-fix-flaw-that-could": {
+    "status": "awaiting_approval",
+    "issue": 271,
+    "at": "2026-12-31T12:49:43+00:00"
   }
 }
