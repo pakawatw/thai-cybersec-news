@@ -1547,6 +1547,16 @@
       "status": "done",
       "slug": "2026-12-zerotier-discloses-breach-linked-to",
       "at": "2026-12-31T18:47:49+00:00"
+    },
+    "https://thehackernews.com/2027/01/threatsday-fbi-data-breach-record.html": {
+      "status": "queued",
+      "slug": "2027-01-threatsday-fbi-data-breach-record",
+      "at": "2027-01-01T06:32:11+00:00"
+    },
+    "https://thehackernews.com/2027/01/cisa-orders-federal-agencies-to-patch.html": {
+      "status": "queued",
+      "slug": "2027-01-cisa-orders-federal-agencies-to-patch",
+      "at": "2027-01-01T06:32:11+00:00"
     }
   }
 }
