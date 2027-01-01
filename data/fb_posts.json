@@ -1358,5 +1358,15 @@
     "status": "awaiting_approval",
     "issue": 272,
     "at": "2026-12-31T18:48:32+00:00"
+  },
+  "2027-01-threatsday-fbi-data-breach-record": {
+    "status": "awaiting_approval",
+    "issue": 273,
+    "at": "2027-01-01T06:49:13+00:00"
+  },
+  "2027-01-cisa-orders-federal-agencies-to-patch": {
+    "status": "awaiting_approval",
+    "issue": 274,
+    "at": "2027-01-01T06:49:13+00:00"
   }
 }
