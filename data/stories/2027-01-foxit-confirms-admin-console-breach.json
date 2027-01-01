@@ -1,0 +1,73 @@
+{
+  "title_th": "Foxit ถูกเจาะ Admin Console เตือนผู้ใช้ Microsoft Entra ลบรหัสลับทันที",
+  "summary_th": "Foxit ผู้พัฒนาโปรแกรม PDF ยืนยันว่าคนร้ายเจาะระบบจัดการลูกค้า และเข้าถึงรหัสลับที่ใช้เชื่อมกับ Microsoft Entra ID ขององค์กรบางส่วน บริษัทออกตัวแก้ฉุกเฉินแล้ว แต่รหัสที่หลุดไปยังใช้ได้จนกว่าลูกค้าจะลบเอง",
+  "severity": "critical",
+  "tags": [
+    "ข้อมูลรั่วไหล",
+    "Foxit",
+    "Microsoft Entra"
+  ],
+  "what_happened": [
+    "Foxit เปิดเผยว่าคนร้ายใช้ช่องโหว่ใน Foxit Admin Console ซึ่งเป็นหน้าจัดการสำหรับลูกค้าองค์กร ช่องโหว่นี้ทำให้เข้าถึงข้อมูลข้ามไปยังลูกค้ารายอื่นได้ คนร้ายจึงเห็นการตั้งค่าและรหัสลับที่ใช้เชื่อมต่อระบบของลูกค้าบางส่วน",
+    "บริษัทความปลอดภัย Huntress พบว่าในวันที่ 31 ธันวาคม 2026 มี IP เดียวคือ 149.88.98[.]71 ใช้รหัสลับเหล่านี้ล็อกอินแอป Foxit ขององค์กร 100 แห่ง รวม 591 ครั้งภายใน 16 นาที เมื่อรหัสใช้ได้ คนร้ายจะขอสิทธิ์เข้าบริการอื่นต่อ เช่น Key Vault, Storage และ Exchange Online",
+    "Foxit พบความผิดปกติเมื่อวันที่ 29 ธันวาคม แต่ร่องรอยแรกที่เกี่ยวข้องย้อนไปถึงวันที่ 24 พฤศจิกายน 2026 ขณะนี้ยังไม่ทราบจำนวนลูกค้าที่ได้รับผลกระทบ และการสอบสวนยังดำเนินอยู่"
+  ],
+  "extra_details": [
+    "HOL รายงานว่าตัวแก้ฉุกเฉินออกเมื่อวันที่ 30 ธันวาคม และข้อมูลที่หลุดรวมถึงข้อมูลสำหรับล็อกอินแบบ SAML SSO ด้วย การลบรหัสของระบบซิงค์รายชื่อจึงไม่ได้แก้ส่วน SSO ซึ่ง Foxit จะออกคำแนะนำแยกต่างหาก",
+    "KBY Technologies อธิบายว่าการที่คนร้ายขอสิทธิ์เข้าบริการได้ ยังไม่ได้พิสูจน์ว่ามีการอ่านข้อมูลจริง แต่ละองค์กรต้องตรวจ log ของตัวเอง ส่วนองค์กรที่ไม่เคยเชื่อม Foxit กับ Entra หรือ SSO ยังไม่มีสัญญาณว่าต้องทำอะไร"
+  ],
+  "who_affected": [
+    "องค์กรที่ใช้ Foxit Admin Console โดยเฉพาะที่เชื่อมกับ Microsoft Entra ID เพื่อซิงค์รายชื่อหรือทำ SSO",
+    "บริษัทไอทีที่ดูแลระบบ Foxit ให้ลูกค้าหลายราย",
+    "พนักงานในองค์กรเหล่านี้ เพราะรายชื่อผู้ใช้และกลุ่มอาจถูกเข้าถึง"
+  ],
+  "what_to_do": [
+    "ส่งออกและเก็บ log การล็อกอินและ audit log ไว้ก่อนหมดอายุ",
+    "ลบ client secret ของแอป Foxit ใน Entra ทุกตัว รวมถึงตัวเก่าที่ไม่ใช้แล้ว",
+    "หยุดซิงค์รายชื่อไว้ก่อน และอย่าสร้างรหัสใหม่จนกว่า Foxit จะแจ้งว่าปลอดภัย",
+    "ค้นหาการล็อกอินจาก 149.88.98[.]71 และ IP อื่นที่ไม่รู้จัก โดยดูที่ Service principal sign-ins",
+    "ตรวจว่าแอป Foxit มีสิทธิ์อะไรบ้าง ถ้ามีสิทธิ์ Azure หรืออีเมล ให้สอบสวนเต็มรูปแบบ",
+    "ผู้ใช้ทั่วไปในองค์กรให้ระวังอีเมลหลอกลวงที่อ้างชื่อ Foxit หรือฝ่ายไอที"
+  ],
+  "glossary": [
+    {
+      "term": "Client secret",
+      "meaning": "รหัสลับที่แอปใช้ยืนยันตัวเองกับระบบอื่น คล้ายรหัสผ่านของโปรแกรม"
+    },
+    {
+      "term": "Microsoft Entra ID",
+      "meaning": "ระบบจัดการบัญชีผู้ใช้และการล็อกอินขององค์กรจาก Microsoft"
+    },
+    {
+      "term": "SSO",
+      "meaning": "การล็อกอินครั้งเดียวแล้วใช้ได้หลายระบบ"
+    }
+  ],
+  "card_lines": [
+    "Foxit ถูกเจาะระบบ",
+    "เตือนผู้ใช้ Entra",
+    "ลบรหัสลับทันที"
+  ],
+  "fb_caption": "องค์กรไหนใช้ Foxit คู่กับ Microsoft Entra ต้องรีบเช็ก!\n\n🔓 คนร้ายเจาะ Foxit Admin Console และได้รหัสลับเชื่อมต่อของลูกค้าบางส่วน\n⏱️ พบการใช้รหัสล็อกอิน 591 ครั้ง ใน 100 องค์กร ภายใน 16 นาที\n🛠️ ตัวแก้ของ Foxit ไม่ได้ยกเลิกรหัสที่หลุด ต้องลบเองใน Entra และหยุดซิงค์ไว้ก่อน",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "Foxit",
+    "MicrosoftEntra",
+    "ข้อมูลรั่วไหล"
+  ],
+  "references": [
+    {
+      "title": "Foxit Admin Console breach exposes Microsoft Entra ID secrets",
+      "url": "https://hol.org/blog/foxit-admin-console-entra-secrets"
+    },
+    {
+      "title": "Foxit Breach: Delete Entra Directory Sync Secrets Now",
+      "url": "https://www.kbytechnologies.com/news-security/foxit-admin-console-breach-entra-directory-sync-secrets-delete-before-resuming"
+    }
+  ],
+  "slug": "2027-01-foxit-confirms-admin-console-breach",
+  "source_url": "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html",
+  "source_title": "Foxit Confirms Admin Console Breach, Urges Microsoft Entra Users to Revoke App Secrets",
+  "published": "2027-01-01T07:02:29+00:00",
+  "created": "2027-01-01T12:49:21+00:00"
+}

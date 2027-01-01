@@ -1559,29 +1559,29 @@
       "at": "2027-01-01T06:48:31+00:00"
     },
     "https://thehackernews.com/2027/01/zapier-breach-exposes-customer-records.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2027-01-zapier-breach-exposes-customer-records",
-      "at": "2027-01-01T12:47:12+00:00"
+      "at": "2027-01-01T12:49:21+00:00"
     },
     "https://thehackernews.com/2027/01/foxit-confirms-admin-console-breach.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2027-01-foxit-confirms-admin-console-breach",
-      "at": "2027-01-01T12:47:12+00:00"
+      "at": "2027-01-01T12:49:21+00:00"
     },
     "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2027-01-anthropic-admits-sharing-claude-chat",
-      "at": "2027-01-01T12:47:12+00:00"
+      "at": "2027-01-01T12:49:21+00:00"
     },
     "https://thehackernews.com/2027/01/projectdiscoverys-own-ai-agents-push.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2027-01-projectdiscoverys-own-ai-agents-push",
-      "at": "2027-01-01T12:47:12+00:00"
+      "at": "2027-01-01T12:49:21+00:00"
     },
     "https://thehackernews.com/2027/01/ai-powered-autonomous-pentesting-in.html": {
-      "status": "queued",
+      "status": "done",
       "slug": "2027-01-ai-powered-autonomous-pentesting-in",
-      "at": "2027-01-01T12:47:12+00:00"
+      "at": "2027-01-01T12:49:21+00:00"
     }
   }
 }

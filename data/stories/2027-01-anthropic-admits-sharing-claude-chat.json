@@ -1,0 +1,74 @@
+{
+  "title_th": "Anthropic ยอมรับส่งชื่อแชต Claude ให้บริษัทตรวจจับการโกงนาน 2.5 ปี",
+  "summary_th": "Anthropic ผู้พัฒนา AI ชื่อ Claude ยอมรับว่าส่งชื่อแชต ชื่อโปรเจกต์ และชื่อ artifact ของผู้ใช้ให้บริษัท Sift โดยไม่ตั้งใจนานกว่า 2 ปี บางกรณีมีข้อมูลตำแหน่งจากมือถือด้วย บริษัทระบุว่าไม่ได้ส่งบทสนทนาทั้งหมด และกำลังให้ลบข้อมูล",
+  "severity": "medium",
+  "tags": [
+    "ความเป็นส่วนตัว",
+    "AI",
+    "Claude"
+  ],
+  "what_happened": [
+    "Anthropic แจ้งว่าส่งชื่อแชต ชื่อโปรเจกต์ และชื่อ artifact ให้ Sift ซึ่งเป็นบริษัทที่ช่วยตรวจจับบัญชีปลอมและการฉ้อโกง โดยยอมรับว่า Sift ไม่จำเป็นต้องได้ข้อมูลทั้งหมดนี้ และบริษัทไม่ควรส่งไป",
+    "ชื่อแชตส่วนใหญ่เป็นข้อความสรุปสั้น ๆ ที่ Claude ตั้งให้ แต่บางครั้งอาจมีคำที่ผู้ใช้พิมพ์ไว้ตรง ๆ นอกจากนี้ยังมีที่อยู่หน้าเว็บบางแบบที่มีข้อความคำสั่งติดไป และข้อมูลตำแหน่งในบางกรณีที่ผู้ใช้อนุญาตให้แอปมือถือเข้าถึง",
+    "เรื่องนี้เกิดขึ้นหลังนักวิจัย David Bellamy พบว่า Claude ส่งข้อมูลให้ Sift และหลังบริษัทถูกวิจารณ์เรื่องโมดูลเก็บลักษณะเฉพาะของเครื่องในแอป Claude Desktop ผู้บริหารฝ่ายเทคโนโลยีของ Anthropic ออกมาขอโทษ และสัญญาว่าจะตรวจสอบการเก็บข้อมูลของบริษัท",
+    "ข่าวเดียวกันยังกล่าวถึงแอป ChatGPT บน Mac ที่ส่งโค้ดในเครื่องของผู้ใช้ไปยัง OpenAI แม้ปิดการเก็บสถิติแล้ว OpenAI ระบุว่าเป็นบั๊ก ปิดการทำงานส่วนนี้แล้ว และกำลังลบข้อมูล"
+  ],
+  "extra_details": [
+    "หน้าช่วยเหลือของ Claude ระบุว่าการส่งชื่อแชตบนเว็บและ Claude Desktop เกิดขึ้นตั้งแต่มิถุนายน 2024 ถึงธันวาคม 2026 ในทุกแพ็กเกจ ส่วนข้อมูลตำแหน่งเกี่ยวข้องกับแอปมือถือที่ออกระหว่างกันยายน 2025 ถึงกรกฎาคม 2026 หน้านี้ไม่ได้บอกกำหนดเวลาที่ชัดเจนว่าจะลบข้อมูลเสร็จเมื่อใด",
+    "Tom's Hardware รายงานว่า Claude Desktop ส่งชื่อแชตแบบข้อความอ่านได้ไปยัง Sift ผ่านโดเมนย่อยที่พรางไว้ พร้อมรายละเอียดเครื่อง เวลา และลิงก์แชต โดยไม่มีข้อยกเว้นให้ลูกค้าองค์กร"
+  ],
+  "who_affected": [
+    "ผู้ใช้ Claude บนเว็บและ Claude Desktop ทุกแพ็กเกจ",
+    "ผู้ใช้แอป Claude บน Android และ iOS โดยเฉพาะคนที่อนุญาตให้เข้าถึงตำแหน่ง",
+    "ผู้ใช้ Claude Code บนเว็บและใน Claude Desktop รวมถึง Claude Duet",
+    "ไม่รวมการส่งชื่อแชตจาก Claude API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry, Claude Code แบบ CLI และ Claude for Government"
+  ],
+  "what_to_do": [
+    "อัปเดตแอป Claude บนมือถือเป็นรุ่น 1.260709 ขึ้นไป",
+    "รีเฟรชแท็บ Claude ที่เปิดค้างไว้ และปิดเปิด Claude Desktop ใหม่",
+    "ตรวจสิทธิ์ตำแหน่งของแอปในมือถือ และปิดถ้าไม่จำเป็น",
+    "เลี่ยงการพิมพ์รหัสผ่าน เลขบัตร หรือความลับลงในแชต AI ทุกเจ้า",
+    "องค์กรควรตรวจว่าพนักงานเคยใส่ชื่อลูกค้าหรือชื่อโครงการลับไว้ในชื่อแชตหรือไม่"
+  ],
+  "glossary": [
+    {
+      "term": "Artifact",
+      "meaning": "ชิ้นงานที่ Claude สร้างแยกออกจากแชต เช่น เอกสารหรือหน้าเว็บ"
+    },
+    {
+      "term": "Fingerprinting",
+      "meaning": "การเก็บลักษณะเฉพาะของเครื่องเพื่อระบุว่าเป็นอุปกรณ์ใด"
+    },
+    {
+      "term": "Sift",
+      "meaning": "บริษัทที่ให้บริการตรวจจับบัญชีปลอมและการฉ้อโกงออนไลน์"
+    }
+  ],
+  "card_lines": [
+    "Anthropic ยอมรับ",
+    "ส่งชื่อแชต Claude",
+    "ให้บริษัทอื่น 2.5 ปี"
+  ],
+  "fb_caption": "ใครใช้ Claude คุยงาน อ่านเรื่องนี้ก่อน!\n\n💬 Anthropic ยอมรับว่าส่งชื่อแชตของผู้ใช้ให้บริษัทตรวจจับการโกงโดยไม่ตั้งใจ นานราว 2.5 ปี\n📍 บางกรณีมีข้อมูลตำแหน่งจากมือถือด้วย แต่บริษัทระบุว่าไม่ได้ส่งบทสนทนาทั้งหมด\n📱 ควรอัปเดตแอป รีเฟรชหน้าเว็บ และเลี่ยงพิมพ์ความลับลงในแชต AI",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "Claude",
+    "AI",
+    "ความเป็นส่วนตัว"
+  ],
+  "references": [
+    {
+      "title": "Chat titles and location data erroneously shared with our fraud prevention provider",
+      "url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
+    },
+    {
+      "title": "Claude Desktop sent plaintext chat titles to third-party tracker Sift through a cloaked subdomain",
+      "url": "https://www.tomshardware.com/tech-industry/cyber-security/claude-desktop-sent-plaintext-chat-titles-to-third-party-tracker-sift-through-a-cloaked-subdomain-telemetry-included-hardware-details-timestamps-and-chat-urls-with-zero-exemptions-for-enterprise-customers"
+    }
+  ],
+  "slug": "2027-01-anthropic-admits-sharing-claude-chat",
+  "source_url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+  "source_title": "Anthropic Admits Sharing Claude Chat Titles With Fraud Detection Firm for 2.5 Years",
+  "published": "2027-01-01T10:32:44+00:00",
+  "created": "2027-01-01T12:49:21+00:00"
+}
