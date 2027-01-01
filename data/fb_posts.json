@@ -1368,5 +1368,30 @@
     "status": "awaiting_approval",
     "issue": 274,
     "at": "2027-01-01T06:49:13+00:00"
+  },
+  "2027-01-zapier-breach-exposes-customer-records": {
+    "status": "awaiting_approval",
+    "issue": 275,
+    "at": "2027-01-01T12:49:58+00:00"
+  },
+  "2027-01-foxit-confirms-admin-console-breach": {
+    "status": "awaiting_approval",
+    "issue": 276,
+    "at": "2027-01-01T12:49:59+00:00"
+  },
+  "2027-01-anthropic-admits-sharing-claude-chat": {
+    "status": "awaiting_approval",
+    "issue": 277,
+    "at": "2027-01-01T12:49:59+00:00"
+  },
+  "2027-01-projectdiscoverys-own-ai-agents-push": {
+    "status": "awaiting_approval",
+    "issue": 278,
+    "at": "2027-01-01T12:50:00+00:00"
+  },
+  "2027-01-ai-powered-autonomous-pentesting-in": {
+    "status": "awaiting_approval",
+    "issue": 279,
+    "at": "2027-01-01T12:50:00+00:00"
   }
 }
