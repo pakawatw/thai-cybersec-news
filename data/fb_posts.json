@@ -1393,5 +1393,10 @@
     "status": "awaiting_approval",
     "issue": 279,
     "at": "2027-01-01T12:50:00+00:00"
+  },
+  "2027-01-new-d0wnp0ur-exploit-kit-targets-ios-27": {
+    "status": "awaiting_approval",
+    "issue": 280,
+    "at": "2027-01-02T06:48:26+00:00"
   }
 }
