@@ -1582,6 +1582,11 @@
       "status": "done",
       "slug": "2027-01-ai-powered-autonomous-pentesting-in",
       "at": "2027-01-01T12:49:21+00:00"
+    },
+    "https://thehackernews.com/2027/01/new-d0wnp0ur-exploit-kit-targets-ios-27.html": {
+      "status": "queued",
+      "slug": "2027-01-new-d0wnp0ur-exploit-kit-targets-ios-27",
+      "at": "2027-01-02T03:18:24+00:00"
     }
   }
 }
