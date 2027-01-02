@@ -1,0 +1,73 @@
+{
+  "title_th": "Foxit ถูกเจาะหนักกว่าเดิม รหัสลับองค์กรอาจหลุดถึง 5,000 แห่ง",
+  "summary_th": "ผลสอบสวนล่าสุดของ Foxit พบว่าเหตุเจาะระบบลามจาก Admin Console ไปถึง Foxit eSign, Foxit Account และระบบภายใน องค์กรราว 4,500 ถึง 5,000 แห่งอาจมีรหัสลับของระบบล็อกอินหลุด ผู้ใช้ควรเปลี่ยนรหัสผ่านทันที",
+  "severity": "critical",
+  "tags": [
+    "ข้อมูลรั่วไหล",
+    "Foxit",
+    "รหัสผ่าน"
+  ],
+  "what_happened": [
+    "Foxit ผู้พัฒนาโปรแกรม PDF อัปเดตเหตุเจาะระบบที่เปิดเผยเมื่อวันที่ 31 ธันวาคม 2026 โดยพบว่ากระทบบริการมากกว่าที่แจ้งไว้ตอนแรก และยอมรับว่ายังควบคุมเหตุการณ์ได้ไม่ทั้งหมด",
+    "ข้อมูลตั้งค่าการล็อกอินขององค์กรราว 11,000 แห่งอาจถูกเข้าถึง ในจำนวนนี้ราว 4,500 ถึง 5,000 แห่งอาจมีรหัสลับที่ใช้เชื่อมกับ Microsoft, Google, Okta หรือระบบล็อกอินอื่นหลุดไปด้วย มีอย่างน้อย 114 องค์กรแจ้งว่ารหัสถูกนำไปใช้หรือมีคนพยายามใช้แล้ว",
+    "คนร้ายยังเข้าบัญชี Foxit eSign ได้ 920 บัญชี ส่วนใหญ่เป็นบัญชีทดลองใช้ รวมถึงเข้าถึงอีเมลลูกค้า token ล็อกอินบางส่วน และระบบภายในที่มีข้อมูลพนักงาน ส่วนรหัสผ่านของ eSign ยังไม่พบหลักฐานว่าหลุด"
+  ],
+  "extra_details": [
+    "แถลงการณ์ของ Foxit ระบุว่าได้แจ้งหน่วยงานกำกับดูแลที่เกี่ยวข้องในเบื้องต้นแล้ว และแนะนำให้เปิดการยืนยันตัวตนหลายชั้นหากทำได้ บริษัทย้ำว่าจะไม่ขอรหัสผ่านหรือรหัสยืนยันจากลูกค้า",
+    "Brandefense แนะนำให้องค์กรถาม Foxit ให้ชัดว่าบัญชี ช่วงเวลา และเอกสารใดได้รับผลกระทบ และหลังเปลี่ยน API key แล้ว ให้ทดสอบว่ารหัสเก่าใช้ไม่ได้จริง"
+  ],
+  "who_affected": [
+    "องค์กรที่เชื่อม Foxit Admin Console กับระบบล็อกอิน เช่น Microsoft Entra ID, Google หรือ Okta",
+    "ผู้ใช้ Foxit Account และ Foxit eSign รวมถึงบัญชี eSign Genie รุ่นเก่า",
+    "นักพัฒนาและองค์กรที่ใช้ Foxit eSign API"
+  ],
+  "what_to_do": [
+    "เปลี่ยนรหัสผ่าน Foxit Account ทันที รวมถึง eSign และ eSign Genie ถ้ามีบัญชีแยก",
+    "ถ้าใช้รหัสเดียวกันที่เว็บอื่น ให้เปลี่ยนที่นั่นด้วย และเปิดการยืนยันตัวตนหลายชั้น",
+    "ผู้ดูแลระบบให้ลบ client secret ทุกตัวที่ใช้ซิงค์รายชื่อกับ Foxit และอย่าเปิดซิงค์ใหม่จนกว่า Foxit จะแจ้งว่าปลอดภัย",
+    "ยกเลิกและเปลี่ยน API key กับ token ของ eSign เพราะการเปลี่ยนรหัสผ่านไม่ได้เปลี่ยน API key",
+    "เก็บ log และตรวจการล็อกอินแปลก ๆ รวมถึงจาก IP 149.88.98[.]71",
+    "เข้าเว็บ Foxit ด้วยการพิมพ์ที่อยู่เอง ไม่กดลิงก์จากอีเมลที่ไม่ได้ร้องขอ"
+  ],
+  "glossary": [
+    {
+      "term": "Identity provider",
+      "meaning": "ระบบกลางที่ใช้ยืนยันตัวตนและล็อกอินเข้าบริการต่าง ๆ ขององค์กร"
+    },
+    {
+      "term": "Token",
+      "meaning": "รหัสที่ระบบออกให้หลังล็อกอิน ใช้แทนรหัสผ่านได้จนกว่าจะหมดอายุหรือถูกยกเลิก"
+    },
+    {
+      "term": "API key",
+      "meaning": "กุญแจที่โปรแกรมใช้เชื่อมต่อกับบริการอื่น"
+    }
+  ],
+  "card_lines": [
+    "Foxit ถูกเจาะลามหนัก",
+    "รหัสองค์กรอาจหลุด",
+    "ถึง 5,000 แห่ง"
+  ],
+  "fb_caption": "ใช้ Foxit อยู่ไหม? เปลี่ยนรหัสผ่านด่วน!\n\n🔓 เหตุเจาะระบบ Foxit ลามไปถึง eSign, Foxit Account และระบบภายใน\n🏢 องค์กรราว 4,500 ถึง 5,000 แห่งอาจมีรหัสลับของระบบล็อกอินหลุด\n🔑 เปลี่ยนรหัสผ่านทันที ส่วนองค์กรต้องยกเลิก API key และรหัสลับเดิมด้วย",
+  "hashtags": [
+    "ข่าวไซเบอร์",
+    "Foxit",
+    "ข้อมูลรั่วไหล",
+    "รหัสผ่าน"
+  ],
+  "references": [
+    {
+      "title": "Foxit Provides Update on Cybersecurity Incident; Investigation Identifies Additional Affected Services",
+      "url": "https://finance.yahoo.com/technology/articles/foxit-provides-cybersecurity-incident-investigation-001400528.html"
+    },
+    {
+      "title": "Foxit Integration Credentials Incident: Steps - Brandefense",
+      "url": "https://brandefense.io/security-news/foxit-integration-credentials-incident/"
+    }
+  ],
+  "slug": "2027-01-foxit-breach-may-have-exposed-identity",
+  "source_url": "https://thehackernews.com/2027/01/foxit-breach-may-have-exposed-identity.html",
+  "source_title": "Foxit Breach May Have Exposed Identity Provider Credentials for Up to 5,000 Organizations",
+  "published": "2027-01-02T15:34:53+00:00",
+  "created": "2027-01-02T18:49:10+00:00"
+}
