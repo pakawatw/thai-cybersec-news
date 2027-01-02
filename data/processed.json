@@ -1587,6 +1587,31 @@
       "status": "done",
       "slug": "2027-01-new-d0wnp0ur-exploit-kit-targets-ios-27",
       "at": "2027-01-02T06:47:56+00:00"
+    },
+    "https://thehackernews.com/2027/01/hackers-breach-almalinux-bug-tracker.html": {
+      "status": "queued",
+      "slug": "2027-01-hackers-breach-almalinux-bug-tracker",
+      "at": "2027-01-02T18:12:00+00:00"
+    },
+    "https://thehackernews.com/2027/01/hackers-harvest-23900-whatsapp-business.html": {
+      "status": "queued",
+      "slug": "2027-01-hackers-harvest-23900-whatsapp-business",
+      "at": "2027-01-02T18:12:00+00:00"
+    },
+    "https://thehackernews.com/2027/01/alby-confirms-bitcoin-theft-from-cloud.html": {
+      "status": "queued",
+      "slug": "2027-01-alby-confirms-bitcoin-theft-from-cloud",
+      "at": "2027-01-02T18:12:00+00:00"
+    },
+    "https://thehackernews.com/2027/01/foxit-breach-may-have-exposed-identity.html": {
+      "status": "queued",
+      "slug": "2027-01-foxit-breach-may-have-exposed-identity",
+      "at": "2027-01-02T18:12:00+00:00"
+    },
+    "https://thehackernews.com/2027/01/projectdiscovery-reveals-how-its-ai.html": {
+      "status": "queued",
+      "slug": "2027-01-projectdiscovery-reveals-how-its-ai",
+      "at": "2027-01-02T18:12:00+00:00"
     }
   }
 }
